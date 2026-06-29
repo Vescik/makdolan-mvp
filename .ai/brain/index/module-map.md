@@ -96,11 +96,11 @@ Key files:
 
 ### `.ai/brain/domains`
 
-- Files: 76
+- Files: 77
 - Source: 0
 - Tests: 0
 - Docs: 76
-- Configs: 9
+- Configs: 10
 
 Key files:
 - `.ai/brain/domains/architecture/decision-log.md`

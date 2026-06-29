@@ -728,7 +728,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_SCHEMA.md",
-      "sizeBytes": 2378,
+      "sizeBytes": 6109,
       "categories": [
         "important",
         "doc"
@@ -736,8 +736,17 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
+      "sizeBytes": 11069,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
-      "sizeBytes": 2319,
+      "sizeBytes": 2400,
       "categories": [
         "important",
         "doc"
@@ -910,7 +919,7 @@
     },
     {
       "path": ".ai/brain/domains/README.md",
-      "sizeBytes": 2795,
+      "sizeBytes": 2917,
       "categories": [
         "important",
         "doc",
@@ -1174,7 +1183,7 @@
     },
     {
       "path": ".ai/brain/governance/source-of-truth-map.md",
-      "sizeBytes": 14376,
+      "sizeBytes": 14416,
       "categories": [
         "important",
         "doc"
@@ -2526,7 +2535,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 3646,
+      "sizeBytes": 3674,
       "categories": [
         "important",
         "doc"
@@ -2552,7 +2561,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 3238,
+      "sizeBytes": 3442,
       "categories": [
         "important",
         "doc"
@@ -2561,7 +2570,7 @@
     },
     {
       "path": "docs/epics/epic-2/RELEASE_NOTES.md",
-      "sizeBytes": 1546,
+      "sizeBytes": 1632,
       "categories": [
         "important",
         "doc"
@@ -3354,6 +3363,7 @@
         ".ai/brain/domains/development/validation-report.md",
         ".ai/brain/domains/DOMAIN_REGISTRY.md",
         ".ai/brain/domains/DOMAIN_SCHEMA.md",
+        ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
         ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
         ".ai/brain/domains/FRESHNESS_POLICY.md",
         ".ai/brain/domains/IMPLEMENTATION_PLAN.md",
@@ -3480,6 +3490,7 @@
         ".ai/brain/domains/business/README.md",
         ".ai/brain/domains/design/README.md",
         ".ai/brain/domains/development/README.md",
+        ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
         ".ai/brain/domains/operations/README.md",
         ".ai/brain/domains/product/README.md",
         ".ai/brain/domains/README.md",

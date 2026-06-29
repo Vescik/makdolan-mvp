@@ -694,3 +694,24 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: captured with `npm run brain:memory:update`.
+
+## 2026-06-29: Knowledge Domain YAML Schema
+
+- Memory ID: `memory-implementation-2026-06-29-knowledge-domain-yaml-schema`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Added the reusable machine-readable YAML schema for Epic 2 Knowledge Domains and linked it from the domain schema, registry routing, and Epic 3 handoff.
+- Source evidence: .ai/brain/domains/DOMAIN_SCHEMA.yaml.
+- Source evidence: .ai/brain/domains/DOMAIN_SCHEMA.md.
+- Source evidence: .ai/brain/domains/EPIC3_HANDOFF_PACKET.md.
+- Files or areas: `.ai/brain/domains/DOMAIN_SCHEMA.yaml`, `.ai/brain/domains/DOMAIN_SCHEMA.md`, `.ai/brain/domains/EPIC3_HANDOFF_PACKET.md`, `.ai/brain/domains/README.md`, `.ai/brain/governance/source-of-truth-map.md`.
+- Validation: ruby YAML parse: PASS.
+- Validation: npm run brain:index: PASS.
+- Validation: npm run brain:health: PASS.
+- Validation: bash scripts/diff-gate.sh: PASS.
+- Review: No separate checker review; focused schema/docs refinement with full local gate.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: captured with `npm run brain:memory:update`.

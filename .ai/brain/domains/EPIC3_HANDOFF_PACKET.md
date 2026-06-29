@@ -23,6 +23,7 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 | Input | Path | Confidence | Freshness |
 | --- | --- | --- | --- |
 | Domain schema | `.ai/brain/domains/DOMAIN_SCHEMA.md` | High | Current |
+| YAML domain schema | `.ai/brain/domains/DOMAIN_SCHEMA.yaml` | High | Current |
 | Domain registry | `.ai/brain/domains/DOMAIN_REGISTRY.md` | High | Current |
 | Source confidence policy | `.ai/brain/domains/SOURCE_CONFIDENCE_POLICY.md` | High | Current |
 | Freshness policy | `.ai/brain/domains/FRESHNESS_POLICY.md` | High | Current |
