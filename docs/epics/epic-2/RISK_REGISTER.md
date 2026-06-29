@@ -4,10 +4,12 @@ Track active Epic 2 risks here. Keep resolved risks for traceability.
 
 ## Risk Matrix
 
-No implementation risks are logged yet. Add risks during phase planning and before local phase certification.
-
 | Risk | Severity | Impact | Mitigation | Status |
 | --- | --- | --- | --- | --- |
+| Domain summaries could drift from canonical source docs or source code. | Medium | Future agents may plan from stale knowledge. | Keep source maps, confidence, freshness, and `review_after` metadata; source docs still win. | `open` |
+| Design and Business domains have weaker source coverage than Product/Architecture/Development/Testing. | Medium | Agents may infer missing design or business facts. | Mark weak areas as `needs-review` and use `TBD` open questions. | `open` |
+| Missing Codex prompt convention guidance remains a prompt-governance gap. | Low | Future prompt references may fail source checks. | Track as Operations/Development open question; do not invent contents. | `open` |
+| Broad AI Brain domain docs require full validation and memory/index updates. | Medium | Incomplete validation could reduce trust in the domain layer. | Run AI Brain Governance checks, full local gate, index refresh, and memory update. | `open` |
 
 ## Risk Status Values
 

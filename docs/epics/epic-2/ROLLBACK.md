@@ -8,6 +8,7 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | --- | --- | --- | --- |
 | Startup workspace is incorrect | Revert the local startup commit before publication. | `Makdolan maintainers` | `Minutes` |
 | A future phase introduces a blocking app regression | Revert the phase work commit or follow phase-specific rollback notes before push/merge. | `Makdolan maintainers` | `Phase-specific` |
+| Phase 01 Knowledge Domains are incorrect or stale | Revert the local phase commit or amend domain files before certification. | `Makdolan maintainers` | `Minutes to hours` |
 
 ## Database Rollback Notes
 
@@ -36,6 +37,7 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | Recovery step | Owner | Evidence |
 | --- | --- | --- |
 | Verify local branch and workspace before phase planning. | `Makdolan maintainers` | `git branch --show-current`; `test -d docs/epics/epic-2` |
+| Verify Knowledge Domains can be removed without app behavior impact. | `Makdolan maintainers` | Domain changes are under `.ai/brain/domains/` plus docs/memory routing only. |
 
 ## Rollback Validation
 

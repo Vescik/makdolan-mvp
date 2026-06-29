@@ -4,11 +4,57 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 ## Phase Index
 
-No phases are planned yet.
-
 | Phase number | Phase name | Goal | Expected files/components | Acceptance criteria | Required tests | Local certificate status | GitHub PR status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `phase-01` | `phase-01-knowledge-domains` | Create source-aware Knowledge Domains for Epic 2. | `.ai/brain/domains/`, AI Brain routing docs, Epic 2 workspace, AI Brain memory. | All eight domains exist with required files, source maps, rules, dependencies, open questions, validation reports, contradictions/gaps, and Epic 3 handoff. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` | `not-created` | `not-opened` |
 
 ## Phase Details
 
-Add phase details during phase planning using the naming convention `phase-01-<short-slug>`, `phase-02-<short-slug>`, and so on.
+### phase-01-knowledge-domains
+
+| Field | Value |
+| --- | --- |
+| Phase number | `phase-01` |
+| Phase name | `phase-01-knowledge-domains` |
+| Goal | Convert scattered project knowledge into structured, source-aware, validated domain knowledge for Product, UX, Design, Architecture, Development, Testing, Operations, and Business. |
+| Owner | `Makdolan maintainers` |
+| Status | `implemented-pending-certificate` |
+| Local certificate path | `certificates/phase-01-certificate.json` |
+| GitHub PR URL | `not-opened` |
+
+#### Scope
+
+- Create `.ai/brain/domains/` root contracts: implementation plan, schema, registry, skeleton spec, confidence policy, freshness policy, dependency model, validation model, source audit, contradictions/gaps, and Epic 3 handoff.
+- Create required files for all eight domains: `README.md`, `source-map.md`, `glossary.md`, `decision-log.md`, `rules.md`, `dependencies.md`, `open-questions.md`, and `validation-report.md`.
+- Update AI Brain routing docs so future agents can discover the domain layer.
+- Update Epic 2 workspace and AI Brain memory for durable context.
+
+#### Non-Goals
+
+- Do not implement app feature behavior.
+- Do not add dependencies, remote services, vector search, embeddings, MCP, automation activation, CI changes, deployment, PR, push, or release.
+- Do not treat generated summaries as source of truth.
+
+#### Acceptance Criteria
+
+- [ ] All eight domains are included.
+- [ ] Each domain has required files.
+- [ ] Each domain has source-of-truth, owner, validation, and freshness rules.
+- [ ] Source confidence and freshness policies are defined.
+- [ ] Unknowns are marked explicitly as `TBD`.
+- [ ] Contradictions and gaps are recorded.
+- [ ] Epic 3 handoff packet exists.
+- [ ] AI Brain Governance validation and full local gate pass or failures are reported with next actions.
+
+#### Required Tests
+
+| Command or check | Required? | Expected result | Evidence |
+| --- | --- | --- | --- |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29. |
+| `npm run brain:index` | yes | `PASS` | Indexed 343 files across 86 directories on 2026-06-29. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh`. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29. |
+
+#### Certification Requirement
+
+Create `docs/epics/epic-2/certificates/phase-01-certificate.json` only after phase work is complete, committed locally, validated, and reviewed. Do not push or update a PR until the certificate is `PASS` and `scripts/check-phase-certificate.sh epic-2 01` passes.

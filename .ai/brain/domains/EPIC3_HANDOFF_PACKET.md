@@ -1,0 +1,48 @@
+# Epic 3 Handoff Packet
+
+Metadata:
+
+| Field | Value |
+| --- | --- |
+| id | `epic3-intelligence-layer-handoff-packet` |
+| class | `canonical` |
+| owner | AI Brain maintainers |
+| status | `active` |
+| authority | Provides the Layer 2 to Layer 3 handoff for future Intelligence Layer work. |
+| domain | Knowledge domains |
+| created | 2026-06-29 |
+| last_reviewed | 2026-06-29 |
+| review_after | 2026-07-29 |
+
+## Task
+
+Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for retrieval, ranking, structured context, impact analysis, dependency reasoning, and search evolution.
+
+## Available Inputs
+
+| Input | Path | Confidence | Freshness |
+| --- | --- | --- | --- |
+| Domain schema | `.ai/brain/domains/DOMAIN_SCHEMA.md` | High | Current |
+| Domain registry | `.ai/brain/domains/DOMAIN_REGISTRY.md` | High | Current |
+| Source confidence policy | `.ai/brain/domains/SOURCE_CONFIDENCE_POLICY.md` | High | Current |
+| Freshness policy | `.ai/brain/domains/FRESHNESS_POLICY.md` | High | Current |
+| Cross-domain dependency model | `.ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md` | High | Current |
+| Per-domain files | `.ai/brain/domains/*/` | High for routing; source docs still win | Current |
+| Retrieval contracts | `.ai/brain/governance/retrieval-contracts.md` | High | Current |
+
+## Epic 3 Requirements
+
+- Preserve source class, authority, confidence, freshness, and domain ownership in retrieval output.
+- Prefer canonical/current source code and docs over generated/advisory artifacts.
+- Expose contradictions and `TBD` gaps instead of suppressing them.
+- Avoid remote services, embeddings, vector databases, or MCP unless explicitly approved by a later epic decision.
+- Regenerate indexes after domain changes and validate with `npm run brain:health`.
+
+## Open Handoff Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| Domain files become stale summaries. | Use `review_after`, source maps, and source-of-truth hierarchy. |
+| Retrieval ranks advisory/generated artifacts too highly. | Epic 3 should use class/authority fields from registry and source maps. |
+| Missing facts are inferred by agents. | Preserve `TBD` values and open-question files in retrieval results. |
+| Search cannot answer cross-domain impact questions. | Use `CROSS_DOMAIN_DEPENDENCIES.md` as the initial dependency graph. |

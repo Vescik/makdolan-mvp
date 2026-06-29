@@ -673,3 +673,24 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: captured with `npm run brain:memory:update`.
+
+## 2026-06-29: Epic 2 Knowledge Domains
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-knowledge-domains`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Implemented source-aware Layer 2 Knowledge Domains for Product, UX, Design, Architecture, Development, Testing, Operations, and Business.
+- Source evidence: .ai/brain/domains/README.md.
+- Source evidence: .ai/brain/domains/DOMAIN_REGISTRY.md.
+- Source evidence: docs/epics/epic-2/PHASES.md.
+- Files or areas: `.ai/brain/domains`, `.ai/brain/README.md`, `.ai/brain/governance/source-of-truth-map.md`, `.ai/brain/knowledge/agent-session-start.md`, `docs/epics/epic-2`.
+- Validation: npm run brain:health: PASS.
+- Validation: npm run brain:index: PASS.
+- Validation: git diff --check: PASS.
+- Validation: bash scripts/diff-gate.sh: PASS.
+- Review: codex review --uncommitted: PASS, no discrete correctness, security, build, or release-blocking issues.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: captured with `npm run brain:memory:update`.

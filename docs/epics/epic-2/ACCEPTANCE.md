@@ -41,12 +41,20 @@ Epic 2 is done only when every applicable item below is complete and supported b
 | Document | Required? | Status | Notes |
 | --- | --- | --- | --- |
 | `EPIC.md` | yes | `started` | Epic identity and startup scope recorded. |
-| `PHASES.md` | yes | `not-planned` | Phase 01 planning is pending. |
-| `ACCEPTANCE.md` | yes | `started` | Epic-level definition of done recorded. |
-| `RELEASE_NOTES.md` | yes | `started` | Placeholder sections recorded. |
-| `ROLLBACK.md` | yes | `started` | Placeholder sections recorded. |
-| `RISK_REGISTER.md` | yes | `started` | Empty risk table recorded. |
-| AI Brain memory update | when meaningful durable context changed | `pending` | Update when phase planning or implementation creates durable context. |
+| `PHASES.md` | yes | `in-progress` | Phase 01 Knowledge Domains scope recorded. |
+| `ACCEPTANCE.md` | yes | `updated` | Epic-level and Phase 01 definition of done recorded. |
+| `RELEASE_NOTES.md` | yes | `updated` | Developer-facing domain-layer note recorded. |
+| `ROLLBACK.md` | yes | `updated` | Phase 01 rollback considerations recorded. |
+| `RISK_REGISTER.md` | yes | `updated` | Phase 01 risks recorded. |
+| AI Brain memory update | when meaningful durable context changed | `updated` | Implementation history entry recorded for Knowledge Domains. |
+
+## Phase 01 Acceptance
+
+- [x] `.ai/brain/domains/DOMAIN_SCHEMA.md` defines shared claim, metadata, and file requirements.
+- [x] `.ai/brain/domains/DOMAIN_REGISTRY.md` registers Product, UX, Design, Architecture, Development, Testing, Operations, and Business.
+- [x] Every domain directory has `README.md`, `source-map.md`, `glossary.md`, `decision-log.md`, `rules.md`, `dependencies.md`, `open-questions.md`, and `validation-report.md`.
+- [x] `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md` records contradictions and gaps.
+- [x] `.ai/brain/domains/EPIC3_HANDOFF_PACKET.md` prepares Epic 3 Intelligence Layer consumption.
 
 ## Required Release Notes
 

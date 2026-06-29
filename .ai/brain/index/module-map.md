@@ -94,6 +94,28 @@ Key files:
 Key files:
 - `.ai/brain/context-packs/README.md`
 
+### `.ai/brain/domains`
+
+- Files: 76
+- Source: 0
+- Tests: 0
+- Docs: 76
+- Configs: 9
+
+Key files:
+- `.ai/brain/domains/architecture/decision-log.md`
+- `.ai/brain/domains/architecture/dependencies.md`
+- `.ai/brain/domains/architecture/glossary.md`
+- `.ai/brain/domains/architecture/open-questions.md`
+- `.ai/brain/domains/architecture/README.md`
+- `.ai/brain/domains/architecture/rules.md`
+- `.ai/brain/domains/architecture/source-map.md`
+- `.ai/brain/domains/architecture/validation-report.md`
+- `.ai/brain/domains/business/decision-log.md`
+- `.ai/brain/domains/business/dependencies.md`
+- `.ai/brain/domains/business/glossary.md`
+- `.ai/brain/domains/business/open-questions.md`
+
 ### `.ai/brain/governance`
 
 - Files: 10
@@ -626,10 +648,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 8
+- Files: 15
 - Source: 0
 - Tests: 0
-- Docs: 7
+- Docs: 13
 - Configs: 1
 
 Key files:
@@ -640,7 +662,11 @@ Key files:
 - `docs/epics/_template/RELEASE_NOTES.md`
 - `docs/epics/_template/RISK_REGISTER.md`
 - `docs/epics/_template/ROLLBACK.md`
-- `docs/epics/README.md`
+- `docs/epics/epic-2/ACCEPTANCE.md`
+- `docs/epics/epic-2/certificates/.gitkeep`
+- `docs/epics/epic-2/EPIC.md`
+- `docs/epics/epic-2/PHASES.md`
+- `docs/epics/epic-2/RELEASE_NOTES.md`
 
 ### `docs/FEATURE_PLAN_TEMPLATE.md`
 

@@ -16,7 +16,7 @@ Pending. Add a short summary after approved phase scope is implemented.
 
 | Change | Impact | Notes |
 | --- | --- | --- |
-| `Pending` | `Pending` | Add developer-facing changes during implementation phases. |
+| `Knowledge Domains` | `Adds source-aware AI Brain Layer 2 domain entrypoints for future agent planning.` | Phase 01 local work; no app runtime behavior change. |
 
 ## Breaking Changes
 
@@ -34,13 +34,16 @@ Pending. Add a short summary after approved phase scope is implemented.
 
 | Limitation | Impact | Follow-up |
 | --- | --- | --- |
-| `Pending` | `Pending` | Add known limitations during phase certification. |
+| `No app behavior change` | `Knowledge Domains organize project knowledge only.` | App validation still runs through full local gate for confidence. |
+| `Design and Business source gaps remain` | `Some domain questions are marked TBD.` | Tracked in domain open questions and contradictions/gaps. |
 
 ## Validation Summary
 
 | Evidence | Result |
 | --- | --- |
-| `Pending` | `Pending` |
+| `npm run brain:health` | `PASS` |
+| `npm run brain:index` | `PASS` |
+| `bash scripts/diff-gate.sh` | `PASS` |
 
 ## Release Readiness
 
