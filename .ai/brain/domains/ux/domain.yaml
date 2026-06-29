@@ -1,7 +1,7 @@
-schema_version: "1.0"
+schema_version: "1.1"
 id: ux
 name: UX
-description: "UX Knowledge Domain for Makdolan Epic 2. Use index.md, domain.yaml, and source_map.json before relying on claims."
+description: "User journeys, task flows, interaction behavior, screen states, usability expectations, accessibility expectations, controlled user-testing evidence, and UX dependencies for Makdolan."
 owner_role: "UX researcher"
 status: active
 lifecycle:
@@ -11,179 +11,474 @@ lifecycle:
   review_after: "2026-07-29"
   supersedes: null
   superseded_by: null
-  change_summary: "Added normalized Epic 2 folder-structure artifact conforming to DOMAIN_SCHEMA.yaml."
+  change_summary: "Expanded UX domain from structural skeleton into sourced UX knowledge for MIP-E2-UX-001."
 source_of_truth:
   - id: ux-source-01
     path: "app/"
     source_class: source_code
-    authority: "Route-level user flow."
+    authority: "Route-level UX navigation for budget, preferences, results, recommendation details, and profile preferences placeholder."
     confidence: High
-    freshness: "Current"
+    freshness: Current
     last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
   - id: ux-source-02
     path: "src/screens/"
     source_class: source_code
-    authority: "Screen behavior, copy, accessibility labels."
+    authority: "Shipped screen behavior, copy, screen states, interaction patterns, recovery paths, and accessibility props."
     confidence: High
-    freshness: "Current"
+    freshness: Current
     last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
   - id: ux-source-03
+    path: "docs/product/MVP_SCOPE.md"
+    source_class: canonical
+    authority: "MVP flow, result-card boundaries, no-results expectation, Rzeszow scope, and out-of-scope UX expansion limits."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: ux-source-04
     path: "docs/product/USER_STORIES.md"
     source_class: canonical
-    authority: "User story and acceptance framing."
+    authority: "UX user stories and acceptance criteria for budget entry, preference selection, recommendations, details, feedback, and price-copy behavior."
     confidence: High
-    freshness: "Current"
+    freshness: Current
     last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: ux-source-04
+  - id: ux-source-15
+    path: "docs/product/PRODUCT_DECISIONS.md"
+    source_class: canonical
+    authority: "Approved MVP Product decisions and scope exclusions that constrain UX expansion."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: ux-source-05
+    path: "docs/product/PRODUCT_CHECKPOINT_2.md"
+    source_class: advisory
+    authority: "Sprint 2 UX findings, validation gaps, recommended reason chips, empty-state improvements, and scope boundaries."
+    confidence: Medium
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: ux-source-06
+    path: "docs/product/PRODUCT_CHECKPOINT_3.md"
+    source_class: advisory
+    authority: "Readiness assessment for controlled user testing, UX success/failure signals, and explicit UX gaps."
+    confidence: Medium
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: ux-source-07
     path: "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
     source_class: canonical
-    authority: "Manual flow validation."
+    authority: "Manual validation checklist for the budget-to-detail flow, hidden fields, empty states, responsive checks, and native smoke placeholders."
     confidence: High
-    freshness: "Current"
+    freshness: Current
     last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: ux-source-05
+  - id: ux-source-08
     path: "docs/testing/USER_TESTING_PLAN.md"
     source_class: canonical
-    authority: "Controlled research plan."
+    authority: "Controlled research plan, tester tasks, observation checklist, success/failure signals, and feedback summarization expectations."
     confidence: High
-    freshness: "Current"
+    freshness: Current
     last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: ux-source-06
+  - id: ux-source-09
     path: "docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md"
     source_class: template
-    authority: "Feedback capture scaffold."
+    authority: "Manual feedback capture scaffold for user testing."
     confidence: Medium
-    freshness: "Review soon"
+    freshness: Current
     last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
+  - id: ux-source-10
+    path: "src/screens/budgetValidation.test.ts"
+    source_class: test
+    authority: "Budget validation copy and invalid-budget states."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: ux-source-11
+    path: "src/domain/recommendations/tagLabels.test.ts"
+    source_class: test
+    authority: "Preference label vocabulary and Polish label mapping."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: ux-source-12
+    path: "src/domain/recommendations/reasonChips.test.ts"
+    source_class: test
+    authority: "Reason-chip safety, label limits, and hidden internal terms in reason-chip text."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: ux-source-13
+    path: "src/domain/recommendations/scoring.test.ts"
+    source_class: test
+    authority: "Hidden-field protection for recommendation cards and details."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: ux-source-14
+    path: "src/ui/"
+    source_class: source_code
+    authority: "AppShell scroll/width behavior, Button accessibility role/pressed state, and shared text components."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
 accepted_sources:
-  - source: "Domain source map and canonical project files listed there"
-    usage: "Support claims only with source, confidence, and freshness metadata."
+  - source: "src/screens/"
+    usage: "Current shipped UX behavior, screen states, copy, accessibility props, and recovery paths."
+    confidence_floor: High
+  - source: "app/"
+    usage: "Current route model and navigation surface."
+    confidence_floor: High
+  - source: "docs/product/MVP_SCOPE.md"
+    usage: "MVP UX boundaries and result-card restrictions."
+    confidence_floor: High
+  - source: "docs/product/USER_STORIES.md"
+    usage: "User story acceptance criteria for UX behavior."
+    confidence_floor: High
+  - source: "docs/product/PRODUCT_CHECKPOINT_2.md and docs/product/PRODUCT_CHECKPOINT_3.md"
+    usage: "Advisory and readiness context; may guide open questions but must not override approved Product decisions."
     confidence_floor: Medium
+  - source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md and docs/testing/USER_TESTING_PLAN.md"
+    usage: "Testing/research validation expectations and missing evidence."
+    confidence_floor: High
+  - source: "src/domain/recommendations/*test.ts"
+    usage: "Evidence for safe labels, hidden-field protection, and budget validation behavior where tests cover UX-visible behavior."
+    confidence_floor: High
 rejected_sources:
-  - source: "Unsourced generated summaries or raw chat transcripts"
-    rejection_reason: "Not source of truth and unsafe for durable domain claims."
-    allowed_use: "Navigation aid only after checking canonical sources."
-entities: []
-relationships: []
-decisions: []
+  - source: "Generated summaries, memory entries, or prompt text without repository source confirmation"
+    rejection_reason: "Not source of truth for UX facts."
+    allowed_use: "Navigation aid only after checking canonical sources and implementation."
+  - source: "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md as committed scope"
+    rejection_reason: "Candidate backlog must be promoted after user-test evidence."
+    allowed_use: "Open-question and future-planning source only."
+  - source: "Product checkpoint recommendations as final Product approval"
+    rejection_reason: "Checkpoints may be advisory and must not override approved Product decisions."
+    allowed_use: "Risk, readiness, or open-question evidence."
+entities:
+  - id: ux-persona-budget-constrained-eater
+    name: "Budget-constrained undecided eater"
+    entity_type: persona
+    description: "User who does not know what to eat, has a specific budget, and wants a quick suggestion."
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/USER_STORIES.md"
+    confidence: High
+    freshness: Current
+  - id: ux-flow-budget-first
+    name: "Budget-first recommendation flow"
+    entity_type: user_journey
+    description: "User enters budget, optionally selects simple preferences, views ranked Rzeszow recommendations, and opens recommendation details."
+    source: "app/; src/screens/; docs/product/PRODUCT_CHECKPOINT_3.md"
+    confidence: High
+    freshness: Current
+  - id: ux-flow-invalid-budget
+    name: "Invalid budget recovery"
+    entity_type: screen_state
+    description: "Empty, non-numeric, zero, or negative budgets show Polish validation copy and block continuation."
+    source: "src/screens/HomeBudgetScreen.tsx; src/screens/RecommendationResultsScreen.tsx; src/screens/budgetValidation.ts; src/screens/budgetValidation.test.ts"
+    confidence: High
+    freshness: Current
+  - id: ux-flow-empty-results
+    name: "No-results recovery"
+    entity_type: screen_state
+    description: "When no recommendations match, the results screen explains the gap and offers budget/preference recovery actions."
+    source: "src/screens/RecommendationResultsScreen.tsx; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    confidence: High
+    freshness: Current
+  - id: ux-screen-home-budget
+    name: "Home budget screen"
+    entity_type: screen
+    description: "First screen with budget input, Rzeszow test-market framing, estimated-price copy, and continue action."
+    source: "src/screens/HomeBudgetScreen.tsx"
+    confidence: High
+    freshness: Current
+  - id: ux-screen-preferences
+    name: "Preferences screen"
+    entity_type: screen
+    description: "Optional preference-chip screen with Polish labels and checkbox accessibility state."
+    source: "src/screens/PreferencesScreen.tsx; src/domain/recommendations/tagLabels.ts"
+    confidence: High
+    freshness: Current
+  - id: ux-screen-results
+    name: "Results screen"
+    entity_type: screen
+    description: "Recommendation list screen with compact cards, estimated prices, safe reason chips, tags, invalid-budget state, and empty-result recovery."
+    source: "src/screens/RecommendationResultsScreen.tsx"
+    confidence: High
+    freshness: Current
+  - id: ux-screen-details
+    name: "Recommendation details screen"
+    entity_type: screen
+    description: "Details screen with item, restaurant, estimated price note, safe reason chips, tags, and missing-ID error state."
+    source: "src/screens/RecommendationDetailsScreen.tsx"
+    confidence: High
+    freshness: Current
+  - id: ux-controlled-user-test
+    name: "Controlled user test"
+    entity_type: research_plan
+    description: "Web-first moderated 3-5 user test plan for UX comprehension and decision-flow validation."
+    source: "docs/testing/USER_TESTING_PLAN.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    confidence: High
+    freshness: Current
+relationships:
+  - from_entity: ux-screen-home-budget
+    to_entity: ux-screen-preferences
+    relationship_type: navigates_to
+    description: "Valid budget submission pushes the user to the preferences route with normalized budget and Rzeszow location params."
+    source: "src/screens/HomeBudgetScreen.tsx"
+    confidence: High
+    freshness: Current
+  - from_entity: ux-screen-preferences
+    to_entity: ux-screen-results
+    relationship_type: navigates_to
+    description: "Preferences submission pushes budget, Rzeszow location, and selected preference tags to results."
+    source: "src/screens/PreferencesScreen.tsx"
+    confidence: High
+    freshness: Current
+  - from_entity: ux-screen-results
+    to_entity: ux-screen-details
+    relationship_type: links_to
+    description: "Each recommendation card links to a details route for its recommendation ID."
+    source: "src/screens/RecommendationResultsScreen.tsx"
+    confidence: High
+    freshness: Current
+  - from_entity: ux-flow-invalid-budget
+    to_entity: ux-screen-home-budget
+    relationship_type: recovers_to
+    description: "Invalid budget state in results returns users to budget entry."
+    source: "src/screens/RecommendationResultsScreen.tsx"
+    confidence: High
+    freshness: Current
+  - from_entity: ux-flow-empty-results
+    to_entity: ux-screen-home-budget
+    relationship_type: recovers_to
+    description: "Empty results state offers a change-budget action."
+    source: "src/screens/RecommendationResultsScreen.tsx"
+    confidence: High
+    freshness: Current
+  - from_entity: ux-flow-empty-results
+    to_entity: ux-screen-preferences
+    relationship_type: recovers_to
+    description: "Empty results state offers a change-preferences action."
+    source: "src/screens/RecommendationResultsScreen.tsx"
+    confidence: High
+    freshness: Current
+  - from_entity: ux-controlled-user-test
+    to_entity: ux-flow-budget-first
+    relationship_type: validates
+    description: "Controlled user testing is intended to validate flow comprehension, reason-chip trust, empty-state recovery, and details usefulness."
+    source: "docs/testing/USER_TESTING_PLAN.md"
+    confidence: High
+    freshness: Current
+decisions:
+  - id: ux-decision-001
+    decision: "Budget entry remains the first screen and main interaction."
+    status: accepted
+    source: "docs/product/MVP_SCOPE.md; docs/product/USER_STORIES.md; src/screens/HomeBudgetScreen.tsx"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: ux-decision-002
+    decision: "Preference selection remains optional and simple."
+    status: accepted
+    source: "docs/product/USER_STORIES.md; src/screens/PreferencesScreen.tsx"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: ux-decision-003
+    decision: "Safe reason chips are treated as UX-only labels, not scoring explanations."
+    status: accepted
+    source: "docs/product/PRODUCT_CHECKPOINT_2.md; docs/product/PRODUCT_CHECKPOINT_3.md; src/domain/recommendations/reasonChips.ts; .ai/brain/domains/product/decisions.md"
+    confidence: Medium
+    freshness: Current
+    review_required: true
+  - id: ux-decision-004
+    decision: "In-app feedback UX is deferred until manual feedback patterns are known."
+    status: deferred
+    source: "docs/product/PRODUCT_CHECKPOINT_3.md; docs/testing/USER_TESTING_PLAN.md; .ai/brain/domains/product/decisions.md"
+    confidence: Medium
+    freshness: Review soon
+    review_required: true
+  - id: ux-decision-005
+    decision: "Dedicated onboarding flow is not currently defined."
+    status: TBD
+    source: "src/screens/HomeBudgetScreen.tsx; docs/testing/USER_TESTING_PLAN.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: ux-decision-006
+    decision: "Native iOS/Android UX readiness remains unverified until smoke evidence is recorded."
+    status: TBD
+    source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    confidence: High
+    freshness: Current
+    review_required: true
 constraints:
-  - id: ux-constraint-01
-    constraint: "Unknowns must be marked TBD and must not be inferred."
+  - id: ux-constraint-001
+    constraint: "Do not add ordering, payment, delivery, maps, distance UI, full auth, analytics, AI chat, or production data UX without approved Product scope."
     severity: blocker
-    source: ".ai/brain/domains/DOMAIN_SCHEMA.yaml"
-    validation: "Check open_questions.md and knowledge_gap_report.md before using unresolved facts."
+    source: "docs/product/MVP_SCOPE.md; docs/product/PRODUCT_DECISIONS.md"
+    validation: "Reject as UX scope expansion unless a later Product decision approves it."
+  - id: ux-constraint-002
+    constraint: "Do not claim controlled user-test findings, reason-chip comprehension, or details usefulness until result artifacts exist."
+    severity: blocker
+    source: "docs/testing/USER_TESTING_PLAN.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    validation: "Require user-test summary or feedback artifact."
+  - id: ux-constraint-003
+    constraint: "Do not claim native UX readiness until iOS/Android smoke outcomes are recorded."
+    severity: high
+    source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    validation: "Require native smoke evidence or explicit unavailable-tooling note."
+  - id: ux-constraint-004
+    constraint: "Do not claim accessibility readiness beyond implementation-level props until assistive-tech, keyboard/focus, and native accessibility evidence exists."
+    severity: high
+    source: "src/screens/; src/ui/; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    validation: "Require manual accessibility evidence before broad claims."
 rules:
-  - id: ux-rule-01
-    rule: "Inspect index.md, source_map.json, and validation_report.md before using this domain for implementation planning."
-    applies_to:
-      - Maker agents
-      - Checker agents
-      - Epic 3 retrieval systems
-    source: ".ai/brain/domains/folder_structure.md"
+  - id: ux-rule-001
+    rule: "Use shipped screens and routes for current UX behavior; use Product docs for approved UX scope."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: "app/; src/screens/; docs/product/MVP_SCOPE.md"
+    enforcement: required
+  - id: ux-rule-002
+    rule: "Every UX claim must include source, confidence, and freshness."
+    applies_to: ["Maker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/DOMAIN_SCHEMA.yaml"
+    enforcement: required
+  - id: ux-rule-003
+    rule: "UX visual rules belong to Design unless they define behavior, accessibility, recovery, or screen state."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: "MIP-E2-UX-001"
+    enforcement: required
+  - id: ux-rule-004
+    rule: "User-test findings must be sourced before UX backlog candidates become committed scope."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: "docs/testing/USER_TESTING_PLAN.md; docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"
     enforcement: required
 freshness_policy:
   review_cycle: monthly
   stale_after_days: 30
   refresh_triggers:
-    - Canonical source changes
-    - Domain owner review
-    - Epic boundary
-    - Retrieval schema change
-  stale_action: "Review canonical sources and refresh domain artifacts before major use after review_after."
+    - Screen behavior changes
+    - Route changes
+    - Product scope changes
+    - Controlled user-test results added
+    - Manual smoke checklist updated
+    - Accessibility or native smoke evidence added
+  stale_action: "Reinspect app routes, src/screens, Product scope docs, testing docs, and UX open questions before using UX claims after review_after."
 validation_policy:
   required_checks:
-    - npm run brain:health
-    - npm run brain:index
-    - git diff --check
+    - "UX domain structural check"
+    - "UX source map JSON parse"
+    - "UX domain YAML parse"
+    - "npm run brain:index"
+    - "npm run brain:health"
+    - "git diff --check"
   escalation_triggers:
-    - Broad AI Brain domain change
-    - Generated-style artifact added
-    - Source-of-truth routing changed
+    - UX behavior changes
+    - Navigation changes
+    - Accessibility-impacting changes
+    - Product scope changes
+    - Controlled user-test claims
+    - Native readiness claims
   evidence_required:
-    - Command
-    - Result
-    - Key output
-    - Scope reason
-  skip_policy: "App checks may be skipped only for docs/artifact-only changes with an explicit reason; broad domain changes require the full local gate."
+    - Source path
+    - Confidence
+    - Freshness
+    - Validation command and result
+  skip_policy: "Docs-only UX-domain changes may skip app runtime checks only when app behavior is unchanged; broad Epic 2 domain changes still run the full local diff gate."
 agent_usage_policy:
   allowed_uses:
-    - Routing
-    - Source-aware planning
-    - Impact analysis
-    - Epic 3 retrieval preparation
+    - UX flow retrieval
+    - Screen-state planning
+    - Accessibility gap review
+    - User-test planning
+    - Product and Testing impact analysis
   prohibited_uses:
-    - Overriding canonical product docs
-    - Overriding architecture docs or ADRs
-    - Overriding source code or tests
-    - Inventing TBD facts
+    - Inventing user feedback
+    - Treating candidate backlog as approved UX scope
+    - Expanding MVP flows without Product approval
+    - Treating generated summaries as UX source-of-truth
+    - Claiming native or accessibility readiness without evidence
   must_read_before_use:
-    - .ai/brain/governance/source-of-truth-map.md
-    - .ai/brain/domains/ux/index.md
-    - .ai/brain/domains/ux/source_map.json
-    - .ai/brain/domains/ux/validation_report.md
-  conflict_resolution: "Use the source-of-truth map first; if canonical sources conflict, record an open question before implementation."
+    - ".ai/brain/domains/ux/index.md"
+    - ".ai/brain/domains/ux/source_map.json"
+    - ".ai/brain/domains/ux/open_questions.md"
+    - ".ai/brain/domains/product/decisions.md"
+    - "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+  conflict_resolution: "Use shipped implementation for current behavior, Product docs for approved scope, and Testing docs for validation expectations; unresolved conflicts become UX open questions."
 quality_gates:
-  - id: ux-quality-gate-01
-    gate: "Source-aware claims"
-    pass_condition: "Important claims include source, confidence, and freshness."
-    evidence: ".ai/brain/domains/ux/index.md and source_map.json"
-  - id: ux-quality-gate-02
-    gate: "Contradictions visible"
-    pass_condition: "Contradictions are recorded instead of silently resolved."
-    evidence: ".ai/brain/domains/contradiction_report.md and domain open_questions.md"
+  - id: ux-quality-gate-001
+    gate: "Major flows listed"
+    pass_condition: "Budget-first, invalid-budget recovery, no-results recovery, details, profile placeholder, and controlled user-test flows are documented or marked missing."
+    evidence: ".ai/brain/domains/ux/index.md"
+  - id: ux-quality-gate-002
+    gate: "Screen states documented"
+    pass_condition: "Normal, loading/not applicable, empty, error, and undefined states are documented for current screens."
+    evidence: ".ai/brain/domains/ux/index.md"
+  - id: ux-quality-gate-003
+    gate: "Accessibility expectations represented"
+    pass_condition: "Known accessibility props and missing validation evidence are documented."
+    evidence: ".ai/brain/domains/ux/index.md; .ai/brain/domains/ux/validation_report.md"
+  - id: ux-quality-gate-004
+    gate: "Product and Testing dependencies mapped"
+    pass_condition: "Dependency map links UX to Product scope/decisions and Testing validation implications."
+    evidence: ".ai/brain/domains/ux/dependency_map.md"
 open_questions:
-  - id: ux-open-question-01
-    question: "Review domain-specific open_questions.md for active TBDs."
+  - id: ux-open-question-001
+    question: "What were the first controlled user-test findings?"
     owner_role: "UX researcher"
     status: TBD
-    source: ".ai/brain/domains/ux/open_questions.md"
+    source: "docs/testing/USER_TESTING_PLAN.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    review_after: "2026-07-29"
+  - id: ux-open-question-002
+    question: "Do users understand reason chips as helpful labels rather than scoring explanations?"
+    owner_role: "UX researcher"
+    status: TBD
+    source: "docs/product/PRODUCT_CHECKPOINT_3.md; src/domain/recommendations/reasonChips.ts"
+    review_after: "2026-07-29"
+  - id: ux-open-question-003
+    question: "Should a dedicated onboarding flow exist?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "src/screens/HomeBudgetScreen.tsx; docs/testing/USER_TESTING_PLAN.md"
+    review_after: "2026-07-29"
+  - id: ux-open-question-004
+    question: "Are screen-reader, keyboard/focus, responsive, and native accessibility behaviors acceptable?"
+    owner_role: "UX researcher"
+    status: TBD
+    source: "src/screens/; src/ui/; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    review_after: "2026-07-29"
+  - id: ux-open-question-005
+    question: "Is local preference persistence valuable enough to become UX scope?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/product/PRODUCT_CHECKPOINT_3.md; docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"
     review_after: "2026-07-29"
 dependencies:
   - domain: Product
     direction: upstream
-    dependency: "UX depends on Product for source-aware planning and impact review."
-    impact: "Changes in Product may affect UX claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
-  - domain: Product
-    direction: downstream
-    dependency: "Product may depend on UX when consuming this domain's claims."
-    impact: "Changes in UX may require Product review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
+    dependency: "Product defines approved UX scope, target users, MVP exclusions, result-card rules, manual location status, and reason-chip reconciliation needs."
+    impact: "UX changes can expand product scope if Product decisions are not checked first."
+    validation: "Read Product decisions before UX implementation."
   - domain: Design
     direction: upstream
-    dependency: "UX depends on Design for source-aware planning and impact review."
-    impact: "Changes in Design may affect UX claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
-  - domain: Design
-    direction: downstream
-    dependency: "Design may depend on UX when consuming this domain's claims."
-    impact: "Changes in UX may require Design review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
-  - domain: Testing
-    direction: upstream
-    dependency: "UX depends on Testing for source-aware planning and impact review."
-    impact: "Changes in Testing may affect UX claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
-  - domain: Testing
-    direction: downstream
-    dependency: "Testing may depend on UX when consuming this domain's claims."
-    impact: "Changes in UX may require Testing review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
+    dependency: "Design owns visual styling, component conventions, and visual QA when UX behavior changes require presentation changes."
+    impact: "UX accessibility or interaction needs may require Design follow-up."
+    validation: "Inspect Design domain before visual changes."
   - domain: Development
     direction: upstream
-    dependency: "UX depends on Development for source-aware planning and impact review."
-    impact: "Changes in Development may affect UX claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
-  - domain: Development
+    dependency: "Development implementation in app/ and src/screens/ defines shipped UX behavior."
+    impact: "UX domain must be refreshed after screen, route, or interaction changes."
+    validation: "Inspect routes/screens and run affected checks."
+  - domain: Testing
     direction: downstream
-    dependency: "Development may depend on UX when consuming this domain's claims."
-    impact: "Changes in UX may require Development review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
+    dependency: "Testing validates UX flows, screen states, hidden fields, responsive behavior, accessibility evidence, and native smoke."
+    impact: "UX changes require updated smoke/test expectations."
+    validation: "Run UI/screens profile or manual smoke when behavior changes."
+  - domain: Operations
+    direction: downstream
+    dependency: "Operations gates broader testing, publication, certificates, and release readiness."
+    impact: "UX readiness claims affect operational gates."
+    validation: "Do not publish without certificate and applicable evidence."
+  - domain: Business
+    direction: downstream
+    dependency: "Business relies on UX test evidence for market/readiness and success claims."
+    impact: "Missing user-test results keep business validation and public-readiness claims TBD."
+    validation: "Require user-test and metric evidence."
 last_updated: "2026-06-29"
 review_cycle: monthly

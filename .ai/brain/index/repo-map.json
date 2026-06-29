@@ -688,7 +688,7 @@
     },
     {
       "path": ".ai/brain/domains/CONTRADICTIONS_AND_GAPS.md",
-      "sizeBytes": 3608,
+      "sizeBytes": 3921,
       "categories": [
         "important",
         "doc"
@@ -1075,7 +1075,7 @@
     },
     {
       "path": ".ai/brain/domains/knowledge_gap_report.md",
-      "sizeBytes": 1652,
+      "sizeBytes": 1965,
       "categories": [
         "important",
         "doc"
@@ -1603,7 +1603,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/decisions.md",
-      "sizeBytes": 940,
+      "sizeBytes": 5417,
       "categories": [
         "important",
         "doc"
@@ -1621,7 +1621,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/dependency_map.md",
-      "sizeBytes": 1001,
+      "sizeBytes": 3478,
       "categories": [
         "important",
         "doc"
@@ -1630,7 +1630,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/domain.yaml",
-      "sizeBytes": 7972,
+      "sizeBytes": 22850,
       "categories": [
         "important",
         "config"
@@ -1639,7 +1639,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/glossary.md",
-      "sizeBytes": 981,
+      "sizeBytes": 3036,
       "categories": [
         "important",
         "doc"
@@ -1648,7 +1648,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/index.md",
-      "sizeBytes": 1609,
+      "sizeBytes": 12654,
       "categories": [
         "important",
         "doc"
@@ -1657,7 +1657,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/open_questions.md",
-      "sizeBytes": 865,
+      "sizeBytes": 3766,
       "categories": [
         "important",
         "doc"
@@ -1685,7 +1685,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/rules.md",
-      "sizeBytes": 939,
+      "sizeBytes": 3113,
       "categories": [
         "important",
         "doc"
@@ -1694,7 +1694,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/source_map.json",
-      "sizeBytes": 2753,
+      "sizeBytes": 20541,
       "categories": [
         "important"
       ],
@@ -1711,7 +1711,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/validation_report.md",
-      "sizeBytes": 759,
+      "sizeBytes": 6871,
       "categories": [
         "important",
         "doc"
@@ -2028,7 +2028,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 71470,
+      "sizeBytes": 74172,
       "categories": [
         "important",
         "doc"
@@ -3171,7 +3171,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 6196,
+      "sizeBytes": 6418,
       "categories": [
         "important",
         "doc"
@@ -3197,7 +3197,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 7508,
+      "sizeBytes": 8360,
       "categories": [
         "important",
         "doc"

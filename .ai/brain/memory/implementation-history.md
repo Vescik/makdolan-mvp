@@ -932,3 +932,38 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-PRODUCT-004`.
+
+## 2026-06-29: Epic 2 UX Domain Build
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-ux-domain-build`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Expanded the UX domain into sourced artifacts covering personas, user journeys, task flows, interaction patterns, navigation model, screen-state map, loading/empty/error states, onboarding gaps, user feedback dependencies, accessibility expectations and gaps, UX decisions, UX risks, dependency map, open questions, source map, and validation report.
+- Source evidence: `.ai/brain/domains/ux/domain.yaml`.
+- Source evidence: `.ai/brain/domains/ux/index.md`.
+- Source evidence: `.ai/brain/domains/ux/source_map.json`.
+- Source evidence: `app/`.
+- Source evidence: `src/screens/`.
+- Source evidence: `src/ui/`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/PRODUCT_DECISIONS.md`.
+- Source evidence: `docs/product/USER_STORIES.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_2.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Source evidence: `docs/testing/USER_TESTING_PLAN.md`.
+- Source evidence: `src/screens/budgetValidation.test.ts`.
+- Source evidence: `src/domain/recommendations/tagLabels.test.ts`.
+- Source evidence: `src/domain/recommendations/reasonChips.test.ts`.
+- Source evidence: `src/domain/recommendations/scoring.test.ts`.
+- Files or areas: `.ai/brain/domains/ux`, `.ai/brain/domains/knowledge_gap_report.md`, `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: UX structural check: PASS, verified 9 required files, 15 normalized resolvable sources, flow map, screen-state map, accessibility gap report, Product dependency, Testing dependency, `TBD` open questions, YAML entities/decisions/open questions, and central gap report entry.
+- Validation: npm run brain:index: PASS, indexed 416 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` found source-map contract, malformed-budget behavior, source-ID alignment, hidden-field test evidence, resolvable path, and Product decision source-map gaps; fixes were applied. Final local `codex review --uncommitted`: PASS, no discrete correctness, validation, security, or release-blocking issues found.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-UX-001`.
