@@ -36,6 +36,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Populate the UX domain with sourced user journeys, task flows, personas, interaction patterns, accessibility expectations and gaps, navigation model, screen behavior, loading/empty/error states, onboarding gaps, user feedback dependencies, UX decisions, UX risks, dependencies, open questions, and validation evidence.
 - Extract structured UX flow knowledge with flow IDs, goals, personas, entry points, steps, exit/success/failure/empty/error states, permissions, Product links, screen links, dependencies, source evidence, confidence, freshness, open questions, incomplete-flow report, duplicate-flow report, missing-error-handling report, and usability-testing candidate list.
 - Populate the Design domain with sourced visual principles, brand-rule gaps, implemented token candidates, component visual knowledge, layout rules, typography, colors, spacing, icon/motion gaps, responsive behavior, component states, design decisions, governance rules, dependencies, open questions, validation evidence, and design-code mismatch reports.
+- Extract Design token knowledge with active code-value candidates, explicit unknown token categories, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, source evidence, confidence, and freshness.
 - Create required normalized files for all eight domains: `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
@@ -85,10 +86,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | UX screen-state map structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-UX-003; verified 6 screens/views, required state fields, source/confidence/freshness fields, Product links, Design component links, Testing links, missing-state report, ambiguous interaction report, accessibility notes, testing implications, source authority legend, and central registry wiring. |
 | UX accessibility audit structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-UX-004; verified 10 issues, source/confidence/severity fields, rules content, open questions, Testing requirements, related domain mapping, no-compliance-claim summary, and central registry/Testing-domain wiring. |
 | Design domain structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-DESIGN-001; verified 9 required Design files plus token/component/mismatch artifacts, shared `DOMAIN_SCHEMA.yaml` keys/enums, JSON parse, source/confidence/freshness coverage, component states, mismatch severity/owner fields, and central registry/folder/resolver wiring. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-DESIGN-001. |
-| `npm run brain:index` | yes | `PASS` | Indexed 428 files across 86 directories on 2026-06-29 after MIP-E2-DESIGN-001. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` after MIP-E2-UX-004. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-DESIGN-001. |
+| Design token extraction structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-DESIGN-002; verified 46 token records with source/confidence/freshness/status fields, required categories represented as active code values or `TBD` unknowns, app icon asset evidence, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, unknown `TBD` values, component token dependencies, and JSON validity. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-DESIGN-002. |
+| `npm run brain:index` | yes | `PASS` | Indexed 428 files across 86 directories on 2026-06-29 after MIP-E2-DESIGN-002. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-29 after MIP-E2-DESIGN-002. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-DESIGN-002. |
 
 #### Certification Requirement
 

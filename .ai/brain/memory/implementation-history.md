@@ -1120,3 +1120,40 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DESIGN-001`.
+
+## 2026-06-29: Epic 2 Design Token Extraction
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-design-token-extraction`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Expanded Design token extraction with all known implementation-backed token candidates, app icon asset/color evidence from Expo app config, explicit `TBD` unknown categories for missing shadow, motion timing/easing, z-index, and reusable in-app iconography sources, duplicate token report, unused-token report, hardcoded-value report, token naming inconsistency report, and Design/code token conflict report.
+- Source evidence: `.ai/brain/domains/design/token_map.md`.
+- Source evidence: `.ai/brain/domains/design/token_map.json`.
+- Source evidence: `.ai/brain/domains/design/component_map.md`.
+- Source evidence: `.ai/brain/domains/design/component_map.json`.
+- Source evidence: `app/_layout.tsx`.
+- Source evidence: `app.json`.
+- Source evidence: `assets/icon.png`.
+- Source evidence: `assets/android-icon-foreground.png`.
+- Source evidence: `assets/android-icon-background.png`.
+- Source evidence: `assets/android-icon-monochrome.png`.
+- Source evidence: `assets/favicon.png`.
+- Source evidence: `src/ui/AppShell.tsx`.
+- Source evidence: `src/ui/Button.tsx`.
+- Source evidence: `src/ui/ScreenText.tsx`.
+- Source evidence: `src/screens/HomeBudgetScreen.tsx`.
+- Source evidence: `src/screens/PreferencesScreen.tsx`.
+- Source evidence: `src/screens/RecommendationResultsScreen.tsx`.
+- Source evidence: `src/screens/RecommendationDetailsScreen.tsx`.
+- Source evidence: `src/screens/ProfilePreferencesScreen.tsx`.
+- Files or areas: `.ai/brain/domains/design/token_map.md`, `.ai/brain/domains/design/token_map.json`, `.ai/brain/domains/design/component_map.md`, `.ai/brain/domains/design/component_map.json`, `.ai/brain/domains/folder_structure.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: Design token extraction structural check: PASS, verified 46 token records with source/confidence/freshness/status fields, required categories represented as active code values or `TBD` unknowns, app icon asset evidence, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, unknown `TBD` values, component token dependencies, and JSON validity.
+- Validation: npm run brain:index: PASS, indexed 428 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` found P2 issues in Epic 2 phase-matrix evidence, missing `app.json` icon color/asset coverage, and incomplete Button token dependencies; fixes applied before commit. Final local review rerun was attempted after fixes but blocked by the local Codex usage limit until 2026-06-30 01:15.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DESIGN-002`.

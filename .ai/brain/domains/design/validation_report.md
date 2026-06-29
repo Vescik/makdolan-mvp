@@ -23,6 +23,7 @@ Metadata:
 | Current route-shell styling inspected. | PASS | `app/_layout.tsx` | High | Current |
 | UX screen-state and accessibility artifacts linked. | PASS | `.ai/brain/domains/ux/screen_state_map.md`; `.ai/brain/domains/ux/accessibility_audit.md` | High | Current |
 | Design token map created. | PASS | `.ai/brain/domains/design/token_map.md`; `.ai/brain/domains/design/token_map.json` | High | Current |
+| Design token extraction reports created. | PASS | Duplicate token report, unused-token report, hardcoded-value report, token naming inconsistency report, and Design/code token conflict report in `.ai/brain/domains/design/token_map.md` and `.ai/brain/domains/design/token_map.json`. | High | Current |
 | Component map created. | PASS | `.ai/brain/domains/design/component_map.md`; `.ai/brain/domains/design/component_map.json` | High | Current |
 | Design-code mismatch report created. | PASS | `.ai/brain/domains/design/design_code_mismatch_report.md`; `.ai/brain/domains/design/design_code_mismatch_report.json` | High | Current |
 | Formal design-system source found. | TBD | Repo inspection | High | Current |
@@ -35,6 +36,7 @@ Metadata:
 | Command or check | Required? | Expected result | Evidence |
 | --- | --- | --- | --- |
 | Design domain structural check | yes | `PASS` | Passed on 2026-06-29; parsed Design YAML/JSON artifacts, verified 15 required/new files, shared `DOMAIN_SCHEMA.yaml` keys/enums for entities/relationships/decisions/constraints, 10 source records, token/component/mismatch source-confidence-freshness coverage, component state fields, mismatch severity/owner fields, and central registry/folder/resolver wiring. |
+| Design token extraction structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-DESIGN-002; verified 46 token records with source/confidence/freshness/status fields, required categories represented as active code values or `TBD` unknowns, app icon asset evidence, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, unknown `TBD` values, component token dependencies, and JSON validity. |
 | `npm run brain:index` | yes | `PASS` | Passed on 2026-06-29; indexed 428 files across 86 directories. |
 | `npm run brain:health` | yes | `PASS` | Passed on 2026-06-29 with 0 errors and 0 warnings. |
 | `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-06-29; diff hygiene, typecheck, lint, 28 tests, and web export passed. |

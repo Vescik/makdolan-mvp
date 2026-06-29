@@ -715,7 +715,7 @@
     },
     {
       "path": ".ai/brain/domains/design/component_map.json",
-      "sizeBytes": 11289,
+      "sizeBytes": 11374,
       "categories": [
         "important"
       ],
@@ -723,7 +723,7 @@
     },
     {
       "path": ".ai/brain/domains/design/component_map.md",
-      "sizeBytes": 11122,
+      "sizeBytes": 11207,
       "categories": [
         "important",
         "doc"
@@ -866,7 +866,7 @@
     },
     {
       "path": ".ai/brain/domains/design/token_map.json",
-      "sizeBytes": 11137,
+      "sizeBytes": 38082,
       "categories": [
         "important"
       ],
@@ -874,7 +874,7 @@
     },
     {
       "path": ".ai/brain/domains/design/token_map.md",
-      "sizeBytes": 8510,
+      "sizeBytes": 28799,
       "categories": [
         "important",
         "doc"
@@ -883,7 +883,7 @@
     },
     {
       "path": ".ai/brain/domains/design/validation_report.md",
-      "sizeBytes": 5340,
+      "sizeBytes": 6127,
       "categories": [
         "important",
         "doc"
@@ -1099,7 +1099,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 10203,
+      "sizeBytes": 10391,
       "categories": [
         "important",
         "doc"
@@ -2130,7 +2130,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 86411,
+      "sizeBytes": 89513,
       "categories": [
         "important",
         "doc"
@@ -3273,7 +3273,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 8565,
+      "sizeBytes": 8698,
       "categories": [
         "important",
         "doc"
@@ -3299,7 +3299,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 11945,
+      "sizeBytes": 12727,
       "categories": [
         "important",
         "doc"

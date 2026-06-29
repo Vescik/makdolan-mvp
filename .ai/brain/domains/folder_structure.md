@@ -167,8 +167,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `screen_state_map.json` | Machine-readable UX screen-state map for Epic 3 retrieval, Product acceptance, Design component mapping, Development impact analysis, and Testing coverage reasoning. |
 | `accessibility_audit.md` | UX-domain accessibility audit with knowledge summary, issue severity, rules, open questions, Testing requirements, gap report, confidence, source evidence, and related domain mapping. |
 | `accessibility_audit.json` | Machine-readable UX accessibility audit for Epic 3 retrieval, Design/Development/Testing impact analysis, and validation planning. |
-| `token_map.md` | Design-domain implemented token-candidate map with color, typography, spacing, radius, border, motion, breakpoint, gap report, confidence, freshness, and source evidence. |
-| `token_map.json` | Machine-readable Design token-candidate map for Epic 3 retrieval and future tokenization planning. |
+| `token_map.md` | Design-domain implemented token-candidate map with color, typography, spacing, radius, border, opacity, motion, breakpoint, shadow, z-index, iconography gaps, duplicate report, unused-token report, hardcoded-value report, naming inconsistency report, Design/code token conflict report, confidence, freshness, and source evidence. |
+| `token_map.json` | Machine-readable Design token-candidate map and token extraction reports for Epic 3 retrieval and future tokenization planning. |
 | `component_map.md` | Design-domain component and pattern map with shared primitives, screen-level patterns, known/missing states, accessibility requirements, responsive behavior, token dependencies, source evidence, confidence, and freshness. |
 | `component_map.json` | Machine-readable Design component map for Epic 3 retrieval, impact analysis, and Testing coverage reasoning. |
 | `design_code_mismatch_report.md` | Design-domain report of formal-design gaps, code/design mismatch risks, recommended fixes, open questions, Testing requirements, owner domains, severity, confidence, and freshness. |
