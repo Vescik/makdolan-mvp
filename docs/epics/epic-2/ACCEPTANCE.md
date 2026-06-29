@@ -56,6 +56,7 @@ Epic 2 is done only when every applicable item below is complete and supported b
 - [x] `.ai/brain/domains/folder_structure.md` defines the normalized Epic 2 file tree, file purposes, naming convention, and ownership model.
 - [x] `.ai/brain/domains/domain_registry.yaml` provides the machine-readable domain registry.
 - [x] `.ai/brain/domains/source_inventory.md` and `.ai/brain/domains/source_inventory.json` classify available sources with confidence, freshness, authority, domain relevance, conflicts, missing sources, deprecated candidates, and source-of-truth recommendations.
+- [x] `.ai/brain/domains/source_of_truth_resolver.md` and `.ai/brain/domains/source_of_truth_resolver.json` define domain-by-domain source-of-truth decisions, conflicts, unresolved questions, rejected/deprecated sources, confidence scores, and cleanup recommendations.
 - [x] Every domain directory has `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
 - [x] Shared normalized files exist: `cross_domain_dependency_map.md`, `source_confidence_policy.md`, `freshness_policy.md`, `validation_checklist.md`, `contradiction_report.md`, `knowledge_gap_report.md`, `epic_2_acceptance_report.md`, and `epic_3_handoff_packet.md`.
 - [x] `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md` records contradictions and gaps.

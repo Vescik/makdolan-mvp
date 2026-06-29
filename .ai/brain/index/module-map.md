@@ -96,10 +96,10 @@ Key files:
 
 ### `.ai/brain/domains`
 
-- Files: 143
+- Files: 145
 - Source: 0
 - Tests: 0
-- Docs: 124
+- Docs: 125
 - Configs: 19
 
 Key files:

@@ -23,6 +23,7 @@ Metadata:
 | Shared validation files exist | `validation_checklist.md`, `contradiction_report.md`, `knowledge_gap_report.md`, and this report exist. | PASS |
 | Machine-readable routing exists | `domain_registry.yaml`, each `domain.yaml`, and each `source_map.json`. | PASS |
 | Source inventory exists | `source_inventory.md` and `source_inventory.json` classify 40 source records with confidence, freshness, authority, domain mapping, risks, limitations, conflicts, missing sources, deprecated candidates, and source-of-truth recommendations. | PASS |
+| Source-of-truth resolver exists | `source_of_truth_resolver.md` and `source_of_truth_resolver.json` define domain-by-domain authority decisions, conflicts, unresolved questions, deprecated/rejected sources, confidence scores, and cleanup recommendations. | PASS |
 | Source confidence policy exists | `source_confidence_policy.md`. | PASS |
 | Freshness policy exists | `freshness_policy.md`. | PASS |
 | Epic 3 can locate artifacts predictably | `epic_3_handoff_packet.md` and `folder_structure.md` define stable paths; `npm run brain:search` includes `.ai/brain/domains` and YAML files. | PASS |
@@ -38,8 +39,9 @@ Metadata:
 | Source-map authority check | PASS | Eight `source_map.json` files include explicit `authority` for every source record. |
 | Source-map class enum check | PASS | Eight `source_map.json` files use schema enum `source_class` values and preserve subtype detail separately. |
 | Source inventory structure check | PASS | 40 records include required fields, confidence, freshness, and domain relevance or explicit irrelevant classification. |
+| Source-of-truth resolver coverage check | PASS | Eight domain resolutions include primary source-of-truth, conflicts, unresolved questions, confidence scores, and cleanup recommendations. |
 | `node --check .ai/brain/scripts/health-check.mjs` | PASS | Health-check script syntax is valid after adding `.ai/brain/domains` scan roots. |
-| `npm run brain:index` | PASS | Indexed 410 files across 86 directories after adding source inventory artifacts. |
+| `npm run brain:index` | PASS | Indexed 412 files across 86 directories after adding source resolver artifacts. |
 | `npm run brain:search -- "domain_registry.yaml" --limit=5` | PASS | Top result is `.ai/brain/domains/domain_registry.yaml`. |
 | `npm run brain:search -- "Product owner domain.yaml" --limit=5` | PASS | Results include `.ai/brain/domains/product/domain.yaml`. |
 | `npm run brain:health` | PASS | 0 errors, 0 warnings; domain local references and generated text secret scan passed. |

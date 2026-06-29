@@ -26,6 +26,8 @@ Metadata:
   validation_checklist.md
   source_inventory.md
   source_inventory.json
+  source_of_truth_resolver.md
+  source_of_truth_resolver.json
   contradiction_report.md
   knowledge_gap_report.md
   epic_2_acceptance_report.md
@@ -125,6 +127,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `validation_checklist.md` | Required checks before accepting domain changes or handing artifacts to Epic 3. |
 | `source_inventory.md` | Human-readable inventory of source records, missing sources, conflicts, deprecated candidates, and source-of-truth recommendations. |
 | `source_inventory.json` | Machine-readable source inventory for future agents and Epic 3 retrieval. |
+| `source_of_truth_resolver.md` | Human-readable domain-by-domain source authority decisions, rejected/deprecated sources, conflicts, unresolved questions, confidence scores, and cleanup recommendations. |
+| `source_of_truth_resolver.json` | Machine-readable source-of-truth resolver for future agents and Epic 3 retrieval ranking. |
 | `contradiction_report.md` | Known source mismatches and contradiction handling decisions. |
 | `knowledge_gap_report.md` | Known TBDs and missing evidence that agents must not invent. |
 | `epic_2_acceptance_report.md` | Epic 2 structure acceptance evidence and current pass status. |

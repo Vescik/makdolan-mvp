@@ -31,6 +31,7 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 | Normalized dependency map | `.ai/brain/domains/cross_domain_dependency_map.md` | High | Current |
 | Cross-domain dependency model | `.ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md` | High | Current |
 | Knowledge source inventory | `.ai/brain/domains/source_inventory.md`, `.ai/brain/domains/source_inventory.json` | High | Current |
+| Source-of-truth resolver | `.ai/brain/domains/source_of_truth_resolver.md`, `.ai/brain/domains/source_of_truth_resolver.json` | High | Current |
 | Per-domain files | `.ai/brain/domains/*/` | High for routing; source docs still win | Current |
 | Retrieval contracts | `.ai/brain/governance/retrieval-contracts.md` | High | Current |
 
@@ -38,6 +39,7 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 
 - Preserve source class, authority, confidence, freshness, and domain ownership in retrieval output.
 - Use `.ai/brain/domains/source_inventory.json` as the initial source authority corpus before ranking domain claims.
+- Use `.ai/brain/domains/source_of_truth_resolver.json` to decide which sources win per domain before ranking generated summaries or advisory notes.
 - Prefer canonical/current source code and docs over generated/advisory artifacts.
 - Expose contradictions and `TBD` gaps instead of suppressing them.
 - Avoid remote services, embeddings, vector databases, or MCP unless explicitly approved by a later epic decision.

@@ -769,3 +769,24 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-003`.
+
+## 2026-06-29: Epic 2 Source-Of-Truth Resolver
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-source-of-truth-resolver`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Added the Epic 2 source-of-truth resolver with domain-by-domain primary, secondary, informal, rejected/deprecated, conflicting, and missing authoritative sources plus confidence scores and cleanup recommendations.
+- Source evidence: `.ai/brain/domains/source_of_truth_resolver.md`.
+- Source evidence: `.ai/brain/domains/source_of_truth_resolver.json`.
+- Source evidence: `.ai/brain/domains/source_inventory.md`.
+- Files or areas: `.ai/brain/domains`, `.ai/brain/governance/source-of-truth-map.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: source-of-truth resolver structural check: PASS, eight domain resolutions include primary source-of-truth, conflicts, unresolved questions, confidence scores, and cleanup recommendations.
+- Validation: npm run brain:index: PASS, indexed 412 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, typecheck/lint/28 tests/web export passed.
+- Review: Local `codex review --uncommitted` found a P2 issue where the JSON resolver omitted the Markdown non-override rule for generated/advisory sources; the JSON rule was aligned before commit. Follow-up local `codex review --uncommitted`: PASS, no discrete correctness, release, security, or process-gating issues.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-004`.
