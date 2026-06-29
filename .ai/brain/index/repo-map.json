@@ -985,7 +985,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 9908,
+      "sizeBytes": 9968,
       "categories": [
         "important",
         "doc"
@@ -994,7 +994,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 16814,
+      "sizeBytes": 16926,
       "categories": [
         "important",
         "config"
@@ -1048,7 +1048,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 8567,
+      "sizeBytes": 9002,
       "categories": [
         "important",
         "doc"
@@ -1513,7 +1513,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/index.md",
-      "sizeBytes": 1765,
+      "sizeBytes": 4439,
       "categories": [
         "important",
         "doc"
@@ -1550,7 +1550,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/rules.md",
-      "sizeBytes": 933,
+      "sizeBytes": 1526,
       "categories": [
         "important",
         "doc"
@@ -1576,7 +1576,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/validation_report.md",
-      "sizeBytes": 881,
+      "sizeBytes": 1076,
       "categories": [
         "important",
         "doc"
@@ -1586,6 +1586,23 @@
     {
       "path": ".ai/brain/domains/testing/validation-report.md",
       "sizeBytes": 881,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/ux/accessibility_audit.json",
+      "sizeBytes": 16260,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/ux/accessibility_audit.md",
+      "sizeBytes": 16613,
       "categories": [
         "important",
         "doc"
@@ -1621,7 +1638,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/dependency_map.md",
-      "sizeBytes": 3478,
+      "sizeBytes": 4804,
       "categories": [
         "important",
         "doc"
@@ -1630,7 +1647,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/domain.yaml",
-      "sizeBytes": 24271,
+      "sizeBytes": 24764,
       "categories": [
         "important",
         "config"
@@ -1665,7 +1682,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/index.md",
-      "sizeBytes": 12942,
+      "sizeBytes": 13098,
       "categories": [
         "important",
         "doc"
@@ -1674,7 +1691,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/open_questions.md",
-      "sizeBytes": 3766,
+      "sizeBytes": 5456,
       "categories": [
         "important",
         "doc"
@@ -1702,7 +1719,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/rules.md",
-      "sizeBytes": 3113,
+      "sizeBytes": 4698,
       "categories": [
         "important",
         "doc"
@@ -1728,7 +1745,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/source_map.json",
-      "sizeBytes": 21992,
+      "sizeBytes": 22147,
       "categories": [
         "important"
       ],
@@ -1745,7 +1762,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/validation_report.md",
-      "sizeBytes": 7949,
+      "sizeBytes": 8381,
       "categories": [
         "important",
         "doc"
@@ -2062,7 +2079,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 79945,
+      "sizeBytes": 82681,
       "categories": [
         "important",
         "doc"
@@ -3205,7 +3222,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 7061,
+      "sizeBytes": 7364,
       "categories": [
         "important",
         "doc"
@@ -3231,7 +3248,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 9775,
+      "sizeBytes": 10277,
       "categories": [
         "important",
         "doc"
@@ -4129,6 +4146,8 @@
         ".ai/brain/domains/testing/source-map.md",
         ".ai/brain/domains/testing/validation_report.md",
         ".ai/brain/domains/testing/validation-report.md",
+        ".ai/brain/domains/ux/accessibility_audit.json",
+        ".ai/brain/domains/ux/accessibility_audit.md",
         ".ai/brain/domains/ux/decision-log.md",
         ".ai/brain/domains/ux/decisions.md",
         ".ai/brain/domains/ux/dependencies.md",
@@ -4266,6 +4285,7 @@
         ".ai/brain/domains/testing/source-map.md",
         ".ai/brain/domains/testing/validation_report.md",
         ".ai/brain/domains/testing/validation-report.md",
+        ".ai/brain/domains/ux/accessibility_audit.md",
         ".ai/brain/domains/ux/decision-log.md",
         ".ai/brain/domains/ux/decisions.md",
         ".ai/brain/domains/ux/dependencies.md",

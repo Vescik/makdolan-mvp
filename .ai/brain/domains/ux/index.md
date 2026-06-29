@@ -73,6 +73,8 @@ The full extracted screen-state map is maintained in `.ai/brain/domains/ux/scree
 
 ## Accessibility Expectations And Gaps
 
+The full accessibility knowledge audit is maintained in `.ai/brain/domains/ux/accessibility_audit.md` and `.ai/brain/domains/ux/accessibility_audit.json`.
+
 | Area | Current evidence | Gap or expectation | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- | --- |
 | Budget input labeling | Text input has `accessibilityLabel="Kwota budżetu"` and error copy uses `accessibilityLiveRegion="polite"`. | No recorded screen-reader smoke evidence. | `src/screens/HomeBudgetScreen.tsx` | High | Current |

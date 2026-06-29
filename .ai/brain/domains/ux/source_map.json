@@ -442,6 +442,8 @@
     "flow_inventory_json": ".ai/brain/domains/ux/flow_inventory.json",
     "screen_state_map": ".ai/brain/domains/ux/screen_state_map.md",
     "screen_state_map_json": ".ai/brain/domains/ux/screen_state_map.json",
+    "accessibility_audit": ".ai/brain/domains/ux/accessibility_audit.md",
+    "accessibility_audit_json": ".ai/brain/domains/ux/accessibility_audit.json",
     "rules": ".ai/brain/domains/ux/rules.md",
     "dependency_map": ".ai/brain/domains/ux/dependency_map.md",
     "open_questions": ".ai/brain/domains/ux/open_questions.md",

@@ -1044,3 +1044,39 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-UX-003`.
+
+## 2026-06-29: Epic 2 UX Accessibility Knowledge Audit
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-ux-accessibility-audit`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Audited UX accessibility knowledge into Markdown and JSON artifacts with no-compliance-claim stance, accessibility summary, 10 sourced accessibility issues with severity, rules content, open questions, Testing requirements, gap report, and related UX/Design/Development/Testing/Operations domain mapping.
+- Source evidence: `.ai/brain/domains/ux/accessibility_audit.md`.
+- Source evidence: `.ai/brain/domains/ux/accessibility_audit.json`.
+- Source evidence: `.ai/brain/domains/ux/flow_inventory.md`.
+- Source evidence: `.ai/brain/domains/ux/screen_state_map.md`.
+- Source evidence: `.ai/brain/domains/ux/rules.md`.
+- Source evidence: `.ai/brain/domains/ux/open_questions.md`.
+- Source evidence: `.ai/brain/domains/testing/index.md`.
+- Source evidence: `.ai/brain/domains/testing/rules.md`.
+- Source evidence: `app/_layout.tsx`.
+- Source evidence: `src/screens/HomeBudgetScreen.tsx`.
+- Source evidence: `src/screens/PreferencesScreen.tsx`.
+- Source evidence: `src/screens/RecommendationResultsScreen.tsx`.
+- Source evidence: `src/screens/RecommendationDetailsScreen.tsx`.
+- Source evidence: `src/screens/ProfilePreferencesScreen.tsx`.
+- Source evidence: `src/ui/AppShell.tsx`.
+- Source evidence: `src/ui/Button.tsx`.
+- Source evidence: `src/ui/ScreenText.tsx`.
+- Source evidence: `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Files or areas: `.ai/brain/domains/ux`, `.ai/brain/domains/testing`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/folder_structure.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: UX accessibility audit structural check: PASS, verified 10 issues, source/confidence/severity fields, rules content, open questions, Testing requirements, related domain mapping, no-compliance-claim summary, and central registry/Testing-domain wiring.
+- Validation: npm run brain:index: PASS, indexed 422 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` found P2 issues in reused accessibility issue IDs and missing JSON rules; fixes were applied. Final local `codex review --uncommitted`: PASS, no discrete correctness, build, security, or release-blocking issues found.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-UX-004`.

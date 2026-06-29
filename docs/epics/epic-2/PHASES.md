@@ -62,6 +62,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] UX domain artifacts include major flows, task flows, screen-state map, accessibility expectations and gaps, Product dependencies, Testing implications, UX decisions, open questions, and validation report.
 - [ ] UX flow extraction includes UX flow table, incomplete-flow report, duplicate-flow report, missing-error-handling report, and usability-testing candidate list.
 - [ ] UX screen-state map includes screen-state table, missing-state report, ambiguous interaction report, accessibility notes, and testing implications.
+- [ ] UX accessibility audit includes accessibility knowledge summary, rules content, open questions, Testing requirements, accessibility gap report, issue severity, and related domain mapping.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -77,10 +78,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | UX domain structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-UX-001; verified 9 required UX files, 15 normalized resolvable sources, flow map, screen-state map, accessibility gap report, Product dependency, Testing dependency, `TBD` open questions, YAML entities/decisions/open questions, and central gap report entry. |
 | UX flow extraction structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-UX-002; verified 11 flows, required source/confidence/freshness fields, Product links, Testing links, incomplete-flow report, duplicate-flow report, missing-error-handling report, usability-testing candidate list, 16 normalized sources, and domain wiring. |
 | UX screen-state map structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-UX-003; verified 6 screens/views, required state fields, source/confidence/freshness fields, Product links, Design component links, Testing links, missing-state report, ambiguous interaction report, accessibility notes, testing implications, source authority legend, and central registry wiring. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-UX-003. |
-| `npm run brain:index` | yes | `PASS` | Indexed 420 files across 86 directories on 2026-06-29 after MIP-E2-UX-003. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` after MIP-E2-UX-003. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-UX-003. |
+| UX accessibility audit structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-UX-004; verified 10 issues, source/confidence/severity fields, rules content, open questions, Testing requirements, related domain mapping, no-compliance-claim summary, and central registry/Testing-domain wiring. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-UX-004. |
+| `npm run brain:index` | yes | `PASS` | Indexed 422 files across 86 directories on 2026-06-29 after MIP-E2-UX-004. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` after MIP-E2-UX-004. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-UX-004. |
 
 #### Certification Requirement
 

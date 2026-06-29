@@ -20,3 +20,4 @@ Metadata:
 | Validation profile source identified. | PASS | `.ai/brain/governance/validation-profiles.md` | High | Current |
 | Native release validation available. | TBD | Repo inspection | High | Current |
 | Domain build validation requirement. | Full local gate plus AI Brain Governance checks. | `.ai/brain/domains/VALIDATION_MODEL.md` | High | Current |
+| Accessibility testing requirements mapped. | PASS | `.ai/brain/domains/ux/accessibility_audit.md`, `.ai/brain/domains/testing/index.md`, `.ai/brain/domains/testing/rules.md` | High | Current |

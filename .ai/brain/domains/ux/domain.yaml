@@ -238,6 +238,13 @@ entities:
     source: ".ai/brain/domains/ux/screen_state_map.md; .ai/brain/domains/ux/screen_state_map.json"
     confidence: High
     freshness: Current
+  - id: ux-accessibility-audit
+    name: "UX accessibility audit"
+    entity_type: domain_artifact
+    description: "Machine-readable and human-readable audit of accessibility knowledge, gaps, severity, rules, open questions, Testing requirements, and related domain mapping."
+    source: ".ai/brain/domains/ux/accessibility_audit.md; .ai/brain/domains/ux/accessibility_audit.json"
+    confidence: High
+    freshness: Current
 relationships:
   - from_entity: ux-screen-home-budget
     to_entity: ux-screen-preferences
@@ -436,8 +443,8 @@ quality_gates:
     evidence: ".ai/brain/domains/ux/screen_state_map.md"
   - id: ux-quality-gate-003
     gate: "Accessibility expectations represented"
-    pass_condition: "Known accessibility props and missing validation evidence are documented."
-    evidence: ".ai/brain/domains/ux/index.md; .ai/brain/domains/ux/validation_report.md"
+    pass_condition: "Accessibility claims are not overstated; implementation evidence, gaps, severity, rules, open questions, Testing requirements, and related domain mapping are documented."
+    evidence: ".ai/brain/domains/ux/accessibility_audit.md"
   - id: ux-quality-gate-004
     gate: "Product and Testing dependencies mapped"
     pass_condition: "Dependency map links UX to Product scope/decisions and Testing validation implications."

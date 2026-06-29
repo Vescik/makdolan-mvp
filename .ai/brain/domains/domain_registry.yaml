@@ -84,6 +84,8 @@
         ".ai/brain/domains/ux/flow_inventory.json",
         ".ai/brain/domains/ux/screen_state_map.md",
         ".ai/brain/domains/ux/screen_state_map.json",
+        ".ai/brain/domains/ux/accessibility_audit.md",
+        ".ai/brain/domains/ux/accessibility_audit.json",
         ".ai/brain/domains/ux/glossary.md",
         ".ai/brain/domains/ux/decisions.md",
         ".ai/brain/domains/ux/rules.md",

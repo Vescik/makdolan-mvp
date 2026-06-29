@@ -25,6 +25,11 @@ Metadata:
 | `UX-RULE-007` | Accessibility claims require implementation evidence and should be downgraded when no screen-reader, keyboard, focus, or native smoke evidence exists. | required | `src/screens/`, `src/ui/`, `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | Medium | Review soon |
 | `UX-RULE-008` | UX visual rules belong to Design unless they affect interaction behavior, accessibility, recovery, or screen state. | required | `MIP-E2-UX-001`, `.ai/brain/domains/design/` | Medium | Current |
 | `UX-RULE-009` | Any UX implementation change must update Product dependencies, Testing implications, manual smoke expectations, and this domain if behavior changes. | required | `.ai/brain/domains/product/`, `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | High | Current |
+| `UX-A11Y-RULE-001` | Do not claim accessibility compliance or readiness without recorded assistive-technology, keyboard/focus, contrast, touch-target, and native evidence appropriate to the claim. | required | `.ai/brain/domains/ux/accessibility_audit.md`, `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | High | Current |
+| `UX-A11Y-RULE-002` | Keep existing accessible names, roles, states, and live-region behavior when changing budget input, buttons, preference chips, result links, or errors. | required | `src/screens/`, `src/ui/Button.tsx` | High | Current |
+| `UX-A11Y-RULE-003` | New loading, empty, error, disabled, feedback, onboarding, persistence, or remote-data states must include accessibility expectations and Testing requirements before implementation is marked done. | required | `.ai/brain/domains/ux/screen_state_map.md`, `.ai/brain/domains/ux/accessibility_audit.md` | High | Current |
+| `UX-A11Y-RULE-004` | Visual accessibility concerns such as color contrast, visible focus, spacing, touch targets, and typography must route to Design as well as UX and Testing. | required | `src/ui/`, `.ai/brain/domains/design/` | Medium | Review soon |
+| `UX-A11Y-RULE-005` | Accessibility test plans must distinguish implementation evidence from completed validation evidence. | required | `docs/testing/MANUAL_SMOKE_CHECKLIST.md`, `.ai/brain/domains/testing/` | High | Current |
 
 ## Stop Conditions
 
@@ -32,3 +37,4 @@ Metadata:
 - Stop before adding onboarding, persistence, in-app feedback, analytics, maps, ordering, delivery, or account UX without Product approval.
 - Stop before making public-readiness UX claims without controlled test results and native smoke evidence.
 - Stop before treating reason-chip comprehension as validated without user-test evidence.
+- Stop before claiming accessibility compliance, accessibility readiness, or mobile accessibility readiness without the relevant evidence recorded in `.ai/brain/domains/ux/accessibility_audit.md`.

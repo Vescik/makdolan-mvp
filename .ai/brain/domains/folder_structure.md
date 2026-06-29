@@ -54,6 +54,8 @@ Metadata:
     flow_inventory.json
     screen_state_map.md
     screen_state_map.json
+    accessibility_audit.md
+    accessibility_audit.json
     glossary.md
     decisions.md
     rules.md
@@ -157,6 +159,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `flow_inventory.json` | Machine-readable UX flow inventory for Epic 3 retrieval, impact analysis, and testing coverage reasoning. |
 | `screen_state_map.md` | UX-domain screen-state extraction with screen-state table, missing-state report, ambiguous interaction report, accessibility notes, testing implications, confidence, freshness, and source authority legend. |
 | `screen_state_map.json` | Machine-readable UX screen-state map for Epic 3 retrieval, Product acceptance, Design component mapping, Development impact analysis, and Testing coverage reasoning. |
+| `accessibility_audit.md` | UX-domain accessibility audit with knowledge summary, issue severity, rules, open questions, Testing requirements, gap report, confidence, source evidence, and related domain mapping. |
+| `accessibility_audit.json` | Machine-readable UX accessibility audit for Epic 3 retrieval, Design/Development/Testing impact analysis, and validation planning. |
 | `glossary.md` | Domain terms with definitions, source evidence, confidence, and freshness. |
 | `decisions.md` | Accepted, deferred, rejected, proposed, or TBD domain decisions. |
 | `rules.md` | Domain-specific operating rules, source requirements, and stop conditions. |
