@@ -213,11 +213,97 @@ decisions:
     review_required: true
   - id: product-decision-006
     decision: "Sprint 3 backlog candidates are not committed scope until promoted after controlled user-test evidence."
-    status: TBD
+    status: deferred
     source: "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"
     confidence: Medium
     freshness: Review soon
     review_required: true
+  - id: product-decision-007
+    decision: "Target users are students, young working people, and quick nearby food decision users."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRD.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-008
+    decision: "Product positioning is budget-first food decision help, not a randomizer."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRD.md; src/domain/recommendations/scoring.ts"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-009
+    decision: "The first screen starts with budget input, followed by simple preference selection."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md; src/screens/HomeBudgetScreen.tsx; src/screens/PreferencesScreen.tsx"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-010
+    decision: "Reliability metadata may exist internally but is not primary MVP UI."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md; docs/data/SCORING_MODEL.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-011
+    decision: "Deterministic local scoring is the MVP ranking baseline."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/data/SCORING_MODEL.md; docs/architecture/ADR-0003-recommendation-engine.md; src/domain/recommendations/scoring.ts"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-012
+    decision: "Future upgrade directions are exploratory, not committed MVP scope."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/roadmap/ROADMAP.md; .ai/brain/domains/product/roadmap.md"
+    confidence: Medium
+    freshness: Review soon
+    review_required: true
+  - id: product-decision-013
+    decision: "Ordering, payments, production scraping, full auth, owner tools, and other expansion items are out of MVP scope."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-014
+    decision: "Manual location behavior is unresolved against shipped fixed Rzeszow behavior."
+    status: TBD
+    notes: "Decision log Product status is disputed. Do not claim manual location as shipped or approved until Product reconciles PRD/MVP/user-story language with fixed Rzeszow implementation."
+    source: "docs/product/MVP_SCOPE.md; docs/product/PRD.md; docs/product/USER_STORIES.md; src/screens/HomeBudgetScreen.tsx; .ai/brain/domains/product/feature_inventory.md"
+    confidence: Medium
+    freshness: Review soon
+    review_required: true
+  - id: product-decision-015
+    decision: "Safe UX reason chips need Product Decision Board reconciliation."
+    status: TBD
+    notes: "Decision log Product status is disputed. Reason chips are shipped, but Product Decision Board v1 did not explicitly include them in the approved result-card surface."
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRODUCT_CHECKPOINT_2.md; docs/product/PRODUCT_CHECKPOINT_3.md; src/screens/RecommendationResultsScreen.tsx; .ai/brain/domains/product/feature_inventory.md"
+    confidence: Medium
+    freshness: Current
+    review_required: true
+  - id: product-decision-016
+    decision: "In-app recommendation feedback is future scope pending approval."
+    status: TBD
+    source: "docs/product/USER_STORIES.md; docs/product/PRODUCT_CHECKPOINT_3.md; docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"
+    confidence: Medium
+    freshness: Review soon
+    review_required: true
+  - id: product-decision-017
+    decision: "Numeric Product success thresholds are not yet defined."
+    status: TBD
+    source: "docs/product/PRD.md; docs/product/PRODUCT_CHECKPOINT_3.md; .ai/brain/domains/product/index.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: product-decision-018
+    decision: "Product Decision Board v1 is the MVP Product source of truth."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md"
+    confidence: High
+    freshness: Current
+    review_required: false
 constraints:
   - id: product-constraint-001
     constraint: "Do not add ordering, checkout, payments, delivery tracking/pricing, full authentication, restaurant owner tools, nutrition/macros, social features, production scraping, or AI chat as the main interface without a new approved product decision."
@@ -327,6 +413,24 @@ open_questions:
     owner_role: "Product owner"
     status: TBD
     source: "docs/product/PRD.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    review_after: "2026-07-29"
+  - id: product-open-question-004
+    question: "Should in-app recommendation feedback be implemented, and which feedback labels are approved?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/product/USER_STORIES.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    review_after: "2026-07-29"
+  - id: product-open-question-005
+    question: "Should manual location be removed, disabled, copy-only, or implemented with explicit Rzeszow constraints?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/product/MVP_SCOPE.md; docs/product/PRD.md; docs/product/USER_STORIES.md; src/screens/HomeBudgetScreen.tsx"
+    review_after: "2026-07-29"
+  - id: product-open-question-006
+    question: "Should safe reason chips be added to Product Decision Board v1's approved result-card surface?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRODUCT_CHECKPOINT_2.md; docs/product/PRODUCT_CHECKPOINT_3.md; src/screens/RecommendationResultsScreen.tsx"
     review_after: "2026-07-29"
 dependencies:
   - domain: UX

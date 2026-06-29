@@ -901,3 +901,34 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-PRODUCT-003`.
+
+## 2026-06-29: Epic 2 Product Decision Log Extraction
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-product-decision-log-extraction`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Expanded the Product decision log into a structured decision record with 18 sourced Product decisions, Product statuses, schema statuses, freshness, dates, decision maker gaps, rationale, alternatives, affected features, affected domains, consequences, source evidence, confidence, missing-rationale report, implementation-contradiction report, disputed/unknown decision report, superseded-decision statement, open-decision memory entries, and cross-domain impact list.
+- Source evidence: `.ai/brain/domains/product/decisions.md`.
+- Source evidence: `.ai/brain/domains/product/index.md`.
+- Source evidence: `docs/product/PRODUCT_DECISIONS.md`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/PRD.md`.
+- Source evidence: `docs/product/USER_STORIES.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_2.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/product/SPRINT_3_BACKLOG_CANDIDATES.md`.
+- Source evidence: `src/screens/`.
+- Source evidence: `src/domain/recommendations/`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md`.
+- Source evidence: `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`.
+- Files or areas: `.ai/brain/domains/product`, `.ai/brain/domains/contradiction_report.md`, `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`, `.ai/brain/memory/open-decisions.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: Product decision log structural check: PASS, 18 decision records include prompt Product statuses, schema statuses, freshness, source evidence, confidence, `TBD` markers, rationale gaps, implementation contradictions, disputed/unknown decisions, superseded-decision statement, open-decision memory mirroring, and cross-domain impact list.
+- Validation: npm run brain:index: PASS, indexed 416 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` found missing open-decision memory entries for `PD-015` through `PD-018`, then found schema compatibility, open-decision provenance, machine-readable mirroring, Sprint 3 status alignment, and central contradiction-report propagation gaps; fixes were applied. Final local `codex review --uncommitted`: PASS, no discrete correctness, validation, security, or release-blocking issues found.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-PRODUCT-004`.

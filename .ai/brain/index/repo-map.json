@@ -679,7 +679,7 @@
     },
     {
       "path": ".ai/brain/domains/contradiction_report.md",
-      "sizeBytes": 1778,
+      "sizeBytes": 2752,
       "categories": [
         "important",
         "doc"
@@ -688,7 +688,7 @@
     },
     {
       "path": ".ai/brain/domains/CONTRADICTIONS_AND_GAPS.md",
-      "sizeBytes": 2634,
+      "sizeBytes": 3608,
       "categories": [
         "important",
         "doc"
@@ -1228,7 +1228,7 @@
     },
     {
       "path": ".ai/brain/domains/product/decisions.md",
-      "sizeBytes": 4020,
+      "sizeBytes": 22703,
       "categories": [
         "important",
         "doc"
@@ -1255,7 +1255,7 @@
     },
     {
       "path": ".ai/brain/domains/product/domain.yaml",
-      "sizeBytes": 18632,
+      "sizeBytes": 24073,
       "categories": [
         "important",
         "config"
@@ -1290,7 +1290,7 @@
     },
     {
       "path": ".ai/brain/domains/product/index.md",
-      "sizeBytes": 15687,
+      "sizeBytes": 15890,
       "categories": [
         "important",
         "doc"
@@ -1299,7 +1299,7 @@
     },
     {
       "path": ".ai/brain/domains/product/open_questions.md",
-      "sizeBytes": 3315,
+      "sizeBytes": 4400,
       "categories": [
         "important",
         "doc"
@@ -1370,7 +1370,7 @@
     },
     {
       "path": ".ai/brain/domains/product/validation_report.md",
-      "sizeBytes": 5535,
+      "sizeBytes": 6756,
       "categories": [
         "important",
         "doc"
@@ -2028,7 +2028,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 68617,
+      "sizeBytes": 71470,
       "categories": [
         "important",
         "doc"
@@ -2046,7 +2046,7 @@
     },
     {
       "path": ".ai/brain/memory/open-decisions.md",
-      "sizeBytes": 1050,
+      "sizeBytes": 3418,
       "categories": [
         "important",
         "doc"
@@ -3171,7 +3171,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 5980,
+      "sizeBytes": 6196,
       "categories": [
         "important",
         "doc"
@@ -3197,7 +3197,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 6647,
+      "sizeBytes": 7508,
       "categories": [
         "important",
         "doc"

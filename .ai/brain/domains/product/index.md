@@ -82,6 +82,8 @@ Detailed roadmap extraction with now/next/later/blocked/deprecated grouping, blo
 
 ## Product Decisions Summary
 
+Detailed decision extraction with decision maker/date gaps, rationale gaps, implementation contradictions, disputed decisions, and cross-domain impact lives in `.ai/brain/domains/product/decisions.md`.
+
 | Decision | Status | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
 | MVP is budget-first and Rzeszow-scoped. | Accepted | `docs/product/PRODUCT_DECISIONS.md`, `docs/product/MVP_SCOPE.md` | High | Current |

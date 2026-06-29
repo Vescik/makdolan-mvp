@@ -32,6 +32,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Populate the Product domain with sourced vision, goals, users, personas, feature map, epics/roadmap status, user stories, acceptance criteria, constraints, decisions, out-of-scope items, success metrics, dependencies, open questions, and validation evidence.
 - Extract structured Product feature knowledge with feature statuses, duplicate/conflict reports, acceptance gaps, metric gaps, source evidence, source authority, confidence, and freshness.
 - Extract structured Product roadmap knowledge with roadmap phase/status, owner roles, priorities, expected impact, dependencies, risks, acceptance criteria, source evidence, source authority, confidence, freshness, now/next/later grouping, blocked items, deprecated items, roadmap gaps, and priority inconsistencies.
+- Extract structured Product decision knowledge with decision IDs, titles, summaries, dates, decision makers, reasons, alternatives, affected features, affected domains, consequences, sources, confidence, statuses, rationale gaps, implementation contradictions, and cross-domain impacts.
 - Create required normalized files for all eight domains: `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
@@ -55,6 +56,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Product domain artifacts include sourced major features, decisions, source map, dependency map, open questions, and validation report.
 - [ ] Product feature extraction includes status groups, duplicate report, conflict report, missing acceptance criteria, and missing success metrics.
 - [ ] Product roadmap extraction includes roadmap table, now/next/later grouping, blocked items, deprecated items, roadmap gap report, and priority inconsistency report.
+- [ ] Product decision log extraction includes decision table, rationale gap report, implementation contradiction report, disputed/unknown decision report, and cross-domain impact list.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -66,10 +68,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | --- | --- | --- | --- |
 | Product feature inventory structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-PRODUCT-002; verified 24 feature records, 4 duplicate reports, 4 conflict reports, source authority legend, and folder contract entries. |
 | Product roadmap inventory structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-PRODUCT-003; verified 20 roadmap records, now/next/later/blocked/deprecated grouping, blocked items, roadmap gaps, priority inconsistencies, source authority legend, and folder contract entries. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-PRODUCT-003. |
-| `npm run brain:index` | yes | `PASS` | Indexed 416 files across 86 directories on 2026-06-29 after MIP-E2-PRODUCT-003. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` after MIP-E2-PRODUCT-003. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-PRODUCT-003. |
+| Product decision log structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-PRODUCT-004; verified 18 decision records, prompt Product statuses, schema statuses, freshness, source/confidence coverage, `TBD` markers, rationale gap report, implementation contradiction report, disputed/unknown decision report, open-decision memory mirroring, and cross-domain impact list. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-PRODUCT-004. |
+| `npm run brain:index` | yes | `PASS` | Indexed 416 files across 86 directories on 2026-06-29 after MIP-E2-PRODUCT-004. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` after MIP-E2-PRODUCT-004. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-PRODUCT-004. |
 
 #### Certification Requirement
 
