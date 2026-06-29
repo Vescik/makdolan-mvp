@@ -417,6 +417,15 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/architecture/decisions.md",
+      "sizeBytes": 1162,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/architecture/dependencies.md",
       "sizeBytes": 1158,
       "categories": [
@@ -426,8 +435,44 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/architecture/dependency_map.md",
+      "sizeBytes": 1158,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/architecture/domain.yaml",
+      "sizeBytes": 8439,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/architecture/glossary.md",
       "sizeBytes": 1100,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/architecture/index.md",
+      "sizeBytes": 1850,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/architecture/open_questions.md",
+      "sizeBytes": 1080,
       "categories": [
         "important",
         "doc"
@@ -463,8 +508,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/architecture/source_map.json",
+      "sizeBytes": 2955,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/architecture/source-map.md",
       "sizeBytes": 1141,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/architecture/validation_report.md",
+      "sizeBytes": 1008,
       "categories": [
         "important",
         "doc"
@@ -490,6 +552,15 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/business/decisions.md",
+      "sizeBytes": 898,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/business/dependencies.md",
       "sizeBytes": 1093,
       "categories": [
@@ -499,8 +570,44 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/business/dependency_map.md",
+      "sizeBytes": 1093,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/business/domain.yaml",
+      "sizeBytes": 8246,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/business/glossary.md",
       "sizeBytes": 1037,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/business/index.md",
+      "sizeBytes": 1771,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/business/open_questions.md",
+      "sizeBytes": 994,
       "categories": [
         "important",
         "doc"
@@ -536,6 +643,14 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/business/source_map.json",
+      "sizeBytes": 2925,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/business/source-map.md",
       "sizeBytes": 1092,
       "categories": [
@@ -545,8 +660,26 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/business/validation_report.md",
+      "sizeBytes": 976,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/business/validation-report.md",
       "sizeBytes": 976,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/contradiction_report.md",
+      "sizeBytes": 1778,
       "categories": [
         "important",
         "doc"
@@ -572,7 +705,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/cross_domain_dependency_map.md",
+      "sizeBytes": 2105,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/design/decision-log.md",
+      "sizeBytes": 819,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/design/decisions.md",
       "sizeBytes": 819,
       "categories": [
         "important",
@@ -590,8 +741,44 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/design/dependency_map.md",
+      "sizeBytes": 1005,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/design/domain.yaml",
+      "sizeBytes": 7801,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/design/glossary.md",
       "sizeBytes": 893,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/design/index.md",
+      "sizeBytes": 1643,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/design/open_questions.md",
+      "sizeBytes": 799,
       "categories": [
         "important",
         "doc"
@@ -627,8 +814,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/design/source_map.json",
+      "sizeBytes": 2333,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/design/source-map.md",
       "sizeBytes": 879,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/design/validation_report.md",
+      "sizeBytes": 740,
       "categories": [
         "important",
         "doc"
@@ -654,6 +858,15 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/development/decisions.md",
+      "sizeBytes": 1112,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/development/dependencies.md",
       "sizeBytes": 973,
       "categories": [
@@ -663,8 +876,44 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/development/dependency_map.md",
+      "sizeBytes": 973,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/development/domain.yaml",
+      "sizeBytes": 8640,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/development/glossary.md",
       "sizeBytes": 1034,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/development/index.md",
+      "sizeBytes": 1736,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/development/open_questions.md",
+      "sizeBytes": 982,
       "categories": [
         "important",
         "doc"
@@ -700,8 +949,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/development/source_map.json",
+      "sizeBytes": 3310,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/development/source-map.md",
       "sizeBytes": 1072,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/development/validation_report.md",
+      "sizeBytes": 899,
       "categories": [
         "important",
         "doc"
@@ -727,6 +993,15 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/domain_registry.yaml",
+      "sizeBytes": 6488,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/DOMAIN_SCHEMA.md",
       "sizeBytes": 6109,
       "categories": [
@@ -745,8 +1020,8 @@
       "module": ".ai/brain/domains"
     },
     {
-      "path": ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
-      "sizeBytes": 2400,
+      "path": ".ai/brain/domains/epic_2_acceptance_report.md",
+      "sizeBytes": 2963,
       "categories": [
         "important",
         "doc"
@@ -754,7 +1029,34 @@
       "module": ".ai/brain/domains"
     },
     {
-      "path": ".ai/brain/domains/FRESHNESS_POLICY.md",
+      "path": ".ai/brain/domains/epic_3_handoff_packet.md",
+      "sizeBytes": 2670,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
+      "sizeBytes": 2670,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/folder_structure.md",
+      "sizeBytes": 6146,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/freshness_policy.md",
       "sizeBytes": 1667,
       "categories": [
         "important",
@@ -772,7 +1074,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/knowledge_gap_report.md",
+      "sizeBytes": 1652,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/operations/decision-log.md",
+      "sizeBytes": 1211,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/decisions.md",
       "sizeBytes": 1211,
       "categories": [
         "important",
@@ -790,8 +1110,44 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/operations/dependency_map.md",
+      "sizeBytes": 1085,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/domain.yaml",
+      "sizeBytes": 8663,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/operations/glossary.md",
       "sizeBytes": 1077,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/index.md",
+      "sizeBytes": 2107,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/open_questions.md",
+      "sizeBytes": 960,
       "categories": [
         "important",
         "doc"
@@ -827,8 +1183,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/operations/source_map.json",
+      "sizeBytes": 3348,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/operations/source-map.md",
       "sizeBytes": 1234,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/validation_report.md",
+      "sizeBytes": 1060,
       "categories": [
         "important",
         "doc"
@@ -854,6 +1227,15 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/product/decisions.md",
+      "sizeBytes": 1235,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/product/dependencies.md",
       "sizeBytes": 1149,
       "categories": [
@@ -863,8 +1245,44 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/product/dependency_map.md",
+      "sizeBytes": 1149,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/product/domain.yaml",
+      "sizeBytes": 8462,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/product/glossary.md",
       "sizeBytes": 1257,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/product/index.md",
+      "sizeBytes": 2266,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/product/open_questions.md",
+      "sizeBytes": 815,
       "categories": [
         "important",
         "doc"
@@ -900,8 +1318,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/product/source_map.json",
+      "sizeBytes": 3306,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/product/source-map.md",
       "sizeBytes": 1182,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/product/validation_report.md",
+      "sizeBytes": 878,
       "categories": [
         "important",
         "doc"
@@ -919,7 +1354,7 @@
     },
     {
       "path": ".ai/brain/domains/README.md",
-      "sizeBytes": 2917,
+      "sizeBytes": 3635,
       "categories": [
         "important",
         "doc",
@@ -929,7 +1364,7 @@
     },
     {
       "path": ".ai/brain/domains/SKELETON_SPEC.md",
-      "sizeBytes": 1429,
+      "sizeBytes": 1836,
       "categories": [
         "important",
         "doc"
@@ -946,7 +1381,7 @@
       "module": ".ai/brain/domains"
     },
     {
-      "path": ".ai/brain/domains/SOURCE_CONFIDENCE_POLICY.md",
+      "path": ".ai/brain/domains/source_confidence_policy.md",
       "sizeBytes": 1843,
       "categories": [
         "important",
@@ -964,6 +1399,15 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/testing/decisions.md",
+      "sizeBytes": 952,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/testing/dependencies.md",
       "sizeBytes": 1036,
       "categories": [
@@ -973,8 +1417,44 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/testing/dependency_map.md",
+      "sizeBytes": 1036,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/testing/domain.yaml",
+      "sizeBytes": 8413,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/testing/glossary.md",
       "sizeBytes": 935,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/testing/index.md",
+      "sizeBytes": 1765,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/testing/open_questions.md",
+      "sizeBytes": 767,
       "categories": [
         "important",
         "doc"
@@ -1010,8 +1490,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/testing/source_map.json",
+      "sizeBytes": 3203,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/testing/source-map.md",
       "sizeBytes": 1132,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/testing/validation_report.md",
+      "sizeBytes": 881,
       "categories": [
         "important",
         "doc"
@@ -1037,6 +1534,15 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/ux/decisions.md",
+      "sizeBytes": 940,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/ux/dependencies.md",
       "sizeBytes": 1001,
       "categories": [
@@ -1046,8 +1552,44 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/ux/dependency_map.md",
+      "sizeBytes": 1001,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/ux/domain.yaml",
+      "sizeBytes": 7972,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/ux/glossary.md",
       "sizeBytes": 981,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/ux/index.md",
+      "sizeBytes": 1609,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/ux/open_questions.md",
+      "sizeBytes": 865,
       "categories": [
         "important",
         "doc"
@@ -1083,6 +1625,14 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/ux/source_map.json",
+      "sizeBytes": 2753,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/ux/source-map.md",
       "sizeBytes": 1006,
       "categories": [
@@ -1092,8 +1642,26 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/ux/validation_report.md",
+      "sizeBytes": 759,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/ux/validation-report.md",
       "sizeBytes": 759,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/validation_checklist.md",
+      "sizeBytes": 2155,
       "categories": [
         "important",
         "doc"
@@ -1138,7 +1706,7 @@
     },
     {
       "path": ".ai/brain/governance/health-checks.md",
-      "sizeBytes": 7950,
+      "sizeBytes": 7996,
       "categories": [
         "important",
         "doc"
@@ -1183,7 +1751,7 @@
     },
     {
       "path": ".ai/brain/governance/source-of-truth-map.md",
-      "sizeBytes": 14416,
+      "sizeBytes": 14459,
       "categories": [
         "important",
         "doc"
@@ -1392,7 +1960,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 53438,
+      "sizeBytes": 56820,
       "categories": [
         "important",
         "doc"
@@ -1774,7 +2342,7 @@
     },
     {
       "path": ".ai/brain/scripts/health-check.mjs",
-      "sizeBytes": 24178,
+      "sizeBytes": 24224,
       "categories": [
         "important",
         "source"
@@ -1783,7 +2351,7 @@
     },
     {
       "path": ".ai/brain/scripts/README.md",
-      "sizeBytes": 10469,
+      "sizeBytes": 10545,
       "categories": [
         "important",
         "doc",
@@ -1793,7 +2361,7 @@
     },
     {
       "path": ".ai/brain/scripts/search-brain.mjs",
-      "sizeBytes": 8672,
+      "sizeBytes": 8712,
       "categories": [
         "important",
         "source"
@@ -2535,7 +3103,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 3674,
+      "sizeBytes": 4371,
       "categories": [
         "important",
         "doc"
@@ -2561,7 +3129,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 3442,
+      "sizeBytes": 3823,
       "categories": [
         "important",
         "doc"
@@ -3328,173 +3896,293 @@
       "name": ".ai/brain/domains",
       "files": [
         ".ai/brain/domains/architecture/decision-log.md",
+        ".ai/brain/domains/architecture/decisions.md",
         ".ai/brain/domains/architecture/dependencies.md",
+        ".ai/brain/domains/architecture/dependency_map.md",
+        ".ai/brain/domains/architecture/domain.yaml",
         ".ai/brain/domains/architecture/glossary.md",
+        ".ai/brain/domains/architecture/index.md",
+        ".ai/brain/domains/architecture/open_questions.md",
         ".ai/brain/domains/architecture/open-questions.md",
         ".ai/brain/domains/architecture/README.md",
         ".ai/brain/domains/architecture/rules.md",
+        ".ai/brain/domains/architecture/source_map.json",
         ".ai/brain/domains/architecture/source-map.md",
+        ".ai/brain/domains/architecture/validation_report.md",
         ".ai/brain/domains/architecture/validation-report.md",
         ".ai/brain/domains/business/decision-log.md",
+        ".ai/brain/domains/business/decisions.md",
         ".ai/brain/domains/business/dependencies.md",
+        ".ai/brain/domains/business/dependency_map.md",
+        ".ai/brain/domains/business/domain.yaml",
         ".ai/brain/domains/business/glossary.md",
+        ".ai/brain/domains/business/index.md",
+        ".ai/brain/domains/business/open_questions.md",
         ".ai/brain/domains/business/open-questions.md",
         ".ai/brain/domains/business/README.md",
         ".ai/brain/domains/business/rules.md",
+        ".ai/brain/domains/business/source_map.json",
         ".ai/brain/domains/business/source-map.md",
+        ".ai/brain/domains/business/validation_report.md",
         ".ai/brain/domains/business/validation-report.md",
+        ".ai/brain/domains/contradiction_report.md",
         ".ai/brain/domains/CONTRADICTIONS_AND_GAPS.md",
         ".ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md",
+        ".ai/brain/domains/cross_domain_dependency_map.md",
         ".ai/brain/domains/design/decision-log.md",
+        ".ai/brain/domains/design/decisions.md",
         ".ai/brain/domains/design/dependencies.md",
+        ".ai/brain/domains/design/dependency_map.md",
+        ".ai/brain/domains/design/domain.yaml",
         ".ai/brain/domains/design/glossary.md",
+        ".ai/brain/domains/design/index.md",
+        ".ai/brain/domains/design/open_questions.md",
         ".ai/brain/domains/design/open-questions.md",
         ".ai/brain/domains/design/README.md",
         ".ai/brain/domains/design/rules.md",
+        ".ai/brain/domains/design/source_map.json",
         ".ai/brain/domains/design/source-map.md",
+        ".ai/brain/domains/design/validation_report.md",
         ".ai/brain/domains/design/validation-report.md",
         ".ai/brain/domains/development/decision-log.md",
+        ".ai/brain/domains/development/decisions.md",
         ".ai/brain/domains/development/dependencies.md",
+        ".ai/brain/domains/development/dependency_map.md",
+        ".ai/brain/domains/development/domain.yaml",
         ".ai/brain/domains/development/glossary.md",
+        ".ai/brain/domains/development/index.md",
+        ".ai/brain/domains/development/open_questions.md",
         ".ai/brain/domains/development/open-questions.md",
         ".ai/brain/domains/development/README.md",
         ".ai/brain/domains/development/rules.md",
+        ".ai/brain/domains/development/source_map.json",
         ".ai/brain/domains/development/source-map.md",
+        ".ai/brain/domains/development/validation_report.md",
         ".ai/brain/domains/development/validation-report.md",
         ".ai/brain/domains/DOMAIN_REGISTRY.md",
+        ".ai/brain/domains/domain_registry.yaml",
         ".ai/brain/domains/DOMAIN_SCHEMA.md",
         ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
+        ".ai/brain/domains/epic_2_acceptance_report.md",
+        ".ai/brain/domains/epic_3_handoff_packet.md",
         ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
-        ".ai/brain/domains/FRESHNESS_POLICY.md",
+        ".ai/brain/domains/folder_structure.md",
+        ".ai/brain/domains/freshness_policy.md",
         ".ai/brain/domains/IMPLEMENTATION_PLAN.md",
+        ".ai/brain/domains/knowledge_gap_report.md",
         ".ai/brain/domains/operations/decision-log.md",
+        ".ai/brain/domains/operations/decisions.md",
         ".ai/brain/domains/operations/dependencies.md",
+        ".ai/brain/domains/operations/dependency_map.md",
+        ".ai/brain/domains/operations/domain.yaml",
         ".ai/brain/domains/operations/glossary.md",
+        ".ai/brain/domains/operations/index.md",
+        ".ai/brain/domains/operations/open_questions.md",
         ".ai/brain/domains/operations/open-questions.md",
         ".ai/brain/domains/operations/README.md",
         ".ai/brain/domains/operations/rules.md",
+        ".ai/brain/domains/operations/source_map.json",
         ".ai/brain/domains/operations/source-map.md",
+        ".ai/brain/domains/operations/validation_report.md",
         ".ai/brain/domains/operations/validation-report.md",
         ".ai/brain/domains/product/decision-log.md",
+        ".ai/brain/domains/product/decisions.md",
         ".ai/brain/domains/product/dependencies.md",
+        ".ai/brain/domains/product/dependency_map.md",
+        ".ai/brain/domains/product/domain.yaml",
         ".ai/brain/domains/product/glossary.md",
+        ".ai/brain/domains/product/index.md",
+        ".ai/brain/domains/product/open_questions.md",
         ".ai/brain/domains/product/open-questions.md",
         ".ai/brain/domains/product/README.md",
         ".ai/brain/domains/product/rules.md",
+        ".ai/brain/domains/product/source_map.json",
         ".ai/brain/domains/product/source-map.md",
+        ".ai/brain/domains/product/validation_report.md",
         ".ai/brain/domains/product/validation-report.md",
         ".ai/brain/domains/README.md",
         ".ai/brain/domains/SKELETON_SPEC.md",
         ".ai/brain/domains/SOURCE_AUDIT.md",
-        ".ai/brain/domains/SOURCE_CONFIDENCE_POLICY.md",
+        ".ai/brain/domains/source_confidence_policy.md",
         ".ai/brain/domains/testing/decision-log.md",
+        ".ai/brain/domains/testing/decisions.md",
         ".ai/brain/domains/testing/dependencies.md",
+        ".ai/brain/domains/testing/dependency_map.md",
+        ".ai/brain/domains/testing/domain.yaml",
         ".ai/brain/domains/testing/glossary.md",
+        ".ai/brain/domains/testing/index.md",
+        ".ai/brain/domains/testing/open_questions.md",
         ".ai/brain/domains/testing/open-questions.md",
         ".ai/brain/domains/testing/README.md",
         ".ai/brain/domains/testing/rules.md",
+        ".ai/brain/domains/testing/source_map.json",
         ".ai/brain/domains/testing/source-map.md",
+        ".ai/brain/domains/testing/validation_report.md",
         ".ai/brain/domains/testing/validation-report.md",
         ".ai/brain/domains/ux/decision-log.md",
+        ".ai/brain/domains/ux/decisions.md",
         ".ai/brain/domains/ux/dependencies.md",
+        ".ai/brain/domains/ux/dependency_map.md",
+        ".ai/brain/domains/ux/domain.yaml",
         ".ai/brain/domains/ux/glossary.md",
+        ".ai/brain/domains/ux/index.md",
+        ".ai/brain/domains/ux/open_questions.md",
         ".ai/brain/domains/ux/open-questions.md",
         ".ai/brain/domains/ux/README.md",
         ".ai/brain/domains/ux/rules.md",
+        ".ai/brain/domains/ux/source_map.json",
         ".ai/brain/domains/ux/source-map.md",
+        ".ai/brain/domains/ux/validation_report.md",
         ".ai/brain/domains/ux/validation-report.md",
+        ".ai/brain/domains/validation_checklist.md",
         ".ai/brain/domains/VALIDATION_MODEL.md"
       ],
       "sourceFiles": [],
       "testFiles": [],
       "docs": [
         ".ai/brain/domains/architecture/decision-log.md",
+        ".ai/brain/domains/architecture/decisions.md",
         ".ai/brain/domains/architecture/dependencies.md",
+        ".ai/brain/domains/architecture/dependency_map.md",
         ".ai/brain/domains/architecture/glossary.md",
+        ".ai/brain/domains/architecture/index.md",
+        ".ai/brain/domains/architecture/open_questions.md",
         ".ai/brain/domains/architecture/open-questions.md",
         ".ai/brain/domains/architecture/README.md",
         ".ai/brain/domains/architecture/rules.md",
         ".ai/brain/domains/architecture/source-map.md",
+        ".ai/brain/domains/architecture/validation_report.md",
         ".ai/brain/domains/architecture/validation-report.md",
         ".ai/brain/domains/business/decision-log.md",
+        ".ai/brain/domains/business/decisions.md",
         ".ai/brain/domains/business/dependencies.md",
+        ".ai/brain/domains/business/dependency_map.md",
         ".ai/brain/domains/business/glossary.md",
+        ".ai/brain/domains/business/index.md",
+        ".ai/brain/domains/business/open_questions.md",
         ".ai/brain/domains/business/open-questions.md",
         ".ai/brain/domains/business/README.md",
         ".ai/brain/domains/business/rules.md",
         ".ai/brain/domains/business/source-map.md",
+        ".ai/brain/domains/business/validation_report.md",
         ".ai/brain/domains/business/validation-report.md",
+        ".ai/brain/domains/contradiction_report.md",
         ".ai/brain/domains/CONTRADICTIONS_AND_GAPS.md",
         ".ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md",
+        ".ai/brain/domains/cross_domain_dependency_map.md",
         ".ai/brain/domains/design/decision-log.md",
+        ".ai/brain/domains/design/decisions.md",
         ".ai/brain/domains/design/dependencies.md",
+        ".ai/brain/domains/design/dependency_map.md",
         ".ai/brain/domains/design/glossary.md",
+        ".ai/brain/domains/design/index.md",
+        ".ai/brain/domains/design/open_questions.md",
         ".ai/brain/domains/design/open-questions.md",
         ".ai/brain/domains/design/README.md",
         ".ai/brain/domains/design/rules.md",
         ".ai/brain/domains/design/source-map.md",
+        ".ai/brain/domains/design/validation_report.md",
         ".ai/brain/domains/design/validation-report.md",
         ".ai/brain/domains/development/decision-log.md",
+        ".ai/brain/domains/development/decisions.md",
         ".ai/brain/domains/development/dependencies.md",
+        ".ai/brain/domains/development/dependency_map.md",
         ".ai/brain/domains/development/glossary.md",
+        ".ai/brain/domains/development/index.md",
+        ".ai/brain/domains/development/open_questions.md",
         ".ai/brain/domains/development/open-questions.md",
         ".ai/brain/domains/development/README.md",
         ".ai/brain/domains/development/rules.md",
         ".ai/brain/domains/development/source-map.md",
+        ".ai/brain/domains/development/validation_report.md",
         ".ai/brain/domains/development/validation-report.md",
         ".ai/brain/domains/DOMAIN_REGISTRY.md",
         ".ai/brain/domains/DOMAIN_SCHEMA.md",
+        ".ai/brain/domains/epic_2_acceptance_report.md",
+        ".ai/brain/domains/epic_3_handoff_packet.md",
         ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
-        ".ai/brain/domains/FRESHNESS_POLICY.md",
+        ".ai/brain/domains/folder_structure.md",
+        ".ai/brain/domains/freshness_policy.md",
         ".ai/brain/domains/IMPLEMENTATION_PLAN.md",
+        ".ai/brain/domains/knowledge_gap_report.md",
         ".ai/brain/domains/operations/decision-log.md",
+        ".ai/brain/domains/operations/decisions.md",
         ".ai/brain/domains/operations/dependencies.md",
+        ".ai/brain/domains/operations/dependency_map.md",
         ".ai/brain/domains/operations/glossary.md",
+        ".ai/brain/domains/operations/index.md",
+        ".ai/brain/domains/operations/open_questions.md",
         ".ai/brain/domains/operations/open-questions.md",
         ".ai/brain/domains/operations/README.md",
         ".ai/brain/domains/operations/rules.md",
         ".ai/brain/domains/operations/source-map.md",
+        ".ai/brain/domains/operations/validation_report.md",
         ".ai/brain/domains/operations/validation-report.md",
         ".ai/brain/domains/product/decision-log.md",
+        ".ai/brain/domains/product/decisions.md",
         ".ai/brain/domains/product/dependencies.md",
+        ".ai/brain/domains/product/dependency_map.md",
         ".ai/brain/domains/product/glossary.md",
+        ".ai/brain/domains/product/index.md",
+        ".ai/brain/domains/product/open_questions.md",
         ".ai/brain/domains/product/open-questions.md",
         ".ai/brain/domains/product/README.md",
         ".ai/brain/domains/product/rules.md",
         ".ai/brain/domains/product/source-map.md",
+        ".ai/brain/domains/product/validation_report.md",
         ".ai/brain/domains/product/validation-report.md",
         ".ai/brain/domains/README.md",
         ".ai/brain/domains/SKELETON_SPEC.md",
         ".ai/brain/domains/SOURCE_AUDIT.md",
-        ".ai/brain/domains/SOURCE_CONFIDENCE_POLICY.md",
+        ".ai/brain/domains/source_confidence_policy.md",
         ".ai/brain/domains/testing/decision-log.md",
+        ".ai/brain/domains/testing/decisions.md",
         ".ai/brain/domains/testing/dependencies.md",
+        ".ai/brain/domains/testing/dependency_map.md",
         ".ai/brain/domains/testing/glossary.md",
+        ".ai/brain/domains/testing/index.md",
+        ".ai/brain/domains/testing/open_questions.md",
         ".ai/brain/domains/testing/open-questions.md",
         ".ai/brain/domains/testing/README.md",
         ".ai/brain/domains/testing/rules.md",
         ".ai/brain/domains/testing/source-map.md",
+        ".ai/brain/domains/testing/validation_report.md",
         ".ai/brain/domains/testing/validation-report.md",
         ".ai/brain/domains/ux/decision-log.md",
+        ".ai/brain/domains/ux/decisions.md",
         ".ai/brain/domains/ux/dependencies.md",
+        ".ai/brain/domains/ux/dependency_map.md",
         ".ai/brain/domains/ux/glossary.md",
+        ".ai/brain/domains/ux/index.md",
+        ".ai/brain/domains/ux/open_questions.md",
         ".ai/brain/domains/ux/open-questions.md",
         ".ai/brain/domains/ux/README.md",
         ".ai/brain/domains/ux/rules.md",
         ".ai/brain/domains/ux/source-map.md",
+        ".ai/brain/domains/ux/validation_report.md",
         ".ai/brain/domains/ux/validation-report.md",
+        ".ai/brain/domains/validation_checklist.md",
         ".ai/brain/domains/VALIDATION_MODEL.md"
       ],
       "configs": [
+        ".ai/brain/domains/architecture/domain.yaml",
         ".ai/brain/domains/architecture/README.md",
+        ".ai/brain/domains/business/domain.yaml",
         ".ai/brain/domains/business/README.md",
+        ".ai/brain/domains/design/domain.yaml",
         ".ai/brain/domains/design/README.md",
+        ".ai/brain/domains/development/domain.yaml",
         ".ai/brain/domains/development/README.md",
+        ".ai/brain/domains/domain_registry.yaml",
         ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
+        ".ai/brain/domains/operations/domain.yaml",
         ".ai/brain/domains/operations/README.md",
+        ".ai/brain/domains/product/domain.yaml",
         ".ai/brain/domains/product/README.md",
         ".ai/brain/domains/README.md",
+        ".ai/brain/domains/testing/domain.yaml",
         ".ai/brain/domains/testing/README.md",
+        ".ai/brain/domains/ux/domain.yaml",
         ".ai/brain/domains/ux/README.md"
       ]
     },

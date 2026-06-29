@@ -96,25 +96,25 @@ Key files:
 
 ### `.ai/brain/domains`
 
-- Files: 77
+- Files: 141
 - Source: 0
 - Tests: 0
-- Docs: 76
-- Configs: 10
+- Docs: 123
+- Configs: 19
 
 Key files:
 - `.ai/brain/domains/architecture/decision-log.md`
+- `.ai/brain/domains/architecture/decisions.md`
 - `.ai/brain/domains/architecture/dependencies.md`
+- `.ai/brain/domains/architecture/dependency_map.md`
+- `.ai/brain/domains/architecture/domain.yaml`
 - `.ai/brain/domains/architecture/glossary.md`
+- `.ai/brain/domains/architecture/index.md`
+- `.ai/brain/domains/architecture/open_questions.md`
 - `.ai/brain/domains/architecture/open-questions.md`
 - `.ai/brain/domains/architecture/README.md`
 - `.ai/brain/domains/architecture/rules.md`
-- `.ai/brain/domains/architecture/source-map.md`
-- `.ai/brain/domains/architecture/validation-report.md`
-- `.ai/brain/domains/business/decision-log.md`
-- `.ai/brain/domains/business/dependencies.md`
-- `.ai/brain/domains/business/glossary.md`
-- `.ai/brain/domains/business/open-questions.md`
+- `.ai/brain/domains/architecture/source_map.json`
 
 ### `.ai/brain/governance`
 

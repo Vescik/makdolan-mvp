@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "architecture",
+  "domain_name": "Architecture",
+  "owner_role": "Architecture review board",
+  "status": "active",
+  "last_updated": "2026-06-29",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "architecture-source-01",
+      "path": "docs/architecture/ADR-0001-cross-platform-stack.md",
+      "source_class": "canonical",
+      "usage": "Stack rationale.",
+      "confidence": "High",
+      "freshness": "Review soon",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Stack rationale.",
+      "source_subtype": "canonical ADR"
+    },
+    {
+      "id": "architecture-source-02",
+      "path": "docs/architecture/ADR-0002-data-sources.md",
+      "source_class": "canonical",
+      "usage": "Data-source strategy.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Data-source strategy.",
+      "source_subtype": "canonical ADR"
+    },
+    {
+      "id": "architecture-source-03",
+      "path": "docs/architecture/ADR-0003-recommendation-engine.md",
+      "source_class": "canonical",
+      "usage": "Deterministic recommendation decision.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Deterministic recommendation decision.",
+      "source_subtype": "canonical ADR"
+    },
+    {
+      "id": "architecture-source-04",
+      "path": "docs/architecture/ARCHITECTURE.md",
+      "source_class": "canonical",
+      "usage": "Future architecture direction.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Future architecture direction.",
+      "source_subtype": null
+    },
+    {
+      "id": "architecture-source-05",
+      "path": "docs/data/*.md",
+      "source_class": "canonical",
+      "usage": "Data, scoring, seed, scraping, database constraints.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Data, scoring, seed, scraping, database constraints.",
+      "source_subtype": null
+    },
+    {
+      "id": "architecture-source-06",
+      "path": "package.json, app/, src/",
+      "source_class": "source_code",
+      "usage": "Current implemented architecture.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Current implemented architecture.",
+      "source_subtype": "source code/config"
+    }
+  ],
+  "source_map_markdown": ".ai/brain/domains/architecture/source-map.md"
+}

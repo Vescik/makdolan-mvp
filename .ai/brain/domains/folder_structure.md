@@ -1,0 +1,164 @@
+# Epic 2 Knowledge Domain Folder Structure
+
+Metadata:
+
+| Field | Value |
+| --- | --- |
+| id | `epic2-domain-folder-structure` |
+| class | `canonical` |
+| owner | AI Brain maintainers |
+| status | `active` |
+| authority | Defines the stable folder and file structure for Epic 2 Knowledge Domains. |
+| domain | Knowledge domains |
+| created | 2026-06-29 |
+| last_reviewed | 2026-06-29 |
+| review_after | 2026-07-29 |
+
+## Full File Tree
+
+```text
+.ai/brain/domains/
+  folder_structure.md
+  domain_registry.yaml
+  cross_domain_dependency_map.md
+  source_confidence_policy.md
+  freshness_policy.md
+  validation_checklist.md
+  contradiction_report.md
+  knowledge_gap_report.md
+  epic_2_acceptance_report.md
+  epic_3_handoff_packet.md
+  product/
+    domain.yaml
+    index.md
+    source_map.json
+    glossary.md
+    decisions.md
+    rules.md
+    dependency_map.md
+    open_questions.md
+    validation_report.md
+  ux/
+    domain.yaml
+    index.md
+    source_map.json
+    glossary.md
+    decisions.md
+    rules.md
+    dependency_map.md
+    open_questions.md
+    validation_report.md
+  design/
+    domain.yaml
+    index.md
+    source_map.json
+    glossary.md
+    decisions.md
+    rules.md
+    dependency_map.md
+    open_questions.md
+    validation_report.md
+  architecture/
+    domain.yaml
+    index.md
+    source_map.json
+    glossary.md
+    decisions.md
+    rules.md
+    dependency_map.md
+    open_questions.md
+    validation_report.md
+  development/
+    domain.yaml
+    index.md
+    source_map.json
+    glossary.md
+    decisions.md
+    rules.md
+    dependency_map.md
+    open_questions.md
+    validation_report.md
+  testing/
+    domain.yaml
+    index.md
+    source_map.json
+    glossary.md
+    decisions.md
+    rules.md
+    dependency_map.md
+    open_questions.md
+    validation_report.md
+  operations/
+    domain.yaml
+    index.md
+    source_map.json
+    glossary.md
+    decisions.md
+    rules.md
+    dependency_map.md
+    open_questions.md
+    validation_report.md
+  business/
+    domain.yaml
+    index.md
+    source_map.json
+    glossary.md
+    decisions.md
+    rules.md
+    dependency_map.md
+    open_questions.md
+    validation_report.md
+```
+
+Historical uppercase and dash-case files may remain as compatibility artifacts, but the tree above is the Epic 2 normalized structure for new agents and Epic 3 retrieval.
+
+## Shared File Purposes
+
+| File | Purpose |
+| --- | --- |
+| `domain_registry.yaml` | Machine-readable registry of all eight domains, owners, status, folder paths, and dependency routing. |
+| `cross_domain_dependency_map.md` | Human-readable dependency model for cross-domain impact analysis. |
+| `source_confidence_policy.md` | Confidence scoring rules for claims, sources, and generated summaries. |
+| `freshness_policy.md` | Freshness, review, stale-artifact, and refresh rules for domain files. |
+| `validation_checklist.md` | Required checks before accepting domain changes or handing artifacts to Epic 3. |
+| `contradiction_report.md` | Known source mismatches and contradiction handling decisions. |
+| `knowledge_gap_report.md` | Known TBDs and missing evidence that agents must not invent. |
+| `epic_2_acceptance_report.md` | Epic 2 structure acceptance evidence and current pass status. |
+| `epic_3_handoff_packet.md` | Handoff inputs, constraints, and expectations for Epic 3 retrieval systems. |
+
+## Domain File Purposes
+
+| File | Purpose |
+| --- | --- |
+| `domain.yaml` | Machine-readable domain metadata, ownership, source-of-truth list, policies, dependencies, and quality gates. |
+| `index.md` | Human-readable domain entrypoint with ownership, source hierarchy, structured knowledge, validation, and stop conditions. |
+| `source_map.json` | Machine-readable source inventory with source class, usage, confidence, freshness, and verification date. |
+| `glossary.md` | Domain terms with definitions, source evidence, confidence, and freshness. |
+| `decisions.md` | Accepted, deferred, rejected, proposed, or TBD domain decisions. |
+| `rules.md` | Domain-specific operating rules, source requirements, and stop conditions. |
+| `dependency_map.md` | Upstream and downstream domain relationships with impact and validation notes. |
+| `open_questions.md` | Domain questions, owner roles, source evidence, status, and review timing. |
+| `validation_report.md` | Current validation state, required checks, gaps, and evidence expectations. |
+
+## Naming Convention
+
+- Domain folder names are lowercase singular nouns: `product`, `ux`, `design`, `architecture`, `development`, `testing`, `operations`, `business`.
+- Normalized shared files use lowercase snake_case.
+- Normalized domain files use lowercase snake_case, except `glossary.md` and `rules.md`, which are already stable lowercase names.
+- Machine-readable files use `.yaml` or `.json`.
+- Human-readable contracts, reports, and maps use `.md`.
+- Unknown or unsourced information must be written as `TBD`.
+
+## Folder Ownership Model
+
+| Folder | Owner role | Primary responsibility |
+| --- | --- | --- |
+| `.ai/brain/domains/` | AI Brain maintainers | Shared policies, registry, validation checklist, contradiction/gap reports, and Epic 3 handoff. |
+| `.ai/brain/domains/product/` | Product owner | Product scope, MVP boundaries, and product decisions. |
+| `.ai/brain/domains/ux/` | UX researcher | User flows, research evidence, accessibility observations, and usability gaps. |
+| `.ai/brain/domains/design/` | Design system owner | Visual design guidance, UI primitive constraints, and design-system gaps. |
+| `.ai/brain/domains/architecture/` | Architecture review board | ADRs, stack constraints, and current-vs-future architecture boundaries. |
+| `.ai/brain/domains/development/` | Engineering lead | Code map, implementation workflow, local tooling, and source behavior routing. |
+| `.ai/brain/domains/testing/` | Quality lead | Validation commands, evidence expectations, and smoke-test routing. |
+| `.ai/brain/domains/operations/` | Operations owner | CI, release gates, automation policy, security preflight, and publication gates. |
+| `.ai/brain/domains/business/` | Business owner | Monetization stance, market assumptions, metrics, and business evidence gaps. |

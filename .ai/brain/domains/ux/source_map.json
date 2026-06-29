@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "ux",
+  "domain_name": "UX",
+  "owner_role": "UX researcher",
+  "status": "active",
+  "last_updated": "2026-06-29",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "ux-source-01",
+      "path": "app/",
+      "source_class": "source_code",
+      "usage": "Route-level user flow.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Route-level user flow.",
+      "source_subtype": "source code"
+    },
+    {
+      "id": "ux-source-02",
+      "path": "src/screens/",
+      "source_class": "source_code",
+      "usage": "Screen behavior, copy, accessibility labels.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Screen behavior, copy, accessibility labels.",
+      "source_subtype": "source code"
+    },
+    {
+      "id": "ux-source-03",
+      "path": "docs/product/USER_STORIES.md",
+      "source_class": "canonical",
+      "usage": "User story and acceptance framing.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "User story and acceptance framing.",
+      "source_subtype": null
+    },
+    {
+      "id": "ux-source-04",
+      "path": "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+      "source_class": "canonical",
+      "usage": "Manual flow validation.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Manual flow validation.",
+      "source_subtype": null
+    },
+    {
+      "id": "ux-source-05",
+      "path": "docs/testing/USER_TESTING_PLAN.md",
+      "source_class": "canonical",
+      "usage": "Controlled research plan.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Controlled research plan.",
+      "source_subtype": "canonical/advisory"
+    },
+    {
+      "id": "ux-source-06",
+      "path": "docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md",
+      "source_class": "template",
+      "usage": "Feedback capture scaffold.",
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Feedback capture scaffold.",
+      "source_subtype": null
+    }
+  ],
+  "source_map_markdown": ".ai/brain/domains/ux/source-map.md"
+}

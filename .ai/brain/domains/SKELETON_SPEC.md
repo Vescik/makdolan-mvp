@@ -18,17 +18,20 @@ Metadata:
 
 ```text
 .ai/brain/domains/<domain>/
-  README.md
-  source-map.md
+  domain.yaml
+  index.md
+  source_map.json
   glossary.md
-  decision-log.md
+  decisions.md
   rules.md
-  dependencies.md
-  open-questions.md
-  validation-report.md
+  dependency_map.md
+  open_questions.md
+  validation_report.md
 ```
 
-## Required README Sections
+Historical `README.md`, `source-map.md`, `decision-log.md`, `dependencies.md`, `open-questions.md`, and `validation-report.md` files may remain for compatibility. New agents and Epic 3 retrieval should use the normalized files above.
+
+## Required Index Sections
 
 - Metadata.
 - Ownership.
@@ -42,10 +45,11 @@ Metadata:
 
 | File | Required content |
 | --- | --- |
-| `source-map.md` | Sources with class, authority, confidence, freshness, and usage notes. |
+| `domain.yaml` | Machine-readable domain metadata, ownership, lifecycle, source-of-truth list, policies, dependencies, and quality gates. |
+| `source_map.json` | Machine-readable sources with class, authority, confidence, freshness, and usage notes. |
 | `glossary.md` | Terms, definitions, sources, confidence, freshness. |
-| `decision-log.md` | Decision, status, source, confidence, freshness, notes. |
+| `decisions.md` | Decision, status, source, confidence, freshness, notes. |
 | `rules.md` | Rules, sources, confidence, freshness, stop conditions. |
-| `dependencies.md` | Upstream/downstream relationships, impact, validation. |
-| `open-questions.md` | Question, owner, source, status, review timing. |
-| `validation-report.md` | Current validation status, required commands/checks, gaps. |
+| `dependency_map.md` | Upstream/downstream relationships, impact, validation. |
+| `open_questions.md` | Question, owner, source, status, review timing. |
+| `validation_report.md` | Current validation status, required commands/checks, gaps. |

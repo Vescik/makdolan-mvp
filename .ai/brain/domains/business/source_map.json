@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "business",
+  "domain_name": "Business",
+  "owner_role": "Business owner",
+  "status": "needs-review",
+  "last_updated": "2026-06-29",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "business-source-01",
+      "path": "docs/product/MONETIZATION_PLAN.md",
+      "source_class": "canonical",
+      "usage": "MVP monetization stance and future hypotheses.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "MVP monetization stance and future hypotheses.",
+      "source_subtype": "canonical/advisory"
+    },
+    {
+      "id": "business-source-02",
+      "path": "docs/product/PRD.md",
+      "source_class": "canonical",
+      "usage": "Success metrics and product rationale.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Success metrics and product rationale.",
+      "source_subtype": null
+    },
+    {
+      "id": "business-source-03",
+      "path": "project-context/PRODUCT_BRIEF.md",
+      "source_class": "canonical",
+      "usage": "Business/problem framing.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Business/problem framing.",
+      "source_subtype": "canonical supporting"
+    },
+    {
+      "id": "business-source-04",
+      "path": "docs/product/PRODUCT_DECISIONS.md",
+      "source_class": "canonical",
+      "usage": "Product exclusions that constrain business ideas.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Product exclusions that constrain business ideas.",
+      "source_subtype": null
+    },
+    {
+      "id": "business-source-05",
+      "path": "docs/testing/USER_TESTING_PLAN.md",
+      "source_class": "canonical",
+      "usage": "Planned demand/usability evidence collection.",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Planned demand/usability evidence collection.",
+      "source_subtype": "canonical/advisory"
+    },
+    {
+      "id": "business-source-06",
+      "path": "Actual user-test results",
+      "source_class": "TBD",
+      "usage": "Not found.",
+      "confidence": "TBD",
+      "freshness": "TBD",
+      "last_verified": "2026-06-29",
+      "notes": "TBD source or validation evidence is intentionally unresolved.",
+      "authority": "Not found.",
+      "source_subtype": null
+    }
+  ],
+  "source_map_markdown": ".ai/brain/domains/business/source-map.md"
+}

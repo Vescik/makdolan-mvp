@@ -1,0 +1,189 @@
+schema_version: "1.0"
+id: architecture
+name: Architecture
+description: "Architecture Knowledge Domain for Makdolan Epic 2. Use index.md, domain.yaml, and source_map.json before relying on claims."
+owner_role: "Architecture review board"
+status: active
+lifecycle:
+  created_at: "2026-06-29"
+  last_updated: "2026-06-29"
+  last_reviewed: "2026-06-29"
+  review_after: "2026-07-29"
+  supersedes: null
+  superseded_by: null
+  change_summary: "Added normalized Epic 2 folder-structure artifact conforming to DOMAIN_SCHEMA.yaml."
+source_of_truth:
+  - id: architecture-source-01
+    path: "docs/architecture/ADR-0001-cross-platform-stack.md"
+    source_class: canonical
+    authority: "Stack rationale."
+    confidence: High
+    freshness: "Review soon"
+    last_verified: "2026-06-29"
+    notes: "Mapped from canonical domain source-map.md."
+  - id: architecture-source-02
+    path: "docs/architecture/ADR-0002-data-sources.md"
+    source_class: canonical
+    authority: "Data-source strategy."
+    confidence: High
+    freshness: "Current"
+    last_verified: "2026-06-29"
+    notes: "Mapped from canonical domain source-map.md."
+  - id: architecture-source-03
+    path: "docs/architecture/ADR-0003-recommendation-engine.md"
+    source_class: canonical
+    authority: "Deterministic recommendation decision."
+    confidence: High
+    freshness: "Current"
+    last_verified: "2026-06-29"
+    notes: "Mapped from canonical domain source-map.md."
+  - id: architecture-source-04
+    path: "docs/architecture/ARCHITECTURE.md"
+    source_class: canonical
+    authority: "Future architecture direction."
+    confidence: High
+    freshness: "Current"
+    last_verified: "2026-06-29"
+    notes: "Mapped from canonical domain source-map.md."
+  - id: architecture-source-05
+    path: "docs/data/*.md"
+    source_class: canonical
+    authority: "Data, scoring, seed, scraping, database constraints."
+    confidence: High
+    freshness: "Current"
+    last_verified: "2026-06-29"
+    notes: "Mapped from canonical domain source-map.md."
+  - id: architecture-source-06
+    path: "package.json, app/, src/"
+    source_class: source_code
+    authority: "Current implemented architecture."
+    confidence: High
+    freshness: "Current"
+    last_verified: "2026-06-29"
+    notes: "Mapped from canonical domain source-map.md."
+accepted_sources:
+  - source: "Domain source map and canonical project files listed there"
+    usage: "Support claims only with source, confidence, and freshness metadata."
+    confidence_floor: Medium
+rejected_sources:
+  - source: "Unsourced generated summaries or raw chat transcripts"
+    rejection_reason: "Not source of truth and unsafe for durable domain claims."
+    allowed_use: "Navigation aid only after checking canonical sources."
+entities: []
+relationships: []
+decisions: []
+constraints:
+  - id: architecture-constraint-01
+    constraint: "Unknowns must be marked TBD and must not be inferred."
+    severity: blocker
+    source: ".ai/brain/domains/DOMAIN_SCHEMA.yaml"
+    validation: "Check open_questions.md and knowledge_gap_report.md before using unresolved facts."
+rules:
+  - id: architecture-rule-01
+    rule: "Inspect index.md, source_map.json, and validation_report.md before using this domain for implementation planning."
+    applies_to:
+      - Maker agents
+      - Checker agents
+      - Epic 3 retrieval systems
+    source: ".ai/brain/domains/folder_structure.md"
+    enforcement: required
+freshness_policy:
+  review_cycle: monthly
+  stale_after_days: 30
+  refresh_triggers:
+    - Canonical source changes
+    - Domain owner review
+    - Epic boundary
+    - Retrieval schema change
+  stale_action: "Review canonical sources and refresh domain artifacts before major use after review_after."
+validation_policy:
+  required_checks:
+    - npm run brain:health
+    - npm run brain:index
+    - git diff --check
+  escalation_triggers:
+    - Broad AI Brain domain change
+    - Generated-style artifact added
+    - Source-of-truth routing changed
+  evidence_required:
+    - Command
+    - Result
+    - Key output
+    - Scope reason
+  skip_policy: "App checks may be skipped only for docs/artifact-only changes with an explicit reason; broad domain changes require the full local gate."
+agent_usage_policy:
+  allowed_uses:
+    - Routing
+    - Source-aware planning
+    - Impact analysis
+    - Epic 3 retrieval preparation
+  prohibited_uses:
+    - Overriding canonical product docs
+    - Overriding architecture docs or ADRs
+    - Overriding source code or tests
+    - Inventing TBD facts
+  must_read_before_use:
+    - .ai/brain/governance/source-of-truth-map.md
+    - .ai/brain/domains/architecture/index.md
+    - .ai/brain/domains/architecture/source_map.json
+    - .ai/brain/domains/architecture/validation_report.md
+  conflict_resolution: "Use the source-of-truth map first; if canonical sources conflict, record an open question before implementation."
+quality_gates:
+  - id: architecture-quality-gate-01
+    gate: "Source-aware claims"
+    pass_condition: "Important claims include source, confidence, and freshness."
+    evidence: ".ai/brain/domains/architecture/index.md and source_map.json"
+  - id: architecture-quality-gate-02
+    gate: "Contradictions visible"
+    pass_condition: "Contradictions are recorded instead of silently resolved."
+    evidence: ".ai/brain/domains/contradiction_report.md and domain open_questions.md"
+open_questions:
+  - id: architecture-open-question-01
+    question: "Review domain-specific open_questions.md for active TBDs."
+    owner_role: "Architecture review board"
+    status: TBD
+    source: ".ai/brain/domains/architecture/open_questions.md"
+    review_after: "2026-07-29"
+dependencies:
+  - domain: Product
+    direction: upstream
+    dependency: "Architecture depends on Product for source-aware planning and impact review."
+    impact: "Changes in Product may affect Architecture claims, validation, or downstream routing."
+    validation: "Inspect both domain maps and use the stricter affected validation profile."
+  - domain: Product
+    direction: downstream
+    dependency: "Product may depend on Architecture when consuming this domain's claims."
+    impact: "Changes in Architecture may require Product review before implementation or retrieval use."
+    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
+  - domain: Development
+    direction: upstream
+    dependency: "Architecture depends on Development for source-aware planning and impact review."
+    impact: "Changes in Development may affect Architecture claims, validation, or downstream routing."
+    validation: "Inspect both domain maps and use the stricter affected validation profile."
+  - domain: Development
+    direction: downstream
+    dependency: "Development may depend on Architecture when consuming this domain's claims."
+    impact: "Changes in Architecture may require Development review before implementation or retrieval use."
+    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
+  - domain: Operations
+    direction: upstream
+    dependency: "Architecture depends on Operations for source-aware planning and impact review."
+    impact: "Changes in Operations may affect Architecture claims, validation, or downstream routing."
+    validation: "Inspect both domain maps and use the stricter affected validation profile."
+  - domain: Operations
+    direction: downstream
+    dependency: "Operations may depend on Architecture when consuming this domain's claims."
+    impact: "Changes in Architecture may require Operations review before implementation or retrieval use."
+    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
+  - domain: Testing
+    direction: upstream
+    dependency: "Architecture depends on Testing for source-aware planning and impact review."
+    impact: "Changes in Testing may affect Architecture claims, validation, or downstream routing."
+    validation: "Inspect both domain maps and use the stricter affected validation profile."
+  - domain: Testing
+    direction: downstream
+    dependency: "Testing may depend on Architecture when consuming this domain's claims."
+    impact: "Changes in Architecture may require Testing review before implementation or retrieval use."
+    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
+last_updated: "2026-06-29"
+review_cycle: monthly

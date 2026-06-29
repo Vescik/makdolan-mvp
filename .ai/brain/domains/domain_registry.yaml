@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "ai-brain-domain-registry",
+  "status": "active",
+  "owner_role": "AI Brain maintainers",
+  "last_updated": "2026-06-29",
+  "review_cycle": "monthly",
+  "domains": [
+    {
+      "id": "product",
+      "name": "Product",
+      "folder": ".ai/brain/domains/product/",
+      "owner_role": "Product owner",
+      "status": "active",
+      "index": ".ai/brain/domains/product/index.md",
+      "domain_yaml": ".ai/brain/domains/product/domain.yaml",
+      "source_map_json": ".ai/brain/domains/product/source_map.json",
+      "owns": "Product scope, user problem, MVP boundaries, accepted product decisions, and backlog intake rules.",
+      "does_not_own": "UI implementation, architecture choices, test commands, release operations, or revenue commitments.",
+      "dependencies": [
+        "ux",
+        "business",
+        "development",
+        "testing"
+      ],
+      "validation_report": ".ai/brain/domains/product/validation_report.md"
+    },
+    {
+      "id": "ux",
+      "name": "UX",
+      "folder": ".ai/brain/domains/ux/",
+      "owner_role": "UX researcher",
+      "status": "active",
+      "index": ".ai/brain/domains/ux/index.md",
+      "domain_yaml": ".ai/brain/domains/ux/domain.yaml",
+      "source_map_json": ".ai/brain/domains/ux/source_map.json",
+      "owns": "User flows, research plans, usability evidence, accessibility observations, and user-facing workflow risks.",
+      "does_not_own": "Product scope approval, visual design system ownership, app architecture, or code ownership.",
+      "dependencies": [
+        "product",
+        "design",
+        "testing",
+        "development"
+      ],
+      "validation_report": ".ai/brain/domains/ux/validation_report.md"
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "folder": ".ai/brain/domains/design/",
+      "owner_role": "Design system owner",
+      "status": "needs-review",
+      "index": ".ai/brain/domains/design/index.md",
+      "domain_yaml": ".ai/brain/domains/design/domain.yaml",
+      "source_map_json": ".ai/brain/domains/design/source_map.json",
+      "owns": "Visual principles, shared UI guidance, accessibility/design gaps, and design-system open questions.",
+      "does_not_own": "Product decisions, app routing, business model, or implementation ownership.",
+      "dependencies": [
+        "ux",
+        "product",
+        "development",
+        "testing"
+      ],
+      "validation_report": ".ai/brain/domains/design/validation_report.md"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "folder": ".ai/brain/domains/architecture/",
+      "owner_role": "Architecture review board",
+      "status": "active",
+      "index": ".ai/brain/domains/architecture/index.md",
+      "domain_yaml": ".ai/brain/domains/architecture/domain.yaml",
+      "source_map_json": ".ai/brain/domains/architecture/source_map.json",
+      "owns": "Stack decisions, ADRs, current-vs-future architecture boundaries, and technical constraints.",
+      "does_not_own": "Sprint priorities, visual design choices, business commitments, or release approval.",
+      "dependencies": [
+        "product",
+        "development",
+        "operations",
+        "testing"
+      ],
+      "validation_report": ".ai/brain/domains/architecture/validation_report.md"
+    },
+    {
+      "id": "development",
+      "name": "Development",
+      "folder": ".ai/brain/domains/development/",
+      "owner_role": "Engineering lead",
+      "status": "active",
+      "index": ".ai/brain/domains/development/index.md",
+      "domain_yaml": ".ai/brain/domains/development/domain.yaml",
+      "source_map_json": ".ai/brain/domains/development/source_map.json",
+      "owns": "Code map, module ownership, local implementation workflow, source-level behavior, and developer tooling.",
+      "does_not_own": "Product approvals, release decisions, user research conclusions, or business strategy.",
+      "dependencies": [
+        "architecture",
+        "product",
+        "testing",
+        "operations"
+      ],
+      "validation_report": ".ai/brain/domains/development/validation_report.md"
+    },
+    {
+      "id": "testing",
+      "name": "Testing",
+      "folder": ".ai/brain/domains/testing/",
+      "owner_role": "Quality lead",
+      "status": "active",
+      "index": ".ai/brain/domains/testing/index.md",
+      "domain_yaml": ".ai/brain/domains/testing/domain.yaml",
+      "source_map_json": ".ai/brain/domains/testing/source_map.json",
+      "owns": "Validation commands, testing strategy, smoke checks, and evidence expectations.",
+      "does_not_own": "Product acceptance decisions, production release approval, or feature ownership.",
+      "dependencies": [
+        "product",
+        "ux",
+        "development",
+        "operations"
+      ],
+      "validation_report": ".ai/brain/domains/testing/validation_report.md"
+    },
+    {
+      "id": "operations",
+      "name": "Operations",
+      "folder": ".ai/brain/domains/operations/",
+      "owner_role": "Operations owner",
+      "status": "active",
+      "index": ".ai/brain/domains/operations/index.md",
+      "domain_yaml": ".ai/brain/domains/operations/domain.yaml",
+      "source_map_json": ".ai/brain/domains/operations/source_map.json",
+      "owns": "CI, release gates, automation policy, security preflight, epic publication gates, and operational runbooks.",
+      "does_not_own": "Feature implementation, business strategy, product scope, or design decisions.",
+      "dependencies": [
+        "testing",
+        "development",
+        "architecture",
+        "business"
+      ],
+      "validation_report": ".ai/brain/domains/operations/validation_report.md"
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "folder": ".ai/brain/domains/business/",
+      "owner_role": "Business owner",
+      "status": "needs-review",
+      "index": ".ai/brain/domains/business/index.md",
+      "domain_yaml": ".ai/brain/domains/business/domain.yaml",
+      "source_map_json": ".ai/brain/domains/business/source_map.json",
+      "owns": "Monetization stance, market assumptions, success metrics, commercial unknowns, and business evidence gaps.",
+      "does_not_own": "MVP feature scope without product approval, implementation details, architecture, or release mechanics.",
+      "dependencies": [
+        "product",
+        "operations",
+        "ux",
+        "architecture"
+      ],
+      "validation_report": ".ai/brain/domains/business/validation_report.md"
+    }
+  ]
+}

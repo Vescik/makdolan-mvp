@@ -53,6 +53,10 @@ Epic 2 is done only when every applicable item below is complete and supported b
 - [x] `.ai/brain/domains/DOMAIN_SCHEMA.md` defines shared claim, metadata, and file requirements.
 - [x] `.ai/brain/domains/DOMAIN_REGISTRY.md` registers Product, UX, Design, Architecture, Development, Testing, Operations, and Business.
 - [x] Every domain directory has `README.md`, `source-map.md`, `glossary.md`, `decision-log.md`, `rules.md`, `dependencies.md`, `open-questions.md`, and `validation-report.md`.
+- [x] `.ai/brain/domains/folder_structure.md` defines the normalized Epic 2 file tree, file purposes, naming convention, and ownership model.
+- [x] `.ai/brain/domains/domain_registry.yaml` provides the machine-readable domain registry.
+- [x] Every domain directory has `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
+- [x] Shared normalized files exist: `cross_domain_dependency_map.md`, `source_confidence_policy.md`, `freshness_policy.md`, `validation_checklist.md`, `contradiction_report.md`, `knowledge_gap_report.md`, `epic_2_acceptance_report.md`, and `epic_3_handoff_packet.md`.
 - [x] `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md` records contradictions and gaps.
 - [x] `.ai/brain/domains/EPIC3_HANDOFF_PACKET.md` prepares Epic 3 Intelligence Layer consumption.
 

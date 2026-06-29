@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "design",
+  "domain_name": "Design",
+  "owner_role": "Design system owner",
+  "status": "needs-review",
+  "last_updated": "2026-06-29",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "design-source-01",
+      "path": "src/ui/",
+      "source_class": "source_code",
+      "usage": "Current shared UI primitives.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Current shared UI primitives.",
+      "source_subtype": "source code"
+    },
+    {
+      "id": "design-source-02",
+      "path": "src/screens/",
+      "source_class": "source_code",
+      "usage": "Current screen-level styling.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Current screen-level styling.",
+      "source_subtype": "source code"
+    },
+    {
+      "id": "design-source-03",
+      "path": "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+      "source_class": "canonical",
+      "usage": "Manual visual/flow smoke guidance.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Manual visual/flow smoke guidance.",
+      "source_subtype": null
+    },
+    {
+      "id": "design-source-04",
+      "path": "docs/product/MVP_SCOPE.md",
+      "source_class": "canonical",
+      "usage": "Result-card content constraints.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Result-card content constraints.",
+      "source_subtype": null
+    },
+    {
+      "id": "design-source-05",
+      "path": "Dedicated design-system doc",
+      "source_class": "TBD",
+      "usage": "Not found.",
+      "confidence": "TBD",
+      "freshness": "TBD",
+      "last_verified": "2026-06-29",
+      "notes": "TBD source or validation evidence is intentionally unresolved.",
+      "authority": "Not found.",
+      "source_subtype": null
+    }
+  ],
+  "source_map_markdown": ".ai/brain/domains/design/source-map.md"
+}

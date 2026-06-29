@@ -161,6 +161,7 @@ Reference validation scans:
 - `.ai/brain/scripts/README.md`
 - `.ai/brain/adapters/`
 - `.ai/brain/certification/`
+- `.ai/brain/domains/`
 - `.ai/brain/governance/`
 - `.ai/brain/knowledge/`
 - `.ai/brain/templates/`
@@ -190,6 +191,7 @@ Scan scope:
 - `.ai/brain/adapters/`
 - `.ai/brain/certification/`
 - `.ai/brain/context-packs/`
+- `.ai/brain/domains/`
 - `.ai/brain/governance/`
 - `.ai/brain/index/`
 - `.ai/brain/knowledge/`

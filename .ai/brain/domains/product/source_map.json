@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "product",
+  "domain_name": "Product",
+  "owner_role": "Product owner",
+  "status": "active",
+  "last_updated": "2026-06-29",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "product-source-01",
+      "path": "docs/product/PRODUCT_DECISIONS.md",
+      "source_class": "canonical",
+      "usage": "Approved product decisions and exclusions.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Approved product decisions and exclusions.",
+      "source_subtype": null
+    },
+    {
+      "id": "product-source-02",
+      "path": "docs/product/MVP_SCOPE.md",
+      "source_class": "canonical",
+      "usage": "MVP in-scope, out-of-scope, release criteria.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "MVP in-scope, out-of-scope, release criteria.",
+      "source_subtype": null
+    },
+    {
+      "id": "product-source-03",
+      "path": "docs/product/PRD.md",
+      "source_class": "canonical",
+      "usage": "Product requirements and metrics.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Product requirements and metrics.",
+      "source_subtype": null
+    },
+    {
+      "id": "product-source-04",
+      "path": "docs/product/USER_STORIES.md",
+      "source_class": "canonical",
+      "usage": "User stories and acceptance criteria.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "User stories and acceptance criteria.",
+      "source_subtype": null
+    },
+    {
+      "id": "product-source-05",
+      "path": "project-context/PRODUCT_BRIEF.md",
+      "source_class": "canonical",
+      "usage": "Original brief and problem framing.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Original brief and problem framing.",
+      "source_subtype": "canonical supporting"
+    },
+    {
+      "id": "product-source-06",
+      "path": "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md",
+      "source_class": "advisory",
+      "usage": "Candidate backlog only.",
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Candidate backlog only.",
+      "source_subtype": null
+    },
+    {
+      "id": "product-source-07",
+      "path": "src/screens/, app/",
+      "source_class": "source_code",
+      "usage": "Implemented behavior verification.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Implemented behavior verification.",
+      "source_subtype": "source code"
+    }
+  ],
+  "source_map_markdown": ".ai/brain/domains/product/source-map.md"
+}

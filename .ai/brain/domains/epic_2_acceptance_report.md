@@ -1,0 +1,45 @@
+# Epic 2 Knowledge Domain Acceptance Report
+
+Metadata:
+
+| Field | Value |
+| --- | --- |
+| id | `epic2-domain-acceptance-report` |
+| class | `canonical` |
+| owner | AI Brain maintainers |
+| status | `active` |
+| authority | Records acceptance evidence for the Epic 2 Knowledge Domain folder structure. |
+| domain | Knowledge domains |
+| created | 2026-06-29 |
+| last_reviewed | 2026-06-29 |
+| review_after | 2026-07-29 |
+
+## Acceptance Status
+
+| Gate | Evidence | Status |
+| --- | --- | --- |
+| All eight domains represented | `domain_registry.yaml` and domain folders for Product, UX, Design, Architecture, Development, Testing, Operations, and Business. | PASS |
+| Required domain files exist | Each domain folder contains the normalized Epic 2 files listed in `folder_structure.md`. | PASS |
+| Shared validation files exist | `validation_checklist.md`, `contradiction_report.md`, `knowledge_gap_report.md`, and this report exist. | PASS |
+| Machine-readable routing exists | `domain_registry.yaml`, each `domain.yaml`, and each `source_map.json`. | PASS |
+| Source confidence policy exists | `source_confidence_policy.md`. | PASS |
+| Freshness policy exists | `freshness_policy.md`. | PASS |
+| Epic 3 can locate artifacts predictably | `epic_3_handoff_packet.md` and `folder_structure.md` define stable paths; `npm run brain:search` includes `.ai/brain/domains` and YAML files. | PASS |
+
+## Validation Evidence
+
+| Command or check | Result | Evidence |
+| --- | --- | --- |
+| Structural file check | PASS | All eight domains contain the required normalized files; all shared files exist. |
+| YAML parse | PASS | Parsed `domain_registry.yaml` and eight `domain.yaml` files. |
+| Domain schema-shape check | PASS | Eight `domain.yaml` files include required top-level sections, schema-shaped policies, allowed source classes, and array dependencies. |
+| JSON parse | PASS | Parsed eight `source_map.json` files. |
+| Source-map authority check | PASS | Eight `source_map.json` files include explicit `authority` for every source record. |
+| Source-map class enum check | PASS | Eight `source_map.json` files use schema enum `source_class` values and preserve subtype detail separately. |
+| `node --check .ai/brain/scripts/health-check.mjs` | PASS | Health-check script syntax is valid after adding `.ai/brain/domains` scan roots. |
+| `npm run brain:index` | PASS | Indexed 408 files across 86 directories. |
+| `npm run brain:search -- "domain_registry.yaml" --limit=5` | PASS | Top result is `.ai/brain/domains/domain_registry.yaml`. |
+| `npm run brain:search -- "Product owner domain.yaml" --limit=5` | PASS | Results include `.ai/brain/domains/product/domain.yaml`. |
+| `npm run brain:health` | PASS | 0 errors, 0 warnings; domain local references and generated text secret scan passed. |
+| `git diff --check` | PASS | No whitespace or diff hygiene issues. |
+| `bash scripts/diff-gate.sh` | PASS | Typecheck, lint, 28 tests, web export, and diff hygiene passed. |

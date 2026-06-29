@@ -33,18 +33,26 @@ Knowledge Domains organize Makdolan project knowledge into thin, source-aware, v
 
 | File | Purpose |
 | --- | --- |
+| `folder_structure.md` | Normalized Epic 2 domain folder tree, naming convention, file purposes, and ownership model. |
 | `IMPLEMENTATION_PLAN.md` | Epic 2 implementation strategy, build plan, and acceptance criteria. |
 | `DOMAIN_SCHEMA.md` | Shared schema every domain must follow. |
 | `DOMAIN_SCHEMA.yaml` | Machine-readable structured domain schema for full domain records and future Epic 3 retrieval. |
 | `DOMAIN_REGISTRY.md` | Registry of all eight domains, owners, authority, and status. |
+| `domain_registry.yaml` | Machine-readable registry of all eight domains, owners, status, folders, and dependencies. |
 | `SKELETON_SPEC.md` | Required per-domain file skeleton. |
-| `SOURCE_CONFIDENCE_POLICY.md` | Confidence scoring policy for domain claims. |
-| `FRESHNESS_POLICY.md` | Freshness and review policy for domain claims and files. |
+| `source_confidence_policy.md` | Confidence scoring policy for domain claims. |
+| `freshness_policy.md` | Freshness and review policy for domain claims and files. |
 | `CROSS_DOMAIN_DEPENDENCIES.md` | Cross-domain dependency and impact model. |
+| `cross_domain_dependency_map.md` | Normalized cross-domain dependency map for Epic 3. |
 | `VALIDATION_MODEL.md` | Validation requirements for domain changes. |
+| `validation_checklist.md` | Structural and command checks for accepting domain changes. |
 | `SOURCE_AUDIT.md` | Audited source inventory used for initial population. |
 | `CONTRADICTIONS_AND_GAPS.md` | Known contradictions and knowledge gaps. |
+| `contradiction_report.md` | Normalized contradiction report. |
+| `knowledge_gap_report.md` | Normalized knowledge gap report. |
+| `epic_2_acceptance_report.md` | Acceptance evidence for the normalized Epic 2 structure. |
 | `EPIC3_HANDOFF_PACKET.md` | Handoff packet for Epic 3 Intelligence Layer consumption. |
+| `epic_3_handoff_packet.md` | Normalized Epic 3 handoff packet path. |
 
 ## Use Rules
 

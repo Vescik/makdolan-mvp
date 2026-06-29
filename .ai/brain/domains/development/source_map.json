@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "development",
+  "domain_name": "Development",
+  "owner_role": "Engineering lead",
+  "status": "active",
+  "last_updated": "2026-06-29",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "development-source-01",
+      "path": "package.json",
+      "source_class": "config",
+      "usage": "Scripts and dependencies.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Scripts and dependencies.",
+      "source_subtype": null
+    },
+    {
+      "id": "development-source-02",
+      "path": "app/",
+      "source_class": "source_code",
+      "usage": "Expo Router routes.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Expo Router routes.",
+      "source_subtype": "source code"
+    },
+    {
+      "id": "development-source-03",
+      "path": "src/domain/recommendations/",
+      "source_class": "source_code",
+      "usage": "Recommendation logic and tests.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mixed source/test directory; classify as source_code because it contains shipped recommendation logic.",
+      "authority": "Recommendation logic and tests.",
+      "source_subtype": "source code/tests"
+    },
+    {
+      "id": "development-source-04",
+      "path": "src/screens/",
+      "source_class": "source_code",
+      "usage": "Screen implementation and budget validation.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mixed source/test directory; classify as source_code because it contains shipped screen implementations.",
+      "authority": "Screen implementation and budget validation.",
+      "source_subtype": "source code/tests"
+    },
+    {
+      "id": "development-source-05",
+      "path": "src/ui/",
+      "source_class": "source_code",
+      "usage": "Shared UI primitives.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Shared UI primitives.",
+      "source_subtype": "source code"
+    },
+    {
+      "id": "development-source-06",
+      "path": "scripts/verify-local.sh, scripts/diff-gate.sh",
+      "source_class": "config",
+      "usage": "Local validation gates.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Local validation gates.",
+      "source_subtype": "tooling"
+    },
+    {
+      "id": "development-source-07",
+      "path": ".agents/skills/",
+      "source_class": "config",
+      "usage": "Local Codex workflow skills.",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Local Codex workflow skills.",
+      "source_subtype": "adapter/tooling"
+    }
+  ],
+  "source_map_markdown": ".ai/brain/domains/development/source-map.md"
+}

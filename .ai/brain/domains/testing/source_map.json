@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "testing",
+  "domain_name": "Testing",
+  "owner_role": "Quality lead",
+  "status": "active",
+  "last_updated": "2026-06-29",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "testing-source-01",
+      "path": ".ai/brain/governance/validation-profiles.md",
+      "source_class": "canonical",
+      "usage": "Profile selection and evidence expectations.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Profile selection and evidence expectations.",
+      "source_subtype": null
+    },
+    {
+      "id": "testing-source-02",
+      "path": ".ai/brain/knowledge/testing-map.md",
+      "source_class": "canonical",
+      "usage": "Compact validation command map.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Compact validation command map.",
+      "source_subtype": "canonical summary"
+    },
+    {
+      "id": "testing-source-03",
+      "path": "package.json",
+      "source_class": "config",
+      "usage": "Runnable npm scripts.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Runnable npm scripts.",
+      "source_subtype": null
+    },
+    {
+      "id": "testing-source-04",
+      "path": "src/**/*.test.ts",
+      "source_class": "test",
+      "usage": "Current automated coverage.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Current automated coverage.",
+      "source_subtype": "tests"
+    },
+    {
+      "id": "testing-source-05",
+      "path": "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+      "source_class": "canonical",
+      "usage": "Manual flow smoke.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Manual flow smoke.",
+      "source_subtype": null
+    },
+    {
+      "id": "testing-source-06",
+      "path": ".github/workflows/verify-mobile-web.yml",
+      "source_class": "config",
+      "usage": "Remote validation entrypoint.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Remote validation entrypoint.",
+      "source_subtype": "CI config"
+    },
+    {
+      "id": "testing-source-07",
+      "path": "project-context/TEST_STRATEGY.md",
+      "source_class": "canonical",
+      "usage": "Broad test strategy.",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Broad test strategy.",
+      "source_subtype": "canonical supporting"
+    }
+  ],
+  "source_map_markdown": ".ai/brain/domains/testing/source-map.md"
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "operations",
+  "domain_name": "Operations",
+  "owner_role": "Operations owner",
+  "status": "active",
+  "last_updated": "2026-06-29",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "operations-source-01",
+      "path": "docs/epic-branch-policy.md",
+      "source_class": "canonical",
+      "usage": "Epic branch, PR, release policy.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Epic branch, PR, release policy.",
+      "source_subtype": null
+    },
+    {
+      "id": "operations-source-02",
+      "path": "docs/local-phase-certification.md",
+      "source_class": "canonical",
+      "usage": "Local phase certificate rules.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Local phase certificate rules.",
+      "source_subtype": null
+    },
+    {
+      "id": "operations-source-03",
+      "path": ".ai/brain/governance/security-preflight.md",
+      "source_class": "canonical",
+      "usage": "Security/session and automation preflight.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Security/session and automation preflight.",
+      "source_subtype": null
+    },
+    {
+      "id": "operations-source-04",
+      "path": ".ai/brain/governance/automation-activation-validation.md",
+      "source_class": "canonical",
+      "usage": "Automation activation validation.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Automation activation validation.",
+      "source_subtype": null
+    },
+    {
+      "id": "operations-source-05",
+      "path": ".github/workflows/",
+      "source_class": "config",
+      "usage": "Remote gates and manual workflows.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Remote gates and manual workflows.",
+      "source_subtype": "CI/release config"
+    },
+    {
+      "id": "operations-source-06",
+      "path": "scripts/check-phase-certificate.sh, scripts/install-hooks.sh",
+      "source_class": "config",
+      "usage": "Local publication gate helpers.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Local publication gate helpers.",
+      "source_subtype": "tooling"
+    },
+    {
+      "id": "operations-source-07",
+      "path": ".codex/automations/README.md",
+      "source_class": "config",
+      "usage": "Local automation notes.",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "notes": "Mapped from canonical domain source-map.md.",
+      "authority": "Local automation notes.",
+      "source_subtype": "adapter/tooling"
+    }
+  ],
+  "source_map_markdown": ".ai/brain/domains/operations/source-map.md"
+}

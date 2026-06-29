@@ -25,7 +25,8 @@ Use this file to track phase planning, local certification status, and GitHub PR
 #### Scope
 
 - Create `.ai/brain/domains/` root contracts: implementation plan, schema, registry, skeleton spec, confidence policy, freshness policy, dependency model, validation model, source audit, contradictions/gaps, and Epic 3 handoff.
-- Create required files for all eight domains: `README.md`, `source-map.md`, `glossary.md`, `decision-log.md`, `rules.md`, `dependencies.md`, `open-questions.md`, and `validation-report.md`.
+- Create normalized Epic 2 structure files: `folder_structure.md`, `domain_registry.yaml`, `validation_checklist.md`, `contradiction_report.md`, `knowledge_gap_report.md`, `epic_2_acceptance_report.md`, and normalized policy/handoff paths.
+- Create required normalized files for all eight domains: `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
 
@@ -39,6 +40,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 - [ ] All eight domains are included.
 - [ ] Each domain has required files.
+- [ ] Each domain has normalized Epic 2 files for human and machine consumption.
 - [ ] Each domain has source-of-truth, owner, validation, and freshness rules.
 - [ ] Source confidence and freshness policies are defined.
 - [ ] Unknowns are marked explicitly as `TBD`.
@@ -50,8 +52,8 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Command or check | Required? | Expected result | Evidence |
 | --- | --- | --- | --- |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29. |
-| `npm run brain:index` | yes | `PASS` | Indexed 343 files across 86 directories on 2026-06-29. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-002. |
+| `npm run brain:index` | yes | `PASS` | Indexed 408 files across 86 directories on 2026-06-29 after MIP-E2-002. |
 | `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh`. |
 | `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29. |
 

@@ -9,6 +9,7 @@ const TEXT_TARGETS = [
   ".ai/brain/README.md",
   ".ai/brain/adapters",
   ".ai/brain/certification",
+  ".ai/brain/domains",
   ".ai/brain/governance",
   ".ai/brain/knowledge",
   ".ai/brain/memory",
@@ -25,7 +26,7 @@ const TEXT_TARGETS = [
   "README.md",
 ];
 
-const TEXT_EXTENSIONS = new Set([".md", ".json"]);
+const TEXT_EXTENSIONS = new Set([".md", ".json", ".yaml", ".yml"]);
 const SOURCE_HINT_PREFIXES = ["app/", "src/"];
 const DEFAULT_LIMIT = 8;
 

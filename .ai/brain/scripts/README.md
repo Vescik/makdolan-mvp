@@ -150,7 +150,7 @@ Checks:
 - Memory integrity for new implementation-history entries after the CERT-05 boundary and open-decision lifecycle statuses.
 - Generated index presence and generated artifact freshness signals.
 - Conservative local path/reference validation for active operating docs.
-- Generated and governance text for common secret/token/private-key patterns.
+- Generated, domain, and governance text for common secret/token/private-key patterns.
 
 Behavior:
 
@@ -172,7 +172,7 @@ Failure behavior:
 
 Reference validation:
 
-- Checks Markdown links and inline-code paths that point to local repo paths such as `.ai/brain/`, `docs/`, `project-context/`, `knowledge-base/`, `scripts/`, `.github/`, `AGENTS.md`, `README.md`, and `package.json`.
+- Checks Markdown links and inline-code paths in active AI Brain operating docs, including `.ai/brain/domains/`, that point to local repo paths such as `.ai/brain/`, `docs/`, `project-context/`, `knowledge-base/`, `scripts/`, `.github/`, `AGENTS.md`, `README.md`, and `package.json`.
 - Ignores external URLs, anchor-only links, globs, and fenced code blocks.
 - Skips historical planning reports, advisory review reports, generated indexes, and context packs to avoid false positives from preserved historical findings.
 

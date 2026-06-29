@@ -24,9 +24,11 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 | --- | --- | --- | --- |
 | Domain schema | `.ai/brain/domains/DOMAIN_SCHEMA.md` | High | Current |
 | YAML domain schema | `.ai/brain/domains/DOMAIN_SCHEMA.yaml` | High | Current |
+| Machine-readable domain registry | `.ai/brain/domains/domain_registry.yaml` | High | Current |
 | Domain registry | `.ai/brain/domains/DOMAIN_REGISTRY.md` | High | Current |
-| Source confidence policy | `.ai/brain/domains/SOURCE_CONFIDENCE_POLICY.md` | High | Current |
-| Freshness policy | `.ai/brain/domains/FRESHNESS_POLICY.md` | High | Current |
+| Source confidence policy | `.ai/brain/domains/source_confidence_policy.md` | High | Current |
+| Freshness policy | `.ai/brain/domains/freshness_policy.md` | High | Current |
+| Normalized dependency map | `.ai/brain/domains/cross_domain_dependency_map.md` | High | Current |
 | Cross-domain dependency model | `.ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md` | High | Current |
 | Per-domain files | `.ai/brain/domains/*/` | High for routing; source docs still win | Current |
 | Retrieval contracts | `.ai/brain/governance/retrieval-contracts.md` | High | Current |
@@ -46,4 +48,4 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 | Domain files become stale summaries. | Use `review_after`, source maps, and source-of-truth hierarchy. |
 | Retrieval ranks advisory/generated artifacts too highly. | Epic 3 should use class/authority fields from registry and source maps. |
 | Missing facts are inferred by agents. | Preserve `TBD` values and open-question files in retrieval results. |
-| Search cannot answer cross-domain impact questions. | Use `CROSS_DOMAIN_DEPENDENCIES.md` as the initial dependency graph. |
+| Search cannot answer cross-domain impact questions. | Use `cross_domain_dependency_map.md` as the initial dependency graph and keep `CROSS_DOMAIN_DEPENDENCIES.md` as the compatibility reference. |

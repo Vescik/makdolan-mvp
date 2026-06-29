@@ -715,3 +715,34 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: captured with `npm run brain:memory:update`.
+
+## 2026-06-29: Epic 2 Domain Folder Structure
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-domain-folder-structure`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Added the normalized Epic 2 Knowledge Domain folder structure with consistent per-domain files, machine-readable registry/source maps, shared validation reports, and Epic 3 handoff paths.
+- Source evidence: .ai/brain/domains/folder_structure.md.
+- Source evidence: .ai/brain/domains/domain_registry.yaml.
+- Source evidence: docs/epics/epic-2/ACCEPTANCE.md.
+- Files or areas: `.ai/brain/domains`, `.ai/brain/governance/source-of-truth-map.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: structural file check: PASS.
+- Validation: YAML parse for `domain_registry.yaml` and eight `domain.yaml` files: PASS.
+- Validation: schema-shape check for eight `domain.yaml` files: PASS.
+- Validation: JSON parse for eight `source_map.json` files: PASS.
+- Validation: source-map authority check for eight `source_map.json` files: PASS.
+- Validation: source-map source-class enum check for eight `source_map.json` files: PASS.
+- Validation: node --check .ai/brain/scripts/health-check.mjs: PASS.
+- Validation: node --check .ai/brain/scripts/search-brain.mjs: PASS.
+- Validation: npm run brain:index: PASS, indexed 408 files across 86 directories.
+- Validation: npm run brain:search -- "domain_registry.yaml" --limit=5: PASS, top result is `.ai/brain/domains/domain_registry.yaml`.
+- Validation: npm run brain:search -- "Product owner domain.yaml" --limit=5: PASS, results include `.ai/brain/domains/product/domain.yaml`.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: git diff --check: PASS.
+- Validation: bash scripts/diff-gate.sh: PASS, typecheck/lint/28 tests/web export passed.
+- Review: Local `codex review --uncommitted` found P2 issues in schema conformance, handoff routing, source-map authority, domain search coverage, source-map source classes, and health-check domain scan coverage; fixes were applied before commit.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-002`.
