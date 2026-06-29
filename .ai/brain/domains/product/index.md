@@ -16,6 +16,7 @@ Metadata:
 
 Machine-readable companion: `.ai/brain/domains/product/domain.yaml`.
 Feature extraction companion: `.ai/brain/domains/product/feature_inventory.md` and `.ai/brain/domains/product/feature_inventory.json`.
+Roadmap companion: `.ai/brain/domains/product/roadmap.md` and `.ai/brain/domains/product/roadmap.json`.
 
 ## Ownership
 
@@ -68,6 +69,8 @@ Detailed extraction with status grouping, duplicate report, conflict report, acc
 | Local persistence | Candidate / not committed | Remembering last budget or preferences is listed as later/stretch candidate only. | TBD: promote only if controlled testing shows repeated-search need. | Missing user-test evidence. | `docs/product/PRODUCT_CHECKPOINT_3.md`, `docs/product/SPRINT_3_BACKLOG_CANDIDATES.md` | Medium | Review soon |
 
 ## Epics And Roadmap Status
+
+Detailed roadmap extraction with now/next/later/blocked/deprecated grouping, blockers, roadmap gaps, priority inconsistencies, source evidence, confidence, and freshness lives in `.ai/brain/domains/product/roadmap.md`.
 
 | Roadmap item | Product status | Handling | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- | --- |

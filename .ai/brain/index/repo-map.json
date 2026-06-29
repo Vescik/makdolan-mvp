@@ -985,7 +985,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 9758,
+      "sizeBytes": 9804,
       "categories": [
         "important",
         "doc"
@@ -994,7 +994,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 16508,
+      "sizeBytes": 16606,
       "categories": [
         "important",
         "config"
@@ -1021,7 +1021,7 @@
     },
     {
       "path": ".ai/brain/domains/epic_2_acceptance_report.md",
-      "sizeBytes": 5487,
+      "sizeBytes": 6102,
       "categories": [
         "important",
         "doc"
@@ -1048,7 +1048,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 7306,
+      "sizeBytes": 7678,
       "categories": [
         "important",
         "doc"
@@ -1290,7 +1290,7 @@
     },
     {
       "path": ".ai/brain/domains/product/index.md",
-      "sizeBytes": 15363,
+      "sizeBytes": 15687,
       "categories": [
         "important",
         "doc"
@@ -1317,11 +1317,28 @@
     },
     {
       "path": ".ai/brain/domains/product/README.md",
-      "sizeBytes": 501,
+      "sizeBytes": 548,
       "categories": [
         "important",
         "doc",
         "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/product/roadmap.json",
+      "sizeBytes": 34948,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/product/roadmap.md",
+      "sizeBytes": 24552,
+      "categories": [
+        "important",
+        "doc"
       ],
       "module": ".ai/brain/domains"
     },
@@ -1353,7 +1370,7 @@
     },
     {
       "path": ".ai/brain/domains/product/validation_report.md",
-      "sizeBytes": 5006,
+      "sizeBytes": 5535,
       "categories": [
         "important",
         "doc"
@@ -2011,7 +2028,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 66403,
+      "sizeBytes": 68617,
       "categories": [
         "important",
         "doc"
@@ -3154,7 +3171,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 5699,
+      "sizeBytes": 5980,
       "categories": [
         "important",
         "doc"
@@ -3180,7 +3197,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 5866,
+      "sizeBytes": 6647,
       "categories": [
         "important",
         "doc"
@@ -4048,6 +4065,8 @@
         ".ai/brain/domains/product/open_questions.md",
         ".ai/brain/domains/product/open-questions.md",
         ".ai/brain/domains/product/README.md",
+        ".ai/brain/domains/product/roadmap.json",
+        ".ai/brain/domains/product/roadmap.md",
         ".ai/brain/domains/product/rules.md",
         ".ai/brain/domains/product/source_map.json",
         ".ai/brain/domains/product/source-map.md",
@@ -4185,6 +4204,7 @@
         ".ai/brain/domains/product/open_questions.md",
         ".ai/brain/domains/product/open-questions.md",
         ".ai/brain/domains/product/README.md",
+        ".ai/brain/domains/product/roadmap.md",
         ".ai/brain/domains/product/rules.md",
         ".ai/brain/domains/product/source-map.md",
         ".ai/brain/domains/product/validation_report.md",

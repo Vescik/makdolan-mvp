@@ -24,6 +24,7 @@ Metadata:
 | Product decisions are sourced. | PASS | `.ai/brain/domains/product/decisions.md` lists decision IDs, status, sources, confidence, and freshness. | High | Current |
 | Dependencies are mapped. | PASS | `.ai/brain/domains/product/dependency_map.md` maps UX, Design, Architecture, Development, Testing, Operations, and Business dependencies. | High | Current |
 | Feature extraction is complete. | PASS | `.ai/brain/domains/product/feature_inventory.md` and `.ai/brain/domains/product/feature_inventory.json` include feature table, source authority legend, status groups, duplicate report, conflict report, missing acceptance criteria, and missing success metrics. | High | Current |
+| Roadmap extraction is complete. | PASS | `.ai/brain/domains/product/roadmap.md` and `.ai/brain/domains/product/roadmap.json` include roadmap table, now/next/later grouping, blocked items, deprecated items, gap report, priority inconsistency report, source evidence, confidence, and freshness. | High | Current |
 | Unsupported claims are marked `TBD`. | PASS | `.ai/brain/domains/product/open_questions.md` keeps unsupported test results, backlog promotion, metrics thresholds, feedback, persistence, native readiness, and public data stance as `TBD`. | High | Current |
 
 ## Source Inspection Evidence
@@ -52,6 +53,7 @@ Metadata:
 | Product source map parses as JSON. | PASS | `node` structural check for `.ai/brain/domains/product/source_map.json` | High | Current |
 | Product domain structural check covers required files, required sections, and schema-required item fields. | PASS | `ruby` schema-required field check against `.ai/brain/domains/DOMAIN_SCHEMA.yaml`; `node` structural check for `.ai/brain/domains/product/` | High | Current |
 | Product feature extraction structural check passes. | PASS | `node` structural check for `.ai/brain/domains/product/feature_inventory.json` and required sections, including source authority, in `.ai/brain/domains/product/feature_inventory.md` | High | Current |
+| Product roadmap extraction structural check passes. | PASS | `node` structural check for `.ai/brain/domains/product/roadmap.json` and required sections in `.ai/brain/domains/product/roadmap.md` | High | Current |
 | AI Brain health and full local gate. | PASS | `npm run brain:index`; `npm run brain:health`; `bash scripts/diff-gate.sh` | High | Current |
 
 ## Validation Notes

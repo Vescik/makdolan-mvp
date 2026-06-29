@@ -27,6 +27,7 @@ Metadata:
 | Source-of-truth resolver exists | `source_of_truth_resolver.md` and `source_of_truth_resolver.json` define domain-by-domain authority decisions, conflicts, unresolved questions, deprecated/rejected sources, confidence scores, and cleanup recommendations. | PASS |
 | Product domain is populated | Product domain artifacts include product vision, goals, users, personas, features, epics/roadmap status, user stories, acceptance criteria, constraints, decisions, out-of-scope items, success metrics, dependencies, open questions, and validation report. | PASS |
 | Product feature extraction exists | Product feature inventory includes 24 feature records with status, source evidence, source authority, confidence, freshness, duplicate/conflict reports, missing acceptance criteria, and missing success metrics. | PASS |
+| Product roadmap extraction exists | Product roadmap inventory includes 20 roadmap records with phase/status, source evidence, confidence, freshness, now/next/later grouping, blocked items, deprecated items, roadmap gaps, and priority inconsistencies. | PASS |
 | Source confidence policy exists | `source_confidence_policy.md`. | PASS |
 | Freshness policy exists | `freshness_policy.md`. | PASS |
 | Epic 3 can locate artifacts predictably | `epic_3_handoff_packet.md` and `folder_structure.md` define stable paths; `npm run brain:search` includes `.ai/brain/domains` and YAML files. | PASS |
@@ -46,6 +47,7 @@ Metadata:
 | Source-of-truth resolver coverage check | PASS | Eight domain resolutions include primary source-of-truth, conflicts, unresolved questions, confidence scores, and cleanup recommendations. |
 | Product domain structural check | PASS | Product `domain.yaml` parses; Product `source_map.json` parses; schema-required item fields are present; nine normalized Product files exist; feature map, success metrics, dependencies, acceptance gaps, and `TBD` open questions are present. |
 | Product feature extraction check | PASS | Product `feature_inventory.json` parses; 24 features include status, source evidence policy, source authority legend, confidence, and freshness; Markdown includes status groups, duplicate report, conflict report, missing acceptance criteria, and missing success metrics. |
+| Product roadmap extraction check | PASS | Product `roadmap.json` parses; 20 roadmap items include phase/status, source evidence, confidence, freshness, acceptance criteria, dependencies, risks, and owner roles; Markdown includes roadmap table, now/next/later grouping, blocked items, deprecated items, gap report, and priority inconsistency report. |
 | `node --check .ai/brain/scripts/health-check.mjs` | PASS | Health-check script syntax is valid after adding `.ai/brain/domains` scan roots. |
 | `npm run brain:index` | PASS | Indexed 412 files across 86 directories after adding source resolver artifacts. |
 | `npm run brain:search -- "domain_registry.yaml" --limit=5` | PASS | Top result is `.ai/brain/domains/domain_registry.yaml`. |

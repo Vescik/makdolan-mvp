@@ -874,3 +874,30 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-PRODUCT-002`.
+
+## 2026-06-29: Epic 2 Product Roadmap Extraction
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-product-roadmap-extraction`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Extracted structured Product roadmap knowledge into Product-domain roadmap artifacts with 20 roadmap records, now/next/later/blocked/deprecated grouping, blocked items, deprecated item statement, roadmap gap report, priority inconsistency report, owner roles, priorities, delivery phases, expected impact, dependencies, risks, acceptance criteria, source evidence, confidence, freshness, and open questions.
+- Source evidence: `.ai/brain/domains/product/roadmap.md`.
+- Source evidence: `.ai/brain/domains/product/roadmap.json`.
+- Source evidence: `.ai/brain/domains/product/index.md`.
+- Source evidence: `docs/roadmap/ROADMAP.md`.
+- Source evidence: `docs/product/PRODUCT_DECISIONS.md`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/product/SPRINT_3_BACKLOG_CANDIDATES.md`.
+- Source evidence: `docs/product/PRD.md`.
+- Files or areas: `.ai/brain/domains/product`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: Product roadmap inventory structural check: PASS, 20 roadmap records include phase/status, source evidence, confidence, freshness, owner roles, dependencies, risks, and acceptance criteria; Markdown includes roadmap table, status groups, blockers, gap report, and priority inconsistency report.
+- Validation: npm run brain:index: PASS, indexed 416 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted`: PASS, no discrete correctness, build, security, or cross-platform regression found.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-PRODUCT-003`.

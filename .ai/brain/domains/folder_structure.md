@@ -38,6 +38,8 @@ Metadata:
     source_map.json
     feature_inventory.md
     feature_inventory.json
+    roadmap.md
+    roadmap.json
     glossary.md
     decisions.md
     rules.md
@@ -145,6 +147,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `source_map.json` | Machine-readable source inventory with source class, usage, confidence, freshness, and verification date. |
 | `feature_inventory.md` | Product-domain feature extraction with status groups, source evidence, duplicate/conflict reports, acceptance gaps, metric gaps, confidence, freshness, and source authority legend. |
 | `feature_inventory.json` | Machine-readable Product feature inventory for Epic 3 retrieval and reasoning. |
+| `roadmap.md` | Product-domain roadmap extraction with roadmap table, now/next/later grouping, blocked/deprecated items, gap report, priority inconsistency report, confidence, freshness, and source authority legend. |
+| `roadmap.json` | Machine-readable Product roadmap inventory for Epic 3 retrieval, ranking, and dependency reasoning. |
 | `glossary.md` | Domain terms with definitions, source evidence, confidence, and freshness. |
 | `decisions.md` | Accepted, deferred, rejected, proposed, or TBD domain decisions. |
 | `rules.md` | Domain-specific operating rules, source requirements, and stop conditions. |
