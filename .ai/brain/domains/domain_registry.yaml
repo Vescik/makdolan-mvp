@@ -55,7 +55,7 @@
         "app/"
       ],
       "update_frequency": "Monthly, and after accepted product scope, shipped UX flow, or recommendation behavior changes.",
-      "dependency_links": ["ux", "business", "development", "testing"],
+      "dependency_links": ["ux", "design", "architecture", "business", "development", "testing", "operations"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
         "Verify claims against source_of_truth entries and .ai/brain/domains/product/source_map.json.",

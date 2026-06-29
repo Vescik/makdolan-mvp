@@ -812,3 +812,33 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-005`.
+
+## 2026-06-29: Epic 2 Product Knowledge Domain
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-product-knowledge-domain`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Built the Product Knowledge Domain with sourced product vision, goals, target users, persona, feature map, roadmap status, user stories, acceptance criteria, constraints, decisions, out-of-scope items, success metrics, dependency map, open questions, source map, and validation report.
+- Source evidence: `.ai/brain/domains/product/domain.yaml`.
+- Source evidence: `.ai/brain/domains/product/index.md`.
+- Source evidence: `.ai/brain/domains/product/source_map.json`.
+- Source evidence: `.ai/brain/domains/product/decisions.md`.
+- Source evidence: `.ai/brain/domains/product/dependency_map.md`.
+- Source evidence: `.ai/brain/domains/product/open_questions.md`.
+- Source evidence: `docs/product/PRODUCT_DECISIONS.md`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `src/screens/`.
+- Source evidence: `src/domain/recommendations/`.
+- Files or areas: `.ai/brain/domains/product`, `.ai/brain/domains/epic_2_acceptance_report.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: Product domain YAML parse: PASS.
+- Validation: Product source map JSON structural check: PASS, 11 sources.
+- Validation: Product schema-required field and normalized file check: PASS, 9 required files.
+- Validation: npm run brain:index: PASS, indexed 412 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, typecheck/lint/28 tests/web export passed.
+- Review: Local `codex review --uncommitted` initially found schema status, dependency routing, decision `review_required`, candidate-backlog wording, and stale phase-evidence issues; all were fixed. Final local `codex review --uncommitted`: PASS, no actionable correctness, platform, security, or release-blocking issues.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-PRODUCT-001`.
