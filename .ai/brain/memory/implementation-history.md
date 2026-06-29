@@ -746,3 +746,26 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-002`.
+
+## 2026-06-29: Epic 2 Knowledge Source Inventory
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-knowledge-source-inventory`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Added the Epic 2 Knowledge Source Inventory with source records, domain relevance, confidence, freshness, authority level, risks, limitations, missing source list, conflict list, deprecated candidates, and source-of-truth recommendations.
+- Source evidence: `.ai/brain/domains/source_inventory.md`.
+- Source evidence: `.ai/brain/domains/source_inventory.json`.
+- Source evidence: `.ai/brain/domains/SOURCE_AUDIT.md`.
+- Files or areas: `.ai/brain/domains`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: source inventory structural check: PASS, 40 records include confidence, freshness, and domain relevance or explicit irrelevant classification.
+- Validation: node --check .ai/brain/scripts/health-check.mjs: PASS.
+- Validation: node --check .ai/brain/scripts/search-brain.mjs: PASS.
+- Validation: npm run brain:index: PASS, indexed 410 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, typecheck/lint/28 tests/web export passed.
+- Review: Local `codex review --uncommitted` found P2 issues in stale generated index metadata, unsupported missing-source evidence, inventory/source-map schema wording, missing source-of-truth registration, incomplete JSON shape documentation, missing structural checklist coverage, and incorrect inventory dates; fixes were applied before commit.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-003`.

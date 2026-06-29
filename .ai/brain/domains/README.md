@@ -47,6 +47,8 @@ Knowledge Domains organize Makdolan project knowledge into thin, source-aware, v
 | `VALIDATION_MODEL.md` | Validation requirements for domain changes. |
 | `validation_checklist.md` | Structural and command checks for accepting domain changes. |
 | `SOURCE_AUDIT.md` | Audited source inventory used for initial population. |
+| `source_inventory.md` | Detailed source inventory table, missing/conflicting/deprecated source lists, and source-of-truth recommendations. |
+| `source_inventory.json` | Machine-readable version of the source inventory for future agents and Epic 3 retrieval. |
 | `CONTRADICTIONS_AND_GAPS.md` | Known contradictions and knowledge gaps. |
 | `contradiction_report.md` | Normalized contradiction report. |
 | `knowledge_gap_report.md` | Normalized knowledge gap report. |

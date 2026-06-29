@@ -1021,7 +1021,7 @@
     },
     {
       "path": ".ai/brain/domains/epic_2_acceptance_report.md",
-      "sizeBytes": 2963,
+      "sizeBytes": 3445,
       "categories": [
         "important",
         "doc"
@@ -1030,7 +1030,7 @@
     },
     {
       "path": ".ai/brain/domains/epic_3_handoff_packet.md",
-      "sizeBytes": 2670,
+      "sizeBytes": 2920,
       "categories": [
         "important",
         "doc"
@@ -1039,7 +1039,7 @@
     },
     {
       "path": ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
-      "sizeBytes": 2670,
+      "sizeBytes": 2920,
       "categories": [
         "important",
         "doc"
@@ -1048,7 +1048,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 6146,
+      "sizeBytes": 6456,
       "categories": [
         "important",
         "doc"
@@ -1354,7 +1354,7 @@
     },
     {
       "path": ".ai/brain/domains/README.md",
-      "sizeBytes": 3635,
+      "sizeBytes": 3897,
       "categories": [
         "important",
         "doc",
@@ -1373,7 +1373,7 @@
     },
     {
       "path": ".ai/brain/domains/SOURCE_AUDIT.md",
-      "sizeBytes": 2272,
+      "sizeBytes": 2510,
       "categories": [
         "important",
         "doc"
@@ -1383,6 +1383,23 @@
     {
       "path": ".ai/brain/domains/source_confidence_policy.md",
       "sizeBytes": 1843,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/source_inventory.json",
+      "sizeBytes": 41685,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/source_inventory.md",
+      "sizeBytes": 28503,
       "categories": [
         "important",
         "doc"
@@ -1661,7 +1678,7 @@
     },
     {
       "path": ".ai/brain/domains/validation_checklist.md",
-      "sizeBytes": 2155,
+      "sizeBytes": 2173,
       "categories": [
         "important",
         "doc"
@@ -1751,7 +1768,7 @@
     },
     {
       "path": ".ai/brain/governance/source-of-truth-map.md",
-      "sizeBytes": 14459,
+      "sizeBytes": 14543,
       "categories": [
         "important",
         "doc"
@@ -1960,7 +1977,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 56820,
+      "sizeBytes": 58586,
       "categories": [
         "important",
         "doc"
@@ -3103,7 +3120,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 4371,
+      "sizeBytes": 4635,
       "categories": [
         "important",
         "doc"
@@ -3129,7 +3146,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 3823,
+      "sizeBytes": 4095,
       "categories": [
         "important",
         "doc"
@@ -4004,6 +4021,8 @@
         ".ai/brain/domains/SKELETON_SPEC.md",
         ".ai/brain/domains/SOURCE_AUDIT.md",
         ".ai/brain/domains/source_confidence_policy.md",
+        ".ai/brain/domains/source_inventory.json",
+        ".ai/brain/domains/source_inventory.md",
         ".ai/brain/domains/testing/decision-log.md",
         ".ai/brain/domains/testing/decisions.md",
         ".ai/brain/domains/testing/dependencies.md",
@@ -4135,6 +4154,7 @@
         ".ai/brain/domains/SKELETON_SPEC.md",
         ".ai/brain/domains/SOURCE_AUDIT.md",
         ".ai/brain/domains/source_confidence_policy.md",
+        ".ai/brain/domains/source_inventory.md",
         ".ai/brain/domains/testing/decision-log.md",
         ".ai/brain/domains/testing/decisions.md",
         ".ai/brain/domains/testing/dependencies.md",

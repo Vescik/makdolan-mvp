@@ -14,6 +14,8 @@ Metadata:
 | last_reviewed | 2026-06-29 |
 | review_after | 2026-07-29 |
 
+Detailed inventory: `.ai/brain/domains/source_inventory.md` and `.ai/brain/domains/source_inventory.json`.
+
 | Source group | Paths | Domain usage | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
 | AI Brain governance | `.ai/brain/agent-start.md`, `.ai/brain/README.md`, `.ai/brain/governance/*.md` | Cross-domain source rules, validation, security, memory, retrieval. | High | Current |
@@ -31,3 +33,4 @@ Metadata:
 - `.env.local` exists locally but was not read and must never be copied into AI Brain artifacts.
 - Generated indexes and context packs are discovery aids only.
 - Review reports are advisory unless accepted in `.ai/brain/governance/review-finding-registry.md`.
+- The detailed source inventory records missing sources, conflicts, deprecated candidates, and recommended source-of-truth paths.
