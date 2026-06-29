@@ -15,6 +15,7 @@ Metadata:
 | review_after | 2026-07-29 |
 
 Machine-readable companion: `.ai/brain/domains/product/domain.yaml`.
+Feature extraction companion: `.ai/brain/domains/product/feature_inventory.md` and `.ai/brain/domains/product/feature_inventory.json`.
 
 ## Ownership
 
@@ -51,6 +52,8 @@ Product does not own UI implementation details, visual design system, architectu
 | Rzeszow test user | Tester using Rzeszow local mock/seed data with estimated prices. | `docs/product/MVP_SCOPE.md`, `docs/testing/USER_TESTING_PLAN.md` | High | Current |
 
 ## Product Feature Map
+
+Detailed extraction with status grouping, duplicate report, conflict report, acceptance gaps, and metric gaps lives in `.ai/brain/domains/product/feature_inventory.md`.
 
 | Feature | Status | Product behavior | Acceptance criteria | Success metric or gap | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- | --- | --- | --- |

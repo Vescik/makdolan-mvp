@@ -30,6 +30,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Create source inventory artifacts: `source_inventory.md` and `source_inventory.json`.
 - Create source-of-truth resolver artifacts: `source_of_truth_resolver.md` and `source_of_truth_resolver.json`.
 - Populate the Product domain with sourced vision, goals, users, personas, feature map, epics/roadmap status, user stories, acceptance criteria, constraints, decisions, out-of-scope items, success metrics, dependencies, open questions, and validation evidence.
+- Extract structured Product feature knowledge with feature statuses, duplicate/conflict reports, acceptance gaps, metric gaps, source evidence, source authority, confidence, and freshness.
 - Create required normalized files for all eight domains: `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
@@ -51,6 +52,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Domain-by-domain source-of-truth resolver decisions exist with conflicts, unresolved questions, rejected/deprecated sources, and confidence scores.
 - [ ] Central domain registry entries include owner roles, key artifacts, source-of-truth routing, update frequency, dependency links, agent access levels, validation requirements, statuses, and missing-owner/source notes.
 - [ ] Product domain artifacts include sourced major features, decisions, source map, dependency map, open questions, and validation report.
+- [ ] Product feature extraction includes status groups, duplicate report, conflict report, missing acceptance criteria, and missing success metrics.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -60,10 +62,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Command or check | Required? | Expected result | Evidence |
 | --- | --- | --- | --- |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-PRODUCT-001. |
-| `npm run brain:index` | yes | `PASS` | Indexed 412 files across 86 directories on 2026-06-29 after MIP-E2-PRODUCT-001. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh`. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-PRODUCT-001. |
+| Product feature inventory structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-PRODUCT-002; verified 24 feature records, 4 duplicate reports, 4 conflict reports, source authority legend, and folder contract entries. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-PRODUCT-002. |
+| `npm run brain:index` | yes | `PASS` | Indexed 414 files across 86 directories on 2026-06-29 after MIP-E2-PRODUCT-002. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` after MIP-E2-PRODUCT-002. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-PRODUCT-002. |
 
 #### Certification Requirement
 

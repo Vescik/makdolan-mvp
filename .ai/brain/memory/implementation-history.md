@@ -842,3 +842,35 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-PRODUCT-001`.
+
+## 2026-06-29: Epic 2 Product Feature Extraction
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-product-feature-extraction`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Extracted structured Product feature knowledge into Product-domain feature inventory artifacts with 24 feature records, status grouping, duplicate feature report, conflicting feature report, missing acceptance criteria, missing success metrics, source evidence, source authority, confidence, freshness, and open questions.
+- Source evidence: `.ai/brain/domains/product/feature_inventory.md`.
+- Source evidence: `.ai/brain/domains/product/feature_inventory.json`.
+- Source evidence: `.ai/brain/domains/product/index.md`.
+- Source evidence: `docs/product/PRODUCT_DECISIONS.md`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/PRD.md`.
+- Source evidence: `docs/product/USER_STORIES.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/product/SPRINT_3_BACKLOG_CANDIDATES.md`.
+- Source evidence: `docs/roadmap/ROADMAP.md`.
+- Source evidence: `README.md`.
+- Source evidence: `src/screens/`.
+- Source evidence: `src/domain/recommendations/`.
+- Files or areas: `.ai/brain/domains/product`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: Product feature inventory structural check: PASS, 24 feature records include status, source evidence policy, source authority legend, confidence, freshness, and required sections.
+- Validation: Product domain JSON parse checks: PASS.
+- Validation: npm run brain:index: PASS, indexed 414 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, typecheck/lint/28 tests/web export passed.
+- Review: Local `codex review --uncommitted` found JSON/Markdown duplicate and conflict report drift, advisory-source authority wording, missing folder-contract registration, stale phase validation evidence, and missing JSON report source evidence; fixes were applied. Final local `codex review --uncommitted`: PASS, no discrete correctness issue found.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-PRODUCT-002`.

@@ -40,6 +40,8 @@
         ".ai/brain/domains/product/domain.yaml",
         ".ai/brain/domains/product/index.md",
         ".ai/brain/domains/product/source_map.json",
+        ".ai/brain/domains/product/feature_inventory.md",
+        ".ai/brain/domains/product/feature_inventory.json",
         ".ai/brain/domains/product/glossary.md",
         ".ai/brain/domains/product/decisions.md",
         ".ai/brain/domains/product/rules.md",

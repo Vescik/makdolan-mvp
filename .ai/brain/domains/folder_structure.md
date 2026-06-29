@@ -36,6 +36,8 @@ Metadata:
     domain.yaml
     index.md
     source_map.json
+    feature_inventory.md
+    feature_inventory.json
     glossary.md
     decisions.md
     rules.md
@@ -141,6 +143,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `domain.yaml` | Machine-readable domain metadata, ownership, source-of-truth list, policies, dependencies, and quality gates. |
 | `index.md` | Human-readable domain entrypoint with ownership, source hierarchy, structured knowledge, validation, and stop conditions. |
 | `source_map.json` | Machine-readable source inventory with source class, usage, confidence, freshness, and verification date. |
+| `feature_inventory.md` | Product-domain feature extraction with status groups, source evidence, duplicate/conflict reports, acceptance gaps, metric gaps, confidence, freshness, and source authority legend. |
+| `feature_inventory.json` | Machine-readable Product feature inventory for Epic 3 retrieval and reasoning. |
 | `glossary.md` | Domain terms with definitions, source evidence, confidence, and freshness. |
 | `decisions.md` | Accepted, deferred, rejected, proposed, or TBD domain decisions. |
 | `rules.md` | Domain-specific operating rules, source requirements, and stop conditions. |
