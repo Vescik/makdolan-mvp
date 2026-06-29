@@ -116,14 +116,20 @@
     {
       "id": "design",
       "name": "Design",
-      "purpose": "Own visual principles, shared UI guidance, implemented UI primitive evidence, and design-system gaps.",
+      "purpose": "Own visual principles, shared UI guidance, implemented token candidates, component visual knowledge, design-code gaps, and design-system governance.",
       "owner_role": "Design system owner",
-      "status": "needs-review",
+      "status": "active",
       "folder": ".ai/brain/domains/design/",
       "key_artifacts": [
         ".ai/brain/domains/design/domain.yaml",
         ".ai/brain/domains/design/index.md",
         ".ai/brain/domains/design/source_map.json",
+        ".ai/brain/domains/design/token_map.md",
+        ".ai/brain/domains/design/token_map.json",
+        ".ai/brain/domains/design/component_map.md",
+        ".ai/brain/domains/design/component_map.json",
+        ".ai/brain/domains/design/design_code_mismatch_report.md",
+        ".ai/brain/domains/design/design_code_mismatch_report.json",
         ".ai/brain/domains/design/glossary.md",
         ".ai/brain/domains/design/decisions.md",
         ".ai/brain/domains/design/rules.md",
@@ -133,21 +139,29 @@
       ],
       "source_of_truth": [
         "src/ui/",
-        "src/screens/"
+        "src/screens/",
+        "app/_layout.tsx",
+        ".ai/brain/domains/ux/screen_state_map.md",
+        ".ai/brain/domains/ux/accessibility_audit.md",
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
       ],
-      "update_frequency": "Monthly, and after UI primitive, screen styling, accessibility, or design-system changes.",
-      "dependency_links": ["ux", "product", "development", "testing"],
+      "update_frequency": "Monthly, and after UI primitive, screen styling, accessibility, visual QA, or design-system changes.",
+      "dependency_links": ["ux", "product", "development", "testing", "operations", "architecture"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
-        "Verify implemented design behavior against src/ui/ and src/screens/.",
-        "Do not invent formal design tokens, mockups, or screenshot baselines.",
+        "Verify implemented design behavior against src/ui/, src/screens/, and app/_layout.tsx.",
+        "Treat hardcoded values as implemented token candidates unless a formal token authority exists.",
+        "Do not invent formal design tokens, component variants, mockups, icons, motion policy, or screenshot baselines.",
         "Keep missing design-system evidence marked TBD.",
+        "Do not claim contrast, visible-focus, touch-target, responsive, screenshot, native, or accessibility readiness without Testing evidence.",
         "Escalate to UI/screens validation when implementation changes accompany domain updates."
       ],
       "missing_source_of_truth": [
         "TBD: formal design system or token source",
+        "TBD: component specification or Storybook-equivalent source",
         "TBD: screenshot or visual QA baseline",
-        "TBD: design mockups or research artifacts"
+        "TBD: design mockups or research artifacts",
+        "TBD: completed contrast/focus/touch-target/native visual validation evidence"
       ]
     },
     {
@@ -353,6 +367,6 @@
   ],
   "missing_source_of_truth_notes": [
     "UX, Design, Architecture, Development, Testing, Operations, and Business keep explicit TBD gaps where authoritative evidence is unavailable.",
-    "Design and Business remain needs-review because formal design evidence and validated business evidence are missing."
+    "Design has active source-aware artifacts, but formal design-system evidence remains TBD; Business remains needs-review because validated business evidence is missing."
   ]
 }

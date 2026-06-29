@@ -7,16 +7,13 @@ Metadata:
 | id | `domain-design-dependencies` |
 | class | `canonical` |
 | owner | Design system owner |
-| status | `needs-review` |
-| authority | Maps Design dependencies and downstream impacts. |
+| status | `active` |
+| authority | Compatibility dependency entrypoint for the normalized Design dependency map. |
 | domain | Design |
 | created | 2026-06-29 |
 | last_reviewed | 2026-06-29 |
 | review_after | 2026-07-29 |
 
-| Direction | Domain | Dependency | Source | Confidence | Freshness |
-| --- | --- | --- | --- | --- | --- |
-| Upstream | Product | Product controls what appears on MVP cards. | `docs/product/MVP_SCOPE.md` | High | Current |
-| Upstream | UX | UX flow and research should shape visual priorities. | `docs/testing/USER_TESTING_PLAN.md` | Medium | Review soon |
-| Downstream | Development | UI primitive changes affect screen implementation. | `src/ui/`, `src/screens/` | High | Current |
-| Downstream | Testing | Visual changes require responsive and accessibility smoke evidence. | `.ai/brain/governance/validation-profiles.md` | High | Current |
+This compatibility file mirrors `.ai/brain/domains/design/dependency_map.md`.
+
+Use `.ai/brain/domains/design/dependency_map.md` for the current Design dependency map and `.ai/brain/domains/design/domain.yaml` for machine-readable cross-domain dependency records. Do not treat this compatibility file as a separate source of truth.

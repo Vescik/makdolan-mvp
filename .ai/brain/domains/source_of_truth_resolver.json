@@ -98,16 +98,19 @@
       "domain_name": "Design",
       "primary_source_of_truth": [
         "src/ui/",
-        "src/screens/"
+        "src/screens/",
+        "app/_layout.tsx"
       ],
       "secondary_sources": [
+        ".ai/brain/domains/ux/screen_state_map.md",
+        ".ai/brain/domains/ux/accessibility_audit.md",
         "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
         "docs/product/MVP_SCOPE.md",
         ".ai/brain/domains/design/source_map.json"
       ],
       "informal_sources": [
-        "Design-domain summaries and open questions",
-        "Product/UX docs that imply visual constraints"
+        "Design-domain summaries, token/component/mismatch maps, and open questions until reviewed",
+        "Product/UX docs that imply visual constraints beyond their owning domain"
       ],
       "rejected_or_deprecated_sources": [
         "Missing design-system assumptions",
@@ -115,15 +118,16 @@
         "Visual claims not backed by source code or a reviewed design artifact"
       ],
       "conflicts": [
-        "Dedicated design system, tokens, screenshot baseline, and visual QA source are missing; implemented UI is authoritative only for current behavior."
+        "Dedicated design system, approved tokens, component spec, screenshot baseline, contrast report, focus evidence, touch-target evidence, native visual evidence, and visual QA source are missing; implemented UI is authoritative only for current behavior."
       ],
       "unresolved_questions": [
         "Dedicated design-system/tokens/visual QA baseline is missing.",
-        "Design mockups or research artifacts are missing."
+        "Design mockups or research artifacts are missing.",
+        "Contrast/focus/touch-target/native visual evidence is missing."
       ],
-      "confidence_label": "Medium",
-      "confidence_score": 0.68,
-      "cleanup_recommendation": "Create a reviewed design-system source or explicitly document that src/ui/ is the current minimal design-system baseline."
+      "confidence_label": "Medium-high",
+      "confidence_score": 0.74,
+      "cleanup_recommendation": "Create a reviewed design-system source or explicitly document that src/ui/, src/screens/, and app/_layout.tsx are the current minimal design implementation baseline; keep UX/Testing/Product sources as secondary context rather than formal Design authority."
     },
     {
       "domain_id": "architecture",

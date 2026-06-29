@@ -1080,3 +1080,43 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-UX-004`.
+
+## 2026-06-29: Epic 2 Design Knowledge Domain Build
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-design-domain-build`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Built the Design Knowledge Domain with sourced visual principles, brand-rule gaps, implemented token candidates, component visual knowledge, layout rules, typography, colors, spacing, icon/motion gaps, responsive behavior, component states, Design decisions, governance rules, dependencies, open questions, validation report, and design-code mismatch report.
+- Source evidence: `.ai/brain/domains/design/domain.yaml`.
+- Source evidence: `.ai/brain/domains/design/index.md`.
+- Source evidence: `.ai/brain/domains/design/source_map.json`.
+- Source evidence: `.ai/brain/domains/design/token_map.md`.
+- Source evidence: `.ai/brain/domains/design/token_map.json`.
+- Source evidence: `.ai/brain/domains/design/component_map.md`.
+- Source evidence: `.ai/brain/domains/design/component_map.json`.
+- Source evidence: `.ai/brain/domains/design/design_code_mismatch_report.md`.
+- Source evidence: `.ai/brain/domains/design/design_code_mismatch_report.json`.
+- Source evidence: `.ai/brain/domains/ux/screen_state_map.md`.
+- Source evidence: `.ai/brain/domains/ux/accessibility_audit.md`.
+- Source evidence: `app/_layout.tsx`.
+- Source evidence: `src/ui/AppShell.tsx`.
+- Source evidence: `src/ui/Button.tsx`.
+- Source evidence: `src/ui/ScreenText.tsx`.
+- Source evidence: `src/screens/HomeBudgetScreen.tsx`.
+- Source evidence: `src/screens/PreferencesScreen.tsx`.
+- Source evidence: `src/screens/RecommendationResultsScreen.tsx`.
+- Source evidence: `src/screens/RecommendationDetailsScreen.tsx`.
+- Source evidence: `src/screens/ProfilePreferencesScreen.tsx`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Files or areas: `.ai/brain/domains/design`, `.ai/brain/domains/source_of_truth_resolver.md`, `.ai/brain/domains/source_of_truth_resolver.json`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/folder_structure.md`, `.ai/brain/domains/knowledge_gap_report.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, `.ai/brain/index/`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: Design domain structural check: PASS, parsed Design YAML/JSON artifacts and verified 15 required/new files, shared `DOMAIN_SCHEMA.yaml` keys/enums for entities/relationships/decisions/constraints, 10 source records, token/component/mismatch source-confidence-freshness coverage, component state fields, mismatch severity/owner fields, and central registry/folder/resolver wiring.
+- Validation: npm run brain:index: PASS, indexed 428 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` found P2/P3 issues in Design `domain.yaml` schema conformance, Design source-of-truth resolver alignment, cross-domain dependency mirroring, entity relationship resolvability, pending-review evidence, token-map JSON completeness, registry status consistency, stale Design entrypoint routing, source-map contract shape, stale legacy Design compatibility artifacts, and duplicated tag-token source coverage; fixes were applied before commit. Final local `codex review --uncommitted`: PASS, no discrete correctness, validation, or source-of-truth regressions found.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DESIGN-001`.

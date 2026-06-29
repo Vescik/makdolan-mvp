@@ -7,14 +7,13 @@ Metadata:
 | id | `domain-design-open-questions` |
 | class | `canonical` |
 | owner | Design system owner |
-| status | `needs-review` |
-| authority | Tracks unresolved Design questions. |
+| status | `active` |
+| authority | Compatibility open-question entrypoint for normalized Design open questions. |
 | domain | Design |
 | created | 2026-06-29 |
 | last_reviewed | 2026-06-29 |
 | review_after | 2026-07-29 |
 
-| Question | Owner | Source | Status | Review timing |
-| --- | --- | --- | --- | --- |
-| What is the design source of truth for tokens, components, and visual QA? | Design system owner | Repo inspection, `src/ui/` | TBD | Before broad UI polish. |
-| Should screenshot baselines be introduced for web/mobile UI checks? | Design system owner, Testing lead | `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | TBD | Before visual regression-sensitive work. |
+This compatibility file mirrors `.ai/brain/domains/design/open_questions.md`.
+
+Use `.ai/brain/domains/design/open_questions.md` for current unresolved Design questions and `.ai/brain/domains/design/domain.yaml` for machine-readable open-question records. Do not treat this compatibility file as a separate source of truth.

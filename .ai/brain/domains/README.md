@@ -22,7 +22,7 @@ Knowledge Domains organize Makdolan project knowledge into thin, source-aware, v
 | --- | --- | --- | --- |
 | Product | Product owner | `active` | `product/README.md` |
 | UX | UX researcher | `active` | `ux/README.md` |
-| Design | Design system owner | `needs-review` | `design/README.md` |
+| Design | Design system owner | `active` | `design/index.md` |
 | Architecture | Architecture review board | `active` | `architecture/README.md` |
 | Development | Engineering lead | `active` | `development/README.md` |
 | Testing | Quality lead | `active` | `testing/README.md` |

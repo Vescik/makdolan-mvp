@@ -66,6 +66,12 @@ Metadata:
     domain.yaml
     index.md
     source_map.json
+    token_map.md
+    token_map.json
+    component_map.md
+    component_map.json
+    design_code_mismatch_report.md
+    design_code_mismatch_report.json
     glossary.md
     decisions.md
     rules.md
@@ -161,6 +167,12 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `screen_state_map.json` | Machine-readable UX screen-state map for Epic 3 retrieval, Product acceptance, Design component mapping, Development impact analysis, and Testing coverage reasoning. |
 | `accessibility_audit.md` | UX-domain accessibility audit with knowledge summary, issue severity, rules, open questions, Testing requirements, gap report, confidence, source evidence, and related domain mapping. |
 | `accessibility_audit.json` | Machine-readable UX accessibility audit for Epic 3 retrieval, Design/Development/Testing impact analysis, and validation planning. |
+| `token_map.md` | Design-domain implemented token-candidate map with color, typography, spacing, radius, border, motion, breakpoint, gap report, confidence, freshness, and source evidence. |
+| `token_map.json` | Machine-readable Design token-candidate map for Epic 3 retrieval and future tokenization planning. |
+| `component_map.md` | Design-domain component and pattern map with shared primitives, screen-level patterns, known/missing states, accessibility requirements, responsive behavior, token dependencies, source evidence, confidence, and freshness. |
+| `component_map.json` | Machine-readable Design component map for Epic 3 retrieval, impact analysis, and Testing coverage reasoning. |
+| `design_code_mismatch_report.md` | Design-domain report of formal-design gaps, code/design mismatch risks, recommended fixes, open questions, Testing requirements, owner domains, severity, confidence, and freshness. |
+| `design_code_mismatch_report.json` | Machine-readable Design-code mismatch report for Epic 3 retrieval and validation planning. |
 | `glossary.md` | Domain terms with definitions, source evidence, confidence, and freshness. |
 | `decisions.md` | Accepted, deferred, rejected, proposed, or TBD domain decisions. |
 | `rules.md` | Domain-specific operating rules, source requirements, and stop conditions. |
