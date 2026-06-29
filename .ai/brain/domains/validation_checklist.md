@@ -22,6 +22,7 @@ Metadata:
 | Domain files | Each domain has `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`. | Required |
 | Shared files | Registry, dependency map, source confidence, freshness, validation checklist, source inventory, source-of-truth resolver, contradiction report, gap report, acceptance report, and Epic 3 handoff packet exist. | Required |
 | Machine-readable artifacts | `domain_registry.yaml`, each `domain.yaml`, and each `source_map.json` parse as structured data. | Required |
+| Registry coverage | `domain_registry.yaml` includes all eight domains with id, name, purpose, owner role, key artifacts, source-of-truth, update frequency, dependency links, agent access level, validation requirements, and status. | Required |
 | Resolver coverage | `source_of_truth_resolver.md` and `source_of_truth_resolver.json` include Product, UX, Design, Architecture, Development, Testing, Operations, and Business with conflicts, unresolved questions, and confidence scores. | Required |
 | Source metadata | Important claims include source, confidence, and freshness. | Required |
 | Unknowns | Unknown or missing facts are marked `TBD`. | Required |

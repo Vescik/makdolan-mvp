@@ -790,3 +790,25 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-004`.
+
+## 2026-06-29: Epic 2 Knowledge Domain Registry
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-knowledge-domain-registry`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Expanded the central Epic 2 Knowledge Domain registry so every domain has purpose, owner role, key artifacts, source-of-truth routing, update frequency, dependency links, agent access level, validation requirements, status, and missing-owner/source notes.
+- Source evidence: `.ai/brain/domains/domain_registry.yaml`.
+- Source evidence: `.ai/brain/domains/DOMAIN_REGISTRY.md`.
+- Source evidence: `.ai/brain/domains/source_of_truth_resolver.json`.
+- Source evidence: `.ai/brain/domains/cross_domain_dependency_map.md`.
+- Files or areas: `.ai/brain/domains`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: domain registry structural check: PASS, eight domains include required owner, artifact, source-of-truth, dependency, access, validation, update frequency, and status fields.
+- Validation: npm run brain:index: PASS, indexed 412 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, typecheck/lint/28 tests/web export passed.
+- Review: Local `codex review --uncommitted`: PASS, no discrete correctness, tooling, or consistency issue found.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-005`.

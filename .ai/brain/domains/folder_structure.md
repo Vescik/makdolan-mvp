@@ -120,7 +120,7 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 
 | File | Purpose |
 | --- | --- |
-| `domain_registry.yaml` | Machine-readable registry of all eight domains, owners, status, folder paths, and dependency routing. |
+| `domain_registry.yaml` | Machine-readable registry of all eight domains, owner roles, source-of-truth routing, artifacts, update frequency, dependency links, access level, validation requirements, and status. |
 | `cross_domain_dependency_map.md` | Human-readable dependency model for cross-domain impact analysis. |
 | `source_confidence_policy.md` | Confidence scoring rules for claims, sources, and generated summaries. |
 | `freshness_policy.md` | Freshness, review, stale-artifact, and refresh rules for domain files. |

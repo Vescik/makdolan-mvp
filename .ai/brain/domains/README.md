@@ -37,8 +37,8 @@ Knowledge Domains organize Makdolan project knowledge into thin, source-aware, v
 | `IMPLEMENTATION_PLAN.md` | Epic 2 implementation strategy, build plan, and acceptance criteria. |
 | `DOMAIN_SCHEMA.md` | Shared schema every domain must follow. |
 | `DOMAIN_SCHEMA.yaml` | Machine-readable structured domain schema for full domain records and future Epic 3 retrieval. |
-| `DOMAIN_REGISTRY.md` | Registry of all eight domains, owners, authority, and status. |
-| `domain_registry.yaml` | Machine-readable registry of all eight domains, owners, status, folders, and dependencies. |
+| `DOMAIN_REGISTRY.md` | Registry of all eight domains, owners, purpose, artifacts, source-of-truth routing, dependencies, access, validation, and status. |
+| `domain_registry.yaml` | Machine-readable registry of all eight domains, owner roles, source-of-truth routing, artifacts, update frequency, dependency links, access level, validation requirements, and status. |
 | `SKELETON_SPEC.md` | Required per-domain file skeleton. |
 | `source_confidence_policy.md` | Confidence scoring policy for domain claims. |
 | `freshness_policy.md` | Freshness and review policy for domain claims and files. |

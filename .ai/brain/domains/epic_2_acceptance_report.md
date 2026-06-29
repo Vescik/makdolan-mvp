@@ -22,6 +22,7 @@ Metadata:
 | Required domain files exist | Each domain folder contains the normalized Epic 2 files listed in `folder_structure.md`. | PASS |
 | Shared validation files exist | `validation_checklist.md`, `contradiction_report.md`, `knowledge_gap_report.md`, and this report exist. | PASS |
 | Machine-readable routing exists | `domain_registry.yaml`, each `domain.yaml`, and each `source_map.json`. | PASS |
+| Domain registry is complete | `domain_registry.yaml` includes all eight domains with purpose, owner role, key artifacts, source-of-truth, update frequency, dependency links, agent access level, validation requirements, and status. | PASS |
 | Source inventory exists | `source_inventory.md` and `source_inventory.json` classify 40 source records with confidence, freshness, authority, domain mapping, risks, limitations, conflicts, missing sources, deprecated candidates, and source-of-truth recommendations. | PASS |
 | Source-of-truth resolver exists | `source_of_truth_resolver.md` and `source_of_truth_resolver.json` define domain-by-domain authority decisions, conflicts, unresolved questions, deprecated/rejected sources, confidence scores, and cleanup recommendations. | PASS |
 | Source confidence policy exists | `source_confidence_policy.md`. | PASS |
@@ -34,6 +35,7 @@ Metadata:
 | --- | --- | --- |
 | Structural file check | PASS | All eight domains contain the required normalized files; all shared files exist. |
 | YAML parse | PASS | Parsed `domain_registry.yaml` and eight `domain.yaml` files. |
+| Domain registry coverage check | PASS | Eight registry entries include required owner, artifact, source-of-truth, dependency, access, validation, update frequency, and status fields. |
 | Domain schema-shape check | PASS | Eight `domain.yaml` files include required top-level sections, schema-shaped policies, allowed source classes, and array dependencies. |
 | JSON parse | PASS | Parsed eight `source_map.json` files. |
 | Source-map authority check | PASS | Eight `source_map.json` files include explicit `authority` for every source record. |

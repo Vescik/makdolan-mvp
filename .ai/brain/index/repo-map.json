@@ -985,7 +985,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 2613,
+      "sizeBytes": 9658,
       "categories": [
         "important",
         "doc"
@@ -994,7 +994,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 6488,
+      "sizeBytes": 16350,
       "categories": [
         "important",
         "config"
@@ -1021,7 +1021,7 @@
     },
     {
       "path": ".ai/brain/domains/epic_2_acceptance_report.md",
-      "sizeBytes": 3902,
+      "sizeBytes": 4331,
       "categories": [
         "important",
         "doc"
@@ -1048,7 +1048,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 6852,
+      "sizeBytes": 6934,
       "categories": [
         "important",
         "doc"
@@ -1354,7 +1354,7 @@
     },
     {
       "path": ".ai/brain/domains/README.md",
-      "sizeBytes": 4200,
+      "sizeBytes": 4361,
       "categories": [
         "important",
         "doc",
@@ -1695,7 +1695,7 @@
     },
     {
       "path": ".ai/brain/domains/validation_checklist.md",
-      "sizeBytes": 2451,
+      "sizeBytes": 2697,
       "categories": [
         "important",
         "doc"
@@ -1994,7 +1994,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 60268,
+      "sizeBytes": 61790,
       "categories": [
         "important",
         "doc"
@@ -3137,7 +3137,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 4904,
+      "sizeBytes": 5164,
       "categories": [
         "important",
         "doc"
@@ -3163,7 +3163,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 4361,
+      "sizeBytes": 4840,
       "categories": [
         "important",
         "doc"
