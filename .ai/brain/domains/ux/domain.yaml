@@ -231,6 +231,13 @@ entities:
     source: ".ai/brain/domains/ux/flow_inventory.md; .ai/brain/domains/ux/flow_inventory.json"
     confidence: High
     freshness: Current
+  - id: ux-screen-state-map
+    name: "UX screen-state map"
+    entity_type: domain_artifact
+    description: "Machine-readable and human-readable extraction of current screens/views, states, accessibility notes, Design component links, Product requirements, Testing implications, and missing-state gaps."
+    source: ".ai/brain/domains/ux/screen_state_map.md; .ai/brain/domains/ux/screen_state_map.json"
+    confidence: High
+    freshness: Current
 relationships:
   - from_entity: ux-screen-home-budget
     to_entity: ux-screen-preferences
@@ -425,8 +432,8 @@ quality_gates:
     evidence: ".ai/brain/domains/ux/flow_inventory.md"
   - id: ux-quality-gate-002
     gate: "Screen states documented"
-    pass_condition: "Normal, loading/not applicable, empty, error, and undefined states are documented for current screens."
-    evidence: ".ai/brain/domains/ux/index.md"
+    pass_condition: "Default, loading/not applicable, empty, error, success, disabled, validation, accessibility, Product, Design, and Testing links are documented or explicitly marked missing for current screens/views."
+    evidence: ".ai/brain/domains/ux/screen_state_map.md"
   - id: ux-quality-gate-003
     gate: "Accessibility expectations represented"
     pass_condition: "Known accessibility props and missing validation evidence are documented."

@@ -1004,3 +1004,43 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-UX-002`.
+
+## 2026-06-29: Epic 2 UX Screen-State Map
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-ux-screen-state-map`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Extracted structured UX screen-state knowledge into Markdown and JSON artifacts with screen IDs, purpose, user role, entry points, primary and secondary actions, default/loading/empty/error/success/disabled states, validation behavior, accessibility notes, Design component links, Product requirement links, Testing links, source evidence, confidence, freshness, missing-state report, ambiguous interaction report, accessibility notes, and testing implications.
+- Source evidence: `.ai/brain/domains/ux/screen_state_map.md`.
+- Source evidence: `.ai/brain/domains/ux/screen_state_map.json`.
+- Source evidence: `.ai/brain/domains/ux/index.md`.
+- Source evidence: `.ai/brain/domains/ux/domain.yaml`.
+- Source evidence: `.ai/brain/domains/ux/source_map.json`.
+- Source evidence: `app/_layout.tsx`.
+- Source evidence: `app/index.tsx`.
+- Source evidence: `app/preferences.tsx`.
+- Source evidence: `app/results.tsx`.
+- Source evidence: `app/recommendations/[id].tsx`.
+- Source evidence: `app/profile/preferences.tsx`.
+- Source evidence: `src/screens/HomeBudgetScreen.tsx`.
+- Source evidence: `src/screens/PreferencesScreen.tsx`.
+- Source evidence: `src/screens/RecommendationResultsScreen.tsx`.
+- Source evidence: `src/screens/RecommendationDetailsScreen.tsx`.
+- Source evidence: `src/screens/ProfilePreferencesScreen.tsx`.
+- Source evidence: `src/ui/AppShell.tsx`.
+- Source evidence: `src/ui/Button.tsx`.
+- Source evidence: `src/ui/ScreenText.tsx`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/USER_STORIES.md`.
+- Source evidence: `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Files or areas: `.ai/brain/domains/ux`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/folder_structure.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: UX screen-state structural check: PASS, verified 6 screens/views, required state fields, source/confidence/freshness fields, Product links, Design component links, Testing links, missing-state report, ambiguous interaction report, accessibility notes, testing implications, source authority legend, and central registry wiring.
+- Validation: npm run brain:index: PASS, indexed 420 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted`: PASS, no discrete correctness, validation, security, or release-blocking issues found.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-UX-003`.

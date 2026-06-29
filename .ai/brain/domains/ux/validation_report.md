@@ -19,7 +19,7 @@ Metadata:
 | Gate | Result | Evidence | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
 | Major flows are listed or marked missing. | PASS | `.ai/brain/domains/ux/flow_inventory.md` and `.ai/brain/domains/ux/flow_inventory.json` list budget-first, preference selection, invalid-budget recovery, no-results recovery, recommendation details, Rzeszow orientation, profile placeholder, controlled user testing, feedback, onboarding, and native smoke flows. | High | Current |
-| Screen states are documented or flagged. | PASS | `.ai/brain/domains/ux/index.md` documents normal, loading/not applicable, empty, error, and undefined states for current screens. | High | Current |
+| Screen states are documented or flagged. | PASS | `.ai/brain/domains/ux/screen_state_map.md` and `.ai/brain/domains/ux/screen_state_map.json` document default, loading/not applicable, empty, error, success, disabled, validation, accessibility, Product, Design, and Testing links for current screens/views. | High | Current |
 | Accessibility expectations are represented. | PASS | `.ai/brain/domains/ux/index.md` and `open_questions.md` document input labels, button roles, checkbox states, live error copy, result-card labels, and missing assistive-tech evidence. | High | Current |
 | Product dependencies are mapped. | PASS | `.ai/brain/domains/ux/dependency_map.md` links UX to Product scope, result-card rules, manual location dispute, and reason-chip reconciliation. | High | Current |
 | Testing implications are mapped. | PASS | `.ai/brain/domains/ux/dependency_map.md`, `rules.md`, and this report map manual smoke, UI/screens validation, native smoke gaps, accessibility gaps, and user-testing evidence. | High | Current |
@@ -61,6 +61,7 @@ Metadata:
 | --- | --- | --- | --- | --- |
 | UX domain required files exist. | PASS | `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, `validation_report.md` | High | Current |
 | UX flow extraction structural check passes. | PASS | Custom `node` check for `flow_inventory.md` and `flow_inventory.json`; verified 11 flows with source, confidence, freshness, Product links, Testing links, missing-state reports, incomplete-flow report, duplicate-flow report, missing-error-handling report, and usability-test candidate list. | High | Current |
+| UX screen-state map structural check passes. | PASS | Custom `node` check for `screen_state_map.md` and `screen_state_map.json`; verified 6 screens/views with required states, source/confidence/freshness, Product links, Design component links, Testing links, missing-state report, ambiguous interaction report, accessibility notes, testing implications, source authority legend, and central registry wiring. | High | Current |
 | UX structural content check passes. | PASS | Custom `node` check for flow map, screen-state map, accessibility gap report, Product dependency, Testing dependency, and `TBD` open questions. | High | Current |
 | UX domain YAML parses. | PASS | `ruby -ryaml -e 'YAML.load_file(".ai/brain/domains/ux/domain.yaml")'` | High | Current |
 | UX source map parses as JSON. | PASS | `node -e 'JSON.parse(...)'` | High | Current |
@@ -68,6 +69,6 @@ Metadata:
 
 ## Validation Notes
 
-- No application feature code changed in MIP-E2-UX-001.
+- No application feature code changed in MIP-E2-UX-001, MIP-E2-UX-002, or MIP-E2-UX-003.
 - UX-domain claims are sourced; unresolved research, accessibility, native, onboarding, persistence, and location questions remain `TBD`.
 - Future certificate creation remains separate from this domain-build prompt.

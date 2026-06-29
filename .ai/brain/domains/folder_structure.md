@@ -52,6 +52,8 @@ Metadata:
     source_map.json
     flow_inventory.md
     flow_inventory.json
+    screen_state_map.md
+    screen_state_map.json
     glossary.md
     decisions.md
     rules.md
@@ -153,6 +155,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `roadmap.json` | Machine-readable Product roadmap inventory for Epic 3 retrieval, ranking, and dependency reasoning. |
 | `flow_inventory.md` | UX-domain flow extraction with flow table, incomplete-flow report, duplicate-flow report, missing-error-handling report, usability-testing candidates, confidence, freshness, and source authority legend. |
 | `flow_inventory.json` | Machine-readable UX flow inventory for Epic 3 retrieval, impact analysis, and testing coverage reasoning. |
+| `screen_state_map.md` | UX-domain screen-state extraction with screen-state table, missing-state report, ambiguous interaction report, accessibility notes, testing implications, confidence, freshness, and source authority legend. |
+| `screen_state_map.json` | Machine-readable UX screen-state map for Epic 3 retrieval, Product acceptance, Design component mapping, Development impact analysis, and Testing coverage reasoning. |
 | `glossary.md` | Domain terms with definitions, source evidence, confidence, and freshness. |
 | `decisions.md` | Accepted, deferred, rejected, proposed, or TBD domain decisions. |
 | `rules.md` | Domain-specific operating rules, source requirements, and stop conditions. |

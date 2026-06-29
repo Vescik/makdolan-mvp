@@ -51,6 +51,8 @@ The full extracted flow inventory is maintained in `.ai/brain/domains/ux/flow_in
 
 ## Screen-State Map
 
+The full extracted screen-state map is maintained in `.ai/brain/domains/ux/screen_state_map.md` and `.ai/brain/domains/ux/screen_state_map.json`.
+
 | Screen | Normal state | Loading state | Empty state | Error state | Undefined or missing states | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Home budget | Budget input defaults to `25`, Rzeszow test-market panel, estimated-price copy, continue button. | Not applicable; current flow is local. | Not applicable. | Inline validation for empty, non-numeric, zero, and negative budget. | No explicit loading or async submission state. | `src/screens/HomeBudgetScreen.tsx`, `src/screens/budgetValidation.ts` | High | Current |

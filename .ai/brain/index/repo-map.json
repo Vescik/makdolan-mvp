@@ -985,7 +985,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 9854,
+      "sizeBytes": 9908,
       "categories": [
         "important",
         "doc"
@@ -994,7 +994,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 16708,
+      "sizeBytes": 16814,
       "categories": [
         "important",
         "config"
@@ -1048,7 +1048,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 8087,
+      "sizeBytes": 8567,
       "categories": [
         "important",
         "doc"
@@ -1630,7 +1630,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/domain.yaml",
-      "sizeBytes": 23715,
+      "sizeBytes": 24271,
       "categories": [
         "important",
         "config"
@@ -1665,7 +1665,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/index.md",
-      "sizeBytes": 12795,
+      "sizeBytes": 12942,
       "categories": [
         "important",
         "doc"
@@ -1710,8 +1710,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/ux/screen_state_map.json",
+      "sizeBytes": 24573,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/ux/screen_state_map.md",
+      "sizeBytes": 18674,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/ux/source_map.json",
-      "sizeBytes": 21849,
+      "sizeBytes": 21992,
       "categories": [
         "important"
       ],
@@ -1728,7 +1745,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/validation_report.md",
-      "sizeBytes": 7361,
+      "sizeBytes": 7949,
       "categories": [
         "important",
         "doc"
@@ -2045,7 +2062,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 77026,
+      "sizeBytes": 79945,
       "categories": [
         "important",
         "doc"
@@ -3188,7 +3205,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 6728,
+      "sizeBytes": 7061,
       "categories": [
         "important",
         "doc"
@@ -3214,7 +3231,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 9233,
+      "sizeBytes": 9775,
       "categories": [
         "important",
         "doc"
@@ -4125,6 +4142,8 @@
         ".ai/brain/domains/ux/open-questions.md",
         ".ai/brain/domains/ux/README.md",
         ".ai/brain/domains/ux/rules.md",
+        ".ai/brain/domains/ux/screen_state_map.json",
+        ".ai/brain/domains/ux/screen_state_map.md",
         ".ai/brain/domains/ux/source_map.json",
         ".ai/brain/domains/ux/source-map.md",
         ".ai/brain/domains/ux/validation_report.md",
@@ -4258,6 +4277,7 @@
         ".ai/brain/domains/ux/open-questions.md",
         ".ai/brain/domains/ux/README.md",
         ".ai/brain/domains/ux/rules.md",
+        ".ai/brain/domains/ux/screen_state_map.md",
         ".ai/brain/domains/ux/source-map.md",
         ".ai/brain/domains/ux/validation_report.md",
         ".ai/brain/domains/ux/validation-report.md",
