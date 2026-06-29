@@ -34,6 +34,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Extract structured Product roadmap knowledge with roadmap phase/status, owner roles, priorities, expected impact, dependencies, risks, acceptance criteria, source evidence, source authority, confidence, freshness, now/next/later grouping, blocked items, deprecated items, roadmap gaps, and priority inconsistencies.
 - Extract structured Product decision knowledge with decision IDs, titles, summaries, dates, decision makers, reasons, alternatives, affected features, affected domains, consequences, sources, confidence, statuses, rationale gaps, implementation contradictions, and cross-domain impacts.
 - Populate the UX domain with sourced user journeys, task flows, personas, interaction patterns, accessibility expectations and gaps, navigation model, screen behavior, loading/empty/error states, onboarding gaps, user feedback dependencies, UX decisions, UX risks, dependencies, open questions, and validation evidence.
+- Extract structured UX flow knowledge with flow IDs, goals, personas, entry points, steps, exit/success/failure/empty/error states, permissions, Product links, screen links, dependencies, source evidence, confidence, freshness, open questions, incomplete-flow report, duplicate-flow report, missing-error-handling report, and usability-testing candidate list.
 - Create required normalized files for all eight domains: `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
@@ -59,6 +60,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Product roadmap extraction includes roadmap table, now/next/later grouping, blocked items, deprecated items, roadmap gap report, and priority inconsistency report.
 - [ ] Product decision log extraction includes decision table, rationale gap report, implementation contradiction report, disputed/unknown decision report, and cross-domain impact list.
 - [ ] UX domain artifacts include major flows, task flows, screen-state map, accessibility expectations and gaps, Product dependencies, Testing implications, UX decisions, open questions, and validation report.
+- [ ] UX flow extraction includes UX flow table, incomplete-flow report, duplicate-flow report, missing-error-handling report, and usability-testing candidate list.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -72,10 +74,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Product roadmap inventory structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-PRODUCT-003; verified 20 roadmap records, now/next/later/blocked/deprecated grouping, blocked items, roadmap gaps, priority inconsistencies, source authority legend, and folder contract entries. |
 | Product decision log structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-PRODUCT-004; verified 18 decision records, prompt Product statuses, schema statuses, freshness, source/confidence coverage, `TBD` markers, rationale gap report, implementation contradiction report, disputed/unknown decision report, open-decision memory mirroring, and cross-domain impact list. |
 | UX domain structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-UX-001; verified 9 required UX files, 15 normalized resolvable sources, flow map, screen-state map, accessibility gap report, Product dependency, Testing dependency, `TBD` open questions, YAML entities/decisions/open questions, and central gap report entry. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-UX-001. |
-| `npm run brain:index` | yes | `PASS` | Indexed 416 files across 86 directories on 2026-06-29 after MIP-E2-UX-001. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` after MIP-E2-UX-001. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-UX-001. |
+| UX flow extraction structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-UX-002; verified 11 flows, required source/confidence/freshness fields, Product links, Testing links, incomplete-flow report, duplicate-flow report, missing-error-handling report, usability-testing candidate list, 16 normalized sources, and domain wiring. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-UX-002. |
+| `npm run brain:index` | yes | `PASS` | Indexed 418 files across 86 directories on 2026-06-29 after MIP-E2-UX-002. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` after MIP-E2-UX-002. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-UX-002. |
 
 #### Certification Requirement
 

@@ -403,6 +403,33 @@
       "source_of_truth_recommendation": "Use for shared UI behavior and accessibility props.",
       "usage": "AppShell scroll/width behavior, Button accessibility role/pressed state, and shared text components.",
       "last_verified": "2026-06-29"
+    },
+    {
+      "id": "ux-source-16",
+      "source_name": "Package scripts",
+      "source_type": "config",
+      "path": "package.json",
+      "source_class": "config",
+      "authority": "Defines Expo web, iOS, Android, and validation scripts referenced by UX smoke flows.",
+      "location": "package.json",
+      "owner": "Development owner",
+      "created_date": "TBD",
+      "last_updated_date": "2026-06-29",
+      "related_domains": [
+        "UX",
+        "Testing",
+        "Development",
+        "Operations"
+      ],
+      "key_knowledge": "Available npm scripts for web, iOS, Android, tests, lint, typecheck, and web build.",
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "primary for local command availability",
+      "risks": "Script existence does not prove simulator/emulator tooling is available.",
+      "limitations": "Does not record smoke outcomes.",
+      "source_of_truth_recommendation": "Use for command availability only; require smoke evidence for UX readiness.",
+      "usage": "Available npm scripts for web, iOS, Android, tests, lint, typecheck, and web build.",
+      "last_verified": "2026-06-29"
     }
   ],
   "domain_files": {
@@ -411,6 +438,8 @@
     "source_map": ".ai/brain/domains/ux/source_map.json",
     "glossary": ".ai/brain/domains/ux/glossary.md",
     "decisions": ".ai/brain/domains/ux/decisions.md",
+    "flow_inventory": ".ai/brain/domains/ux/flow_inventory.md",
+    "flow_inventory_json": ".ai/brain/domains/ux/flow_inventory.json",
     "rules": ".ai/brain/domains/ux/rules.md",
     "dependency_map": ".ai/brain/domains/ux/dependency_map.md",
     "open_questions": ".ai/brain/domains/ux/open_questions.md",

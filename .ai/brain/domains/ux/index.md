@@ -38,6 +38,8 @@ Use shipped implementation in `app/` and `src/screens/` for current screen behav
 
 ## Flow Map
 
+The full extracted flow inventory is maintained in `.ai/brain/domains/ux/flow_inventory.md` and `.ai/brain/domains/ux/flow_inventory.json`.
+
 | Flow ID | Flow | Entry point | Steps | Exit state | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `UX-FLOW-001` | Budget-first recommendation flow | `/` | Enter valid budget -> continue to `/preferences` -> optionally select chips -> continue to `/results` -> open `/recommendations/[id]`. | User sees recommendation details for a selected item. | `app/index.tsx`, `app/preferences.tsx`, `app/results.tsx`, `app/recommendations/[id].tsx`, `src/screens/` | High | Current |

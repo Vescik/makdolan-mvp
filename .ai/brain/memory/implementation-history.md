@@ -967,3 +967,40 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-UX-001`.
+
+## 2026-06-29: Epic 2 UX Flow Extraction
+
+- Memory ID: `memory-implementation-2026-06-29-epic-2-ux-flow-extraction`.
+- Status: `active`.
+- Created: 2026-06-29.
+- Last reviewed: 2026-06-29.
+- Review after: 2026-07-29.
+- Changed: Extracted structured UX flows into Markdown and JSON artifacts with flow IDs, names, user goals, personas, entry points, steps, exit conditions, success/failure/empty/error states, permissions, related Product features, related screens, dependencies, source evidence, confidence, freshness, and open questions.
+- Source evidence: `.ai/brain/domains/ux/flow_inventory.md`.
+- Source evidence: `.ai/brain/domains/ux/flow_inventory.json`.
+- Source evidence: `.ai/brain/domains/ux/index.md`.
+- Source evidence: `.ai/brain/domains/ux/domain.yaml`.
+- Source evidence: `.ai/brain/domains/ux/source_map.json`.
+- Source evidence: `app/`.
+- Source evidence: `src/screens/`.
+- Source evidence: `src/domain/recommendations/tagLabels.ts`.
+- Source evidence: `src/domain/recommendations/tagLabels.test.ts`.
+- Source evidence: `src/domain/recommendations/reasonChips.test.ts`.
+- Source evidence: `src/domain/recommendations/scoring.test.ts`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/USER_STORIES.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/product/SPRINT_3_BACKLOG_CANDIDATES.md`.
+- Source evidence: `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Source evidence: `docs/testing/USER_TESTING_PLAN.md`.
+- Source evidence: `docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md`.
+- Source evidence: `package.json`.
+- Files or areas: `.ai/brain/domains/ux`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/folder_structure.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: UX flow extraction structural check: PASS, verified 11 flows, required source/confidence/freshness fields, Product links, Testing links, incomplete-flow report, duplicate-flow report, missing-error-handling report, usability-testing candidate list, 16 normalized sources, and domain wiring.
+- Validation: npm run brain:index: PASS, indexed 418 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` found P2 issues in central registry discoverability, a malformed Markdown flow row, and a missing source-authority legend, then found a P3 memory path-casing issue; fixes were applied before commit. A final rerun after the memory path fix was attempted but blocked by the local Codex usage limit.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-UX-002`.

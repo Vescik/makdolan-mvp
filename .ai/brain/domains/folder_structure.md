@@ -50,6 +50,8 @@ Metadata:
     domain.yaml
     index.md
     source_map.json
+    flow_inventory.md
+    flow_inventory.json
     glossary.md
     decisions.md
     rules.md
@@ -149,6 +151,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `feature_inventory.json` | Machine-readable Product feature inventory for Epic 3 retrieval and reasoning. |
 | `roadmap.md` | Product-domain roadmap extraction with roadmap table, now/next/later grouping, blocked/deprecated items, gap report, priority inconsistency report, confidence, freshness, and source authority legend. |
 | `roadmap.json` | Machine-readable Product roadmap inventory for Epic 3 retrieval, ranking, and dependency reasoning. |
+| `flow_inventory.md` | UX-domain flow extraction with flow table, incomplete-flow report, duplicate-flow report, missing-error-handling report, usability-testing candidates, confidence, freshness, and source authority legend. |
+| `flow_inventory.json` | Machine-readable UX flow inventory for Epic 3 retrieval, impact analysis, and testing coverage reasoning. |
 | `glossary.md` | Domain terms with definitions, source evidence, confidence, and freshness. |
 | `decisions.md` | Accepted, deferred, rejected, proposed, or TBD domain decisions. |
 | `rules.md` | Domain-specific operating rules, source requirements, and stop conditions. |

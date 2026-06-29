@@ -985,7 +985,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 9804,
+      "sizeBytes": 9854,
       "categories": [
         "important",
         "doc"
@@ -994,7 +994,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 16606,
+      "sizeBytes": 16708,
       "categories": [
         "important",
         "config"
@@ -1048,7 +1048,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 7678,
+      "sizeBytes": 8087,
       "categories": [
         "important",
         "doc"
@@ -1630,10 +1630,27 @@
     },
     {
       "path": ".ai/brain/domains/ux/domain.yaml",
-      "sizeBytes": 22850,
+      "sizeBytes": 23715,
       "categories": [
         "important",
         "config"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/ux/flow_inventory.json",
+      "sizeBytes": 27440,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/ux/flow_inventory.md",
+      "sizeBytes": 19479,
+      "categories": [
+        "important",
+        "doc"
       ],
       "module": ".ai/brain/domains"
     },
@@ -1648,7 +1665,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/index.md",
-      "sizeBytes": 12654,
+      "sizeBytes": 12795,
       "categories": [
         "important",
         "doc"
@@ -1694,7 +1711,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/source_map.json",
-      "sizeBytes": 20541,
+      "sizeBytes": 21849,
       "categories": [
         "important"
       ],
@@ -1711,7 +1728,7 @@
     },
     {
       "path": ".ai/brain/domains/ux/validation_report.md",
-      "sizeBytes": 6871,
+      "sizeBytes": 7361,
       "categories": [
         "important",
         "doc"
@@ -2028,7 +2045,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 74172,
+      "sizeBytes": 77026,
       "categories": [
         "important",
         "doc"
@@ -3171,7 +3188,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 6418,
+      "sizeBytes": 6728,
       "categories": [
         "important",
         "doc"
@@ -3197,7 +3214,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 8360,
+      "sizeBytes": 9233,
       "categories": [
         "important",
         "doc"
@@ -4100,6 +4117,8 @@
         ".ai/brain/domains/ux/dependencies.md",
         ".ai/brain/domains/ux/dependency_map.md",
         ".ai/brain/domains/ux/domain.yaml",
+        ".ai/brain/domains/ux/flow_inventory.json",
+        ".ai/brain/domains/ux/flow_inventory.md",
         ".ai/brain/domains/ux/glossary.md",
         ".ai/brain/domains/ux/index.md",
         ".ai/brain/domains/ux/open_questions.md",
@@ -4232,6 +4251,7 @@
         ".ai/brain/domains/ux/decisions.md",
         ".ai/brain/domains/ux/dependencies.md",
         ".ai/brain/domains/ux/dependency_map.md",
+        ".ai/brain/domains/ux/flow_inventory.md",
         ".ai/brain/domains/ux/glossary.md",
         ".ai/brain/domains/ux/index.md",
         ".ai/brain/domains/ux/open_questions.md",

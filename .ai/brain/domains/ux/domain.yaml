@@ -118,6 +118,13 @@ source_of_truth:
     confidence: High
     freshness: Current
     last_verified: "2026-06-29"
+  - id: ux-source-16
+    path: "package.json"
+    source_class: config
+    authority: "Defines Expo web, iOS, Android, and validation scripts referenced by UX smoke flows."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
 accepted_sources:
   - source: "src/screens/"
     usage: "Current shipped UX behavior, screen states, copy, accessibility props, and recovery paths."
@@ -139,6 +146,9 @@ accepted_sources:
     confidence_floor: High
   - source: "src/domain/recommendations/*test.ts"
     usage: "Evidence for safe labels, hidden-field protection, and budget validation behavior where tests cover UX-visible behavior."
+    confidence_floor: High
+  - source: "package.json"
+    usage: "Command availability for web, iOS, Android, and validation flows."
     confidence_floor: High
 rejected_sources:
   - source: "Generated summaries, memory entries, or prompt text without repository source confirmation"
@@ -212,6 +222,13 @@ entities:
     entity_type: research_plan
     description: "Web-first moderated 3-5 user test plan for UX comprehension and decision-flow validation."
     source: "docs/testing/USER_TESTING_PLAN.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    confidence: High
+    freshness: Current
+  - id: ux-flow-inventory
+    name: "UX flow inventory"
+    entity_type: domain_artifact
+    description: "Machine-readable and human-readable extraction of UX flows, states, ownership gaps, Product links, Testing links, and usability-test candidates."
+    source: ".ai/brain/domains/ux/flow_inventory.md; .ai/brain/domains/ux/flow_inventory.json"
     confidence: High
     freshness: Current
 relationships:
@@ -404,8 +421,8 @@ agent_usage_policy:
 quality_gates:
   - id: ux-quality-gate-001
     gate: "Major flows listed"
-    pass_condition: "Budget-first, invalid-budget recovery, no-results recovery, details, profile placeholder, and controlled user-test flows are documented or marked missing."
-    evidence: ".ai/brain/domains/ux/index.md"
+    pass_condition: "Budget-first, preference selection, invalid-budget recovery, no-results recovery, details, Rzeszow orientation, profile placeholder, controlled user testing, feedback, onboarding, and native smoke flows are documented or marked missing."
+    evidence: ".ai/brain/domains/ux/flow_inventory.md"
   - id: ux-quality-gate-002
     gate: "Screen states documented"
     pass_condition: "Normal, loading/not applicable, empty, error, and undefined states are documented for current screens."

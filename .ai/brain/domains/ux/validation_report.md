@@ -18,7 +18,7 @@ Metadata:
 
 | Gate | Result | Evidence | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
-| Major flows are listed or marked missing. | PASS | `.ai/brain/domains/ux/index.md` lists budget-first, invalid-budget recovery, no-results recovery, missing-recommendation recovery, profile placeholder, and controlled user-testing flows. | High | Current |
+| Major flows are listed or marked missing. | PASS | `.ai/brain/domains/ux/flow_inventory.md` and `.ai/brain/domains/ux/flow_inventory.json` list budget-first, preference selection, invalid-budget recovery, no-results recovery, recommendation details, Rzeszow orientation, profile placeholder, controlled user testing, feedback, onboarding, and native smoke flows. | High | Current |
 | Screen states are documented or flagged. | PASS | `.ai/brain/domains/ux/index.md` documents normal, loading/not applicable, empty, error, and undefined states for current screens. | High | Current |
 | Accessibility expectations are represented. | PASS | `.ai/brain/domains/ux/index.md` and `open_questions.md` document input labels, button roles, checkbox states, live error copy, result-card labels, and missing assistive-tech evidence. | High | Current |
 | Product dependencies are mapped. | PASS | `.ai/brain/domains/ux/dependency_map.md` links UX to Product scope, result-card rules, manual location dispute, and reason-chip reconciliation. | High | Current |
@@ -60,6 +60,7 @@ Metadata:
 | Check | Result | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
 | UX domain required files exist. | PASS | `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, `validation_report.md` | High | Current |
+| UX flow extraction structural check passes. | PASS | Custom `node` check for `flow_inventory.md` and `flow_inventory.json`; verified 11 flows with source, confidence, freshness, Product links, Testing links, missing-state reports, incomplete-flow report, duplicate-flow report, missing-error-handling report, and usability-test candidate list. | High | Current |
 | UX structural content check passes. | PASS | Custom `node` check for flow map, screen-state map, accessibility gap report, Product dependency, Testing dependency, and `TBD` open questions. | High | Current |
 | UX domain YAML parses. | PASS | `ruby -ryaml -e 'YAML.load_file(".ai/brain/domains/ux/domain.yaml")'` | High | Current |
 | UX source map parses as JSON. | PASS | `node -e 'JSON.parse(...)'` | High | Current |
