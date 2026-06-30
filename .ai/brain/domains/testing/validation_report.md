@@ -8,16 +8,67 @@ Metadata:
 | class | `canonical` |
 | owner | Quality lead |
 | status | `active` |
-| authority | Records Testing validation status and required checks. |
+| authority | Records Testing validation status, required checks, quality gates, and gaps. |
 | domain | Testing |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-06-30 |
+| review_after | 2026-07-30 |
+
+## Domain Build Status
 
 | Check | Result | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
-| Local validation commands identified. | PASS | `package.json` | High | Current |
-| Validation profile source identified. | PASS | `.ai/brain/governance/validation-profiles.md` | High | Current |
-| Native release validation available. | TBD | Repo inspection | High | Current |
-| Domain build validation requirement. | Full local gate plus AI Brain Governance checks. | `.ai/brain/domains/VALIDATION_MODEL.md` | High | Current |
-| Accessibility testing requirements mapped. | PASS | `.ai/brain/domains/ux/accessibility_audit.md`, `.ai/brain/domains/testing/index.md`, `.ai/brain/domains/testing/rules.md` | High | Current |
+| Test levels represented. | PASS | `index.md`; `domain.yaml` | High | Current |
+| Coverage mapped or marked unknown. | PASS | `index.md`; `source_map.json`; `src/**/*.test.ts` | High | Current |
+| Quality gates documented. | PASS | `index.md`; `rules.md`; `validation_report.md` | High | Current |
+| Uncovered critical areas flagged. | PASS | `index.md`; `open_questions.md`; `dependency_map.md` | High | Current |
+| Release-blocking criteria represented. | PASS | `index.md`; `rules.md`; `docs/local-phase-certification.md` | High | Current |
+| Cross-domain dependencies represented. | PASS | `dependency_map.md`; central registry | High | Current |
+
+## Current Validation Evidence
+
+| Command or check | Required? | Expected result | Evidence |
+| --- | --- | --- | --- |
+| Focused MIP-E2-TEST-001 structural check | yes | `PASS` | Passed on 2026-06-30; verified 9 required Testing files, 9 source-map entries, test strategy, coverage matrix, quality gates, 9 test gaps, release-blocking criteria, 7 cross-domain dependencies, registry wiring, Epic tracking, and memory entry. |
+| `npm run brain:index` | yes | `PASS` | Passed on 2026-06-30; indexed 440 files across 86 directories and refreshed `.ai/brain/index/`. |
+| `npm run brain:health` | yes | `PASS` | Passed on 2026-06-30 with metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passing; 0 errors and 0 warnings. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-06-30; diff hygiene, staged diff hygiene, untracked file hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
+| Local `codex review --uncommitted` | yes | `PASS` | Completed on 2026-06-30; checker findings for schema-invalid constraint severities, decision/open-question parity, pending review evidence, stale generated repo-map metadata, Testing source-of-truth resolver drift, incomplete workflow source-map coverage, missing Business source routing, central gap report drift, and missing Business freshness trigger were corrected before commit. |
+
+## Automated Test Evidence
+
+| Test file | Coverage claim | Source | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| `src/screens/budgetValidation.test.ts` | Empty, non-numeric, zero, negative, positive, and comma-decimal budget validation behavior. | Test file; `budgetValidation.ts` | High | Current |
+| `src/domain/recommendations/scoring.test.ts` | Seed data quality, budget bands, ranking, filtering, tags, fulfillment, confidence/source metadata, fallback behavior, UI-safe adapters where covered by expectations. | Test file; scoring source | High | Current |
+| `src/domain/recommendations/reasonChips.test.ts` | User-safe reason labels, chip limit, cheap-option logic, hidden internal metadata guard. | Test file; reason chip source | High | Current |
+| `src/domain/recommendations/tagLabels.test.ts` | Approved tag vocabulary and Polish label mapping. | Test file; tag label source | High | Current |
+
+## Validation Gaps
+
+| Gap ID | Gap | Release impact | Owner | Required before | Source | Confidence | Freshness |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `TEST-VAL-GAP-001` | No automated route/browser/native E2E tests. | Blocks route-flow readiness without manual smoke evidence. | Quality lead; Engineering lead | Broader user testing or release readiness. | manual smoke checklist; repo inspection | High | Current |
+| `TEST-VAL-GAP-002` | No component/widget rendered tests. | Blocks component-library readiness and weakens UI regression coverage. | Quality lead; Design system owner | Broad UI/component changes. | Design component map | High | Current |
+| `TEST-VAL-GAP-003` | Accessibility evidence is requirements-only, not completed validation. | Blocks accessibility readiness claims. | Quality lead; UX researcher | Accessibility readiness or release claims. | UX accessibility audit | High | Current |
+| `TEST-VAL-GAP-004` | No visual regression, screenshot baseline, or contrast report. | Blocks visual readiness claims. | Quality lead; Design system owner | Visual regression-sensitive work. | Design domain; manual smoke checklist | High | Current |
+| `TEST-VAL-GAP-005` | No backend/API contract or persistence integration tests. | Future blocker for backend/API/database features. | Architecture; Development; Testing | Backend/API/persistence implementation. | Development and Architecture maps | High | Current |
+| `TEST-VAL-GAP-006` | Native iOS/Android production build validation path is missing. | Blocks native release readiness. | Operations owner; Quality lead | Mobile release readiness. | workflows; manual smoke checklist | High | Current |
+| `TEST-VAL-GAP-007` | No performance benchmark thresholds. | Blocks performance claims. | Architecture; Quality lead | Performance/readiness claims. | `docs/VERIFY_MATRIX.md` | Medium | Review soon |
+| `TEST-VAL-GAP-008` | No completed controlled user-test result summary. | Blocks user-value and market-readiness claims. | UX researcher; Business owner; Quality lead | User-value/market claims. | user testing docs; Business domain | Medium | Review soon |
+
+## Release-Blocking Criteria
+
+| Criterion ID | Blocking condition | Source | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| `TEST-BLOCK-001` | Required local validation command fails. | `validation-profiles.md`; `scripts/diff-gate.sh` | High | Current |
+| `TEST-BLOCK-002` | Phase certificate is missing, stale, failing, or mismatched before push/PR update. | `docs/local-phase-certification.md` | High | Current |
+| `TEST-BLOCK-003` | Release readiness is claimed without manual smoke/native/release asset evidence for affected surfaces. | manual smoke checklist | High | Current |
+| `TEST-BLOCK-004` | Accessibility, visual, or native readiness is claimed without evidence. | UX/Design domain maps | High | Current |
+| `TEST-BLOCK-005` | Backend/API/persistence/security-sensitive work is introduced without contract, validation, migration, and security tests. | Architecture/Development/Operations maps | High | Current |
+
+## Agent Usage Notes
+
+- Use this report to decide validation scope and identify coverage gaps.
+- Do not treat pending validation rows as pass evidence; update them after each run.
+- Refresh this report after test, script, workflow, route, UI, data model, API, accessibility, release, or certification changes.

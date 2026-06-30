@@ -99,12 +99,12 @@ Machine-readable companion: `.ai/brain/domains/source_of_truth_resolver.json`.
 
 | Field | Decision |
 | --- | --- |
-| Primary source-of-truth | `.ai/brain/governance/validation-profiles.md`; `package.json`; `scripts/diff-gate.sh`; `scripts/verify-local.sh`; `src/**/*.test.ts`; `.github/workflows/verify-mobile-web.yml`. |
-| Secondary sources | `docs/testing/MANUAL_SMOKE_CHECKLIST.md`; `docs/VERIFY_MATRIX.md`; `.ai/brain/knowledge/testing-map.md`; `project-context/TEST_STRATEGY.md`; `.ai/brain/domains/testing/source_map.json`. |
+| Primary source-of-truth | `package.json`; `vitest.config.ts`; `src/**/*.test.ts`; `scripts/diff-gate.sh`; `scripts/verify-local.sh`; `.github/workflows/*.yml`; `.ai/brain/governance/validation-profiles.md`; `docs/testing/MANUAL_SMOKE_CHECKLIST.md`. |
+| Secondary sources | `docs/VERIFY_MATRIX.md`; `.ai/brain/knowledge/testing-map.md`; `project-context/TEST_STRATEGY.md`; `.ai/brain/domains/testing/source_map.json`; cross-domain Product, UX, Design, Architecture, Development, Operations, and Business artifacts for gap routing only. |
 | Informal sources | User-testing plan and feedback template until result evidence exists; AI Brain memory. |
 | Rejected/deprecated sources | Generic test-strategy assumptions for auth/API paths beyond current MVP; template files as completed evidence. |
-| Conflicts | `project-context/TEST_STRATEGY.md` includes broad/generic paths that exceed current MVP; validation profiles, tests, package scripts, and local gates define current required checks. |
-| Unresolved questions | Controlled user-test results are missing; native iOS/Android production build validation path is not defined. |
+| Conflicts | `project-context/TEST_STRATEGY.md` includes broad/generic paths that exceed current MVP; executable tests, Vitest config, package scripts, local gates, manual smoke requirements, and workflow definitions define current required checks and gaps. |
+| Unresolved questions | Completed manual smoke evidence, automated browser/native E2E, component/widget tests, accessibility execution evidence, visual regression/screenshot baseline, backend/API contract tests, persistence/migration tests, performance thresholds, controlled user-test results, and native iOS/Android production build validation path are missing or `TBD`. |
 | Confidence score | High, `0.90`. |
 | Cleanup recommendation | Keep validation profiles aligned with `scripts/diff-gate.sh` and package scripts; add native/EAS validation guidance when production mobile release path exists. |
 

@@ -1369,3 +1369,31 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DEV-005`.
+
+## 2026-06-30: Epic 2 Testing Knowledge Domain Build
+
+- Memory ID: `memory-implementation-2026-06-30-epic-2-testing-domain`.
+- Status: `active`.
+- Created: 2026-06-30.
+- Last reviewed: 2026-06-30.
+- Review after: 2026-07-30.
+- Changed: Completed `MIP-E2-TEST-001` by expanding the Testing domain into sourced test strategy, test levels, coverage matrix, quality gates, test gap report, release-blocking criteria, dependency map, source map, rules, decisions, glossary, open questions, validation report, central registry wiring, and Epic acceptance tracking.
+- Changed: Marked current automated coverage as limited to Vitest unit tests for recommendation scoring, seed data quality, reason chips, tag labels, and budget validation; marked route/E2E, component/widget, accessibility execution, visual regression, backend/API contracts, persistence/migration, performance, native release, and controlled user-test results as explicit gaps or `TBD`.
+- Source evidence: `.ai/brain/domains/testing/`.
+- Source evidence: `package.json`.
+- Source evidence: `vitest.config.ts`.
+- Source evidence: `src/**/*.test.ts`.
+- Source evidence: `scripts/diff-gate.sh`.
+- Source evidence: `.github/workflows/*.yml`.
+- Source evidence: `.ai/brain/governance/validation-profiles.md`.
+- Source evidence: `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Source evidence: cross-domain Product, UX, Design, Architecture, Development, Operations, and Business artifacts.
+- Files or areas: `.ai/brain/domains/testing/`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `.ai/brain/index/`.
+- Validation: MIP-E2-TEST-001 structural check: PASS, verified 9 required Testing files, 9 source-map entries, test strategy, coverage matrix, quality gates, 9 test gaps, release-blocking criteria, 7 cross-domain dependencies, registry wiring, Epic tracking, and memory entry.
+- Validation: npm run brain:index: PASS, indexed 440 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked file hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` completed on 2026-06-30; checker findings for schema-invalid constraint severities, Testing decision/open-question parity, pending review evidence, stale generated repo-map metadata, Testing source-of-truth resolver drift, incomplete workflow source-map coverage, missing Business source routing, central gap report drift, and missing Business freshness trigger were corrected before commit.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-TEST-001`.

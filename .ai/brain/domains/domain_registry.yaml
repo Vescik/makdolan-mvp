@@ -3,7 +3,7 @@
   "registry_id": "ai-brain-domain-registry",
   "status": "active",
   "owner_role": "AI Brain maintainers",
-  "last_updated": "2026-06-29",
+  "last_updated": "2026-06-30",
   "review_cycle": "monthly",
   "source_inputs": [
     ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
@@ -278,7 +278,7 @@
     {
       "id": "testing",
       "name": "Testing",
-      "purpose": "Own validation commands, test strategy, smoke checks, evidence expectations, and local/remote test gate mapping.",
+      "purpose": "Own test strategy, test levels, coverage mapping, quality gates, validation rules, release evidence, and explicit test gaps.",
       "owner_role": "Quality lead",
       "status": "active",
       "folder": ".ai/brain/domains/testing/",
@@ -294,23 +294,33 @@
         ".ai/brain/domains/testing/validation_report.md"
       ],
       "source_of_truth": [
-        ".ai/brain/governance/validation-profiles.md",
         "package.json",
+        "vitest.config.ts",
+        "src/**/*.test.ts",
         "scripts/diff-gate.sh",
         "scripts/verify-local.sh",
-        "src/**/*.test.ts",
-        ".github/workflows/verify-mobile-web.yml"
+        ".github/workflows/*.yml",
+        ".ai/brain/governance/validation-profiles.md",
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
       ],
-      "update_frequency": "Monthly, and after validation profile, package script, CI workflow, test suite, or gate-script changes.",
-      "dependency_links": ["product", "ux", "development", "operations"],
+      "update_frequency": "Monthly, and after validation profile, package script, test config, test suite, CI workflow, gate script, route, UI, API, data-model, accessibility, release, or certification changes.",
+      "dependency_links": ["product", "ux", "design", "architecture", "development", "operations", "business"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
-        "Use validation profiles and executable scripts as current gate authority.",
-        "Do not treat user-test plans or templates as completed evidence.",
-        "Keep missing native production validation and controlled user-test results marked TBD.",
-        "Run npm run brain:health for AI Brain changes and scripts/diff-gate.sh for broad or meaningful changes."
+        "Use executable tests, package scripts, gate scripts, and workflows as current coverage and gate authority.",
+        "Do not treat manual checklists, user-test plans, templates, or workflow YAML as completed evidence.",
+        "Keep uncovered routes, components, accessibility, visual, native release, backend/API, persistence, performance, security, and user-test evidence gaps marked TBD until sourced.",
+        "Run npm run brain:index, npm run brain:health, and scripts/diff-gate.sh for broad Testing-domain changes."
       ],
       "missing_source_of_truth": [
+        "TBD: completed manual smoke run evidence",
+        "TBD: automated browser/native E2E harness",
+        "TBD: component/widget rendered test harness",
+        "TBD: accessibility execution evidence",
+        "TBD: visual regression or screenshot baseline",
+        "TBD: backend/API contract tests",
+        "TBD: persistence/migration tests",
+        "TBD: performance thresholds",
         "TBD: controlled user-test result summary",
         "TBD: native iOS/Android production build validation path"
       ]

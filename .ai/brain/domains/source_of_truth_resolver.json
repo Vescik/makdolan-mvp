@@ -209,19 +209,21 @@
       "domain_id": "testing",
       "domain_name": "Testing",
       "primary_source_of_truth": [
-        ".ai/brain/governance/validation-profiles.md",
         "package.json",
+        "vitest.config.ts",
+        "src/**/*.test.ts",
         "scripts/diff-gate.sh",
         "scripts/verify-local.sh",
-        "src/**/*.test.ts",
-        ".github/workflows/verify-mobile-web.yml"
+        ".github/workflows/*.yml",
+        ".ai/brain/governance/validation-profiles.md",
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
       ],
       "secondary_sources": [
-        "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
         "docs/VERIFY_MATRIX.md",
         ".ai/brain/knowledge/testing-map.md",
         "project-context/TEST_STRATEGY.md",
-        ".ai/brain/domains/testing/source_map.json"
+        ".ai/brain/domains/testing/source_map.json",
+        "Cross-domain Product, UX, Design, Architecture, Development, Operations, and Business artifacts for gap routing only"
       ],
       "informal_sources": [
         "docs/testing/USER_TESTING_PLAN.md until results exist",
@@ -233,9 +235,17 @@
         "Template files as completed evidence"
       ],
       "conflicts": [
-        "project-context/TEST_STRATEGY.md includes broad/generic paths that exceed current MVP; validation profiles, tests, package scripts, and local gates define current required checks."
+        "project-context/TEST_STRATEGY.md includes broad/generic paths that exceed current MVP; executable tests, Vitest config, package scripts, local gates, manual smoke requirements, and workflow definitions define current required checks and gaps."
       ],
       "unresolved_questions": [
+        "Completed manual smoke evidence is missing.",
+        "Automated browser/native E2E coverage is missing.",
+        "Component/widget rendered test harness is missing.",
+        "Accessibility execution evidence is missing.",
+        "Visual regression or screenshot baseline is missing.",
+        "Backend/API contract tests are TBD until backend/API implementation exists.",
+        "Persistence/migration tests are TBD until persistence implementation exists.",
+        "Performance thresholds are missing.",
         "Controlled user-test results are missing.",
         "Native iOS/Android production build validation path is not defined."
       ],
