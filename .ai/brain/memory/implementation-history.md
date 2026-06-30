@@ -1196,3 +1196,45 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DESIGN-003`.
+
+## 2026-06-30: Epic 2 Design-Code Consistency Check
+
+- Memory ID: `memory-implementation-2026-06-30-epic-2-design-code-consistency-check`.
+- Status: `active`.
+- Created: 2026-06-30.
+- Last reviewed: 2026-06-30.
+- Review after: 2026-07-30.
+- Changed: Expanded the Design-code consistency report for MIP-E2-DESIGN-004, comparing Design token/component knowledge with current UI implementation, route shell, release asset configuration, UX accessibility expectations, and Testing guidance. The report now records 11 neutral mismatch/gap records with paired Design/code evidence, severity, downstream impact, recommended resolution, owner-domain assignment, open questions, Testing requirements, and explicit unresolved `TBD` readiness gaps.
+- Source evidence: `.ai/brain/domains/design/design_code_mismatch_report.md`.
+- Source evidence: `.ai/brain/domains/design/design_code_mismatch_report.json`.
+- Source evidence: `.ai/brain/domains/design/token_map.md`.
+- Source evidence: `.ai/brain/domains/design/token_map.json`.
+- Source evidence: `.ai/brain/domains/design/component_map.md`.
+- Source evidence: `.ai/brain/domains/design/component_map.json`.
+- Source evidence: `.ai/brain/domains/design/domain.yaml`.
+- Source evidence: `.ai/brain/domains/design/index.md`.
+- Source evidence: `.ai/brain/domains/design/open_questions.md`.
+- Source evidence: `.ai/brain/domains/design/validation_report.md`.
+- Source evidence: `.ai/brain/domains/ux/screen_state_map.md`.
+- Source evidence: `.ai/brain/domains/ux/accessibility_audit.md`.
+- Source evidence: `app/_layout.tsx`.
+- Source evidence: `app.json`.
+- Source evidence: `assets/icon.png`, `assets/android-icon-foreground.png`, `assets/android-icon-background.png`, `assets/android-icon-monochrome.png`, `assets/favicon.png`.
+- Source evidence: `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Source evidence: `src/ui/AppShell.tsx`.
+- Source evidence: `src/ui/Button.tsx`.
+- Source evidence: `src/ui/ScreenText.tsx`.
+- Source evidence: `src/screens/HomeBudgetScreen.tsx`.
+- Source evidence: `src/screens/PreferencesScreen.tsx`.
+- Source evidence: `src/screens/RecommendationResultsScreen.tsx`.
+- Source evidence: `src/screens/RecommendationDetailsScreen.tsx`.
+- Source evidence: `src/screens/ProfilePreferencesScreen.tsx`.
+- Files or areas: `.ai/brain/domains/design/design_code_mismatch_report.md`, `.ai/brain/domains/design/design_code_mismatch_report.json`, `.ai/brain/domains/design/domain.yaml`, `.ai/brain/domains/design/index.md`, `.ai/brain/domains/design/open_questions.md`, `.ai/brain/domains/design/validation_report.md`, `.ai/brain/index/`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`.
+- Validation: Design-code consistency structural check: PASS, verified 11 mismatch records with paired Design/code evidence, severity, downstream impact, owner-domain assignment, recommended fixes, open questions, Testing requirements, unresolved `TBD` gaps, machine-readable Design open-question routing, and JSON/YAML validity.
+- Validation: npm run brain:index: PASS, indexed 428 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` found a P2 machine-readable open-question routing gap for `DESIGN-Q010`; `.ai/brain/domains/design/domain.yaml` was updated to mirror the current Design open-question set, and final review passed with no remaining findings.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DESIGN-004`.

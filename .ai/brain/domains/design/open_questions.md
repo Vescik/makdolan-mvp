@@ -11,8 +11,8 @@ Metadata:
 | authority | Tracks unresolved Design questions and required owner review. |
 | domain | Design |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-06-30 |
+| review_after | 2026-07-30 |
 
 | Question ID | Question | Why it matters | Owner role | Source | Status | Review timing |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,3 +25,4 @@ Metadata:
 | `DESIGN-Q007` | Should Makdolan add screenshot baselines or visual regression checks? | Visual QA currently depends on source inspection and manual smoke guidance. | Design system owner; Testing lead | `docs/testing/MANUAL_SMOKE_CHECKLIST.md`; repo inspection | `TBD` | Before visual regression-sensitive work. |
 | `DESIGN-Q008` | Should Makdolan define iconography and motion policies now or defer them? | No icon system or custom motion was found; future additions need governance. | Design system owner; UX researcher | `src/ui/`; `src/screens/`; `component_map.md` | `TBD` | Before adding icons or custom animation. |
 | `DESIGN-Q009` | Are route headers, Polish titles, and app background part of a formal layout system or only route-shell implementation? | Route-shell styling exists in `app/_layout.tsx`, but formal app-shell design governance is missing. | Design system owner; Engineering lead | `app/_layout.tsx`; `src/ui/AppShell.tsx` | `TBD` | Before app-shell redesign. |
+| `DESIGN-Q010` | Who approves launcher icon, adaptive icon, monochrome icon, and favicon brand readiness, and where should rendering evidence live? | Release assets are configured in `app.json` and `assets/`, but formal brand approval and native/web rendering evidence are missing. | Design system owner; Operations owner; Testing lead | `app.json`; `assets/`; `design_code_mismatch_report.md`; `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | `TBD` | Before release-readiness claims. |

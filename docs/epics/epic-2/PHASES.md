@@ -39,6 +39,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Extract Design token knowledge with active code-value candidates, explicit unknown token categories, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, source evidence, confidence, and freshness.
 - Extract Design component library knowledge with component props, variants, required-state coverage, accessibility requirements, responsive behavior, token dependencies, source evidence, Development dependencies, Testing dependencies, undocumented-prop report, accessibility-gap report, Design/code mismatch report, and test coverage implication report.
 - Create required normalized files for all eight domains: `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
+- Compare Design-domain token/component knowledge with current Development implementation evidence and record neutral Design/code mismatches, recommended fixes, open questions, Testing requirements, and owner-domain assignments.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
 
@@ -69,7 +70,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Design domain artifacts include visual principles, brand-rule gaps, implemented token candidates, component map, layout rules, typography, colors, spacing, icon/motion gaps, responsive behavior, component states, Design decisions, governance rules, dependencies, open questions, validation report, and design-code mismatch report.
 - [ ] Design token map documents implemented values as code values or token candidates, not approved formal tokens, with source evidence, confidence, freshness, and token gaps.
 - [ ] Design component map documents shared primitives, screen-level patterns, and release asset patterns with props, known/missing/not-applicable states, accessibility requirements, responsive behavior, token dependencies, source evidence, Development dependencies, Testing dependencies, confidence, freshness, undocumented-prop report, accessibility-gap report, Design/code mismatch report, and test coverage implication report.
-- [ ] Design-code mismatch report lists missing formal design evidence, component-state gaps, contrast/focus/responsive/screenshot gaps, severity, owner domains, downstream impact, and Testing requirements.
+- [ ] Design-code mismatch report lists paired Design/code evidence for token, component, prop, state, color, spacing, typography, responsive, screenshot, release asset, iconography, and motion gaps with severity, owner domains, downstream impact, recommended fixes, open questions, and Testing requirements.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -89,11 +90,12 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Design domain structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-DESIGN-001; verified 9 required Design files plus token/component/mismatch artifacts, shared `DOMAIN_SCHEMA.yaml` keys/enums, JSON parse, source/confidence/freshness coverage, component states, mismatch severity/owner fields, and central registry/folder/resolver wiring. |
 | Design token extraction structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-DESIGN-002; verified 46 token records with source/confidence/freshness/status fields, required categories represented as active code values or `TBD` unknowns, app icon asset evidence, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, unknown `TBD` values, component token dependencies, and JSON validity. |
 | Design component library structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003; verified 12 components with source/status/confidence/freshness, props, required-state coverage, token dependencies, Development dependencies, Testing dependencies, missing-state report, undocumented-prop report, accessibility-gap report, Design/code mismatch report, test coverage implication report, and JSON validity. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-DESIGN-003. |
-| `npm run brain:index` | yes | `PASS` | Indexed 428 files across 86 directories on 2026-06-30 after MIP-E2-DESIGN-003. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DESIGN-003. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-DESIGN-003. |
-| Local `codex review --uncommitted` | yes | `PASS` | Final local review after MIP-E2-DESIGN-003 fixes reported no discrete correctness, validation, source-of-truth, or release-readiness regression. |
+| Design-code consistency structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-004; verified 11 mismatch records with paired Design/code evidence, severity, downstream impact, owner-domain assignment, recommended fixes, open questions, Testing requirements, unresolved `TBD` gaps, machine-readable Design open-question routing, and JSON/YAML validity. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-DESIGN-004. |
+| `npm run brain:index` | yes | `PASS` | Indexed 428 files across 86 directories on 2026-06-30 after MIP-E2-DESIGN-004. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DESIGN-004. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-DESIGN-004. |
+| Local `codex review --uncommitted` | yes | `PASS` | Review found a P2 machine-readable open-question routing gap for `DESIGN-Q010`; `.ai/brain/domains/design/domain.yaml` was updated to mirror the current Design open-question set, and final review passed with no remaining findings. |
 
 #### Certification Requirement
 

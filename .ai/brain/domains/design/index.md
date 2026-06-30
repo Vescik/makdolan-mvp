@@ -55,7 +55,7 @@ Does not own product scope, route behavior, recommendation logic, user journey b
 | `source_map.json` | Machine-readable source inventory with authority, confidence, freshness, risks, and missing sources. | active |
 | `token_map.md` / `token_map.json` | Implemented code values grouped as token candidates and formal-token gaps. | active |
 | `component_map.md` / `component_map.json` | Shared, screen-level, route-shell, and release asset pattern map with props, dependencies, known/missing/not-applicable states, and validation gaps. | active |
-| `design_code_mismatch_report.md` / `design_code_mismatch_report.json` | Neutral report of missing formal Design evidence, code/design drift risks, and validation gaps. | active |
+| `design_code_mismatch_report.md` / `design_code_mismatch_report.json` | Neutral DESIGN-004 consistency report comparing Design token/component knowledge with current UI implementation, source pairs, severity, downstream impact, Testing requirements, and owner-domain routing. | active |
 | `glossary.md` | Design terms for future agents. | active |
 | `decisions.md` | Design decision log with active/deferred statuses. | active |
 | `rules.md` | Design operating rules and stop conditions. | active |
@@ -77,10 +77,10 @@ Does not own product scope, route behavior, recommendation logic, user journey b
 
 | Mismatch or gap | Impact | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
-| Formal design tokens missing while hardcoded values exist in code. | Agents may overstate code values as approved design decisions. | `src/ui/`, `src/screens/` | High | Current |
-| Screen-level components are not fully shared or specified. | Reuse and state coverage are harder to validate across screens. | `src/screens/` | High | Current |
-| Component states are incomplete for hover, visible focus, disabled, loading, error, success, and empty variants where relevant. | Web/mobile accessibility and visual QA claims remain blocked. | `src/ui/Button.tsx`, `src/screens/`, `.ai/brain/domains/ux/accessibility_audit.md` | High | Current |
-| No contrast audit or screenshot baseline was found. | Design and accessibility readiness cannot be claimed. | `docs/testing/MANUAL_SMOKE_CHECKLIST.md`, repo inspection | High | Current |
+| Formal token authority is missing while hardcoded in-app and release-asset values exist in code/config. | Agents may overstate code values as approved design decisions. | `src/ui/`, `src/screens/`, `app/_layout.tsx`, `app.json`, `assets/` | High | Current |
+| Screen-level patterns are not fully shared or specified. | Reuse, prop contracts, state coverage, accessibility expectations, and Testing coverage are harder to validate across screens. | `src/ui/`, `src/screens/`, `.ai/brain/domains/design/component_map.md` | High | Current |
+| Component states are incomplete for hover, visible focus, disabled, loading, error, success, and empty variants where relevant. | Web/mobile accessibility and visual QA claims remain blocked. | `src/ui/Button.tsx`, `src/screens/`, `app/_layout.tsx`, `.ai/brain/domains/ux/accessibility_audit.md` | High | Current |
+| Contrast, responsive, screenshot, native, and release-asset rendering evidence are missing. | Design, accessibility, visual QA, native, and release-readiness claims cannot be made. | `docs/testing/MANUAL_SMOKE_CHECKLIST.md`, `app.json`, repo inspection | High | Current |
 
 ## Stop Conditions
 

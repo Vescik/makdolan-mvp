@@ -348,19 +348,61 @@ open_questions:
     owner_role: "Design system owner"
     status: TBD
     source: ".ai/brain/domains/design/open_questions.md"
-    review_after: "2026-07-29"
+    review_after: "2026-07-30"
   - id: DESIGN-Q002
-    question: "Should Makdolan add screenshot or visual-regression baselines for web/mobile UI checks?"
+    question: "Should implemented code values be converted into named tokens, and what naming convention should be used?"
+    owner_role: "Design system owner; Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q003
+    question: "Which screen-level patterns should become shared components?"
+    owner_role: "Design system owner; Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q004
+    question: "Do current colors pass contrast expectations across normal, selected, secondary, chip, panel, and error states?"
     owner_role: "Design system owner; Testing lead"
     status: TBD
     source: ".ai/brain/domains/design/open_questions.md"
-    review_after: "2026-07-29"
-  - id: DESIGN-Q003
-    question: "Do current hardcoded colors meet contrast expectations for normal, selected, secondary, chip, panel, and error states?"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q005
+    question: "What visible focus and hover treatments should web interactions use?"
+    owner_role: "Design system owner; UX researcher; Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q006
+    question: "Are chip, card, and button touch targets visually sufficient across web mobile, iOS, and Android?"
     owner_role: "Design system owner; Testing lead"
     status: TBD
-    source: ".ai/brain/domains/ux/accessibility_audit.md"
-    review_after: "2026-07-29"
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q007
+    question: "Should Makdolan add screenshot baselines or visual regression checks?"
+    owner_role: "Design system owner; Testing lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q008
+    question: "Should Makdolan define iconography and motion policies now or defer them?"
+    owner_role: "Design system owner; UX researcher"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q009
+    question: "Are route headers, Polish titles, and app background part of a formal layout system or only route-shell implementation?"
+    owner_role: "Design system owner; Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q010
+    question: "Who approves launcher icon, adaptive icon, monochrome icon, and favicon brand readiness, and where should rendering evidence live?"
+    owner_role: "Design system owner; Operations owner; Testing lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
 dependencies:
   - domain: Product
     direction: upstream
