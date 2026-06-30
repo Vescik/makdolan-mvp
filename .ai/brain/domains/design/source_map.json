@@ -4,7 +4,7 @@
   "domain_name": "Design",
   "owner_role": "Design system owner",
   "status": "active",
-  "last_updated": "2026-06-29",
+  "last_updated": "2026-06-30",
   "review_cycle": "monthly",
   "sources": [
     {
@@ -170,6 +170,42 @@
       "last_verified": "2026-06-29"
     },
     {
+      "id": "design-source-11",
+      "source_name": "Expo app configuration",
+      "source_type": "configuration",
+      "source_class": "source_code",
+      "path": "app.json",
+      "usage": "Current app identity, launcher icon, Android adaptive icon configuration, adaptive icon background color, and web favicon paths.",
+      "authority": "Current release/brand asset configuration for Expo app identity.",
+      "related_domains": ["Design", "Operations", "Development", "Testing"],
+      "key_knowledge": ["expo.icon", "expo.android.adaptiveIcon.backgroundColor", "foregroundImage", "backgroundImage", "monochromeImage", "expo.web.favicon"],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current implementation",
+      "risks": ["Configured asset paths do not prove native launcher, adaptive icon, or web favicon rendering."],
+      "limitations": ["Implementation configuration only; not formal brand approval."],
+      "source_of_truth_recommendation": "Primary source for current app icon and favicon configuration.",
+      "last_verified": "2026-06-30"
+    },
+    {
+      "id": "design-source-12",
+      "source_name": "App icon and favicon assets",
+      "source_type": "asset files",
+      "source_class": "source_code",
+      "path": "assets/",
+      "usage": "Current app launcher, Android adaptive icon foreground/background/monochrome, and web favicon asset files referenced by app configuration.",
+      "authority": "Current checked-in release/brand asset files.",
+      "related_domains": ["Design", "Operations", "Testing"],
+      "key_knowledge": ["assets/icon.png", "assets/android-icon-foreground.png", "assets/android-icon-background.png", "assets/android-icon-monochrome.png", "assets/favicon.png"],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current implementation",
+      "risks": ["Asset files require visual/native smoke evidence before release-readiness claims."],
+      "limitations": ["Does not define an in-app iconography system or formal brand standard."],
+      "source_of_truth_recommendation": "Use with app.json to validate current release/brand asset implementation.",
+      "last_verified": "2026-06-30"
+    },
+    {
       "id": "design-source-10",
       "source_name": "Formal design system or token source",
       "source_type": "missing source",
@@ -185,7 +221,7 @@
       "risks": ["Agents may overstate hardcoded implementation values as approved tokens."],
       "limitations": ["Unavailable in local checkout."],
       "source_of_truth_recommendation": "Create or identify formal Design source before broad UI polish.",
-      "last_verified": "2026-06-29"
+      "last_verified": "2026-06-30"
     }
   ],
   "known_gaps": [
@@ -196,6 +232,7 @@
     "Screenshot or visual regression baseline is missing.",
     "Completed contrast audit is missing.",
     "Completed responsive visual smoke evidence is missing.",
-    "Completed native visual smoke evidence is missing."
+    "Completed native visual smoke evidence is missing.",
+    "Formal brand approval for launcher and favicon assets is missing."
   ]
 }

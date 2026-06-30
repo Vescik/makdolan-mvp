@@ -116,7 +116,7 @@
     {
       "id": "design",
       "name": "Design",
-      "purpose": "Own visual principles, shared UI guidance, implemented token candidates, component visual knowledge, design-code gaps, and design-system governance.",
+      "purpose": "Own visual principles, shared UI guidance, implemented token candidates, component visual knowledge, release asset evidence, design-code gaps, and design-system governance.",
       "owner_role": "Design system owner",
       "status": "active",
       "folder": ".ai/brain/domains/design/",
@@ -141,19 +141,22 @@
         "src/ui/",
         "src/screens/",
         "app/_layout.tsx",
+        "app.json",
+        "assets/",
         ".ai/brain/domains/ux/screen_state_map.md",
         ".ai/brain/domains/ux/accessibility_audit.md",
         "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
       ],
-      "update_frequency": "Monthly, and after UI primitive, screen styling, accessibility, visual QA, or design-system changes.",
+      "update_frequency": "Monthly, and after UI primitive, screen styling, release asset, accessibility, visual QA, or design-system changes.",
       "dependency_links": ["ux", "product", "development", "testing", "operations", "architecture"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
-        "Verify implemented design behavior against src/ui/, src/screens/, and app/_layout.tsx.",
+        "Verify implemented design behavior against src/ui/, src/screens/, app/_layout.tsx, app.json, and assets/.",
         "Treat hardcoded values as implemented token candidates unless a formal token authority exists.",
         "Do not invent formal design tokens, component variants, mockups, icons, motion policy, or screenshot baselines.",
+        "Do not treat configured release assets as formal brand approval or native/web rendering evidence.",
         "Keep missing design-system evidence marked TBD.",
-        "Do not claim contrast, visible-focus, touch-target, responsive, screenshot, native, or accessibility readiness without Testing evidence.",
+        "Do not claim contrast, visible-focus, touch-target, responsive, screenshot, native, launcher icon, adaptive icon, favicon, or accessibility readiness without Testing evidence.",
         "Escalate to UI/screens validation when implementation changes accompany domain updates."
       ],
       "missing_source_of_truth": [
@@ -161,7 +164,8 @@
         "TBD: component specification or Storybook-equivalent source",
         "TBD: screenshot or visual QA baseline",
         "TBD: design mockups or research artifacts",
-        "TBD: completed contrast/focus/touch-target/native visual validation evidence"
+        "TBD: completed contrast/focus/touch-target/native visual validation evidence",
+        "TBD: formal brand approval and native/web rendering evidence for release assets"
       ]
     },
     {

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "inventory_id": "epic2-knowledge-source-inventory",
-  "last_updated": "2026-06-29",
+  "last_updated": "2026-06-30",
   "source_classes": [
     "canonical",
     "source_code",
@@ -683,6 +683,24 @@
       "source_of_truth_recommendation": "Use only for local workflow capability; AGENTS/AI Brain governance win."
     },
     {
+      "id": "KS-041",
+      "name": "App icon and favicon assets",
+      "type": "Release/brand asset source set",
+      "location": "app.json, assets/icon.png, assets/android-icon-foreground.png, assets/android-icon-background.png, assets/android-icon-monochrome.png, assets/favicon.png",
+      "owner": "Design system owner; Operations owner",
+      "created_date": "TBD",
+      "last_updated_date": "2026-06-30",
+      "related_domains": ["Design", "Operations", "Testing", "Development"],
+      "key_knowledge": "Expo app icon, Android adaptive icon foreground/background/monochrome, adaptive background color, and web favicon configuration.",
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current_implementation",
+      "source_class": "config",
+      "risks": ["Configured assets do not prove native launcher, adaptive icon, favicon rendering, or formal brand approval."],
+      "limitations": ["Release identity evidence only; not a reusable in-app icon system or formal brand standard."],
+      "source_of_truth_recommendation": "Use with Design component/token maps for current release asset evidence; require visual/native smoke and brand review before release-readiness claims."
+    },
+    {
       "id": "KS-038",
       "name": "External dependency tree",
       "type": "Excluded runtime dependency set",
@@ -860,8 +878,8 @@
     },
     {
       "area": "Design implementation",
-      "source_of_truth": ["src/ui/", "src/screens/"],
-      "supporting_sources": ["Design domain files", "UX docs"]
+      "source_of_truth": ["src/ui/", "src/screens/", "app/_layout.tsx", "app.json", "assets/"],
+      "supporting_sources": ["Design domain files", "UX docs", "Manual visual/native smoke evidence when available"]
     },
     {
       "area": "Architecture decisions",

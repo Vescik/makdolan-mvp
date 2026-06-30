@@ -11,8 +11,8 @@ Metadata:
 | authority | Resolves which sources are authoritative for each Epic 2 Knowledge Domain. |
 | domain | Knowledge domains |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-06-30 |
+| review_after | 2026-07-30 |
 
 ## Resolver Rules
 
@@ -60,14 +60,14 @@ Machine-readable companion: `.ai/brain/domains/source_of_truth_resolver.json`.
 
 | Field | Decision |
 | --- | --- |
-| Primary source-of-truth | Current implemented UI primitives in `src/ui/`, screen-level styling in `src/screens/`, and route-shell styling in `app/_layout.tsx`. |
+| Primary source-of-truth | Current implemented UI primitives in `src/ui/`, screen-level styling in `src/screens/`, route-shell styling in `app/_layout.tsx`, and release/brand asset configuration in `app.json` plus referenced files in `assets/`. |
 | Secondary sources | `.ai/brain/domains/ux/screen_state_map.md` for behavior/component context; `.ai/brain/domains/ux/accessibility_audit.md` for accessibility visual-gap routing; `docs/testing/MANUAL_SMOKE_CHECKLIST.md` for validation expectations; `docs/product/MVP_SCOPE.md` for Product scope constraints; `.ai/brain/domains/design/source_map.json` for Design source routing. |
 | Informal sources | Design-domain summaries, token/component/mismatch maps, and open questions until reviewed; product/UX docs that imply visual constraints beyond their owning domain. |
 | Rejected/deprecated sources | Missing design-system assumptions; one-off generated summaries; any visual claims not backed by source code or a reviewed design artifact. |
-| Conflicts | Dedicated design system, approved tokens, component spec, screenshot baseline, contrast report, focus evidence, touch-target evidence, native visual evidence, and visual QA source are missing; implemented UI is authoritative only for current behavior, not for a complete design system. |
-| Unresolved questions | Dedicated design-system/tokens/visual QA baseline is missing; design mockups or research artifacts are missing; contrast/focus/touch-target/native visual evidence is missing. |
+| Conflicts | Dedicated design system, approved tokens, component spec, screenshot baseline, contrast report, focus evidence, touch-target evidence, native visual evidence, formal brand approval, and visual QA source are missing; implemented UI and configured release assets are authoritative only for current behavior, not for a complete design or brand system. |
+| Unresolved questions | Dedicated design-system/tokens/visual QA baseline is missing; design mockups or research artifacts are missing; contrast/focus/touch-target/native visual evidence is missing; formal brand approval and native/web rendering evidence for release assets are missing. |
 | Confidence score | Medium-high, `0.74`. |
-| Cleanup recommendation | Create a reviewed design-system source or explicitly document that `src/ui/`, `src/screens/`, and `app/_layout.tsx` are the current minimal design implementation baseline; keep UX/Testing/Product sources as secondary context rather than formal Design authority. |
+| Cleanup recommendation | Create a reviewed design-system source or explicitly document that `src/ui/`, `src/screens/`, `app/_layout.tsx`, `app.json`, and `assets/` are the current minimal Design implementation baseline; keep UX/Testing/Product sources as secondary context rather than formal Design authority. |
 
 ### Architecture
 

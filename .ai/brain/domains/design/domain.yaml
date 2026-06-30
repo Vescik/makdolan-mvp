@@ -6,12 +6,12 @@ owner_role: "Design system owner"
 status: active
 lifecycle:
   created_at: "2026-06-29"
-  last_updated: "2026-06-29"
-  last_reviewed: "2026-06-29"
-  review_after: "2026-07-29"
+  last_updated: "2026-06-30"
+  last_reviewed: "2026-06-30"
+  review_after: "2026-07-30"
   supersedes: null
   superseded_by: null
-  change_summary: "Built the Epic 2 Design domain with sourced design principles, token map, component map, design-code mismatch report, rules, dependencies, open questions, and validation requirements."
+  change_summary: "Built and refreshed the Epic 2 Design domain with sourced design principles, token map, component map, release asset evidence, design-code mismatch report, rules, dependencies, open questions, and validation requirements."
 source_of_truth:
   - id: design-source-01
     path: "src/ui/AppShell.tsx"
@@ -91,8 +91,24 @@ source_of_truth:
     authority: "Not found in local checkout."
     confidence: TBD
     freshness: TBD
-    last_verified: "2026-06-29"
+    last_verified: "2026-06-30"
     notes: "Formal design-system authority remains missing."
+  - id: design-source-11
+    path: "app.json"
+    source_class: source_code
+    authority: "Current release/brand asset configuration for Expo app identity."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+    notes: "Configuration evidence only; does not prove native launcher or favicon rendering."
+  - id: design-source-12
+    path: "assets/"
+    source_class: source_code
+    authority: "Current checked-in app icon and favicon asset files."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+    notes: "Asset evidence only; does not prove formal brand approval."
 accepted_sources:
   - source: "src/ui/"
     usage: "Highest-confidence evidence for currently shipped reusable UI primitives."
@@ -102,6 +118,12 @@ accepted_sources:
     confidence_floor: High
   - source: "app/_layout.tsx"
     usage: "Highest-confidence evidence for route-stack and global visual shell styling."
+    confidence_floor: High
+  - source: "app.json"
+    usage: "Highest-confidence evidence for currently configured app icon, adaptive icon, and favicon paths."
+    confidence_floor: High
+  - source: "assets/"
+    usage: "Highest-confidence evidence for checked-in release/brand asset files referenced by app configuration."
     confidence_floor: High
   - source: ".ai/brain/domains/ux/screen_state_map.md"
     usage: "UX behavior/state context for Design component and state mapping."
@@ -231,19 +253,19 @@ rules:
     source: ".ai/brain/domains/design/source_map.json"
     enforcement: required
   - id: DESIGN-RULE-002
-    rule: "Before changing UI visuals, inspect src/ui primitives, affected screen StyleSheet values, UX screen-state map, UX accessibility audit, and the manual smoke checklist."
+    rule: "Before changing UI visuals or release asset evidence, inspect src/ui primitives, affected screen StyleSheet values, route-shell styling, app.json, assets/, UX screen-state map, UX accessibility audit, and the manual smoke checklist."
     applies_to:
       - Maker agents
       - Checker agents
-    source: "src/ui/; src/screens/; .ai/brain/domains/ux/; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    source: "src/ui/; src/screens/; app/_layout.tsx; app.json; assets/; .ai/brain/domains/ux/; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
     enforcement: required
   - id: DESIGN-RULE-003
-    rule: "Do not claim contrast, focus, touch-target, screenshot, or native visual readiness until Testing evidence exists."
+    rule: "Do not claim contrast, focus, touch-target, screenshot, native visual, launcher icon, adaptive icon, or favicon readiness until Testing evidence exists."
     applies_to:
       - Maker agents
       - Checker agents
       - Release reviewers
-    source: ".ai/brain/domains/ux/accessibility_audit.md; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    source: ".ai/brain/domains/ux/accessibility_audit.md; docs/testing/MANUAL_SMOKE_CHECKLIST.md; app.json; assets/"
     enforcement: required
 freshness_policy:
   review_cycle: monthly
@@ -254,6 +276,8 @@ freshness_policy:
     - Route-shell styling changes
     - UX accessibility audit changes
     - Manual smoke checklist changes
+    - App icon, favicon, adaptive icon, or Expo release asset configuration changes
+    - Checked-in release/brand asset file changes
     - Formal design-system or token source added
     - Screenshot or visual QA baseline added
   stale_action: "Reinspect source code and canonical UX/Testing evidence before using stale Design claims for implementation planning."
@@ -268,6 +292,8 @@ validation_policy:
     - Screen styling changes
     - Accessibility visual changes
     - Design token or component-source changes
+    - App icon, favicon, adaptive icon, or release asset configuration changes
+    - Checked-in release/brand asset file changes
     - Visual QA baseline changes
   evidence_required:
     - Command
@@ -294,6 +320,8 @@ agent_usage_policy:
     - .ai/brain/domains/design/source_map.json
     - .ai/brain/domains/design/token_map.md
     - .ai/brain/domains/design/component_map.md
+    - .ai/brain/domains/design/rules.md
+    - .ai/brain/domains/design/dependency_map.md
     - .ai/brain/domains/design/design_code_mismatch_report.md
     - .ai/brain/domains/design/validation_report.md
   conflict_resolution: "Prefer source code for shipped visual implementation, Product docs for product scope, UX artifacts for behavior, and Testing docs for validation evidence; record unresolved conflicts instead of merging them."
@@ -346,23 +374,23 @@ dependencies:
     validation: "Inspect UX screen-state map and accessibility audit before Design changes."
   - domain: Development
     direction: downstream
-    dependency: "Development implements current Design evidence through src/ui, src/screens, and app/_layout.tsx."
-    impact: "Changes to Design primitives or tokens affect source code and require implementation validation."
-    validation: "Run affected TypeScript/lint/test/build checks for app code changes."
+    dependency: "Development implements current Design evidence through src/ui, src/screens, app/_layout.tsx, app.json, and checked-in release asset files."
+    impact: "Changes to Design primitives, tokens, app configuration, or release asset files affect source code/configuration and require implementation validation."
+    validation: "Run affected TypeScript/lint/test/build checks for app code changes; inspect app.json and assets/ for release asset changes."
   - domain: Testing
     direction: downstream
-    dependency: "Testing provides responsive, accessibility, contrast, touch-target, screenshot, and native smoke evidence."
-    impact: "Design readiness claims remain blocked until Testing evidence exists."
-    validation: "Use manual smoke checklist and AI Brain validation gates."
+    dependency: "Testing provides responsive, accessibility, contrast, touch-target, screenshot, native smoke, launcher icon, adaptive icon, and favicon evidence."
+    impact: "Design readiness and release asset readiness claims remain blocked until Testing evidence exists."
+    validation: "Use manual smoke checklist, release asset smoke checks, and AI Brain validation gates."
   - domain: Operations
     direction: downstream
-    dependency: "Operations owns publication, phase certification, release gates, and remote protection policy."
-    impact: "Missing Design evidence can block publication or release readiness claims."
-    validation: "Include Design validation evidence in phase certification and release-readiness review before push, PR, or release."
+    dependency: "Operations owns publication, phase certification, release gates, app identity configuration, and remote protection policy."
+    impact: "Missing Design or release asset evidence can block publication or release readiness claims."
+    validation: "Include Design validation and release asset evidence in phase certification and release-readiness review before push, PR, or release."
   - domain: Architecture
     direction: bidirectional
     dependency: "Architecture owns route stack, platform, and current/future system boundaries that can affect visual assumptions."
     impact: "Route-stack, platform, or app-shell architecture changes can alter Design validation needs; Design changes may require architecture review when they affect navigation/platform assumptions."
     validation: "Inspect Architecture and Development domains before navigation, platform, or app-shell visual changes."
-last_updated: "2026-06-29"
+last_updated: "2026-06-30"
 review_cycle: monthly

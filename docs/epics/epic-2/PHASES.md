@@ -37,6 +37,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Extract structured UX flow knowledge with flow IDs, goals, personas, entry points, steps, exit/success/failure/empty/error states, permissions, Product links, screen links, dependencies, source evidence, confidence, freshness, open questions, incomplete-flow report, duplicate-flow report, missing-error-handling report, and usability-testing candidate list.
 - Populate the Design domain with sourced visual principles, brand-rule gaps, implemented token candidates, component visual knowledge, layout rules, typography, colors, spacing, icon/motion gaps, responsive behavior, component states, design decisions, governance rules, dependencies, open questions, validation evidence, and design-code mismatch reports.
 - Extract Design token knowledge with active code-value candidates, explicit unknown token categories, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, source evidence, confidence, and freshness.
+- Extract Design component library knowledge with component props, variants, required-state coverage, accessibility requirements, responsive behavior, token dependencies, source evidence, Development dependencies, Testing dependencies, undocumented-prop report, accessibility-gap report, Design/code mismatch report, and test coverage implication report.
 - Create required normalized files for all eight domains: `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
@@ -67,7 +68,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] UX accessibility audit includes accessibility knowledge summary, rules content, open questions, Testing requirements, accessibility gap report, issue severity, and related domain mapping.
 - [ ] Design domain artifacts include visual principles, brand-rule gaps, implemented token candidates, component map, layout rules, typography, colors, spacing, icon/motion gaps, responsive behavior, component states, Design decisions, governance rules, dependencies, open questions, validation report, and design-code mismatch report.
 - [ ] Design token map documents implemented values as code values or token candidates, not approved formal tokens, with source evidence, confidence, freshness, and token gaps.
-- [ ] Design component map documents shared primitives and screen-level patterns with known/missing states, accessibility requirements, responsive behavior, token dependencies, source evidence, confidence, and freshness.
+- [ ] Design component map documents shared primitives, screen-level patterns, and release asset patterns with props, known/missing/not-applicable states, accessibility requirements, responsive behavior, token dependencies, source evidence, Development dependencies, Testing dependencies, confidence, freshness, undocumented-prop report, accessibility-gap report, Design/code mismatch report, and test coverage implication report.
 - [ ] Design-code mismatch report lists missing formal design evidence, component-state gaps, contrast/focus/responsive/screenshot gaps, severity, owner domains, downstream impact, and Testing requirements.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
@@ -87,10 +88,12 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | UX accessibility audit structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-UX-004; verified 10 issues, source/confidence/severity fields, rules content, open questions, Testing requirements, related domain mapping, no-compliance-claim summary, and central registry/Testing-domain wiring. |
 | Design domain structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-DESIGN-001; verified 9 required Design files plus token/component/mismatch artifacts, shared `DOMAIN_SCHEMA.yaml` keys/enums, JSON parse, source/confidence/freshness coverage, component states, mismatch severity/owner fields, and central registry/folder/resolver wiring. |
 | Design token extraction structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-DESIGN-002; verified 46 token records with source/confidence/freshness/status fields, required categories represented as active code values or `TBD` unknowns, app icon asset evidence, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, unknown `TBD` values, component token dependencies, and JSON validity. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-29 after MIP-E2-DESIGN-002. |
-| `npm run brain:index` | yes | `PASS` | Indexed 428 files across 86 directories on 2026-06-29 after MIP-E2-DESIGN-002. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-29 after MIP-E2-DESIGN-002. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-29 after MIP-E2-DESIGN-002. |
+| Design component library structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003; verified 12 components with source/status/confidence/freshness, props, required-state coverage, token dependencies, Development dependencies, Testing dependencies, missing-state report, undocumented-prop report, accessibility-gap report, Design/code mismatch report, test coverage implication report, and JSON validity. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-DESIGN-003. |
+| `npm run brain:index` | yes | `PASS` | Indexed 428 files across 86 directories on 2026-06-30 after MIP-E2-DESIGN-003. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DESIGN-003. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-DESIGN-003. |
+| Local `codex review --uncommitted` | yes | `PASS` | Final local review after MIP-E2-DESIGN-003 fixes reported no discrete correctness, validation, source-of-truth, or release-readiness regression. |
 
 #### Certification Requirement
 

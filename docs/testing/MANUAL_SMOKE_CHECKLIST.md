@@ -85,6 +85,19 @@ Run these when simulator or emulator tooling is available:
 
 If native tooling is unavailable, record that explicitly in the checkpoint notes.
 
+## Native Release Asset Smoke
+
+Run these only against a standalone, dev-client, EAS, or prebuild artifact that can render configured app identity assets. Do not treat Expo Go or `npm run ios` / `npm run android` alone as release icon evidence.
+
+- [ ] iOS launcher icon renders from the configured app icon asset, or native release asset validation is recorded as unavailable.
+- [ ] Android launcher/adaptive icon renders from the configured foreground, background, monochrome, and background color assets, or native release asset validation is recorded as unavailable.
+
+## Web Release Asset Smoke
+
+- [ ] The web export includes the configured favicon.
+- [ ] The browser tab displays the expected Makdolan favicon when running the web app or inspecting the exported web build.
+- [ ] Any release asset mismatch is recorded as a Design/Operations follow-up before release-readiness claims.
+
 ## Automation Status
 
 - Unit/domain tests cover scoring, tag labels, reason chips, budget validation, hidden-field protection, and seed data quality.

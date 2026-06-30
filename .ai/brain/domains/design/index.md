@@ -11,8 +11,8 @@ Metadata:
 | authority | Routes visual rules, component knowledge, implemented token candidates, design-system gaps, accessibility visual gaps, and Design validation requirements. |
 | domain | Design |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-06-30 |
+| review_after | 2026-07-30 |
 
 ## Ownership
 
@@ -27,10 +27,11 @@ Does not own product scope, route behavior, recommendation logic, user journey b
 | 1 | `src/ui/AppShell.tsx`, `src/ui/Button.tsx`, `src/ui/ScreenText.tsx` | Current shared primitive implementation. | High | Current |
 | 2 | `src/screens/` | Current screen-level visual patterns and state styling. | High | Current |
 | 3 | `app/_layout.tsx` | Current route-shell header/background/status-bar visual styling. | High | Current |
-| 4 | `.ai/brain/domains/ux/screen_state_map.md`, `.ai/brain/domains/ux/accessibility_audit.md` | UX-owned behavior, component references, and accessibility gaps routed to Design. | High | Current |
-| 5 | `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | Required visual, responsive, and accessibility smoke evidence. | High | Current |
-| 6 | `docs/product/MVP_SCOPE.md` | Product scope constraints for visible cards/details/copy. | High | Current |
-| 7 | Formal design-system, token, mockup, and screenshot-baseline sources | Missing; keep as `TBD`. | TBD | TBD |
+| 4 | `app.json`, `assets/` | Current release/brand asset configuration for launcher icons, Android adaptive icon assets, and web favicon. | High | Current |
+| 5 | `.ai/brain/domains/ux/screen_state_map.md`, `.ai/brain/domains/ux/accessibility_audit.md` | UX-owned behavior, component references, and accessibility gaps routed to Design. | High | Current |
+| 6 | `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | Required visual, responsive, release asset, and accessibility smoke evidence. | High | Current |
+| 7 | `docs/product/MVP_SCOPE.md` | Product scope constraints for visible cards/details/copy. | High | Current |
+| 8 | Formal design-system, token, mockup, brand-approval, and screenshot-baseline sources | Missing; keep as `TBD`. | TBD | TBD |
 
 ## Structured Knowledge
 
@@ -42,7 +43,8 @@ Does not own product scope, route behavior, recommendation logic, user journey b
 | Button supports only `primary` and `secondary` variants, a pressed opacity state, minimum height 48, border radius 8, and label text weight 700. | `src/ui/Button.tsx` | High | Current |
 | Title, Subtitle, BodyText, and Label have shared code styles, but no formal typography scale source was found. | `src/ui/ScreenText.tsx`; repo inspection | High | Current |
 | Inputs, preference chips, result cards, empty-state panels, detail panels, reason chips, and tag chips are screen-level patterns rather than shared components. | `src/screens/` | High | Current |
-| No formal design-system source, approved token source, component spec, Storybook-equivalent source, icon system, mockups, screenshot baseline, contrast report, or visual regression baseline was found. | Repo inspection; `.ai/brain/domains/design/source_map.json` | High | Current |
+| Launcher, Android adaptive icon, monochrome icon, and web favicon assets are configured, but native/web rendering evidence and formal brand approval are missing. | `app.json`; `assets/`; `.ai/brain/domains/design/source_map.json` | High | Current |
+| No formal design-system source, approved token source, component spec, Storybook-equivalent source, reusable in-app icon system, mockups, screenshot baseline, contrast report, or visual regression baseline was found. | Repo inspection; `.ai/brain/domains/design/source_map.json` | High | Current |
 | Accessibility visual follow-up is required for contrast, visible focus, touch targets, typography, spacing, and native smoke evidence before readiness claims. | `.ai/brain/domains/ux/accessibility_audit.md`, `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | High | Current |
 
 ## Domain Artifacts
@@ -52,7 +54,7 @@ Does not own product scope, route behavior, recommendation logic, user journey b
 | `domain.yaml` | Machine-readable Design metadata, policies, entities, decisions, dependencies, quality gates, and open questions. | active |
 | `source_map.json` | Machine-readable source inventory with authority, confidence, freshness, risks, and missing sources. | active |
 | `token_map.md` / `token_map.json` | Implemented code values grouped as token candidates and formal-token gaps. | active |
-| `component_map.md` / `component_map.json` | Shared and screen-level component/pattern map with known and missing visual states. | active |
+| `component_map.md` / `component_map.json` | Shared, screen-level, route-shell, and release asset pattern map with props, dependencies, known/missing/not-applicable states, and validation gaps. | active |
 | `design_code_mismatch_report.md` / `design_code_mismatch_report.json` | Neutral report of missing formal Design evidence, code/design drift risks, and validation gaps. | active |
 | `glossary.md` | Design terms for future agents. | active |
 | `decisions.md` | Design decision log with active/deferred statuses. | active |

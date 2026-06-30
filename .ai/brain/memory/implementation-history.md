@@ -1157,3 +1157,42 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DESIGN-002`.
+
+## 2026-06-30: Epic 2 Design Component Library Map
+
+- Memory ID: `memory-implementation-2026-06-30-epic-2-design-component-library-map`.
+- Status: `active`.
+- Created: 2026-06-30.
+- Last reviewed: 2026-06-30.
+- Review after: 2026-07-30.
+- Changed: Expanded the Design component library knowledge map from shipped UI code and adjacent UX/Design artifacts, covering 12 shared primitives, screen-level patterns, and release asset patterns with props, known/missing/not-applicable states, accessibility requirements, responsive behavior, token dependencies, source evidence, Development dependencies, Testing dependencies, confidence, freshness, undocumented-prop report, accessibility-gap report, Design/code mismatch report, and test coverage implication report.
+- Source evidence: `.ai/brain/domains/design/component_map.md`.
+- Source evidence: `.ai/brain/domains/design/component_map.json`.
+- Source evidence: `.ai/brain/domains/design/domain.yaml`.
+- Source evidence: `.ai/brain/domains/design/source_map.json`.
+- Source evidence: `.ai/brain/domains/design/token_map.json`.
+- Source evidence: `.ai/brain/domains/design/design_code_mismatch_report.md`.
+- Source evidence: `.ai/brain/domains/ux/screen_state_map.md`.
+- Source evidence: `.ai/brain/domains/ux/accessibility_audit.md`.
+- Source evidence: `app/_layout.tsx`.
+- Source evidence: `app.json`.
+- Source evidence: `assets/icon.png`, `assets/android-icon-foreground.png`, `assets/android-icon-background.png`, `assets/android-icon-monochrome.png`, `assets/favicon.png`.
+- Source evidence: `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Source evidence: `src/ui/AppShell.tsx`.
+- Source evidence: `src/ui/Button.tsx`.
+- Source evidence: `src/ui/ScreenText.tsx`.
+- Source evidence: `src/screens/HomeBudgetScreen.tsx`.
+- Source evidence: `src/screens/PreferencesScreen.tsx`.
+- Source evidence: `src/screens/RecommendationResultsScreen.tsx`.
+- Source evidence: `src/screens/RecommendationDetailsScreen.tsx`.
+- Source evidence: `src/screens/ProfilePreferencesScreen.tsx`.
+- Source evidence: `src/screens/budgetValidation.test.ts`.
+- Files or areas: `.ai/brain/domains/design/component_map.md`, `.ai/brain/domains/design/component_map.json`, `.ai/brain/domains/design/domain.yaml`, `.ai/brain/domains/design/index.md`, `.ai/brain/domains/design/source_map.json`, `.ai/brain/domains/design/dependency_map.md`, `.ai/brain/domains/design/rules.md`, `.ai/brain/domains/design/validation_report.md`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/folder_structure.md`, `.ai/brain/domains/source_inventory.md`, `.ai/brain/domains/source_inventory.json`, `.ai/brain/domains/source_of_truth_resolver.md`, `.ai/brain/domains/source_of_truth_resolver.json`, `.ai/brain/index/`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Validation: Design component map structural/source-routing check: PASS, verified 12 component records with required fields, unique IDs, source/status/confidence/freshness coverage, known/missing/not-applicable state buckets, token dependency resolvability against `token_map.json`, local `DESIGN-COMP-TEST-*` references, source ID routing, release asset freshness/validation triggers, release asset smoke checklist routing, Design dependency/rules release asset routing, and Markdown table structure.
+- Validation: npm run brain:index: PASS, indexed 428 files across 86 directories.
+- Validation: npm run brain:health: PASS, 0 errors, 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` PASS after fixing P2 findings for dependency-map coverage, stale generated repo-map metadata, stale review evidence, release-asset source routing, missing release-asset policy triggers, missing release-asset smoke checklist coverage, and Markdown table ambiguity.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DESIGN-003`.

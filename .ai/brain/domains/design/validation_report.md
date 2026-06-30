@@ -11,8 +11,8 @@ Metadata:
 | authority | Records Design validation status, required checks, unresolved evidence gaps, and readiness limits. |
 | domain | Design |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-06-30 |
+| review_after | 2026-07-30 |
 
 ## Current Validation Status
 
@@ -21,10 +21,12 @@ Metadata:
 | Current shared UI primitives inspected. | PASS | `src/ui/AppShell.tsx`; `src/ui/Button.tsx`; `src/ui/ScreenText.tsx` | High | Current |
 | Current screen-level visual patterns inspected. | PASS | `src/screens/HomeBudgetScreen.tsx`; `src/screens/PreferencesScreen.tsx`; `src/screens/RecommendationResultsScreen.tsx`; `src/screens/RecommendationDetailsScreen.tsx`; `src/screens/ProfilePreferencesScreen.tsx` | High | Current |
 | Current route-shell styling inspected. | PASS | `app/_layout.tsx` | High | Current |
+| Current release/brand asset configuration inspected. | PASS | `app.json`; `assets/icon.png`; `assets/android-icon-foreground.png`; `assets/android-icon-background.png`; `assets/android-icon-monochrome.png`; `assets/favicon.png` | High | Current |
 | UX screen-state and accessibility artifacts linked. | PASS | `.ai/brain/domains/ux/screen_state_map.md`; `.ai/brain/domains/ux/accessibility_audit.md` | High | Current |
 | Design token map created. | PASS | `.ai/brain/domains/design/token_map.md`; `.ai/brain/domains/design/token_map.json` | High | Current |
 | Design token extraction reports created. | PASS | Duplicate token report, unused-token report, hardcoded-value report, token naming inconsistency report, and Design/code token conflict report in `.ai/brain/domains/design/token_map.md` and `.ai/brain/domains/design/token_map.json`. | High | Current |
 | Component map created. | PASS | `.ai/brain/domains/design/component_map.md`; `.ai/brain/domains/design/component_map.json` | High | Current |
+| Component library extraction reports created. | PASS | Component table, missing-state report, undocumented-prop report, accessibility-gap report, Design/code mismatch report, test coverage implication report, and Development dependency map in `.ai/brain/domains/design/component_map.md` and `.ai/brain/domains/design/component_map.json`. | High | Current |
 | Design-code mismatch report created. | PASS | `.ai/brain/domains/design/design_code_mismatch_report.md`; `.ai/brain/domains/design/design_code_mismatch_report.json` | High | Current |
 | Formal design-system source found. | TBD | Repo inspection | High | Current |
 | Completed contrast audit found. | TBD | `.ai/brain/domains/ux/accessibility_audit.md`; repo inspection | High | Current |
@@ -37,10 +39,11 @@ Metadata:
 | --- | --- | --- | --- |
 | Design domain structural check | yes | `PASS` | Passed on 2026-06-29; parsed Design YAML/JSON artifacts, verified 15 required/new files, shared `DOMAIN_SCHEMA.yaml` keys/enums for entities/relationships/decisions/constraints, 10 source records, token/component/mismatch source-confidence-freshness coverage, component state fields, mismatch severity/owner fields, and central registry/folder/resolver wiring. |
 | Design token extraction structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-DESIGN-002; verified 46 token records with source/confidence/freshness/status fields, required categories represented as active code values or `TBD` unknowns, app icon asset evidence, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, unknown `TBD` values, component token dependencies, and JSON validity. |
-| `npm run brain:index` | yes | `PASS` | Passed on 2026-06-29; indexed 428 files across 86 directories. |
-| `npm run brain:health` | yes | `PASS` | Passed on 2026-06-29 with 0 errors and 0 warnings. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-06-29; diff hygiene, typecheck, lint, 28 tests, and web export passed. |
-| Local `codex review --uncommitted` | yes for broad domain work when available | `PASS` or findings fixed/reported | Review found P2/P3 issues in schema conformance, resolver alignment, dependency mirroring, entity relationship resolvability, pending-review evidence, token-map JSON completeness, registry status consistency, stale Design entrypoint routing, source-map contract shape, stale legacy Design compatibility artifacts, and duplicated tag-token source coverage; fixes were applied. Final local review rerun passed with no discrete correctness, validation, or source-of-truth regressions. |
+| Design component library structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003; verified 12 components with source/status/confidence/freshness, props, required-state coverage, token dependencies, Development dependencies, Testing dependencies, missing-state report, undocumented-prop report, accessibility-gap report, Design/code mismatch report, test coverage implication report, and JSON validity. |
+| `npm run brain:index` | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003; indexed 428 files across 86 directories. |
+| `npm run brain:health` | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003 with 0 errors and 0 warnings. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003; diff hygiene, typecheck, lint, 28 tests, and web export passed. |
+| Local `codex review --uncommitted` | yes for broad domain work when available | `PASS` | MIP-E2-DESIGN-003 local review found P2 issues in dependency-map coverage, stale generated repo-map metadata after memory edits, stale review evidence, release-asset source routing, missing release-asset freshness/validation triggers, missing release-asset smoke checklist coverage, Markdown table ambiguity, and stale release-asset dependency routing in `domain.yaml`. Fixes were applied and the final local review reported no discrete correctness, validation, source-of-truth, or release-readiness regression. |
 
 ## Required Validation For Future Design Implementation Changes
 

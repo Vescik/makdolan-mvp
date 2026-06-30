@@ -3,7 +3,7 @@
   "resolver_id": "epic2-source-of-truth-resolver",
   "status": "active",
   "owner_role": "AI Brain maintainers",
-  "last_updated": "2026-06-29",
+  "last_updated": "2026-06-30",
   "review_cycle": "monthly",
   "rules": [
     "Prefer shipped implementation over outdated documentation for actual behavior.",
@@ -99,7 +99,9 @@
       "primary_source_of_truth": [
         "src/ui/",
         "src/screens/",
-        "app/_layout.tsx"
+        "app/_layout.tsx",
+        "app.json",
+        "assets/"
       ],
       "secondary_sources": [
         ".ai/brain/domains/ux/screen_state_map.md",
@@ -118,16 +120,17 @@
         "Visual claims not backed by source code or a reviewed design artifact"
       ],
       "conflicts": [
-        "Dedicated design system, approved tokens, component spec, screenshot baseline, contrast report, focus evidence, touch-target evidence, native visual evidence, and visual QA source are missing; implemented UI is authoritative only for current behavior."
+        "Dedicated design system, approved tokens, component spec, screenshot baseline, contrast report, focus evidence, touch-target evidence, native visual evidence, formal brand approval, and visual QA source are missing; implemented UI and configured release assets are authoritative only for current behavior."
       ],
       "unresolved_questions": [
         "Dedicated design-system/tokens/visual QA baseline is missing.",
         "Design mockups or research artifacts are missing.",
-        "Contrast/focus/touch-target/native visual evidence is missing."
+        "Contrast/focus/touch-target/native visual evidence is missing.",
+        "Formal brand approval and native/web rendering evidence for release assets are missing."
       ],
       "confidence_label": "Medium-high",
       "confidence_score": 0.74,
-      "cleanup_recommendation": "Create a reviewed design-system source or explicitly document that src/ui/, src/screens/, and app/_layout.tsx are the current minimal design implementation baseline; keep UX/Testing/Product sources as secondary context rather than formal Design authority."
+      "cleanup_recommendation": "Create a reviewed design-system source or explicitly document that src/ui/, src/screens/, app/_layout.tsx, app.json, and assets/ are the current minimal design implementation baseline; keep UX/Testing/Product sources as secondary context rather than formal Design authority."
     },
     {
       "domain_id": "architecture",
