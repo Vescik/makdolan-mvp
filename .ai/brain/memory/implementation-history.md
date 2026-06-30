@@ -1312,3 +1312,31 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompts `MIP-E2-DEV-001`, `MIP-E2-DEV-002`, and `MIP-E2-DEV-003`.
+
+## 2026-06-30: Epic 2 Development Data Model Extraction
+
+- Memory ID: `memory-implementation-2026-06-30-epic-2-development-data-model-extraction`.
+- Status: `active`.
+- Created: 2026-06-30.
+- Last reviewed: 2026-06-30.
+- Review after: 2026-07-30.
+- Changed: Completed `MIP-E2-DEV-004` by expanding the Development data-model map into a sourced extraction of shipped TypeScript models, runtime view models, local seed data, and planned persistence models with fields, validation rules, relationships, storage location, lifecycle, consumers, related APIs, product features, tests, undocumented fields, validation inconsistencies, duplicate models, and migration risks.
+- Source evidence: `.ai/brain/domains/development/data_model_map.md`.
+- Source evidence: `.ai/brain/domains/development/data_model_map.json`.
+- Source evidence: `src/domain/recommendations/types.ts`.
+- Source evidence: `src/domain/recommendations/mockRecommendations.ts`.
+- Source evidence: `src/domain/recommendations/scoring.ts`.
+- Source evidence: `src/domain/recommendations/scoring.test.ts`.
+- Source evidence: `src/screens/budgetValidation.ts`.
+- Source evidence: `src/screens/budgetValidation.test.ts`.
+- Source evidence: `docs/data/DATABASE_MODEL.md`.
+- Source evidence: `docs/data/MENU_SEED_FORMAT.md`.
+- Files or areas: `.ai/brain/domains/development/data_model_map.md`, `.ai/brain/domains/development/data_model_map.json`, `.ai/brain/domains/development/validation_report.md`, `docs/epics/epic-2/PHASES.md`, `.ai/brain/index/`.
+- Validation: DEV-004 data model structural check: PASS, verified 27 data-model records, 10 relationship records, required fields/validation/relationships/storage/lifecycle/consumers/API/product/test/source/confidence/freshness fields, and 4 report sections.
+- Validation: npm run brain:index: PASS, indexed 440 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked file hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted`: PASS for the current MIP-E2-DEV-004 working set on 2026-06-30 after fixing checker findings for JSON report detail and stale review evidence.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DEV-004`.

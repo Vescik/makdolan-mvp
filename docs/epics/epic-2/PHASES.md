@@ -89,6 +89,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Development repository map includes major folders/files, purposes, owner roles, related domains, product mapping, dependencies, consumers, test coverage, unclear folder report, dead-code candidate report, duplicate module report, missing ownership report, missing README report, source evidence, confidence, and freshness.
 - [ ] Development API/interface map includes routes, functions, CLI commands, workflow triggers, missing backend/event APIs, request/response shapes, auth/authz, validation rules, error behavior, consumers, tests, undocumented API report, APIs without tests, validation gaps, error-handling inconsistency report, security concern report, source evidence, confidence, and freshness.
 - [ ] Development data-model map includes shipped TypeScript models, local seed data, planned future persistence models, data-model gaps, source evidence, confidence, freshness, and current-vs-future separation.
+- [ ] Development data-model extraction includes model fields, validation rules, relationships, storage location, lifecycle, consumers, related APIs, related product features, related tests, undocumented field report, validation inconsistency report, duplicate model report, migration risk report, source evidence, confidence, and freshness.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -110,12 +111,12 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Design component library structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003; verified 12 components with source/status/confidence/freshness, props, required-state coverage, token dependencies, Development dependencies, Testing dependencies, missing-state report, undocumented-prop report, accessibility-gap report, Design/code mismatch report, test coverage implication report, and JSON validity. |
 | Design-code consistency structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-004; verified 11 mismatch records with paired Design/code evidence, severity, downstream impact, owner-domain assignment, recommended fixes, open questions, Testing requirements, unresolved `TBD` gaps, machine-readable Design open-question routing, and JSON/YAML validity. |
 | Architecture domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-ARCH-001 through MIP-E2-ARCH-004; verified 12 Architecture sources, 12 boundaries, 9 data flows, 9 architecture risks, required Architecture IDs, source map, ADR extraction, system boundary map, data-flow map, risk report, registry/folder/Epic wiring, and JSON/YAML validity. |
-| Development domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-001 through MIP-E2-DEV-003; verified 12 Development sources, allowed source-class enum values, 8 repository map records, 19 API/interface records, 18 shipped/planned data-model records mirrored between Markdown and JSON, coding standards, dependency routing, registry/folder/Epic wiring, memory entry, and JSON/YAML validity. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-DEV-003. |
-| `npm run brain:index` | yes | `PASS` | Indexed 440 files across 86 directories on 2026-06-30 after MIP-E2-DEV-003. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DEV-003. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-DEV-003. |
-| Local `codex review --uncommitted` | yes | `PASS` or documented unavailable | Passed on 2026-06-30 after MIP-E2-DEV-003. Initial review found source-class enum and data-model JSON parity issues; both were fixed. Second review returned no discrete correctness, security, build, or maintainability issues. |
+| Development domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-004; verified 12 Development sources, allowed source-class enum values, 8 repository map records, 19 API/interface records, 27 data-model records with fields/validation/relationships/storage/lifecycle/consumers/API/product/test/source/confidence/freshness fields, 10 relationship records, 4 required data-model reports, coding standards, dependency routing, registry/folder/Epic wiring, memory entry, and JSON/YAML validity. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-DEV-004. |
+| `npm run brain:index` | yes | `PASS` | Indexed 440 files across 86 directories on 2026-06-30 after MIP-E2-DEV-004. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DEV-004. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-DEV-004. |
+| Local `codex review --uncommitted` | yes | `PASS` | PASS for the current MIP-E2-DEV-004 working set on 2026-06-30 after fixing checker findings for JSON report detail and stale review evidence. |
 
 #### Certification Requirement
 
