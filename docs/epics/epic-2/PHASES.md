@@ -40,6 +40,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Extract Design component library knowledge with component props, variants, required-state coverage, accessibility requirements, responsive behavior, token dependencies, source evidence, Development dependencies, Testing dependencies, undocumented-prop report, accessibility-gap report, Design/code mismatch report, and test coverage implication report.
 - Create required normalized files for all eight domains: `domain.yaml`, `index.md`, `source_map.json`, `glossary.md`, `decisions.md`, `rules.md`, `dependency_map.md`, `open_questions.md`, and `validation_report.md`.
 - Compare Design-domain token/component knowledge with current Development implementation evidence and record neutral Design/code mismatches, recommended fixes, open questions, Testing requirements, and owner-domain assignments.
+- Populate the Architecture domain with sourced system overview, Architecture rules/principles, services/modules, boundaries, dependencies, data flows, integration points, security/auth/storage/deployment model gaps, ADRs/inferred decisions, constraints, risks, dependencies, open questions, and validation evidence.
+- Extract Architecture decision knowledge with proposed ADRs, inferred decisions, status, context, decision, consequences, affected domains, source evidence, confidence, missing rationale, code drift, and review-needed ADRs.
+- Map Architecture system boundaries with current and planned applications, modules, data boundaries, tooling, CI/release boundaries, planned services, planned databases, planned integrations, planned auth, dependencies, trust levels, circular dependency findings, undocumented integrations, and security boundary risks.
+- Map Architecture data flows with current and planned flows, source/destination systems, triggers, data entities, transformations, storage, permissions, failure modes, retry behavior, logging, monitoring, related Product features, related tests, sensitive data, validation gaps, monitoring gaps, and failure-handling gaps.
+- Record Architecture risk knowledge covering architecture/code drift, hidden dependencies, unclear ownership, security risks, scalability risks, source evidence, confidence, freshness, and required follow-up.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
 
@@ -71,6 +76,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Design token map documents implemented values as code values or token candidates, not approved formal tokens, with source evidence, confidence, freshness, and token gaps.
 - [ ] Design component map documents shared primitives, screen-level patterns, and release asset patterns with props, known/missing/not-applicable states, accessibility requirements, responsive behavior, token dependencies, source evidence, Development dependencies, Testing dependencies, confidence, freshness, undocumented-prop report, accessibility-gap report, Design/code mismatch report, and test coverage implication report.
 - [ ] Design-code mismatch report lists paired Design/code evidence for token, component, prop, state, color, spacing, typography, responsive, screenshot, release asset, iconography, and motion gaps with severity, owner domains, downstream impact, recommended fixes, open questions, and Testing requirements.
+- [ ] Architecture domain artifacts include system overview, rules/principles, services/modules, boundaries, dependencies, data flows, integration points, security/auth/storage/deployment model gaps, ADRs, inferred decisions, constraints, risks, dependency map, open questions, and validation report.
+- [ ] Architecture ADR extraction includes proposed ADRs, inferred decisions, missing rationale report, code drift/contradiction report, review-needed ADR list, source evidence, confidence, and freshness.
+- [ ] Architecture system boundary map includes current and planned boundaries, dependencies, circular dependency report, undocumented integration report, security boundary risk report, source evidence, confidence, and freshness.
+- [ ] Architecture data-flow map includes current and planned flows, sensitive data report, missing validation report, missing monitoring report, failure-handling gap report, source evidence, confidence, and freshness.
+- [ ] Architecture risk report includes architecture/code drift, hidden dependencies, unclear ownership, security risks, scalability risks, source evidence, confidence, freshness, and follow-up.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -91,11 +101,12 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Design token extraction structural check | yes | `PASS` | Passed on 2026-06-29 after MIP-E2-DESIGN-002; verified 46 token records with source/confidence/freshness/status fields, required categories represented as active code values or `TBD` unknowns, app icon asset evidence, duplicate report, unused-token report, hardcoded-value report, token naming inconsistency report, Design/code token conflict report, unknown `TBD` values, component token dependencies, and JSON validity. |
 | Design component library structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003; verified 12 components with source/status/confidence/freshness, props, required-state coverage, token dependencies, Development dependencies, Testing dependencies, missing-state report, undocumented-prop report, accessibility-gap report, Design/code mismatch report, test coverage implication report, and JSON validity. |
 | Design-code consistency structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-004; verified 11 mismatch records with paired Design/code evidence, severity, downstream impact, owner-domain assignment, recommended fixes, open questions, Testing requirements, unresolved `TBD` gaps, machine-readable Design open-question routing, and JSON/YAML validity. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-DESIGN-004. |
-| `npm run brain:index` | yes | `PASS` | Indexed 428 files across 86 directories on 2026-06-30 after MIP-E2-DESIGN-004. |
+| Architecture domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-ARCH-001 through MIP-E2-ARCH-004; verified 12 Architecture sources, 12 boundaries, 9 data flows, 9 architecture risks, required Architecture IDs, source map, ADR extraction, system boundary map, data-flow map, risk report, registry/folder/Epic wiring, and JSON/YAML validity. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-ARCH-004. |
+| `npm run brain:index` | yes | `PASS` | Indexed 434 files across 86 directories on 2026-06-30 after MIP-E2-ARCH-004. |
 | `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DESIGN-004. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-DESIGN-004. |
-| Local `codex review --uncommitted` | yes | `PASS` | Review found a P2 machine-readable open-question routing gap for `DESIGN-Q010`; `.ai/brain/domains/design/domain.yaml` was updated to mirror the current Design open-question set, and final review passed with no remaining findings. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-ARCH-004. |
+| Local `codex review --uncommitted` | yes | `PASS` or documented unavailable | Attempted on 2026-06-30 after MIP-E2-ARCH-004, but the command stopped before review because the local Codex usage limit was reached. No findings were returned. Re-run after quota reset before phase certification if checker evidence is required. |
 
 #### Certification Requirement
 

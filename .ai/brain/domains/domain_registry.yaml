@@ -171,7 +171,7 @@
     {
       "id": "architecture",
       "name": "Architecture",
-      "purpose": "Own accepted stack decisions, ADR-backed architecture, current-vs-future architecture boundaries, and technical constraints.",
+      "purpose": "Own ADR-backed architecture, current-vs-future boundaries, system boundaries, data flows, integration points, security/scalability risks, and technical constraints.",
       "owner_role": "Architecture review board",
       "status": "active",
       "folder": ".ai/brain/domains/architecture/",
@@ -179,8 +179,14 @@
         ".ai/brain/domains/architecture/domain.yaml",
         ".ai/brain/domains/architecture/index.md",
         ".ai/brain/domains/architecture/source_map.json",
-        ".ai/brain/domains/architecture/glossary.md",
         ".ai/brain/domains/architecture/decisions.md",
+        ".ai/brain/domains/architecture/system_boundary_map.md",
+        ".ai/brain/domains/architecture/system_boundary_map.json",
+        ".ai/brain/domains/architecture/data_flow_map.md",
+        ".ai/brain/domains/architecture/data_flow_map.json",
+        ".ai/brain/domains/architecture/architecture_risk_report.md",
+        ".ai/brain/domains/architecture/architecture_risk_report.json",
+        ".ai/brain/domains/architecture/glossary.md",
         ".ai/brain/domains/architecture/rules.md",
         ".ai/brain/domains/architecture/dependency_map.md",
         ".ai/brain/domains/architecture/open_questions.md",
@@ -188,21 +194,28 @@
       ],
       "source_of_truth": [
         "docs/architecture/ADR-*.md",
+        "docs/architecture/ARCHITECTURE.md",
+        "docs/data/*.md",
         "package.json",
         "app/",
         "src/"
       ],
-      "update_frequency": "Monthly, and after ADR, dependency, routing, source architecture, or future/current architecture boundary changes.",
-      "dependency_links": ["product", "development", "operations", "testing"],
+      "update_frequency": "Monthly, and after ADR, dependency, routing, source architecture, data-flow, system-boundary, security-risk, or future/current architecture boundary changes.",
+      "dependency_links": ["product", "development", "operations", "testing", "ux", "design", "business"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
         "Prefer ADRs for accepted architecture and source/package files for shipped architecture.",
-        "Keep future backend/API/database material separate from shipped local MVP behavior.",
-        "Record missing backend/API/database implementation contracts as TBD.",
-        "Escalate validation for architecture, dependency, routing, persistence, API, CI, or release-impacting changes."
+        "Use docs/data/*.md for future data-model and data-source constraints without treating them as shipped migrations or services.",
+        "Keep future backend/API/database/provider/auth/monitoring material separate from shipped local MVP behavior.",
+        "Record missing backend/API/database/provider/auth/monitoring implementation contracts as TBD.",
+        "Escalate validation for architecture, dependency, routing, data-flow, persistence, API, provider, CI, monitoring, security, or release-impacting changes."
       ],
       "missing_source_of_truth": [
-        "TBD: shipped backend/API/database contracts, because no backend/API/database is currently shipped"
+        "TBD: shipped backend/API/database contracts, because no backend/API/database is currently shipped",
+        "TBD: shipped provider integration contract",
+        "TBD: shipped authentication/authorization model",
+        "TBD: production monitoring/logging configuration",
+        "TBD: native production release or EAS build architecture"
       ]
     },
     {

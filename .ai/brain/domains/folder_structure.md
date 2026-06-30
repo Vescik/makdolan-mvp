@@ -82,6 +82,12 @@ Metadata:
     domain.yaml
     index.md
     source_map.json
+    system_boundary_map.md
+    system_boundary_map.json
+    data_flow_map.md
+    data_flow_map.json
+    architecture_risk_report.md
+    architecture_risk_report.json
     glossary.md
     decisions.md
     rules.md
@@ -173,6 +179,12 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `component_map.json` | Machine-readable Design component map and component extraction reports for Epic 3 retrieval, impact analysis, Development dependency reasoning, and Testing coverage reasoning. |
 | `design_code_mismatch_report.md` | Design-domain report of formal-design gaps, code/design mismatch risks, recommended fixes, open questions, Testing requirements, owner domains, severity, confidence, and freshness. |
 | `design_code_mismatch_report.json` | Machine-readable Design-code mismatch report for Epic 3 retrieval and validation planning. |
+| `system_boundary_map.md` | Architecture-domain map of current and planned system boundaries, responsibilities, dependencies, consumers, trust levels, circular dependency findings, undocumented integrations, and security boundary risks. |
+| `system_boundary_map.json` | Machine-readable Architecture system boundary map for Epic 3 retrieval, impact analysis, security review, and dependency reasoning. |
+| `data_flow_map.md` | Architecture-domain map of current and planned data flows, data entities, transformations, storage locations, permissions, failure modes, retry behavior, logging, monitoring, tests, sensitive data, validation gaps, monitoring gaps, and failure-handling gaps. |
+| `data_flow_map.json` | Machine-readable Architecture data-flow map for Epic 3 retrieval, Product/Testing/Operations impact analysis, and privacy/security planning. |
+| `architecture_risk_report.md` | Architecture-domain report of architecture/code drift, hidden dependencies, unclear ownership, security risks, scalability risks, and required follow-up. |
+| `architecture_risk_report.json` | Machine-readable Architecture risk report for Epic 3 retrieval and validation planning. |
 | `glossary.md` | Domain terms with definitions, source evidence, confidence, and freshness. |
 | `decisions.md` | Accepted, deferred, rejected, proposed, or TBD domain decisions. |
 | `rules.md` | Domain-specific operating rules, source requirements, and stop conditions. |

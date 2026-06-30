@@ -1238,3 +1238,46 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DESIGN-004`.
+
+## 2026-06-30: Epic 2 Architecture Domain Build
+
+- Memory ID: `memory-implementation-2026-06-30-epic-2-architecture-domain-build`.
+- Status: `active`.
+- Created: 2026-06-30.
+- Last reviewed: 2026-06-30.
+- Review after: 2026-07-30.
+- Changed: Built the Architecture Knowledge Domain outputs for `MIP-E2-ARCH-001` through `MIP-E2-ARCH-004`, covering sourced Architecture entrypoint updates, source map, ADR extraction, current/planned system boundary map, current/planned data-flow map, architecture risk report, dependency routing, open questions, rules, glossary, validation report, registry/folder wiring, and Epic 2 workspace tracking.
+- Source evidence: `.ai/brain/domains/architecture/domain.yaml`.
+- Source evidence: `.ai/brain/domains/architecture/index.md`.
+- Source evidence: `.ai/brain/domains/architecture/source_map.json`.
+- Source evidence: `.ai/brain/domains/architecture/decisions.md`.
+- Source evidence: `.ai/brain/domains/architecture/system_boundary_map.md`.
+- Source evidence: `.ai/brain/domains/architecture/system_boundary_map.json`.
+- Source evidence: `.ai/brain/domains/architecture/data_flow_map.md`.
+- Source evidence: `.ai/brain/domains/architecture/data_flow_map.json`.
+- Source evidence: `.ai/brain/domains/architecture/architecture_risk_report.md`.
+- Source evidence: `.ai/brain/domains/architecture/architecture_risk_report.json`.
+- Source evidence: `docs/architecture/ADR-0001-cross-platform-stack.md`.
+- Source evidence: `docs/architecture/ADR-0002-data-sources.md`.
+- Source evidence: `docs/architecture/ADR-0003-recommendation-engine.md`.
+- Source evidence: `docs/architecture/ARCHITECTURE.md`.
+- Source evidence: `docs/data/DATABASE_MODEL.md`.
+- Source evidence: `docs/data/SCORING_MODEL.md`.
+- Source evidence: `docs/data/DATA_STRATEGY.md`.
+- Source evidence: `docs/data/MENU_SEED_FORMAT.md`.
+- Source evidence: `docs/data/SCRAPING_POLICY.md`.
+- Source evidence: `docs/data/PRICE_VERIFICATION_PROCESS.md`.
+- Source evidence: `docs/IMPLEMENTATION_BASELINE.md`.
+- Source evidence: `project-context/SECURITY_PRIVACY.md`.
+- Source evidence: `project-context/TECH_STACK.md`.
+- Source evidence: `project-context/TEST_STRATEGY.md`.
+- Source evidence: `package.json`, `app.json`, `app/`, `src/domain/recommendations/`, `src/screens/`, `src/ui/`, `.github/workflows/`, and `scripts/`.
+- Files or areas: `.ai/brain/domains/architecture`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/folder_structure.md`, `.ai/brain/index/`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `.ai/brain/memory/implementation-history.md`.
+- Validation: Architecture structural check: PASS, parsed Architecture JSON artifacts and verified 12 source records, 12 boundaries, 9 data flows, 9 architecture risks, required Architecture IDs, domain YAML artifact routing, registry/folder/Epic wiring, and MIP-E2-ARCH validation report entries.
+- Validation: npm run brain:index: PASS, indexed 434 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked file hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted on 2026-06-30, but the command stopped before review because the local Codex usage limit was reached. No repository findings were returned; rerun after quota reset before phase certification if checker evidence is required.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompts `MIP-E2-ARCH-001`, `MIP-E2-ARCH-002`, `MIP-E2-ARCH-003`, and `MIP-E2-ARCH-004`.

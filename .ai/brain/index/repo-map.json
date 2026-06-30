@@ -408,6 +408,40 @@
       "module": ".ai/brain/context-packs"
     },
     {
+      "path": ".ai/brain/domains/architecture/architecture_risk_report.json",
+      "sizeBytes": 4412,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/architecture/architecture_risk_report.md",
+      "sizeBytes": 6798,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/architecture/data_flow_map.json",
+      "sizeBytes": 16812,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/architecture/data_flow_map.md",
+      "sizeBytes": 13585,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/architecture/decision-log.md",
       "sizeBytes": 1162,
       "categories": [
@@ -418,7 +452,7 @@
     },
     {
       "path": ".ai/brain/domains/architecture/decisions.md",
-      "sizeBytes": 1162,
+      "sizeBytes": 8081,
       "categories": [
         "important",
         "doc"
@@ -436,7 +470,7 @@
     },
     {
       "path": ".ai/brain/domains/architecture/dependency_map.md",
-      "sizeBytes": 1158,
+      "sizeBytes": 3894,
       "categories": [
         "important",
         "doc"
@@ -445,7 +479,7 @@
     },
     {
       "path": ".ai/brain/domains/architecture/domain.yaml",
-      "sizeBytes": 8439,
+      "sizeBytes": 14552,
       "categories": [
         "important",
         "config"
@@ -454,7 +488,7 @@
     },
     {
       "path": ".ai/brain/domains/architecture/glossary.md",
-      "sizeBytes": 1100,
+      "sizeBytes": 2851,
       "categories": [
         "important",
         "doc"
@@ -463,7 +497,7 @@
     },
     {
       "path": ".ai/brain/domains/architecture/index.md",
-      "sizeBytes": 1850,
+      "sizeBytes": 10245,
       "categories": [
         "important",
         "doc"
@@ -472,7 +506,7 @@
     },
     {
       "path": ".ai/brain/domains/architecture/open_questions.md",
-      "sizeBytes": 1080,
+      "sizeBytes": 3189,
       "categories": [
         "important",
         "doc"
@@ -500,7 +534,7 @@
     },
     {
       "path": ".ai/brain/domains/architecture/rules.md",
-      "sizeBytes": 1050,
+      "sizeBytes": 2875,
       "categories": [
         "important",
         "doc"
@@ -509,7 +543,7 @@
     },
     {
       "path": ".ai/brain/domains/architecture/source_map.json",
-      "sizeBytes": 2955,
+      "sizeBytes": 9593,
       "categories": [
         "important"
       ],
@@ -525,8 +559,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/architecture/system_boundary_map.json",
+      "sizeBytes": 14529,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/architecture/system_boundary_map.md",
+      "sizeBytes": 13189,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/architecture/validation_report.md",
-      "sizeBytes": 1008,
+      "sizeBytes": 4826,
       "categories": [
         "important",
         "doc"
@@ -1036,7 +1087,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 10703,
+      "sizeBytes": 11160,
       "categories": [
         "important",
         "doc"
@@ -1045,7 +1096,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 18396,
+      "sizeBytes": 19443,
       "categories": [
         "important",
         "config"
@@ -1099,7 +1150,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 10667,
+      "sizeBytes": 12006,
       "categories": [
         "important",
         "doc"
@@ -2130,7 +2181,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 97224,
+      "sizeBytes": 101122,
       "categories": [
         "important",
         "doc"
@@ -3273,7 +3324,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 9033,
+      "sizeBytes": 10591,
       "categories": [
         "important",
         "doc"
@@ -3299,7 +3350,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 14715,
+      "sizeBytes": 17705,
       "categories": [
         "important",
         "doc"
@@ -4065,6 +4116,10 @@
     {
       "name": ".ai/brain/domains",
       "files": [
+        ".ai/brain/domains/architecture/architecture_risk_report.json",
+        ".ai/brain/domains/architecture/architecture_risk_report.md",
+        ".ai/brain/domains/architecture/data_flow_map.json",
+        ".ai/brain/domains/architecture/data_flow_map.md",
         ".ai/brain/domains/architecture/decision-log.md",
         ".ai/brain/domains/architecture/decisions.md",
         ".ai/brain/domains/architecture/dependencies.md",
@@ -4078,6 +4133,8 @@
         ".ai/brain/domains/architecture/rules.md",
         ".ai/brain/domains/architecture/source_map.json",
         ".ai/brain/domains/architecture/source-map.md",
+        ".ai/brain/domains/architecture/system_boundary_map.json",
+        ".ai/brain/domains/architecture/system_boundary_map.md",
         ".ai/brain/domains/architecture/validation_report.md",
         ".ai/brain/domains/architecture/validation-report.md",
         ".ai/brain/domains/business/decision-log.md",
@@ -4230,6 +4287,8 @@
       "sourceFiles": [],
       "testFiles": [],
       "docs": [
+        ".ai/brain/domains/architecture/architecture_risk_report.md",
+        ".ai/brain/domains/architecture/data_flow_map.md",
         ".ai/brain/domains/architecture/decision-log.md",
         ".ai/brain/domains/architecture/decisions.md",
         ".ai/brain/domains/architecture/dependencies.md",
@@ -4241,6 +4300,7 @@
         ".ai/brain/domains/architecture/README.md",
         ".ai/brain/domains/architecture/rules.md",
         ".ai/brain/domains/architecture/source-map.md",
+        ".ai/brain/domains/architecture/system_boundary_map.md",
         ".ai/brain/domains/architecture/validation_report.md",
         ".ai/brain/domains/architecture/validation-report.md",
         ".ai/brain/domains/business/decision-log.md",

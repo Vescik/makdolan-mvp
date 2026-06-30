@@ -1,84 +1,196 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "domain_id": "architecture",
   "domain_name": "Architecture",
   "owner_role": "Architecture review board",
   "status": "active",
-  "last_updated": "2026-06-29",
+  "last_updated": "2026-06-30",
   "review_cycle": "monthly",
   "sources": [
     {
-      "id": "architecture-source-01",
+      "id": "ARCH-SRC-001",
       "path": "docs/architecture/ADR-0001-cross-platform-stack.md",
       "source_class": "canonical",
-      "usage": "Stack rationale.",
+      "source_subtype": "ADR",
+      "usage": "Cross-platform stack decision and tradeoffs.",
+      "authority": "Primary source for intended MVP stack decision.",
       "confidence": "High",
       "freshness": "Review soon",
-      "last_verified": "2026-06-29",
-      "notes": "Mapped from canonical domain source-map.md.",
-      "authority": "Stack rationale.",
-      "source_subtype": "canonical ADR"
+      "last_verified": "2026-06-30",
+      "risks": ["ADR status is Proposed even though implementation now uses Expo React Native."],
+      "limitations": ["Context section says no app stack had been implemented yet; current source code supersedes that sentence for shipped behavior."]
     },
     {
-      "id": "architecture-source-02",
+      "id": "ARCH-SRC-002",
       "path": "docs/architecture/ADR-0002-data-sources.md",
       "source_class": "canonical",
-      "usage": "Data-source strategy.",
+      "source_subtype": "ADR",
+      "usage": "MVP data-source strategy and scraping boundary.",
+      "authority": "Primary source for intended data-source direction.",
       "confidence": "High",
       "freshness": "Current",
-      "last_verified": "2026-06-29",
-      "notes": "Mapped from canonical domain source-map.md.",
-      "authority": "Data-source strategy.",
-      "source_subtype": "canonical ADR"
+      "last_verified": "2026-06-30",
+      "risks": ["Google Places, user observations, self-service, partnerships, and official APIs are future architecture, not shipped implementation."],
+      "limitations": ["Does not define a shipped provider integration or persistence layer."]
     },
     {
-      "id": "architecture-source-03",
+      "id": "ARCH-SRC-003",
       "path": "docs/architecture/ADR-0003-recommendation-engine.md",
       "source_class": "canonical",
-      "usage": "Deterministic recommendation decision.",
+      "source_subtype": "ADR",
+      "usage": "Deterministic recommendation-engine decision.",
+      "authority": "Primary source for recommendation architecture decision.",
       "confidence": "High",
       "freshness": "Current",
-      "last_verified": "2026-06-29",
-      "notes": "Mapped from canonical domain source-map.md.",
-      "authority": "Deterministic recommendation decision.",
-      "source_subtype": "canonical ADR"
+      "last_verified": "2026-06-30",
+      "risks": ["ADR status is Proposed while source code implements deterministic scoring."],
+      "limitations": ["Does not by itself prove exact shipped weights; source code and tests do that."]
     },
     {
-      "id": "architecture-source-04",
+      "id": "ARCH-SRC-004",
       "path": "docs/architecture/ARCHITECTURE.md",
       "source_class": "canonical",
-      "usage": "Future architecture direction.",
-      "confidence": "High",
-      "freshness": "Current",
-      "last_verified": "2026-06-29",
-      "notes": "Mapped from canonical domain source-map.md.",
+      "source_subtype": "architecture overview",
+      "usage": "Target/future high-level architecture and security/privacy notes.",
       "authority": "Future architecture direction.",
-      "source_subtype": null
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "last_verified": "2026-06-30",
+      "risks": ["Backend/API/database/provider services are described but not shipped."],
+      "limitations": ["Must not be used as evidence that services exist."]
     },
     {
-      "id": "architecture-source-05",
+      "id": "ARCH-SRC-005",
       "path": "docs/data/*.md",
       "source_class": "canonical",
-      "usage": "Data, scoring, seed, scraping, database constraints.",
+      "source_subtype": "data architecture documents",
+      "usage": "Conceptual database model, scoring model, menu seed format, price verification, data strategy, and scraping policy.",
+      "authority": "Primary source for future data model and data-source constraints.",
       "confidence": "High",
       "freshness": "Current",
-      "last_verified": "2026-06-29",
-      "notes": "Mapped from canonical domain source-map.md.",
-      "authority": "Data, scoring, seed, scraping, database constraints.",
-      "source_subtype": null
+      "last_verified": "2026-06-30",
+      "risks": ["Conceptual database entities are not migrations or shipped tables."],
+      "limitations": ["Use source code for current in-memory model."]
     },
     {
-      "id": "architecture-source-06",
-      "path": "package.json, app/, src/",
-      "source_class": "source_code",
-      "usage": "Current implemented architecture.",
+      "id": "ARCH-SRC-006",
+      "path": "package.json, package-lock.json, app.json, tsconfig.json, eslint.config.mjs, vitest.config.ts",
+      "source_class": "config",
+      "source_subtype": "runtime and tooling config",
+      "usage": "Current stack, package scripts, Expo config, TypeScript strictness, ESLint, and Vitest settings.",
+      "authority": "Source of truth for current local runtime and validation configuration.",
       "confidence": "High",
       "freshness": "Current",
-      "last_verified": "2026-06-29",
-      "notes": "Mapped from canonical domain source-map.md.",
-      "authority": "Current implemented architecture.",
-      "source_subtype": "source code/config"
+      "last_verified": "2026-06-30",
+      "risks": ["Config does not prove native production release readiness."],
+      "limitations": ["No production backend, database, or hosting configuration is present."]
+    },
+    {
+      "id": "ARCH-SRC-007",
+      "path": "app/",
+      "source_class": "source_code",
+      "source_subtype": "Expo Router routes",
+      "usage": "Route shell and route-to-screen mapping.",
+      "authority": "Source of truth for shipped navigation boundaries.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": ["Route params are local client navigation data, not persisted request records."],
+      "limitations": ["Route files are thin wrappers; screen and domain modules define behavior."]
+    },
+    {
+      "id": "ARCH-SRC-008",
+      "path": "src/domain/recommendations/",
+      "source_class": "source_code",
+      "source_subtype": "domain logic and local seed data",
+      "usage": "Current data model types, controlled mock data, scoring, reason chips, tag labels, and view adapters.",
+      "authority": "Source of truth for shipped recommendation architecture.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": ["Local mock data is not production-verified and has no persistence."],
+      "limitations": ["No remote service, provider sync, database, queue, or API boundary is implemented."]
+    },
+    {
+      "id": "ARCH-SRC-009",
+      "path": "src/screens/, src/ui/",
+      "source_class": "source_code",
+      "source_subtype": "UI screens and primitives",
+      "usage": "Current user-facing flow implementation and UI composition.",
+      "authority": "Source of truth for shipped app flow boundaries.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": ["No completed native or accessibility smoke evidence is implied by source inspection."],
+      "limitations": ["Does not define product scope beyond shipped behavior."]
+    },
+    {
+      "id": "ARCH-SRC-010",
+      "path": "src/**/*.test.ts, scripts/diff-gate.sh, scripts/verify-local.sh",
+      "source_class": "test",
+      "source_subtype": "local validation",
+      "usage": "Evidence for tested scoring, reason chips, tag labels, budget validation, and local gate coverage.",
+      "authority": "Source of truth for current local validation behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": ["Tests do not cover full UI/browser/native flows."],
+      "limitations": ["No API, persistence, or native production build tests exist."]
+    },
+    {
+      "id": "ARCH-SRC-011",
+      "path": ".github/workflows/*.yml, .github/CODEOWNERS, .github/pull_request_template.md",
+      "source_class": "config",
+      "source_subtype": "remote workflow definitions",
+      "usage": "CI, PR review, epic gate, final certification, release workflow, ownership, and templates.",
+      "authority": "Source of truth for checked-in remote workflow definitions.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": ["Local workflow files do not prove remote branch protection state."],
+      "limitations": ["Not production hosting or EAS release configuration."]
+    },
+    {
+      "id": "ARCH-SRC-012",
+      "path": "project-context/TECH_STACK.md, project-context/SECURITY_PRIVACY.md, project-context/TEST_STRATEGY.md",
+      "source_class": "supporting",
+      "source_subtype": "project context",
+      "usage": "Historical/supporting stack, security/privacy, and testing context.",
+      "authority": "Supporting source only.",
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "last_verified": "2026-06-30",
+      "risks": ["Tech stack context still says proposed; use package/source/ADR for current truth."],
+      "limitations": ["Does not override shipped source code, executable scripts, or ADRs."]
     }
   ],
-  "source_map_markdown": ".ai/brain/domains/architecture/source-map.md"
+  "missing_sources": [
+    "TBD: shipped backend/API contract.",
+    "TBD: database migration/schema for production persistence.",
+    "TBD: Google Places/provider integration contract.",
+    "TBD: authentication and authorization architecture.",
+    "TBD: production monitoring/logging/observability configuration.",
+    "TBD: native production release or EAS build architecture."
+  ],
+  "conflicts": [
+    {
+      "id": "ARCH-CONFLICT-001",
+      "sources": ["docs/architecture/ADR-0001-cross-platform-stack.md", "package.json", "app/", "src/"],
+      "issue": "ADR context says no app stack had been implemented, while current source/config implement Expo React Native.",
+      "handling": "Use ADR for stack decision rationale; use package/source files for current shipped behavior."
+    },
+    {
+      "id": "ARCH-CONFLICT-002",
+      "sources": ["docs/architecture/ARCHITECTURE.md", "docs/data/DATABASE_MODEL.md", "src/domain/recommendations/"],
+      "issue": "Architecture/data docs describe future API/database/provider architecture while shipped MVP uses local seed data and pure TypeScript scoring.",
+      "handling": "Mark service/database/provider content as planned or TBD until implemented."
+    }
+  ],
+  "recommended_source_of_truth": [
+    "Use docs/architecture/ADR-*.md for architecture decisions and rationale.",
+    "Use package.json, app/, app.json, and src/ for current shipped architecture.",
+    "Use docs/data/*.md for future data model and data-source constraints.",
+    "Use .github/workflows/*.yml and scripts/ for local/remote validation architecture.",
+    "Keep backend/API/database/auth/provider claims marked TBD until source/config exists."
+  ]
 }
