@@ -221,7 +221,7 @@
     {
       "id": "development",
       "name": "Development",
-      "purpose": "Own code map, module ownership, source-level behavior, local implementation workflow, and developer tooling.",
+      "purpose": "Own repository structure, implementation patterns, modules, APIs/interfaces, data models, coding standards, workflows, and developer tooling.",
       "owner_role": "Engineering lead",
       "status": "active",
       "folder": ".ai/brain/domains/development/",
@@ -229,6 +229,12 @@
         ".ai/brain/domains/development/domain.yaml",
         ".ai/brain/domains/development/index.md",
         ".ai/brain/domains/development/source_map.json",
+        ".ai/brain/domains/development/repository_map.md",
+        ".ai/brain/domains/development/repository_map.json",
+        ".ai/brain/domains/development/api_map.md",
+        ".ai/brain/domains/development/api_map.json",
+        ".ai/brain/domains/development/data_model_map.md",
+        ".ai/brain/domains/development/data_model_map.json",
         ".ai/brain/domains/development/glossary.md",
         ".ai/brain/domains/development/decisions.md",
         ".ai/brain/domains/development/rules.md",
@@ -238,22 +244,33 @@
       ],
       "source_of_truth": [
         "package.json",
+        "package-lock.json",
+        "app.json",
+        "tsconfig.json",
+        "eslint.config.mjs",
+        "vitest.config.ts",
         "app/",
         "src/domain/recommendations/",
         "src/screens/",
         "src/ui/",
-        "scripts/"
+        "scripts/",
+        ".github/workflows/"
       ],
-      "update_frequency": "Monthly, and after source, package script, local tooling, or module ownership changes.",
-      "dependency_links": ["architecture", "product", "testing", "operations"],
+      "update_frequency": "Monthly, and after source, route, package, data-model, API/interface, script, workflow, dependency, validation, or module ownership changes.",
+      "dependency_links": ["architecture", "product", "design", "testing", "operations", "ux"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
-        "Verify implementation claims against source code, package scripts, and executable scripts.",
+        "Verify implementation claims against source code, package/config files, executable scripts, and workflows.",
+        "Keep REST/GraphQL/RPC/backend/database/auth/provider/event APIs marked TBD until source exists.",
+        "Keep conceptual persistence models separate from shipped TypeScript data models.",
         "Do not treat generated domain summaries as implementation truth.",
         "Record unavailable GitHub issue/task details as TBD.",
         "Run the smallest affected validation profile; use scripts/verify-local.sh or scripts/diff-gate.sh when scope is broad."
       ],
       "missing_source_of_truth": [
+        "TBD: shipped backend/API/database/auth/provider/event implementation contracts",
+        "TBD: automated route smoke/e2e evidence",
+        "TBD: native project or EAS release configuration",
         "TBD: GitHub issue/task details unavailable in the local checkout",
         "TBD: future backend/API implementation contracts"
       ]

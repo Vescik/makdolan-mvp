@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.1",
+  "domain_id": "development",
+  "artifact_id": "domain-development-data-model-map",
+  "last_updated": "2026-06-30",
+  "current_models": [
+    {
+      "id": "DEV-DATA-001",
+      "name": "PreferenceTag",
+      "kind": "union type",
+      "status": "shipped",
+      "purpose": "Controlled preference vocabulary used by filters, tags, labels, and seed data.",
+      "key_fields": ["chicken", "burger", "pizza", "kebab", "vegetarian", "small", "filling", "quick"],
+      "source": "src/domain/recommendations/types.ts; src/domain/recommendations/tagLabels.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-002",
+      "name": "SearchInput",
+      "kind": "type",
+      "status": "shipped",
+      "purpose": "Input contract for local recommendation scoring.",
+      "key_fields": ["budgetAmount", "currency", "locationLabel", "distanceLimitKm", "selectedTags", "excludedTags", "portionSizePreference", "fulfillmentMode"],
+      "source": "src/domain/recommendations/types.ts; src/domain/recommendations/scoring.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-003",
+      "name": "RestaurantBrand",
+      "kind": "type",
+      "status": "shipped",
+      "purpose": "Brand identity for local recommendation candidates.",
+      "key_fields": ["id", "name", "normalizedName", "type"],
+      "source": "src/domain/recommendations/types.ts; src/domain/recommendations/mockRecommendations.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-004",
+      "name": "RestaurantOutlet",
+      "kind": "type",
+      "status": "shipped",
+      "purpose": "Physical outlet data used by local scoring.",
+      "key_fields": ["id", "brandId", "name", "address", "city", "distanceKm", "rating", "isOpenNow"],
+      "source": "src/domain/recommendations/types.ts; src/domain/recommendations/mockRecommendations.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-005",
+      "name": "MenuItemPrice",
+      "kind": "type",
+      "status": "shipped",
+      "purpose": "Internal price metadata for scoring and reliability.",
+      "key_fields": ["amount", "currency", "source", "sourceUrl", "lastVerifiedAt", "confidence"],
+      "source": "src/domain/recommendations/types.ts; docs/IMPLEMENTATION_BASELINE.md",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-006",
+      "name": "MenuItem",
+      "kind": "type",
+      "status": "shipped",
+      "purpose": "Recommendable item used by local candidates.",
+      "key_fields": ["id", "brandId", "name", "category", "tags", "portionSize", "basePrice", "fulfillmentModes", "active"],
+      "source": "src/domain/recommendations/types.ts; src/domain/recommendations/mockRecommendations.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-007",
+      "name": "RecommendationCandidate",
+      "kind": "type",
+      "status": "shipped",
+      "purpose": "Joined brand/outlet/menu item candidate for scoring.",
+      "key_fields": ["id", "brand", "outlet", "menuItem"],
+      "source": "src/domain/recommendations/types.ts; src/domain/recommendations/mockRecommendations.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-008",
+      "name": "RecommendationResult",
+      "kind": "type",
+      "status": "shipped",
+      "purpose": "Scored candidate returned by recommendation functions.",
+      "key_fields": ["estimatedTotalPrice", "score", "scoreBreakdown", "reasons", "reasonChips", "displayTags", "confidence"],
+      "source": "src/domain/recommendations/types.ts; src/domain/recommendations/scoring.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-009",
+      "name": "RecommendationResponse",
+      "kind": "type",
+      "status": "shipped",
+      "purpose": "Result container with fallback for no matches.",
+      "key_fields": ["results", "fallback"],
+      "source": "src/domain/recommendations/types.ts; src/domain/recommendations/scoring.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-010",
+      "name": "RecommendationCardView and RecommendationDetailsView",
+      "kind": "view-model types",
+      "status": "shipped",
+      "purpose": "UI-safe view models that hide internal reliability/scoring fields.",
+      "key_fields": ["restaurantName", "itemName", "estimatedPrice", "displayTags", "reasonChips", "priceNote"],
+      "source": "src/domain/recommendations/types.ts; src/domain/recommendations/scoring.ts; docs/IMPLEMENTATION_BASELINE.md",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-011",
+      "name": "BudgetValidationResult",
+      "kind": "type",
+      "status": "shipped",
+      "purpose": "Discriminated result for screen-level budget validation.",
+      "key_fields": ["amount", "normalizedInput", "message"],
+      "source": "src/screens/budgetValidation.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-012",
+      "name": "mockRecommendations seed data",
+      "kind": "local data",
+      "status": "shipped",
+      "purpose": "Controlled Rzeszow candidate data bundled into the app.",
+      "key_fields": ["brands", "outlets", "menu items", "prices", "source", "lastVerifiedAt", "confidence"],
+      "source": "src/domain/recommendations/mockRecommendations.ts; docs/data/MENU_SEED_FORMAT.md",
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "planned_models": [
+    {
+      "id": "DEV-DATA-101",
+      "name": "User",
+      "kind": "conceptual database entity",
+      "status": "TBD planned",
+      "purpose": "Future authenticated user identity.",
+      "source": "docs/data/DATABASE_MODEL.md",
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    },
+    {
+      "id": "DEV-DATA-102",
+      "name": "UserPreference",
+      "kind": "conceptual database entity and shipped local type",
+      "status": "partial",
+      "purpose": "Shipped TypeScript type exists; persistence/auth is not shipped.",
+      "source": "src/domain/recommendations/types.ts; docs/data/DATABASE_MODEL.md",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-103",
+      "name": "PriceObservation",
+      "kind": "conceptual database entity",
+      "status": "TBD planned",
+      "purpose": "Future user/operator/partner price observation.",
+      "source": "docs/data/DATABASE_MODEL.md; docs/data/PRICE_VERIFICATION_PROCESS.md",
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    },
+    {
+      "id": "DEV-DATA-104",
+      "name": "RecommendationRequest",
+      "kind": "conceptual database entity",
+      "status": "TBD planned",
+      "purpose": "Future persisted search request.",
+      "source": "docs/data/DATABASE_MODEL.md",
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    },
+    {
+      "id": "DEV-DATA-105",
+      "name": "RecommendationResult persistence",
+      "kind": "conceptual database entity",
+      "status": "TBD planned",
+      "purpose": "Future persisted result history for feedback/analytics.",
+      "source": "docs/data/DATABASE_MODEL.md",
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    },
+    {
+      "id": "DEV-DATA-106",
+      "name": "UserFeedback",
+      "kind": "conceptual database entity",
+      "status": "TBD planned",
+      "purpose": "Future feedback on recommendations.",
+      "source": "docs/data/DATABASE_MODEL.md",
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    }
+  ],
+  "gap_report": [
+    {
+      "id": "DEV-DATA-GAP-001",
+      "gap": "No database migration/schema files exist.",
+      "impact": "Persistence/API work cannot claim implementation readiness.",
+      "recommendation": "Keep persistence models TBD until migrations and contracts are added.",
+      "source": "repo inspection; docs/data/DATABASE_MODEL.md",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-GAP-002",
+      "gap": "Conceptual data docs include broader enum values than shipped TypeScript types.",
+      "impact": "Future implementation could mismatch current app tags/portion modes.",
+      "recommendation": "Map enum changes explicitly before backend or seed import work.",
+      "source": "docs/data/DATABASE_MODEL.md; src/domain/recommendations/types.ts",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-GAP-003",
+      "gap": "Local seed data freshness is manual.",
+      "impact": "Recommendations can become stale if used beyond MVP prototype.",
+      "recommendation": "Add data freshness process before production data claims.",
+      "source": "src/domain/recommendations/mockRecommendations.ts; docs/data/MENU_SEED_FORMAT.md",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-DATA-GAP-004",
+      "gap": "UI-safe view models hide internal fields, but this is enforced by convention, not a central serializer policy.",
+      "impact": "Future screen changes could expose confidence/source/scoring fields.",
+      "recommendation": "Keep adapter tests or review gates when UI display changes.",
+      "source": "src/domain/recommendations/scoring.ts; docs/IMPLEMENTATION_BASELINE.md",
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "source_rules": [
+    "Use src/domain/recommendations/types.ts as source of truth for shipped TypeScript data shapes.",
+    "Use src/domain/recommendations/mockRecommendations.ts as source of truth for current bundled seed records.",
+    "Use docs/data/DATABASE_MODEL.md only for planned persistence unless matching source/migration files exist.",
+    "Do not introduce backend, database, provider, or analytics data retention without Architecture, Product, Testing, Operations, and security/privacy review."
+  ]
+}

@@ -1281,3 +1281,34 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompts `MIP-E2-ARCH-001`, `MIP-E2-ARCH-002`, `MIP-E2-ARCH-003`, and `MIP-E2-ARCH-004`.
+
+## 2026-06-30: Epic 2 Development Domain Build
+
+- Memory ID: `memory-implementation-2026-06-30-epic-2-development-domain-build`.
+- Status: `active`.
+- Created: 2026-06-30.
+- Last reviewed: 2026-06-30.
+- Review after: 2026-07-30.
+- Changed: Built the Development Knowledge Domain outputs for `MIP-E2-DEV-001`, `MIP-E2-DEV-002`, and `MIP-E2-DEV-003`, covering sourced Development entrypoint updates, source map, repository map, API/interface map, data-model map, coding standards, implementation decisions, rules, dependency routing, open questions, validation report, registry/folder wiring, and Epic 2 workspace tracking.
+- Source evidence: `.ai/brain/domains/development/domain.yaml`.
+- Source evidence: `.ai/brain/domains/development/index.md`.
+- Source evidence: `.ai/brain/domains/development/source_map.json`.
+- Source evidence: `.ai/brain/domains/development/repository_map.md`.
+- Source evidence: `.ai/brain/domains/development/repository_map.json`.
+- Source evidence: `.ai/brain/domains/development/api_map.md`.
+- Source evidence: `.ai/brain/domains/development/api_map.json`.
+- Source evidence: `.ai/brain/domains/development/data_model_map.md`.
+- Source evidence: `.ai/brain/domains/development/data_model_map.json`.
+- Source evidence: `package.json`, `package-lock.json`, `app.json`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.ts`.
+- Source evidence: `app/`, `src/screens/`, `src/domain/recommendations/`, `src/ui/`.
+- Source evidence: `scripts/`, `.github/workflows/`, `.github/CODEOWNERS`, `.github/pull_request_template.md`.
+- Source evidence: `README.md`, `AGENTS.md`, `docs/IMPLEMENTATION_BASELINE.md`, `docs/data/DATABASE_MODEL.md`, `docs/data/MENU_SEED_FORMAT.md`, `docs/architecture/ARCHITECTURE.md`, `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Files or areas: `.ai/brain/domains/development`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/folder_structure.md`, `.ai/brain/index/`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `.ai/brain/memory/implementation-history.md`.
+- Validation: Development structural check: PASS, parsed Development JSON artifacts and verified 12 source records, allowed source-class enum values, 8 repository map records, 19 API/interface records, 18 current/planned data-model records mirrored between Markdown and JSON, required Development map routing, registry/folder/Epic wiring, and memory entry.
+- Validation: npm run brain:index: PASS, indexed 440 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked file hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted`: PASS on 2026-06-30 after fixing checker findings for Development source-class enum values and data-model JSON parity; second review returned no discrete correctness, security, build, or maintainability issues.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompts `MIP-E2-DEV-001`, `MIP-E2-DEV-002`, and `MIP-E2-DEV-003`.

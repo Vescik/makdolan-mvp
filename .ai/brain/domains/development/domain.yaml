@@ -1,197 +1,320 @@
-schema_version: "1.0"
+schema_version: "1.1"
 id: development
 name: Development
-description: "Development Knowledge Domain for Makdolan Epic 2. Use index.md, domain.yaml, and source_map.json before relying on claims."
+description: "Development Knowledge Domain for Makdolan Epic 2. Owns repository structure, implementation patterns, modules, APIs/interfaces, data models, developer workflows, coding standards, and source-aware code-change routing."
 owner_role: "Engineering lead"
 status: active
 lifecycle:
   created_at: "2026-06-29"
-  last_updated: "2026-06-29"
-  last_reviewed: "2026-06-29"
-  review_after: "2026-07-29"
+  last_updated: "2026-06-30"
+  last_reviewed: "2026-06-30"
+  review_after: "2026-07-30"
   supersedes: null
   superseded_by: null
-  change_summary: "Added normalized Epic 2 folder-structure artifact conforming to DOMAIN_SCHEMA.yaml."
+  change_summary: "Built sourced Development domain artifacts for MIP-E2-DEV-001, including repository, API/interface, data-model, coding-standard, dependency, and validation outputs."
 source_of_truth:
-  - id: development-source-01
-    path: "package.json"
+  - id: DEV-SRC-001
+    path: "package.json, package-lock.json"
     source_class: config
-    authority: "Scripts and dependencies."
+    authority: "Current scripts, package manager, dependencies, devDependencies, and Expo entrypoint."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: development-source-02
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: DEV-SRC-004
     path: "app/"
     source_class: source_code
-    authority: "Expo Router routes."
+    authority: "Current route surface and route-to-screen handoff."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: development-source-03
-    path: "src/domain/recommendations/"
-    source_class: source_code
-    authority: "Recommendation logic and tests."
-    confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mixed source/test directory; classify as source_code because it contains shipped recommendation logic."
-  - id: development-source-04
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: DEV-SRC-005
     path: "src/screens/"
     source_class: source_code
-    authority: "Screen implementation and budget validation."
+    authority: "Current screen implementations and budget validation."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mixed source/test directory; classify as source_code because it contains shipped screen implementations."
-  - id: development-source-05
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: DEV-SRC-006
+    path: "src/domain/recommendations/"
+    source_class: source_code
+    authority: "Current recommendation logic, types, seed data, and unit tests."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: DEV-SRC-007
     path: "src/ui/"
     source_class: source_code
-    authority: "Shared UI primitives."
+    authority: "Current shared UI primitives."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: development-source-06
-    path: "scripts/verify-local.sh, scripts/diff-gate.sh"
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: DEV-SRC-008
+    path: "scripts/"
     source_class: config
-    authority: "Local validation gates."
+    authority: "Current local developer workflow scripts."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: development-source-07
-    path: ".agents/skills/"
-    source_class: config
-    authority: "Local Codex workflow skills."
-    confidence: Medium
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
+    freshness: Current
+    last_verified: "2026-06-30"
 accepted_sources:
-  - source: "Domain source map and canonical project files listed there"
-    usage: "Support claims only with source, confidence, and freshness metadata."
+  - source: "package.json, package-lock.json"
+    usage: "Scripts, dependency declarations, and npm lockfile evidence."
+    confidence_floor: High
+  - source: "app/, src/"
+    usage: "Current shipped route, screen, UI, domain, type, seed, and internal interface facts."
+    confidence_floor: High
+  - source: "scripts/, .github/workflows/"
+    usage: "Local and remote developer workflow facts."
+    confidence_floor: High
+  - source: "docs/IMPLEMENTATION_BASELINE.md, docs/data/*.md, docs/architecture/*.md"
+    usage: "Implementation intent, constraints, and future data/API planning only."
     confidence_floor: Medium
 rejected_sources:
-  - source: "Unsourced generated summaries or raw chat transcripts"
-    rejection_reason: "Not source of truth and unsafe for durable domain claims."
-    allowed_use: "Navigation aid only after checking canonical sources."
-entities: []
-relationships: []
-decisions: []
+  - source: "Future backend/API/database docs without source implementation"
+    rejection_reason: "Planning docs do not prove shipped modules, services, or contracts."
+    allowed_use: "Mark as planned or TBD with source/confidence/freshness."
+  - source: "Generated summaries without checking cited sources"
+    rejection_reason: "Generated summaries are advisory routing material."
+    allowed_use: "Navigation aid only after checking original sources."
+entities:
+  - id: DEV-ENTITY-001
+    name: "Expo Router route layer"
+    type: "route surface"
+    status: current
+    source: ".ai/brain/domains/development/repository_map.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-ENTITY-002
+    name: "Screen layer"
+    type: "screen module"
+    status: current
+    source: ".ai/brain/domains/development/repository_map.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-ENTITY-003
+    name: "Recommendation domain module"
+    type: "domain module"
+    status: current
+    source: ".ai/brain/domains/development/repository_map.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-ENTITY-004
+    name: "Shared UI primitives"
+    type: "shared UI module"
+    status: current
+    source: ".ai/brain/domains/development/repository_map.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-ENTITY-005
+    name: "Backend/API handlers"
+    type: "planned service interface"
+    status: TBD
+    source: ".ai/brain/domains/development/api_map.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-ENTITY-006
+    name: "Database migrations/schema"
+    type: "planned persistence interface"
+    status: TBD
+    source: ".ai/brain/domains/development/data_model_map.md"
+    confidence: High
+    freshness: Current
+relationships:
+  - id: DEV-REL-001
+    from: "app/"
+    to: "src/screens/"
+    relationship: "Route files export screen components."
+    source: ".ai/brain/domains/development/repository_map.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-REL-002
+    from: "src/screens/"
+    to: "src/domain/recommendations/"
+    relationship: "Results/details screens call recommendation functions and consume local seed data."
+    source: ".ai/brain/domains/development/api_map.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-REL-003
+    from: "src/screens/"
+    to: "src/ui/"
+    relationship: "Screens compose shared UI primitives."
+    source: ".ai/brain/domains/development/repository_map.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-REL-004
+    from: "scripts/"
+    to: "package.json"
+    relationship: "Package scripts and local scripts form the developer validation workflow."
+    source: ".ai/brain/domains/development/api_map.md"
+    confidence: High
+    freshness: Current
+decisions:
+  - id: DEV-DEC-001
+    title: "Use npm with package-lock for local dependency management"
+    status: active
+    source: ".ai/brain/domains/development/decisions.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-DEC-002
+    title: "Keep recommendation logic as pure local TypeScript for MVP"
+    status: active
+    source: ".ai/brain/domains/development/decisions.md"
+    confidence: High
+    freshness: Current
+  - id: DEV-DEC-003
+    title: "Treat backend/API/database implementation as TBD"
+    status: active
+    source: ".ai/brain/domains/development/decisions.md"
+    confidence: High
+    freshness: Current
 constraints:
-  - id: development-constraint-01
-    constraint: "Unknowns must be marked TBD and must not be inferred."
+  - id: DEV-CONSTRAINT-001
+    constraint: "Do not invent backend/API/database modules, route handlers, services, queues, or migrations."
     severity: blocker
-    source: ".ai/brain/domains/DOMAIN_SCHEMA.yaml"
-    validation: "Check open_questions.md and knowledge_gap_report.md before using unresolved facts."
+    source: ".ai/brain/domains/development/api_map.md; .ai/brain/domains/development/data_model_map.md"
+    validation: "Repo inspection must find source files before marking services as shipped."
+  - id: DEV-CONSTRAINT-002
+    constraint: "Prefer source code and config over stale docs for shipped implementation details."
+    severity: required
+    source: "AGENTS.md; .ai/brain/domains/development/source_map.json"
+    validation: "Use source_map.json source hierarchy."
+  - id: DEV-CONSTRAINT-003
+    constraint: "No dependency, CI, release, backend, database, auth, provider, or script-policy changes without explicit scope and validation."
+    severity: required
+    source: "AGENTS.md; docs/epic-branch-policy.md"
+    validation: "Use validation profile and Operations/Architecture review routing."
 rules:
-  - id: development-rule-01
-    rule: "Inspect index.md, source_map.json, and validation_report.md before using this domain for implementation planning."
-    applies_to:
-      - Maker agents
-      - Checker agents
-      - Epic 3 retrieval systems
-    source: ".ai/brain/domains/folder_structure.md"
+  - id: DEV-RULE-001
+    rule: "Use app/ and src/ for current shipped route, screen, UI, domain, type, seed, and internal interface claims."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/development/source_map.json"
+    enforcement: required
+  - id: DEV-RULE-002
+    rule: "Use package.json and package-lock.json for scripts and dependency declarations."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: ".ai/brain/domains/development/repository_map.md"
+    enforcement: required
+  - id: DEV-RULE-003
+    rule: "Keep REST/GraphQL/RPC, event, queue, backend, database, auth, and provider APIs marked TBD until source exists."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/development/api_map.md"
+    enforcement: blocker
+  - id: DEV-RULE-004
+    rule: "Use TypeScript strictness, ESLint, Vitest, AI Brain health/index, and diff-gate evidence before accepting broad Development-domain changes."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: ".ai/brain/domains/development/validation_report.md"
     enforcement: required
 freshness_policy:
   review_cycle: monthly
   stale_after_days: 30
   refresh_triggers:
-    - Canonical source changes
-    - Domain owner review
-    - Epic boundary
-    - Retrieval schema change
-  stale_action: "Review canonical sources and refresh domain artifacts before major use after review_after."
+    - package.json or package-lock.json changes
+    - app/ route changes
+    - src/ module, type, seed, or test changes
+    - script or workflow changes
+    - backend/API/database/provider/auth work starts
+    - validation policy changes
+  stale_action: "Refresh source_map.json, repository_map, api_map, data_model_map, rules, dependencies, open questions, validation report, registry, and Epic tracking before major use."
 validation_policy:
   required_checks:
-    - npm run brain:health
+    - Development structural check
     - npm run brain:index
-    - git diff --check
+    - npm run brain:health
+    - bash scripts/diff-gate.sh
+    - Local checker review when available for broad domain changes
   escalation_triggers:
-    - Broad AI Brain domain change
-    - Generated-style artifact added
-    - Source-of-truth routing changed
+    - app route changes
+    - src module or public interface changes
+    - dependency changes
+    - package script changes
+    - scripts or workflow changes
+    - backend/API/database/provider/auth/security changes
   evidence_required:
-    - Command
-    - Result
-    - Key output
-    - Scope reason
-  skip_policy: "App checks may be skipped only for docs/artifact-only changes with an explicit reason; broad domain changes require the full local gate."
+    - command
+    - result
+    - key output
+    - skipped or unavailable reason
 agent_usage_policy:
   allowed_uses:
-    - Routing
-    - Source-aware planning
-    - Impact analysis
+    - repository orientation
+    - implementation planning
+    - impact analysis
+    - API/interface discovery
+    - data model routing
     - Epic 3 retrieval preparation
   prohibited_uses:
-    - Overriding canonical product docs
-    - Overriding architecture docs or ADRs
-    - Overriding source code or tests
-    - Inventing TBD facts
+    - treating planned docs as shipped services
+    - inventing APIs, data models, handlers, routes, tests, or owners
+    - overriding Product, Architecture, Design, Testing, or Operations domains
+    - bypassing validation or local phase certification policy
   must_read_before_use:
-    - .ai/brain/governance/source-of-truth-map.md
     - .ai/brain/domains/development/index.md
     - .ai/brain/domains/development/source_map.json
+    - .ai/brain/domains/development/repository_map.md
+    - .ai/brain/domains/development/api_map.md
+    - .ai/brain/domains/development/data_model_map.md
     - .ai/brain/domains/development/validation_report.md
-  conflict_resolution: "Use the source-of-truth map first; if canonical sources conflict, record an open question before implementation."
+  conflict_resolution: "Use source code/config for shipped implementation, docs for approved intent/planning, and record unresolved conflicts as open questions."
 quality_gates:
-  - id: development-quality-gate-01
-    gate: "Source-aware claims"
-    pass_condition: "Important claims include source, confidence, and freshness."
-    evidence: ".ai/brain/domains/development/index.md and source_map.json"
-  - id: development-quality-gate-02
-    gate: "Contradictions visible"
-    pass_condition: "Contradictions are recorded instead of silently resolved."
-    evidence: ".ai/brain/domains/contradiction_report.md and domain open_questions.md"
+  - id: DEV-QG-001
+    gate: "Source-aware Development claims"
+    pass_condition: "Important Development claims include source, confidence, and freshness."
+    evidence: ".ai/brain/domains/development/source_map.json; .ai/brain/domains/development/index.md"
+  - id: DEV-QG-002
+    gate: "Repository map coverage"
+    pass_condition: "Major app/source/config/script/test/workflow/doc/generated areas are mapped or marked missing/TBD."
+    evidence: ".ai/brain/domains/development/repository_map.md"
+  - id: DEV-QG-003
+    gate: "API/interface visibility"
+    pass_condition: "Routes, internal functions, CLI/workflow surfaces, missing network APIs, validation gaps, tests, and security concerns are explicit."
+    evidence: ".ai/brain/domains/development/api_map.md"
+  - id: DEV-QG-004
+    gate: "Data model separation"
+    pass_condition: "Shipped TypeScript models are separated from planned future persistence models."
+    evidence: ".ai/brain/domains/development/data_model_map.md"
 open_questions:
-  - id: development-open-question-01
-    question: "Review domain-specific open_questions.md for active TBDs."
+  - id: DEV-Q001
+    question: "When should backend/API handlers and contracts be introduced?"
+    owner_role: "Architecture review board; Engineering lead; Product owner"
+    status: TBD
+    source: ".ai/brain/domains/development/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DEV-Q002
+    question: "Should route-level smoke/e2e tests be added before release readiness claims?"
+    owner_role: "Quality lead; Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/development/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DEV-Q003
+    question: "Should folder-level README files be added for app/, src/, src/screens/, src/ui/, src/domain/recommendations/, and scripts/?"
     owner_role: "Engineering lead"
     status: TBD
     source: ".ai/brain/domains/development/open_questions.md"
-    review_after: "2026-07-29"
+    review_after: "2026-07-30"
 dependencies:
-  - domain: Architecture
-    direction: upstream
-    dependency: "Development depends on Architecture for source-aware planning and impact review."
-    impact: "Changes in Architecture may affect Development claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
-  - domain: Architecture
-    direction: downstream
-    dependency: "Architecture may depend on Development when consuming this domain's claims."
-    impact: "Changes in Development may require Architecture review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
   - domain: Product
     direction: upstream
-    dependency: "Development depends on Product for source-aware planning and impact review."
-    impact: "Changes in Product may affect Development claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
-  - domain: Product
-    direction: downstream
-    dependency: "Product may depend on Development when consuming this domain's claims."
-    impact: "Changes in Development may require Product review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
-  - domain: Testing
+    dependency: "Product controls MVP scope and approval for new feature/API/data behavior."
+    impact: "Development must not add user-facing scope outside Product decisions."
+    validation: "Check Product domain, MVP scope, and decisions before feature implementation."
+  - domain: Architecture
     direction: upstream
-    dependency: "Development depends on Testing for source-aware planning and impact review."
-    impact: "Changes in Testing may affect Development claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
+    dependency: "Architecture controls current-vs-future boundaries, ADRs, data flows, and service boundaries."
+    impact: "Backend/API/database/provider/auth work requires Architecture review."
+    validation: "Check Architecture boundary, data-flow, and risk maps."
+  - domain: Design
+    direction: downstream
+    dependency: "Design depends on Development source for implemented UI components, token candidates, and design-code mismatch evidence."
+    impact: "UI source changes can require Design artifact updates."
+    validation: "Check Design component/token/mismatch maps."
   - domain: Testing
     direction: downstream
-    dependency: "Testing may depend on Development when consuming this domain's claims."
-    impact: "Changes in Development may require Testing review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
-  - domain: Operations
-    direction: upstream
-    dependency: "Development depends on Operations for source-aware planning and impact review."
-    impact: "Changes in Operations may affect Development claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
+    dependency: "Testing owns validation commands, coverage gaps, and release evidence."
+    impact: "Interface changes require corresponding tests or documented gaps."
+    validation: "Use validation profiles and diff-gate."
   - domain: Operations
     direction: downstream
-    dependency: "Operations may depend on Development when consuming this domain's claims."
-    impact: "Changes in Development may require Operations review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
-last_updated: "2026-06-29"
+    dependency: "Operations owns CI, scripts, publication gates, release workflows, secrets, and production deployment evidence."
+    impact: "Script, workflow, dependency, release, or secret-affecting changes require Operations review."
+    validation: "Check Operations domain and run affected gates."
+last_updated: "2026-06-30"
 review_cycle: monthly

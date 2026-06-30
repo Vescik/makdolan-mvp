@@ -45,6 +45,10 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Map Architecture system boundaries with current and planned applications, modules, data boundaries, tooling, CI/release boundaries, planned services, planned databases, planned integrations, planned auth, dependencies, trust levels, circular dependency findings, undocumented integrations, and security boundary risks.
 - Map Architecture data flows with current and planned flows, source/destination systems, triggers, data entities, transformations, storage, permissions, failure modes, retry behavior, logging, monitoring, related Product features, related tests, sensitive data, validation gaps, monitoring gaps, and failure-handling gaps.
 - Record Architecture risk knowledge covering architecture/code drift, hidden dependencies, unclear ownership, security risks, scalability risks, source evidence, confidence, freshness, and required follow-up.
+- Populate the Development domain with sourced repository structure, implementation patterns, modules, APIs/interfaces, data models, code ownership, environment setup, branching/review standards, build process, developer workflows, coding standards, implementation decisions, dependencies, open questions, and validation evidence.
+- Extract repository knowledge with major folders/files, purposes, owner roles, related domains, product mappings, dependencies, consumers, test coverage, unclear folder report, dead-code candidate report, duplicate module report, missing ownership report, missing README report, source evidence, confidence, and freshness.
+- Extract API/interface knowledge with route, function, CLI, workflow, missing backend/event APIs, request/response shapes, auth/authz, validation rules, error behavior, consumers, owner roles, product links, tests, undocumented API report, APIs without tests, validation gaps, error-handling inconsistencies, security concerns, source evidence, confidence, and freshness.
+- Map Development data models with shipped TypeScript types, local seed data, UI-safe view models, planned persistence models, data-model gaps, source evidence, confidence, freshness, and current-vs-future model separation.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
 
@@ -81,6 +85,10 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Architecture system boundary map includes current and planned boundaries, dependencies, circular dependency report, undocumented integration report, security boundary risk report, source evidence, confidence, and freshness.
 - [ ] Architecture data-flow map includes current and planned flows, sensitive data report, missing validation report, missing monitoring report, failure-handling gap report, source evidence, confidence, and freshness.
 - [ ] Architecture risk report includes architecture/code drift, hidden dependencies, unclear ownership, security risks, scalability risks, source evidence, confidence, freshness, and follow-up.
+- [ ] Development domain artifacts include repository structure, coding standards, frameworks/libraries, APIs/interfaces, modules, services marked missing or `TBD`, data models, code ownership, environment setup, branching/review standards, build process, developer workflows, decisions, dependency map, open questions, and validation report.
+- [ ] Development repository map includes major folders/files, purposes, owner roles, related domains, product mapping, dependencies, consumers, test coverage, unclear folder report, dead-code candidate report, duplicate module report, missing ownership report, missing README report, source evidence, confidence, and freshness.
+- [ ] Development API/interface map includes routes, functions, CLI commands, workflow triggers, missing backend/event APIs, request/response shapes, auth/authz, validation rules, error behavior, consumers, tests, undocumented API report, APIs without tests, validation gaps, error-handling inconsistency report, security concern report, source evidence, confidence, and freshness.
+- [ ] Development data-model map includes shipped TypeScript models, local seed data, planned future persistence models, data-model gaps, source evidence, confidence, freshness, and current-vs-future separation.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -102,11 +110,12 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Design component library structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003; verified 12 components with source/status/confidence/freshness, props, required-state coverage, token dependencies, Development dependencies, Testing dependencies, missing-state report, undocumented-prop report, accessibility-gap report, Design/code mismatch report, test coverage implication report, and JSON validity. |
 | Design-code consistency structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-004; verified 11 mismatch records with paired Design/code evidence, severity, downstream impact, owner-domain assignment, recommended fixes, open questions, Testing requirements, unresolved `TBD` gaps, machine-readable Design open-question routing, and JSON/YAML validity. |
 | Architecture domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-ARCH-001 through MIP-E2-ARCH-004; verified 12 Architecture sources, 12 boundaries, 9 data flows, 9 architecture risks, required Architecture IDs, source map, ADR extraction, system boundary map, data-flow map, risk report, registry/folder/Epic wiring, and JSON/YAML validity. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-ARCH-004. |
-| `npm run brain:index` | yes | `PASS` | Indexed 434 files across 86 directories on 2026-06-30 after MIP-E2-ARCH-004. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DESIGN-004. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-ARCH-004. |
-| Local `codex review --uncommitted` | yes | `PASS` or documented unavailable | Attempted on 2026-06-30 after MIP-E2-ARCH-004, but the command stopped before review because the local Codex usage limit was reached. No findings were returned. Re-run after quota reset before phase certification if checker evidence is required. |
+| Development domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-001 through MIP-E2-DEV-003; verified 12 Development sources, allowed source-class enum values, 8 repository map records, 19 API/interface records, 18 shipped/planned data-model records mirrored between Markdown and JSON, coding standards, dependency routing, registry/folder/Epic wiring, memory entry, and JSON/YAML validity. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-DEV-003. |
+| `npm run brain:index` | yes | `PASS` | Indexed 440 files across 86 directories on 2026-06-30 after MIP-E2-DEV-003. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DEV-003. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-DEV-003. |
+| Local `codex review --uncommitted` | yes | `PASS` or documented unavailable | Passed on 2026-06-30 after MIP-E2-DEV-003. Initial review found source-class enum and data-model JSON parity issues; both were fixed. Second review returned no discrete correctness, security, build, or maintainability issues. |
 
 #### Certification Requirement
 

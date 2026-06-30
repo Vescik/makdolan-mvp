@@ -951,6 +951,40 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/development/api_map.json",
+      "sizeBytes": 16937,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/development/api_map.md",
+      "sizeBytes": 13930,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/development/data_model_map.json",
+      "sizeBytes": 10044,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/development/data_model_map.md",
+      "sizeBytes": 7328,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/development/decision-log.md",
       "sizeBytes": 1112,
       "categories": [
@@ -961,7 +995,7 @@
     },
     {
       "path": ".ai/brain/domains/development/decisions.md",
-      "sizeBytes": 1112,
+      "sizeBytes": 2989,
       "categories": [
         "important",
         "doc"
@@ -979,7 +1013,7 @@
     },
     {
       "path": ".ai/brain/domains/development/dependency_map.md",
-      "sizeBytes": 973,
+      "sizeBytes": 3544,
       "categories": [
         "important",
         "doc"
@@ -988,7 +1022,7 @@
     },
     {
       "path": ".ai/brain/domains/development/domain.yaml",
-      "sizeBytes": 8640,
+      "sizeBytes": 13810,
       "categories": [
         "important",
         "config"
@@ -997,7 +1031,7 @@
     },
     {
       "path": ".ai/brain/domains/development/glossary.md",
-      "sizeBytes": 1034,
+      "sizeBytes": 2377,
       "categories": [
         "important",
         "doc"
@@ -1006,7 +1040,7 @@
     },
     {
       "path": ".ai/brain/domains/development/index.md",
-      "sizeBytes": 1736,
+      "sizeBytes": 7989,
       "categories": [
         "important",
         "doc"
@@ -1015,7 +1049,7 @@
     },
     {
       "path": ".ai/brain/domains/development/open_questions.md",
-      "sizeBytes": 982,
+      "sizeBytes": 2571,
       "categories": [
         "important",
         "doc"
@@ -1042,8 +1076,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/development/repository_map.json",
+      "sizeBytes": 5876,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/development/repository_map.md",
+      "sizeBytes": 13094,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/development/rules.md",
-      "sizeBytes": 890,
+      "sizeBytes": 3528,
       "categories": [
         "important",
         "doc"
@@ -1052,7 +1103,7 @@
     },
     {
       "path": ".ai/brain/domains/development/source_map.json",
-      "sizeBytes": 3310,
+      "sizeBytes": 10277,
       "categories": [
         "important"
       ],
@@ -1069,7 +1120,7 @@
     },
     {
       "path": ".ai/brain/domains/development/validation_report.md",
-      "sizeBytes": 899,
+      "sizeBytes": 4855,
       "categories": [
         "important",
         "doc"
@@ -1087,7 +1138,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 11160,
+      "sizeBytes": 11718,
       "categories": [
         "important",
         "doc"
@@ -1096,7 +1147,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 19443,
+      "sizeBytes": 20469,
       "categories": [
         "important",
         "config"
@@ -1150,7 +1201,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 12006,
+      "sizeBytes": 13178,
       "categories": [
         "important",
         "doc"
@@ -2181,7 +2232,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 101122,
+      "sizeBytes": 104490,
       "categories": [
         "important",
         "doc"
@@ -3324,7 +3375,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 10591,
+      "sizeBytes": 12112,
       "categories": [
         "important",
         "doc"
@@ -3350,7 +3401,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 17705,
+      "sizeBytes": 20618,
       "categories": [
         "important",
         "doc"
@@ -4177,6 +4228,10 @@
         ".ai/brain/domains/design/token_map.md",
         ".ai/brain/domains/design/validation_report.md",
         ".ai/brain/domains/design/validation-report.md",
+        ".ai/brain/domains/development/api_map.json",
+        ".ai/brain/domains/development/api_map.md",
+        ".ai/brain/domains/development/data_model_map.json",
+        ".ai/brain/domains/development/data_model_map.md",
         ".ai/brain/domains/development/decision-log.md",
         ".ai/brain/domains/development/decisions.md",
         ".ai/brain/domains/development/dependencies.md",
@@ -4187,6 +4242,8 @@
         ".ai/brain/domains/development/open_questions.md",
         ".ai/brain/domains/development/open-questions.md",
         ".ai/brain/domains/development/README.md",
+        ".ai/brain/domains/development/repository_map.json",
+        ".ai/brain/domains/development/repository_map.md",
         ".ai/brain/domains/development/rules.md",
         ".ai/brain/domains/development/source_map.json",
         ".ai/brain/domains/development/source-map.md",
@@ -4336,6 +4393,8 @@
         ".ai/brain/domains/design/token_map.md",
         ".ai/brain/domains/design/validation_report.md",
         ".ai/brain/domains/design/validation-report.md",
+        ".ai/brain/domains/development/api_map.md",
+        ".ai/brain/domains/development/data_model_map.md",
         ".ai/brain/domains/development/decision-log.md",
         ".ai/brain/domains/development/decisions.md",
         ".ai/brain/domains/development/dependencies.md",
@@ -4345,6 +4404,7 @@
         ".ai/brain/domains/development/open_questions.md",
         ".ai/brain/domains/development/open-questions.md",
         ".ai/brain/domains/development/README.md",
+        ".ai/brain/domains/development/repository_map.md",
         ".ai/brain/domains/development/rules.md",
         ".ai/brain/domains/development/source-map.md",
         ".ai/brain/domains/development/validation_report.md",

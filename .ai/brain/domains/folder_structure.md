@@ -98,6 +98,12 @@ Metadata:
     domain.yaml
     index.md
     source_map.json
+    repository_map.md
+    repository_map.json
+    api_map.md
+    api_map.json
+    data_model_map.md
+    data_model_map.json
     glossary.md
     decisions.md
     rules.md
@@ -185,6 +191,12 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `data_flow_map.json` | Machine-readable Architecture data-flow map for Epic 3 retrieval, Product/Testing/Operations impact analysis, and privacy/security planning. |
 | `architecture_risk_report.md` | Architecture-domain report of architecture/code drift, hidden dependencies, unclear ownership, security risks, scalability risks, and required follow-up. |
 | `architecture_risk_report.json` | Machine-readable Architecture risk report for Epic 3 retrieval and validation planning. |
+| `repository_map.md` | Development-domain map of repository folders, modules, config, scripts, tests, docs, generated artifacts, ownership, dependencies, consumers, coverage, unclear folders, dead-code candidates, duplicate modules, missing ownership, and missing READMEs. |
+| `repository_map.json` | Machine-readable Development repository map for Epic 3 retrieval, implementation planning, and impact analysis. |
+| `api_map.md` | Development-domain map of route, function, CLI, workflow, missing backend/event API surfaces, request/response shape, auth, validation, error behavior, tests, and security concerns. |
+| `api_map.json` | Machine-readable Development API/interface map for Epic 3 retrieval, impact analysis, and validation planning. |
+| `data_model_map.md` | Development-domain map of shipped TypeScript data models, local seed data, planned persistence models, data-model gaps, and source rules. |
+| `data_model_map.json` | Machine-readable Development data-model map for Epic 3 retrieval and source-aware implementation planning. |
 | `glossary.md` | Domain terms with definitions, source evidence, confidence, and freshness. |
 | `decisions.md` | Accepted, deferred, rejected, proposed, or TBD domain decisions. |
 | `rules.md` | Domain-specific operating rules, source requirements, and stop conditions. |
