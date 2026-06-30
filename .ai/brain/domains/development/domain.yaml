@@ -11,7 +11,7 @@ lifecycle:
   review_after: "2026-07-30"
   supersedes: null
   superseded_by: null
-  change_summary: "Built sourced Development domain artifacts for MIP-E2-DEV-001, including repository, API/interface, data-model, coding-standard, dependency, and validation outputs."
+  change_summary: "Updated Development coding standards for MIP-E2-DEV-005 with sourced rules, inferred conventions, missing-rule gaps, non-enforceable rules, enforcement levels, and validation methods."
 source_of_truth:
   - id: DEV-SRC-001
     path: "package.json, package-lock.json"
@@ -64,6 +64,9 @@ accepted_sources:
     confidence_floor: High
   - source: "scripts/, .github/workflows/"
     usage: "Local and remote developer workflow facts."
+    confidence_floor: High
+  - source: "tsconfig.json, eslint.config.mjs, vitest.config.ts, .github/pull_request_template.md, project-context/SECURITY_PRIVACY.md, project-context/TEST_STRATEGY.md"
+    usage: "Coding standards, validation methods, review checklist, security/privacy expectations, and test strategy."
     confidence_floor: High
   - source: "docs/IMPLEMENTATION_BASELINE.md, docs/data/*.md, docs/architecture/*.md"
     usage: "Implementation intent, constraints, and future data/API planning only."
@@ -184,24 +187,44 @@ constraints:
     validation: "Use validation profile and Operations/Architecture review routing."
 rules:
   - id: DEV-RULE-001
-    rule: "Use app/ and src/ for current shipped route, screen, UI, domain, type, seed, and internal interface claims."
+    rule: "Prefer actual source/config over stale docs for shipped implementation details."
     applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
-    source: ".ai/brain/domains/development/source_map.json"
+    source: ".ai/brain/domains/development/rules.md"
     enforcement: required
   - id: DEV-RULE-002
-    rule: "Use package.json and package-lock.json for scripts and dependency declarations."
+    rule: "Use `package.json` and `package-lock.json` for package manager, dependency, and script claims."
     applies_to: ["Maker agents", "Checker agents"]
-    source: ".ai/brain/domains/development/repository_map.md"
+    source: ".ai/brain/domains/development/rules.md"
     enforcement: required
   - id: DEV-RULE-003
-    rule: "Keep REST/GraphQL/RPC, event, queue, backend, database, auth, and provider APIs marked TBD until source exists."
+    rule: "Use `app/` for route surface and `src/screens/` for screen behavior."
     applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
-    source: ".ai/brain/domains/development/api_map.md"
-    enforcement: blocker
+    source: ".ai/brain/domains/development/rules.md"
+    enforcement: required
   - id: DEV-RULE-004
-    rule: "Use TypeScript strictness, ESLint, Vitest, AI Brain health/index, and diff-gate evidence before accepting broad Development-domain changes."
+    rule: "Use `src/domain/recommendations/` for shipped recommendation types, local seed data, scoring, reason chips, tag labels, and tests."
     applies_to: ["Maker agents", "Checker agents"]
-    source: ".ai/brain/domains/development/validation_report.md"
+    source: ".ai/brain/domains/development/rules.md"
+    enforcement: required
+  - id: DEV-RULE-005
+    rule: "Keep backend, database, auth, provider, event, queue, and production monitoring surfaces marked `TBD` until source files and contracts exist."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/development/rules.md"
+    enforcement: required
+  - id: DEV-RULE-006
+    rule: "Do not expose internal source, confidence, freshness, source URL, or scoring breakdown fields in MVP UI without Product approval."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: ".ai/brain/domains/development/rules.md"
+    enforcement: required
+  - id: DEV-RULE-007
+    rule: "Run the smallest relevant validation profile, and use `bash scripts/diff-gate.sh` for meaningful domain/source changes."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: ".ai/brain/domains/development/rules.md"
+    enforcement: required
+  - id: DEV-RULE-008
+    rule: "Do not add dependencies, alter scripts/CI/release, generate native projects, or add services without explicit scope and cross-domain review."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/development/rules.md"
     enforcement: required
 freshness_policy:
   review_cycle: monthly

@@ -19,7 +19,7 @@ Metadata:
 | Repository structure mapped. | PASS | `repository_map.md`; repo inspection | High | Current |
 | APIs/interfaces mapped or marked missing. | PASS | `api_map.md`; repo inspection | High | Current |
 | Data models mapped or marked planned/TBD. | PASS | `data_model_map.md`; `src/domain/recommendations/types.ts`; `docs/data/DATABASE_MODEL.md` | High | Current |
-| Coding standards documented. | PASS | `rules.md`; `tsconfig.json`; `eslint.config.mjs`; `vitest.config.ts` | High | Current |
+| Coding standards documented. | PASS | `rules.md`; `tsconfig.json`; `eslint.config.mjs`; `vitest.config.ts`; `.github/pull_request_template.md`; `project-context/SECURITY_PRIVACY.md`; `project-context/TEST_STRATEGY.md` | High | Current |
 | Testing and Operations links represented. | PASS | `dependency_map.md`; `api_map.md`; `repository_map.md` | High | Current |
 
 ## MIP-E2-DEV Validation
@@ -30,16 +30,17 @@ Metadata:
 | `MIP-E2-DEV-002` | Repository Knowledge Map | PASS | `repository_map.md` and `repository_map.json` map major folders/files, purposes, owner roles, dependencies, consumers, test coverage, unclear folders, dead-code candidates, duplicate modules, missing ownership, and missing README gaps. | High | Current |
 | `MIP-E2-DEV-003` | API Knowledge Extraction | PASS | `api_map.md` and `api_map.json` map route, function, CLI, workflow, and missing backend/event APIs with source/confidence/freshness, request/response shapes, auth, validation, errors, consumers, tests, and security concerns. | High | Current |
 | `MIP-E2-DEV-004` | Development Data Model Extraction | PASS | `data_model_map.md` and `data_model_map.json` map shipped TypeScript models, runtime view models, local seed data, planned persistence models, fields, validation rules, relationships, storage location, lifecycle, consumers, related APIs, product features, tests, undocumented fields, validation inconsistencies, duplicate models, and migration risks. | High | Current |
+| `MIP-E2-DEV-005` | Development Coding Standards Builder | PASS | `rules.md` defines source/boundary rules and 15 coding standards covering naming, folders, components, APIs, error handling, logging, testing, dependencies, security, performance, documentation, and review checklist, with rationale, examples, source evidence or inferred status, confidence, enforcement level, validation method, inferred rules, missing rules, and non-enforceable rules. | High | Current |
 
 ## Required Validation Evidence
 
 | Command or check | Required? | Expected result | Evidence |
 | --- | --- | --- | --- |
-| Development structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-004; parsed Development JSON artifacts and verified 12 source records, allowed source-class enum values, 8 repository map records, 19 API/interface records, 27 data-model records with required fields/validation/relationships/storage/lifecycle/consumers/API/product/test/source/confidence/freshness fields, 10 relationship records, 4 required data-model report sections, required Development map routing, registry/folder/Epic wiring, and memory entry. |
-| `npm run brain:index` | yes | `PASS` | Passed on 2026-06-30; indexed 440 files across 86 directories and refreshed `.ai/brain/index/`. |
-| `npm run brain:health` | yes | `PASS` | Passed on 2026-06-30 with metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passing; 0 errors and 0 warnings. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-06-30; diff hygiene, staged diff hygiene, untracked file hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
-| Local `codex review --uncommitted` | recommended | `PASS` or documented unavailable | PASS for the current MIP-E2-DEV-004 working set on 2026-06-30 after fixing checker findings for JSON report detail and stale review evidence. |
+| Development structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-005; verified `rules.md` has 8 source/boundary rules, 15 coding standards, required categories, 4 inferred rules, 5 missing rules, 4 non-enforceable rules, allowed enforcement levels, source/confidence/enforcement/validation coverage, registry/folder/Epic wiring, and memory entry. |
+| `npm run brain:index` | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-005; indexed 440 files across 86 directories and refreshed `.ai/brain/index/`. |
+| `npm run brain:health` | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-005 with metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passing; 0 errors and 0 warnings. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-005; diff hygiene, staged diff hygiene, untracked file hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
+| Local `codex review --uncommitted` | recommended | `PASS` or documented unavailable | Completed on 2026-06-30 for MIP-E2-DEV-005; checker findings for enforcement enum drift, pending review evidence, hardcoded certificate command, Epic acceptance enum wording, security-scan scope wording, and duplicate rule IDs were corrected in the working set before commit. |
 
 ## Validation Gaps
 

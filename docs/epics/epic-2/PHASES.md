@@ -49,6 +49,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Extract repository knowledge with major folders/files, purposes, owner roles, related domains, product mappings, dependencies, consumers, test coverage, unclear folder report, dead-code candidate report, duplicate module report, missing ownership report, missing README report, source evidence, confidence, and freshness.
 - Extract API/interface knowledge with route, function, CLI, workflow, missing backend/event APIs, request/response shapes, auth/authz, validation rules, error behavior, consumers, owner roles, product links, tests, undocumented API report, APIs without tests, validation gaps, error-handling inconsistencies, security concerns, source evidence, confidence, and freshness.
 - Map Development data models with shipped TypeScript types, local seed data, UI-safe view models, planned persistence models, data-model gaps, source evidence, confidence, freshness, and current-vs-future model separation.
+- Extract Development coding standards with rule IDs, rules, rationale, examples, sources or inferred status, confidence, enforcement level, validation method, inferred-rule list, missing-rule list, and non-enforceable rule report.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
 
@@ -90,6 +91,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Development API/interface map includes routes, functions, CLI commands, workflow triggers, missing backend/event APIs, request/response shapes, auth/authz, validation rules, error behavior, consumers, tests, undocumented API report, APIs without tests, validation gaps, error-handling inconsistency report, security concern report, source evidence, confidence, and freshness.
 - [ ] Development data-model map includes shipped TypeScript models, local seed data, planned future persistence models, data-model gaps, source evidence, confidence, freshness, and current-vs-future separation.
 - [ ] Development data-model extraction includes model fields, validation rules, relationships, storage location, lifecycle, consumers, related APIs, related product features, related tests, undocumented field report, validation inconsistency report, duplicate model report, migration risk report, source evidence, confidence, and freshness.
+- [ ] Development coding standards include naming, folder, component, API, error handling, logging, testing, dependency, security, performance, documentation, and review-checklist rules with rationale, examples, source or inferred status, confidence, schema-compatible enforcement level (`required`, `recommended`, or `advisory`), validation method, inferred rules, missing rules, and non-enforceable rules.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -111,12 +113,12 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Design component library structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-003; verified 12 components with source/status/confidence/freshness, props, required-state coverage, token dependencies, Development dependencies, Testing dependencies, missing-state report, undocumented-prop report, accessibility-gap report, Design/code mismatch report, test coverage implication report, and JSON validity. |
 | Design-code consistency structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DESIGN-004; verified 11 mismatch records with paired Design/code evidence, severity, downstream impact, owner-domain assignment, recommended fixes, open questions, Testing requirements, unresolved `TBD` gaps, machine-readable Design open-question routing, and JSON/YAML validity. |
 | Architecture domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-ARCH-001 through MIP-E2-ARCH-004; verified 12 Architecture sources, 12 boundaries, 9 data flows, 9 architecture risks, required Architecture IDs, source map, ADR extraction, system boundary map, data-flow map, risk report, registry/folder/Epic wiring, and JSON/YAML validity. |
-| Development domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-004; verified 12 Development sources, allowed source-class enum values, 8 repository map records, 19 API/interface records, 27 data-model records with fields/validation/relationships/storage/lifecycle/consumers/API/product/test/source/confidence/freshness fields, 10 relationship records, 4 required data-model reports, coding standards, dependency routing, registry/folder/Epic wiring, memory entry, and JSON/YAML validity. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-DEV-004. |
-| `npm run brain:index` | yes | `PASS` | Indexed 440 files across 86 directories on 2026-06-30 after MIP-E2-DEV-004. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DEV-004. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-DEV-004. |
-| Local `codex review --uncommitted` | yes | `PASS` | PASS for the current MIP-E2-DEV-004 working set on 2026-06-30 after fixing checker findings for JSON report detail and stale review evidence. |
+| Development domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-005; verified Development rules contain 8 source/boundary rules, 15 coding standards, required categories, source/confidence/enforcement/validation coverage, 4 inferred rules, 5 missing rules, 4 non-enforceable rules, dependency routing, registry/folder/Epic wiring, memory entry, and JSON/YAML validity. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-DEV-005. |
+| `npm run brain:index` | yes | `PASS` | Indexed 440 files across 86 directories on 2026-06-30 after MIP-E2-DEV-005. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-DEV-005. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-DEV-005. |
+| Local `codex review --uncommitted` | yes | `PASS` | Completed on 2026-06-30 for MIP-E2-DEV-005; checker findings for enforcement enum drift, pending review evidence, hardcoded certificate command, Epic acceptance enum wording, security-scan scope wording, and duplicate rule IDs were corrected in the working set before commit. |
 
 #### Certification Requirement
 

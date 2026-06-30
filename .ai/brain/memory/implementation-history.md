@@ -1340,3 +1340,32 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DEV-004`.
+
+## 2026-06-30: Epic 2 Development Coding Standards Extraction
+
+- Memory ID: `memory-implementation-2026-06-30-epic-2-development-coding-standards`.
+- Status: `active`.
+- Created: 2026-06-30.
+- Last reviewed: 2026-06-30.
+- Review after: 2026-07-30.
+- Changed: Completed `MIP-E2-DEV-005` by expanding the Development rules artifact into sourced coding standards for naming, folders, components, APIs, error handling, logging, testing, dependency usage, security, performance, documentation, and review checklist, with rule IDs, rationale, examples, confidence, enforcement level, validation method, inferred rules, missing rules, and non-enforceable rules.
+- Source evidence: `.ai/brain/domains/development/rules.md`.
+- Source evidence: `tsconfig.json`.
+- Source evidence: `eslint.config.mjs`.
+- Source evidence: `vitest.config.ts`.
+- Source evidence: `package.json`.
+- Source evidence: `.github/pull_request_template.md`.
+- Source evidence: `project-context/SECURITY_PRIVACY.md`.
+- Source evidence: `project-context/TEST_STRATEGY.md`.
+- Source evidence: `docs/IMPLEMENTATION_BASELINE.md`.
+- Source evidence: `docs/architecture/ADR-0003-recommendation-engine.md`.
+- Source evidence: `app/` and `src/` repository layout.
+- Files or areas: `.ai/brain/domains/development/rules.md`, `.ai/brain/domains/development/domain.yaml`, `.ai/brain/domains/development/validation_report.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `.ai/brain/index/`.
+- Validation: DEV-005 coding standards structural check: PASS, verified 8 source/boundary rules, 15 coding standards, 4 inferred rules, 5 missing rules, 4 non-enforceable rules, required categories, and allowed enforcement levels.
+- Validation: npm run brain:index: PASS, indexed 440 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked file hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` completed on 2026-06-30 for MIP-E2-DEV-005; checker findings for enforcement enum drift, pending review evidence, hardcoded certificate command, Epic acceptance enum wording, security-scan scope wording, and duplicate rule IDs were corrected in the working set before commit.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-DEV-005`.
