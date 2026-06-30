@@ -389,6 +389,26 @@
     "undocumented_apis": ["DEV-API-018", "DEV-API-019"],
     "apis_without_tests": ["DEV-API-001", "DEV-API-002", "DEV-API-003", "DEV-API-004", "DEV-API-005", "DEV-API-010", "DEV-API-016", "DEV-API-017", "DEV-API-018", "DEV-API-019"],
     "validation_gaps": ["route smoke evidence", "future backend API contracts", "future event schemas"],
+    "error_handling_inconsistencies": [
+      {
+        "id": "DEV-ERR-001",
+        "finding": "Route-level error handling is intentionally local and screen-specific rather than centralized.",
+        "impact": "Acceptable for local MVP; future API persistence would need formal contracts.",
+        "recommendation": "Define route/API error contracts before adding backend or persistence.",
+        "source": ".ai/brain/domains/development/api_map.md",
+        "confidence": "High",
+        "freshness": "Current"
+      },
+      {
+        "id": "DEV-ERR-002",
+        "finding": "Domain functions return fallback/empty arrays for known cases but do not expose a typed error model.",
+        "impact": "Acceptable for pure local deterministic functions.",
+        "recommendation": "Add typed errors only if API/service boundaries are introduced.",
+        "source": ".ai/brain/domains/development/api_map.md",
+        "confidence": "High",
+        "freshness": "Current"
+      }
+    ],
     "security_concerns": ["DEV-SEC-001", "DEV-SEC-002", "DEV-SEC-003"]
   }
 }
