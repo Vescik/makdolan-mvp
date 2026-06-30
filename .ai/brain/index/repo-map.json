@@ -1138,7 +1138,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 12322,
+      "sizeBytes": 12463,
       "categories": [
         "important",
         "doc"
@@ -1147,7 +1147,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 21213,
+      "sizeBytes": 21441,
       "categories": [
         "important",
         "config"
@@ -1611,6 +1611,23 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/testing/coverage_map.json",
+      "sizeBytes": 46771,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/testing/coverage_map.md",
+      "sizeBytes": 30798,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/testing/decision-log.md",
       "sizeBytes": 952,
       "categories": [
@@ -1648,7 +1665,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/domain.yaml",
-      "sizeBytes": 20316,
+      "sizeBytes": 21527,
       "categories": [
         "important",
         "config"
@@ -1666,7 +1683,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/index.md",
-      "sizeBytes": 11146,
+      "sizeBytes": 11714,
       "categories": [
         "important",
         "doc"
@@ -1729,7 +1746,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/validation_report.md",
-      "sizeBytes": 6943,
+      "sizeBytes": 7692,
       "categories": [
         "important",
         "doc"
@@ -2232,7 +2249,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 112738,
+      "sizeBytes": 115412,
       "categories": [
         "important",
         "doc"
@@ -3375,7 +3392,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 13225,
+      "sizeBytes": 13573,
       "categories": [
         "important",
         "doc"
@@ -3401,7 +3418,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 22645,
+      "sizeBytes": 23419,
       "categories": [
         "important",
         "doc"
@@ -4302,6 +4319,8 @@
         ".ai/brain/domains/source_inventory.md",
         ".ai/brain/domains/source_of_truth_resolver.json",
         ".ai/brain/domains/source_of_truth_resolver.md",
+        ".ai/brain/domains/testing/coverage_map.json",
+        ".ai/brain/domains/testing/coverage_map.md",
         ".ai/brain/domains/testing/decision-log.md",
         ".ai/brain/domains/testing/decisions.md",
         ".ai/brain/domains/testing/dependencies.md",
@@ -4452,6 +4471,7 @@
         ".ai/brain/domains/source_confidence_policy.md",
         ".ai/brain/domains/source_inventory.md",
         ".ai/brain/domains/source_of_truth_resolver.md",
+        ".ai/brain/domains/testing/coverage_map.md",
         ".ai/brain/domains/testing/decision-log.md",
         ".ai/brain/domains/testing/decisions.md",
         ".ai/brain/domains/testing/dependencies.md",

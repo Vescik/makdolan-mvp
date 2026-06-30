@@ -53,6 +53,12 @@ Does not own Product approval, UX behavior design, Design visual policy, Archite
 | CI gates | Configured local/remote app checks. | `scripts/diff-gate.sh`; `.github/workflows/verify-mobile-web.yml` | Remote run pass evidence TBD locally. | scripts/workflows | High | Current |
 | Native release | Placeholder/manual only. | None found. | iOS/Android production build, launcher icon, adaptive icon evidence TBD. | `verify-mobile-web.yml`; manual smoke checklist | High | Current |
 
+## Detailed Coverage Map
+
+Use `.ai/brain/domains/testing/coverage_map.md` and `.ai/brain/domains/testing/coverage_map.json` for MIP-E2-TEST-002 item-level mapping across Product features, Development APIs, Design components, UX flows, Development data models, and service/module areas.
+
+The detailed map distinguishes `covered`, `partially covered`, `uncovered`, and `unknown` items. It also records critical uncovered areas, outdated-test findings, flaky-test findings, duplicate-test findings, and a recommended test backlog with source, confidence, and freshness.
+
 ## Quality Gates
 
 | Gate ID | Gate | Required evidence | Blocks release/readiness when missing? | Source | Confidence | Freshness |

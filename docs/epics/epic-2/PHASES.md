@@ -51,6 +51,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Map Development data models with shipped TypeScript types, local seed data, UI-safe view models, planned persistence models, data-model gaps, source evidence, confidence, freshness, and current-vs-future model separation.
 - Extract Development coding standards with rule IDs, rules, rationale, examples, sources or inferred status, confidence, enforcement level, validation method, inferred-rule list, missing-rule list, and non-enforceable rule report.
 - Populate the Testing domain with sourced test strategy, test levels, coverage matrix, quality gates, test gap report, release-blocking criteria, dependency map, open questions, source map, rules, decisions, glossary, and validation evidence.
+- Map Testing coverage across Product features, Development APIs, Design components, UX flows, Development data models, and service/module areas with source-backed coverage statuses, critical uncovered areas, outdated/flaky/duplicate test reports, and recommended backlog.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
 
@@ -94,6 +95,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Development data-model extraction includes model fields, validation rules, relationships, storage location, lifecycle, consumers, related APIs, related product features, related tests, undocumented field report, validation inconsistency report, duplicate model report, migration risk report, source evidence, confidence, and freshness.
 - [ ] Development coding standards include naming, folder, component, API, error handling, logging, testing, dependency, security, performance, documentation, and review-checklist rules with rationale, examples, source or inferred status, confidence, schema-compatible enforcement level (`required`, `recommended`, or `advisory`), validation method, inferred rules, missing rules, and non-enforceable rules.
 - [ ] Testing domain artifacts include test strategy, test levels, unit/integration/E2E/contract/accessibility/visual/performance/security/release validation status, coverage matrix, quality gates, test gap report, release-blocking criteria, cross-domain dependency map, source evidence, confidence, freshness, and explicit `TBD` gaps.
+- [ ] Testing coverage map includes features, APIs, components, flows, models, and services with related tests, test type, coverage status, criticality, owner, source, confidence, freshness, critical uncovered area report, outdated/flaky/duplicate test reports, and recommended backlog.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -117,11 +119,12 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Architecture domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-ARCH-001 through MIP-E2-ARCH-004; verified 12 Architecture sources, 12 boundaries, 9 data flows, 9 architecture risks, required Architecture IDs, source map, ADR extraction, system boundary map, data-flow map, risk report, registry/folder/Epic wiring, and JSON/YAML validity. |
 | Development domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-DEV-005; verified Development rules contain 8 source/boundary rules, 15 coding standards, required categories, source/confidence/enforcement/validation coverage, 4 inferred rules, 5 missing rules, 4 non-enforceable rules, dependency routing, registry/folder/Epic wiring, memory entry, and JSON/YAML validity. |
 | Testing domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-TEST-001; verified 9 required Testing files, 9 source-map entries, test strategy, coverage matrix, quality gates, 9 test gaps, release-blocking criteria, 7 cross-domain dependencies, registry wiring, Epic tracking, and memory entry. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-TEST-001. |
-| `npm run brain:index` | yes | `PASS` | Indexed 440 files across 86 directories on 2026-06-30 after MIP-E2-TEST-001. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-TEST-001. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-TEST-001. |
-| Local `codex review --uncommitted` | yes | `PASS` | Completed on 2026-06-30 after MIP-E2-TEST-001; checker findings for schema-invalid constraint severities, Testing decision/open-question parity, pending review evidence, stale generated repo-map metadata, Testing source-of-truth resolver drift, incomplete workflow source-map coverage, missing Business source routing, central gap report drift, and missing Business freshness trigger were corrected before commit. |
+| Testing coverage-map structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-TEST-002; verified `coverage_map.json` validity, 99 mapped items, required fields, allowed coverage statuses, required item types, source Product feature IDs, source Development data-model IDs, critical uncovered areas, outdated/flaky/duplicate reports, and recommended backlog. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-06-30 after MIP-E2-TEST-002. |
+| `npm run brain:index` | yes | `PASS` | Indexed 442 files across 86 directories on 2026-06-30 after MIP-E2-TEST-002. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-06-30 after MIP-E2-TEST-002. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-06-30 after MIP-E2-TEST-002. |
+| Local `codex review --uncommitted` | yes | `unavailable` | First two local checker runs completed on 2026-06-30 and reported P2 findings; findings were corrected. Final rerun was blocked by Codex usage limit until 2026-07-01 01:50, so completion is documented as unavailable for this local docs-only commit. |
 
 #### Certification Requirement
 

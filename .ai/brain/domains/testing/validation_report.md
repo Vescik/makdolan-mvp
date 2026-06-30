@@ -20,6 +20,8 @@ Metadata:
 | --- | --- | --- | --- | --- |
 | Test levels represented. | PASS | `index.md`; `domain.yaml` | High | Current |
 | Coverage mapped or marked unknown. | PASS | `index.md`; `source_map.json`; `src/**/*.test.ts` | High | Current |
+| Coverage map covers required item types. | PASS | `coverage_map.md`; `coverage_map.json` | High | Current |
+| Critical uncovered areas and backlog are represented. | PASS | `coverage_map.md`; `coverage_map.json` | High | Current |
 | Quality gates documented. | PASS | `index.md`; `rules.md`; `validation_report.md` | High | Current |
 | Uncovered critical areas flagged. | PASS | `index.md`; `open_questions.md`; `dependency_map.md` | High | Current |
 | Release-blocking criteria represented. | PASS | `index.md`; `rules.md`; `docs/local-phase-certification.md` | High | Current |
@@ -30,10 +32,11 @@ Metadata:
 | Command or check | Required? | Expected result | Evidence |
 | --- | --- | --- | --- |
 | Focused MIP-E2-TEST-001 structural check | yes | `PASS` | Passed on 2026-06-30; verified 9 required Testing files, 9 source-map entries, test strategy, coverage matrix, quality gates, 9 test gaps, release-blocking criteria, 7 cross-domain dependencies, registry wiring, Epic tracking, and memory entry. |
-| `npm run brain:index` | yes | `PASS` | Passed on 2026-06-30; indexed 440 files across 86 directories and refreshed `.ai/brain/index/`. |
-| `npm run brain:health` | yes | `PASS` | Passed on 2026-06-30 with metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passing; 0 errors and 0 warnings. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-06-30; diff hygiene, staged diff hygiene, untracked file hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
-| Local `codex review --uncommitted` | yes | `PASS` | Completed on 2026-06-30; checker findings for schema-invalid constraint severities, decision/open-question parity, pending review evidence, stale generated repo-map metadata, Testing source-of-truth resolver drift, incomplete workflow source-map coverage, missing Business source routing, central gap report drift, and missing Business freshness trigger were corrected before commit. |
+| Focused MIP-E2-TEST-002 coverage-map structural check | yes | `PASS` | Passed on 2026-06-30; verified `coverage_map.json` validity, 99 mapped items, required fields, allowed item types, allowed coverage statuses, all required item types, source Product feature IDs, source Development data-model IDs, critical uncovered area report, outdated/flaky/duplicate test reports, and recommended backlog. |
+| `npm run brain:index` | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-TEST-002; indexed 442 files across 86 directories and refreshed `.ai/brain/index/`. |
+| `npm run brain:health` | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-TEST-002 with metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passing; 0 errors and 0 warnings. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-TEST-002; diff hygiene, staged diff hygiene, untracked file hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
+| Local `codex review --uncommitted` | yes | `unavailable` | First two local checker runs completed and reported P2 findings; findings were corrected. Final rerun was blocked by Codex usage limit until 2026-07-01 01:50, so completion is documented as unavailable for this local docs-only commit. |
 
 ## Automated Test Evidence
 
@@ -70,5 +73,6 @@ Metadata:
 ## Agent Usage Notes
 
 - Use this report to decide validation scope and identify coverage gaps.
+- Use `coverage_map.md` or `coverage_map.json` for item-level test coverage routing before changing related Product, UX, Design, Development, Architecture, Operations, or Business artifacts.
 - Do not treat pending validation rows as pass evidence; update them after each run.
 - Refresh this report after test, script, workflow, route, UI, data model, API, accessibility, release, or certification changes.

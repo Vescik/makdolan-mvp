@@ -286,6 +286,8 @@
         ".ai/brain/domains/testing/domain.yaml",
         ".ai/brain/domains/testing/index.md",
         ".ai/brain/domains/testing/source_map.json",
+        ".ai/brain/domains/testing/coverage_map.md",
+        ".ai/brain/domains/testing/coverage_map.json",
         ".ai/brain/domains/testing/glossary.md",
         ".ai/brain/domains/testing/decisions.md",
         ".ai/brain/domains/testing/rules.md",
@@ -303,11 +305,12 @@
         ".ai/brain/governance/validation-profiles.md",
         "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
       ],
-      "update_frequency": "Monthly, and after validation profile, package script, test config, test suite, CI workflow, gate script, route, UI, API, data-model, accessibility, release, or certification changes.",
+      "update_frequency": "Monthly, and after validation profile, package script, test config, test suite, CI workflow, gate script, route, UI, API, data-model, service/module, accessibility, release, or certification changes.",
       "dependency_links": ["product", "ux", "design", "architecture", "development", "operations", "business"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
         "Use executable tests, package scripts, gate scripts, and workflows as current coverage and gate authority.",
+        "Use coverage_map.md or coverage_map.json for item-level coverage status and backlog routing.",
         "Do not treat manual checklists, user-test plans, templates, or workflow YAML as completed evidence.",
         "Keep uncovered routes, components, accessibility, visual, native release, backend/API, persistence, performance, security, and user-test evidence gaps marked TBD until sourced.",
         "Run npm run brain:index, npm run brain:health, and scripts/diff-gate.sh for broad Testing-domain changes."

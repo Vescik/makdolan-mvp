@@ -11,7 +11,7 @@ lifecycle:
   review_after: "2026-07-30"
   supersedes: null
   superseded_by: null
-  change_summary: "Built sourced Testing domain artifacts for MIP-E2-TEST-001, including test strategy, coverage matrix, quality gates, gap report, dependencies, and validation evidence."
+  change_summary: "Built sourced Testing domain artifacts for MIP-E2-TEST-001 and added the MIP-E2-TEST-002 coverage map for requirements, features, APIs, components, flows, models, services, gaps, and recommended backlog."
 source_of_truth:
   - id: TEST-SRC-001
     path: "package.json"
@@ -145,6 +145,13 @@ entities:
     source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md; .github/workflows/verify-mobile-web.yml; repo inspection"
     confidence: High
     freshness: Current
+  - id: TEST-COVERAGE-MAP
+    name: "Coverage map"
+    entity_type: "coverage_artifact"
+    description: "Maps features, APIs, components, flows, models, and services to current tests, coverage status, criticality, source evidence, and recommended backlog."
+    source: ".ai/brain/domains/testing/coverage_map.md; .ai/brain/domains/testing/coverage_map.json"
+    confidence: High
+    freshness: Current
 relationships:
   - from_entity: TEST-LEVEL-UNIT
     to_entity: TEST-GATE-LOCAL-FULL
@@ -165,6 +172,13 @@ relationships:
     relationship_type: "not_covered_by"
     description: "The current full local gate does not run browser/native E2E tests because no E2E harness is configured."
     source: "scripts/diff-gate.sh; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    confidence: High
+    freshness: Current
+  - from_entity: TEST-COVERAGE-MAP
+    to_entity: TEST-LEVEL-UNIT
+    relationship_type: "maps_to"
+    description: "Coverage map links current Vitest unit tests to features, APIs, flows, models, components, and services."
+    source: ".ai/brain/domains/testing/coverage_map.md; src/**/*.test.ts"
     confidence: High
     freshness: Current
 decisions:
@@ -263,10 +277,11 @@ freshness_policy:
     - .github/workflows validation gate changes
     - Product, UX, Design, Architecture, Development, Operations, or Business domain changes that alter test obligations
     - Release-readiness or certification boundary
-  stale_action: "Refresh source_map.json, index coverage matrix, rules, dependency map, open questions, validation report, registry, Epic tracking, and memory before major use."
+  stale_action: "Refresh source_map.json, index coverage matrix, coverage_map, rules, dependency map, open questions, validation report, registry, Epic tracking, and memory before major use."
 validation_policy:
   required_checks:
     - "Focused MIP-E2-TEST-001 structural check"
+    - "Focused MIP-E2-TEST-002 coverage-map structural check"
     - "npm run brain:index"
     - "npm run brain:health"
     - "bash scripts/diff-gate.sh"
@@ -299,6 +314,7 @@ agent_usage_policy:
     - Inventing native, accessibility, visual, performance, security, API, or persistence evidence
   must_read_before_use:
     - .ai/brain/domains/testing/index.md
+    - .ai/brain/domains/testing/coverage_map.md
     - .ai/brain/domains/testing/source_map.json
     - .ai/brain/domains/testing/validation_report.md
     - .ai/brain/governance/validation-profiles.md
@@ -320,6 +336,10 @@ quality_gates:
     gate: "Cross-domain dependencies mapped"
     pass_condition: "Testing dependencies include Product, UX, Design, Architecture, Development, Operations, and Business where relevant."
     evidence: ".ai/brain/domains/testing/dependency_map.md"
+  - id: TEST-QG-005
+    gate: "Coverage map is source-backed"
+    pass_condition: "Every mapped item has item type, related tests, coverage status, criticality, owner, source, confidence, and freshness."
+    evidence: ".ai/brain/domains/testing/coverage_map.md; .ai/brain/domains/testing/coverage_map.json"
 open_questions:
   - id: TEST-Q001
     question: "What is the release-grade iOS/Android validation path?"

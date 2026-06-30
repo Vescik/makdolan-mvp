@@ -1397,3 +1397,29 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-TEST-001`.
+
+## 2026-06-30: Epic 2 Testing Coverage Map
+
+- Memory ID: `memory-implementation-2026-06-30-epic-2-testing-coverage-map`.
+- Status: `active`.
+- Created: 2026-06-30.
+- Last reviewed: 2026-06-30.
+- Review after: 2026-07-30.
+- Changed: Completed `MIP-E2-TEST-002` by adding item-level coverage mapping across Product features, Development APIs, Design components, UX flows, Development data models, and service/module areas.
+- Changed: Marked current coverage as direct only where Vitest or validation evidence exists; marked route/rendered UI/accessibility/native/manual/backend/persistence/future items as `partially covered`, `uncovered`, or `unknown`.
+- Source evidence: `.ai/brain/domains/testing/coverage_map.md`.
+- Source evidence: `.ai/brain/domains/testing/coverage_map.json`.
+- Source evidence: `src/domain/recommendations/scoring.test.ts`.
+- Source evidence: `src/domain/recommendations/reasonChips.test.ts`.
+- Source evidence: `src/domain/recommendations/tagLabels.test.ts`.
+- Source evidence: `src/screens/budgetValidation.test.ts`.
+- Source evidence: Product, UX, Design, Development, Operations, and Business domain maps.
+- Files or areas: `.ai/brain/domains/testing/`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-TEST-002 coverage-map structural check: PASS, verified `coverage_map.json` validity, 99 mapped items, required fields, allowed item types, allowed coverage statuses, all required item types, source Product feature IDs, source Development data-model IDs, critical uncovered area report, outdated/flaky/duplicate test reports, and recommended backlog.
+- Validation: npm run brain:index: PASS, indexed 442 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked file hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted`: first two checker runs completed on 2026-06-30 and reported P2 findings for missing source IDs, generated-map authority wording, and overstated npm-script coverage; findings were corrected. Final rerun was blocked by Codex usage limit until 2026-07-01 01:50, so completion is documented as unavailable for this local docs-only commit.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-TEST-002`.
