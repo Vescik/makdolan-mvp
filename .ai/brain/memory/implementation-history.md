@@ -1814,3 +1814,40 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-XDOMAIN-001`.
+
+## 2026-07-01: Epic 2 Knowledge Contradiction Detector
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-knowledge-contradiction-detector`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-XDOMAIN-002` by replacing `.ai/brain/domains/contradiction_report.md` with a structured Knowledge Contradiction Detector report.
+- Changed: Checked Product/UX, Product/Development, Product/Business, UX/Design, Design/Development, Architecture/Development, Development/Testing, Testing/Operations, Operations/Business, and Architecture/Operations pairs.
+- Changed: Documented 10 contradictions or source/validation/readiness mismatches with two-sided source evidence, conflicting claims, severity, likely impact, recommended resolution, owner domain, confidence, and unresolved status.
+- Changed: Added critical contradiction list, recommended resolution queue, owner-domain assignments, and handling rules.
+- Changed: Updated `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, and `docs/epics/epic-2/` tracking for XDOMAIN-002.
+- Source evidence: `.ai/brain/domains/product/decisions.md`.
+- Source evidence: `.ai/brain/domains/product/feature_inventory.md`.
+- Source evidence: `.ai/brain/domains/ux/screen_state_map.md`.
+- Source evidence: `.ai/brain/domains/ux/accessibility_audit.md`.
+- Source evidence: `.ai/brain/domains/design/design_code_mismatch_report.md`.
+- Source evidence: `.ai/brain/domains/architecture/architecture_risk_report.md`.
+- Source evidence: `.ai/brain/domains/development/api_map.md`.
+- Source evidence: `.ai/brain/domains/development/data_model_map.md`.
+- Source evidence: `.ai/brain/domains/testing/coverage_map.md`.
+- Source evidence: `.ai/brain/domains/testing/test_strategy.md`.
+- Source evidence: `.ai/brain/domains/operations/environment_map.md`.
+- Source evidence: `.ai/brain/domains/operations/deployment_runbook.md`.
+- Source evidence: `.ai/brain/domains/operations/observability_map.md`.
+- Source evidence: `.ai/brain/domains/business/product_alignment_report.md`.
+- Source evidence: `.ai/brain/domains/business/business_risk_report.md`.
+- Files or areas: `.ai/brain/domains/contradiction_report.md`, `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-XDOMAIN-002 structural check: PASS, verified 10 contradictions across required domain pairs with two-sided source evidence, conflicting claims, severity, likely impact, recommended resolution, owner domain, confidence, unresolved status, critical contradiction list, and resolution queue.
+- Validation: npm run brain:index: PASS, indexed 462 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted with a 120-second bound after deterministic validation on 2026-07-01; captured output showed it inspected the contradiction report and tracking updates, then timed out without a final verdict or actionable repository finding.
+- Supersedes: coarse contradiction report rows in `.ai/brain/domains/contradiction_report.md`.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-XDOMAIN-002`.

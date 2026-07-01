@@ -14,6 +14,10 @@ Metadata:
 | last_reviewed | 2026-07-01 |
 | review_after | 2026-08-01 |
 
+Detailed detector output: `.ai/brain/domains/contradiction_report.md`.
+
+The detailed report from `MIP-E2-XDOMAIN-002` is the current source for contradiction IDs, checked domain-pair coverage, severity, likely impact, owner-domain routing, unresolved status, critical contradiction list, and recommended resolution queue. This file remains a high-level contradictions-and-gaps index.
+
 ## Contradictions Or Source Mismatches
 
 | ID | Issue | Sources | Handling | Confidence | Freshness |
