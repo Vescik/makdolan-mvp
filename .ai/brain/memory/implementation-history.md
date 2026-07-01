@@ -1851,3 +1851,37 @@ Each entry should include:
 - Supersedes: coarse contradiction report rows in `.ai/brain/domains/contradiction_report.md`.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-XDOMAIN-002`.
+
+## 2026-07-01: Epic 2 Knowledge Gap Detector
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-knowledge-gap-detector`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-XDOMAIN-003` by replacing `.ai/brain/domains/knowledge_gap_report.md` with a structured Knowledge Gap Detector report.
+- Changed: Reviewed Product, UX, Design, Architecture, Development, Testing, Operations, and Business domain artifacts for missing, weak, stale, and incomplete knowledge.
+- Changed: Documented 30 gap rows across missing source-of-truth, missing ownership, missing requirements, missing design detail, missing implementation mapping, missing tests, missing operational readiness, and missing business alignment.
+- Changed: Added severity, recommended source, suggested owner role, blocking status, confidence, blocking gap list, important non-blocking gap list, recommended resolution backlog, and Epic 3 readiness risks.
+- Changed: Updated `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, and `docs/epics/epic-2/` tracking for XDOMAIN-003.
+- Source evidence: `.ai/brain/domains/knowledge_gap_report.md`.
+- Source evidence: `.ai/brain/domains/source_of_truth_resolver.md`.
+- Source evidence: `.ai/brain/domains/source_inventory.md`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md`.
+- Source evidence: `.ai/brain/domains/product/validation_report.md`.
+- Source evidence: `.ai/brain/domains/ux/validation_report.md`.
+- Source evidence: `.ai/brain/domains/design/validation_report.md`.
+- Source evidence: `.ai/brain/domains/architecture/validation_report.md`.
+- Source evidence: `.ai/brain/domains/development/validation_report.md`.
+- Source evidence: `.ai/brain/domains/testing/validation_report.md`.
+- Source evidence: `.ai/brain/domains/operations/validation_report.md`.
+- Source evidence: `.ai/brain/domains/business/validation_report.md`.
+- Files or areas: `.ai/brain/domains/knowledge_gap_report.md`, `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-XDOMAIN-003 structural check: PASS, verified all eight domains reviewed, 30 gap rows, eight required gap groups, severity, recommended source, suggested owner role, blocking status, confidence, blocking gap list, important non-blocking gap list, recommended resolution backlog, and Epic 3 readiness risks.
+- Validation: npm run brain:index: PASS, indexed 462 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted twice with a 120-second bound on 2026-07-01. The first review found a P2 phase-tracking inconsistency between `epic_2_acceptance_report.md` and `docs/epics/epic-2/PHASES.md`; the phase validation table was corrected. The second review inspected the corrected diff and timed out without a final verdict or new actionable finding in captured output.
+- Supersedes: coarse gap rows in `.ai/brain/domains/knowledge_gap_report.md` and compact gap index entries in `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-XDOMAIN-003`.

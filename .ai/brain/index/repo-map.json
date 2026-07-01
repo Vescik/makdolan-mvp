@@ -807,7 +807,7 @@
     },
     {
       "path": ".ai/brain/domains/CONTRADICTIONS_AND_GAPS.md",
-      "sizeBytes": 4792,
+      "sizeBytes": 6107,
       "categories": [
         "important",
         "doc"
@@ -1250,7 +1250,7 @@
     },
     {
       "path": ".ai/brain/domains/epic_2_acceptance_report.md",
-      "sizeBytes": 9015,
+      "sizeBytes": 9651,
       "categories": [
         "important",
         "doc"
@@ -1304,7 +1304,7 @@
     },
     {
       "path": ".ai/brain/domains/knowledge_gap_report.md",
-      "sizeBytes": 4757,
+      "sizeBytes": 32472,
       "categories": [
         "important",
         "doc"
@@ -2419,7 +2419,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 158948,
+      "sizeBytes": 162606,
       "categories": [
         "important",
         "doc"
@@ -3562,7 +3562,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 19187,
+      "sizeBytes": 19577,
       "categories": [
         "important",
         "doc"
@@ -3588,7 +3588,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 37039,
+      "sizeBytes": 38591,
       "categories": [
         "important",
         "doc"

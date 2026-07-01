@@ -14,9 +14,12 @@ Metadata:
 | last_reviewed | 2026-07-01 |
 | review_after | 2026-08-01 |
 
-Detailed detector output: `.ai/brain/domains/contradiction_report.md`.
+Detailed contradiction detector output: `.ai/brain/domains/contradiction_report.md`.
+Detailed knowledge gap detector output: `.ai/brain/domains/knowledge_gap_report.md`.
 
 The detailed report from `MIP-E2-XDOMAIN-002` is the current source for contradiction IDs, checked domain-pair coverage, severity, likely impact, owner-domain routing, unresolved status, critical contradiction list, and recommended resolution queue. This file remains a high-level contradictions-and-gaps index.
+
+The detailed report from `MIP-E2-XDOMAIN-003` is the current source for gap IDs, reviewed domain coverage, gap grouping, severity, recommended source, suggested owner role, blocking status, recommended resolution backlog, and Epic 3 readiness risks. This file keeps only a compact gap index to avoid duplicating detector detail.
 
 ## Contradictions Or Source Mismatches
 
@@ -32,10 +35,15 @@ The detailed report from `MIP-E2-XDOMAIN-002` is the current source for contradi
 
 | ID | Gap | Affected domains | Source evidence | Status |
 | --- | --- | --- | --- | --- |
-| `KD-GAP-01` | Controlled user-test results are not present. | Product, UX, Business, Testing | `docs/testing/USER_TESTING_PLAN.md` exists; no result artifact found. | `TBD` |
-| `KD-GAP-02` | Dedicated design system, tokens, screenshot baseline, and visual QA process are not defined. | Design, UX, Development, Testing | `src/ui/` exists; no design-system source found. | `TBD` |
-| `KD-GAP-03` | Native production release path for iOS/Android is not defined. | Operations, Testing, Architecture | No native `ios/` or `android/` folders; Expo dev commands only. | `TBD` |
-| `KD-GAP-04` | Business metrics and monetization experiments are not validated. | Business, Product, UX | `docs/product/MONETIZATION_PLAN.md`, `docs/product/PRD.md`. | `TBD` |
-| `KD-GAP-05` | Epic 3 retrieval output does not yet have authority-aware JSON implementation. | Development, Operations, Testing | `.ai/brain/governance/retrieval-contracts.md` defers JSON/authority-aware ranking. | `TBD` |
-| `KD-GAP-06` | Screen-reader, keyboard/focus, responsive screenshot, and native accessibility evidence is not recorded. | UX, Design, Testing, Development | `src/screens/` and `src/ui/` include accessibility props, but `docs/testing/MANUAL_SMOKE_CHECKLIST.md` has no completed assistive-tech evidence. | `TBD` |
-| `KD-GAP-14` | Business owner names, numeric KPI thresholds, completed user-test results, approved monetization path, cost model, go-to-market plan, compliance review, support model, and partnership readiness are not sourced. | Business, Product, Operations, Testing, UX | `.ai/brain/domains/business/kpi_map.md`; `.ai/brain/domains/business/stakeholder_map.md`; `.ai/brain/domains/business/business_risk_report.md`; `.ai/brain/domains/business/product_alignment_report.md`. | `TBD` |
+| `KG-SOT-001` | Product Decision Board has not reconciled manual/default location behavior and shipped fixed Rzeszow behavior. | Product, UX, Development, Testing, Business | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-SOT-003` | Formal design-system, token, and component authority is missing. | Design, UX, Development, Testing | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-SOT-004` | Current architecture and future target architecture are not cleanly separated in canonical architecture docs. | Architecture, Development, Testing, Operations, Product | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-OWN-001` | Named Business decision makers, KPI owners, support owner, and launch approver are not sourced. | Business, Product, Operations, Testing | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-REQ-001` | Numeric success thresholds and release-readiness criteria for MVP validation are missing. | Product, Business, Testing, Operations | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-REQ-002` | Controlled user-test results and UX research findings are absent. | UX, Product, Business, Testing | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-DES-001` | Contrast, visible focus, touch-target, and native visual/accessibility evidence are not recorded. | Design, UX, Testing, Development | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-IMP-001` | Backend, API, provider, authentication, authorization, queue, and event contracts are missing because they are not shipped. | Architecture, Development, Testing, Operations, Product | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-TEST-001` | Automated browser route E2E, route smoke, and completed manual smoke evidence are missing. | Testing, Product, UX, Development, Operations | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-OPS-001` | Hosted preview, staging, production deployment, and production web hosting configuration are missing. | Operations, Testing, Product, Business | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-BIZ-001` | KPI formulas, data sources, targets, baselines, named owners, and review cadence are missing or `TBD`. | Business, Product, Testing, Operations | `.ai/brain/domains/knowledge_gap_report.md` | `blocking` |
+| `KG-E3-001` | Epic 3 retrieval output has no authority-aware JSON implementation, ranking contract, or validation harness yet. | Development, Operations, Testing, All domains | `.ai/brain/domains/knowledge_gap_report.md` | `blocks Epic 3 implementation readiness` |
