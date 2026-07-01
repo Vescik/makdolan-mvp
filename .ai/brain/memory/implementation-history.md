@@ -1697,3 +1697,41 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-BIZ-002`.
+
+## 2026-07-01: Epic 2 Business Stakeholder Map
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-business-stakeholder-map`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-BIZ-003` by expanding `.ai/brain/domains/business/stakeholder_map.md` and `.ai/brain/domains/business/stakeholder_map.json` into the canonical Business stakeholder knowledge map.
+- Changed: Documented 14 stakeholder records covering role-only internal owners, controlled testers, target MVP users, future restaurant/food venue partners, and future data/API vendors.
+- Changed: Added stakeholder type, responsibilities, decision rights, related domains, related product areas, communication needs, source, confidence, and freshness for every stakeholder entry.
+- Changed: Added ownership gap report, missing decision-maker report, conflicting priority report, and domain ownership implication report.
+- Changed: Updated Business domain metadata, Business index, Business validation report, Epic 2 acceptance, and Epic 2 phase tracking for BIZ-003.
+- Source evidence: `.ai/brain/domains/business/stakeholder_map.md`.
+- Source evidence: `.ai/brain/domains/business/stakeholder_map.json`.
+- Source evidence: `docs/product/PRODUCT_DECISIONS.md`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/PRD.md`.
+- Source evidence: `docs/product/MONETIZATION_PLAN.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/testing/USER_TESTING_PLAN.md`.
+- Source evidence: `docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md`.
+- Source evidence: `docs/data/DATA_STRATEGY.md`.
+- Source evidence: `docs/data/SCRAPING_POLICY.md`.
+- Source evidence: `docs/data/PRICE_VERIFICATION_PROCESS.md`.
+- Source evidence: `.ai/brain/domains/operations/environment_map.md`.
+- Source evidence: `.ai/brain/domains/operations/deployment_runbook.md`.
+- Source evidence: `.ai/brain/domains/operations/observability_map.md`.
+- Source evidence: `.ai/brain/domains/product/feature_inventory.md`.
+- Files or areas: `.ai/brain/domains/business/stakeholder_map.md`, `.ai/brain/domains/business/stakeholder_map.json`, `.ai/brain/domains/business/domain.yaml`, `.ai/brain/domains/business/index.md`, `.ai/brain/domains/business/validation_report.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-BIZ-003 structural check: PASS, verified 14 stakeholder records with required id/name/type/responsibilities/decision-rights/domain/product/communication/source/confidence/freshness fields, allowed stakeholder types, role-only unknown people, ownership gap report, missing decision-maker report, conflicting priority report, and domain ownership implication report.
+- Validation: npm run brain:index: PASS, indexed 461 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted with a 120-second bound on 2026-07-01 after deterministic validation; it inspected the diff but timed out without returning a final verdict or actionable repository findings. Deterministic gates remained PASS.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-BIZ-003`.

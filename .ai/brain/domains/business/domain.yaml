@@ -11,7 +11,7 @@ lifecycle:
   review_after: "2026-08-01"
   supersedes: null
   superseded_by: null
-  change_summary: "Implemented MIP-E2-BIZ-002 KPI extraction with formula/data-source/owner/target/review-cadence/Product-feature/operational-metric fields, missing-source/owner reports, vanity risk report, and Product feature success-metric gap report."
+  change_summary: "Implemented MIP-E2-BIZ-003 stakeholder knowledge map with role-only stakeholders, users, partners, vendors, decision rights, communication needs, ownership gaps, missing decision-maker report, priority conflicts, and domain ownership implications."
 source_of_truth:
   - id: BIZ-SRC-001
     path: "docs/product/PRODUCT_DECISIONS.md"
@@ -131,8 +131,8 @@ entities:
   - id: BIZ-STAKEHOLDER-001
     entity_type: stakeholder_role
     name: "Business owner"
-    description: "Role accountable for business goals, KPI thresholds, monetization decisions, go-to-market assumptions, stakeholder mapping, and business risk review."
-    source: ".ai/brain/domains/business/domain.yaml, docs/product/MONETIZATION_PLAN.md"
+    description: "Role accountable for business goals, KPI thresholds, monetization decisions, go-to-market assumptions, stakeholder mapping, and business risk review; named person remains TBD."
+    source: ".ai/brain/domains/business/stakeholder_map.md, docs/product/MONETIZATION_PLAN.md"
     confidence: Medium
     freshness: Current
   - id: BIZ-MONETIZATION-001

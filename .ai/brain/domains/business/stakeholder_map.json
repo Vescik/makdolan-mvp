@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "domain_id": "business",
   "artifact_id": "business-stakeholder-map",
   "last_updated": "2026-07-01",
@@ -8,125 +8,217 @@
   "stakeholders": [
     {
       "stakeholder_id": "BIZ-STK-001",
-      "role": "Business owner",
-      "decision_area": "Business goals, KPIs, monetization hypotheses, go-to-market assumptions, stakeholder review.",
-      "current_owner_status": "Role known, real person TBD",
-      "source": ["Business domain ownership model"],
+      "name_or_role": "Business owner",
+      "type": "role-only",
+      "responsibilities": "Own Business goals, KPI thresholds, monetization hypotheses, cost/revenue assumptions, go-to-market assumptions, stakeholder review, and Business risk review.",
+      "decision_rights": "Missing named decision maker; role should approve Business KPI thresholds, monetization experiments, cost model, GTM assumptions, and Business readiness claims.",
+      "related_domains": ["Business", "Product", "Operations", "Testing"],
+      "related_product_areas": ["KPIs", "monetization", "public-readiness", "support", "partnerships"],
+      "communication_needs": "Needs KPI/result summaries, Product scope changes, Operations readiness, and risk updates before decisions.",
+      "source": [".ai/brain/domains/business/domain.yaml", ".ai/brain/domains/business/kpi_map.md", "docs/product/MONETIZATION_PLAN.md"],
       "confidence": "Medium",
-      "freshness": "Current",
-      "gap": "No named owner."
+      "freshness": "Current"
     },
     {
       "stakeholder_id": "BIZ-STK-002",
-      "role": "Product owner",
-      "decision_area": "Product decisions, MVP scope, target users, public-readiness scope.",
-      "current_owner_status": "Role known, real person TBD",
-      "source": ["docs/product/PRODUCT_DECISIONS.md", "docs/product/MVP_SCOPE.md"],
+      "name_or_role": "Product owner",
+      "type": "role-only",
+      "responsibilities": "Own Product decisions, MVP scope, target users, feature approval, public-readiness scope, and Product/Business alignment.",
+      "decision_rights": "Missing named decision maker; role has authority over Product scope and must approve any business-driven scope expansion.",
+      "related_domains": ["Product", "Business", "UX", "Testing", "Operations"],
+      "related_product_areas": ["MVP scope", "feature backlog", "target users", "public testing", "monetization exclusions"],
+      "communication_needs": "Needs Business KPI evidence, user-test findings, UX gaps, and Operations readiness before scope promotion.",
+      "source": ["docs/product/PRODUCT_DECISIONS.md", "docs/product/MVP_SCOPE.md", ".ai/brain/domains/product/feature_inventory.md"],
       "confidence": "High",
-      "freshness": "Current",
-      "gap": "No named owner."
+      "freshness": "Current"
     },
     {
       "stakeholder_id": "BIZ-STK-003",
-      "role": "Operations owner",
-      "decision_area": "Release/deployment readiness, support readiness, observability, incident routing.",
-      "current_owner_status": "Role known, real person TBD",
-      "source": [".ai/brain/domains/operations/"],
+      "name_or_role": "Operations owner",
+      "type": "role-only",
+      "responsibilities": "Own release/deployment readiness, environment readiness, observability, incident routing, support readiness, and operational risk.",
+      "decision_rights": "Missing named decision maker; role should approve operational readiness claims, deployment/runbook readiness, support readiness, and incident escalation.",
+      "related_domains": ["Operations", "Business", "Testing", "Architecture"],
+      "related_product_areas": ["public launch", "support", "release readiness", "observability"],
+      "communication_needs": "Needs launch intent, support expectations, monitoring needs, and release-blocking gap decisions.",
+      "source": [".ai/brain/domains/operations/environment_map.md", ".ai/brain/domains/operations/deployment_runbook.md", ".ai/brain/domains/operations/observability_map.md"],
       "confidence": "Medium",
-      "freshness": "Current",
-      "gap": "No named owner."
+      "freshness": "Current"
     },
     {
       "stakeholder_id": "BIZ-STK-004",
-      "role": "Quality lead",
-      "decision_area": "Controlled test validation, smoke checks, release validation, KPI evidence quality.",
-      "current_owner_status": "Role known, real person TBD",
-      "source": ["docs/testing/USER_TESTING_PLAN.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "name_or_role": "Quality lead",
+      "type": "role-only",
+      "responsibilities": "Own validation evidence quality, controlled test readiness, smoke checks, release validation, and KPI evidence integrity.",
+      "decision_rights": "Missing named decision maker; role should approve validation sufficiency and test evidence quality, not Product or Business scope.",
+      "related_domains": ["Testing", "Business", "Product", "Operations"],
+      "related_product_areas": ["controlled user testing", "KPI evidence", "release gates"],
+      "communication_needs": "Needs acceptance criteria, source evidence, validation logs, and unresolved quality risks.",
+      "source": ["docs/testing/USER_TESTING_PLAN.md", "docs/product/PRODUCT_CHECKPOINT_3.md", ".ai/brain/domains/testing/coverage_map.md"],
       "confidence": "High",
-      "freshness": "Current",
-      "gap": "No named owner."
+      "freshness": "Current"
     },
     {
       "stakeholder_id": "BIZ-STK-005",
-      "role": "UX researcher",
-      "decision_area": "Controlled testing, user comprehension, trust signals, feedback synthesis.",
-      "current_owner_status": "Role inferred from testing plan, real person TBD",
-      "source": ["docs/testing/USER_TESTING_PLAN.md"],
+      "name_or_role": "UX researcher",
+      "type": "role-only",
+      "responsibilities": "Own controlled user-test observation synthesis, user comprehension, trust signals, feedback interpretation, and UX learning.",
+      "decision_rights": "Missing named decision maker; role should recommend UX/Product changes from evidence but does not approve Product scope alone.",
+      "related_domains": ["UX", "Product", "Business", "Testing"],
+      "related_product_areas": ["user flows", "comprehension", "reason-chip trust", "feedback synthesis"],
+      "communication_needs": "Needs tester profile, test tasks, observation template, and Product questions to answer.",
+      "source": ["docs/testing/USER_TESTING_PLAN.md", "docs/product/PRODUCT_CHECKPOINT_3.md", ".ai/brain/domains/ux/flow_inventory.md"],
       "confidence": "Medium",
-      "freshness": "Current",
-      "gap": "No named owner."
+      "freshness": "Current"
     },
     {
       "stakeholder_id": "BIZ-STK-006",
-      "role": "Data owner",
-      "decision_area": "Price verification, coverage gaps, data quality, data-source compliance.",
-      "current_owner_status": "Role inferred, real person TBD",
-      "source": ["docs/data/DATA_STRATEGY.md", "docs/data/PRICE_VERIFICATION_PROCESS.md"],
+      "name_or_role": "Data owner",
+      "type": "role-only",
+      "responsibilities": "Own price verification, coverage gaps, source confidence, data quality, provider/source review, and data freshness policy.",
+      "decision_rights": "Missing named decision maker; role should approve data-quality readiness with Product/Operations/compliance support.",
+      "related_domains": ["Architecture", "Operations", "Business", "Product", "Testing"],
+      "related_product_areas": ["Rzeszow seed data", "price reliability", "coverage gaps", "provider data"],
+      "communication_needs": "Needs user feedback, price mismatch evidence, provider/legal constraints, and review queue status.",
+      "source": ["docs/data/DATA_STRATEGY.md", "docs/data/PRICE_VERIFICATION_PROCESS.md", ".ai/brain/domains/architecture/data_flow_map.md"],
       "confidence": "Medium",
-      "freshness": "Current",
-      "gap": "No named owner."
+      "freshness": "Current"
     },
     {
       "stakeholder_id": "BIZ-STK-007",
-      "role": "Architecture review board",
-      "decision_area": "Payments, analytics, providers, backend, data-source architecture, compliance-impacting integration.",
-      "current_owner_status": "Role known from domain conventions, real person TBD",
-      "source": [".ai/brain/domains/architecture/", "docs/data/DATA_STRATEGY.md"],
+      "name_or_role": "Architecture review board",
+      "type": "role-only",
+      "responsibilities": "Own architecture review for payments, analytics, providers, backend, data-source integrations, privacy-sensitive data flows, and scaling choices.",
+      "decision_rights": "Missing named decision maker; role should approve architecture readiness for business-driven technical expansion.",
+      "related_domains": ["Architecture", "Development", "Operations", "Business", "Security"],
+      "related_product_areas": ["analytics", "providers", "backend/API", "payments", "data integrations"],
+      "communication_needs": "Needs proposed business scope, data classification, operational readiness, and security/privacy constraints.",
+      "source": [".ai/brain/domains/architecture/system_boundary_map.md", ".ai/brain/domains/architecture/data_flow_map.md", "docs/data/DATA_STRATEGY.md"],
       "confidence": "Medium",
-      "freshness": "Current",
-      "gap": "No named owner."
+      "freshness": "Current"
     },
     {
       "stakeholder_id": "BIZ-STK-008",
-      "role": "Legal/compliance owner",
-      "decision_area": "Scraping research, provider terms, location privacy, partnerships, data rights.",
-      "current_owner_status": "Missing/TBD",
+      "name_or_role": "Legal/compliance owner",
+      "type": "role-only",
+      "responsibilities": "Own scraping review, provider terms, location privacy, analytics/privacy review, data rights, partnership claims, and compliance approval.",
+      "decision_rights": "Missing decision maker; legal/compliance approval is not currently assigned.",
+      "related_domains": ["Business", "Operations", "Architecture", "Product"],
+      "related_product_areas": ["scraping research", "provider data", "analytics", "partnerships", "location privacy"],
+      "communication_needs": "Needs source list, data use, provider terms, user data collection plan, and partner claim review.",
       "source": ["docs/data/SCRAPING_POLICY.md", "docs/data/DATA_STRATEGY.md"],
       "confidence": "High",
-      "freshness": "Current",
-      "gap": "No legal/compliance owner identified."
+      "freshness": "Current"
     },
     {
       "stakeholder_id": "BIZ-STK-009",
-      "role": "Support owner",
-      "decision_area": "Public testing support model, user contact, issue escalation, customer feedback operations.",
-      "current_owner_status": "Missing/TBD",
-      "source": ["Repository inspection", "Operations domain"],
+      "name_or_role": "Support owner",
+      "type": "role-only",
+      "responsibilities": "Own support model, user contact path, feedback operations, escalation path, and public-test/customer issue handling.",
+      "decision_rights": "Missing decision maker; support readiness cannot be approved until owner/process exists.",
+      "related_domains": ["Operations", "Business", "UX", "Product"],
+      "related_product_areas": ["public testing", "support intake", "user feedback", "incident escalation"],
+      "communication_needs": "Needs launch scope, user contact surfaces, incident categories, and response expectations.",
+      "source": [".ai/brain/domains/operations/deployment_runbook.md", ".ai/brain/domains/operations/observability_map.md", "repository inspection"],
       "confidence": "High",
-      "freshness": "Current",
-      "gap": "No support process or owner found."
+      "freshness": "Current"
     },
     {
       "stakeholder_id": "BIZ-STK-010",
-      "role": "Partner/sales owner",
-      "decision_area": "Restaurant partnerships, affiliate/referral links, self-service subscription, official data relationships.",
-      "current_owner_status": "Missing/TBD",
-      "source": ["docs/product/MONETIZATION_PLAN.md", "docs/data/DATA_STRATEGY.md"],
+      "name_or_role": "Partner/sales owner",
+      "type": "role-only",
+      "responsibilities": "Own restaurant partnerships, affiliate/referral ideas, self-service subscriptions, official data relationships, and partner outreach.",
+      "decision_rights": "Missing decision maker; partnership and monetization outreach cannot be approved from current sources.",
+      "related_domains": ["Business", "Product", "Operations", "Architecture"],
+      "related_product_areas": ["partnerships", "affiliate/referral", "restaurant self-service", "official data"],
+      "communication_needs": "Needs validated demand, Product approval, compliance review, support model, and data/architecture readiness.",
+      "source": ["docs/product/MONETIZATION_PLAN.md", "docs/data/DATA_STRATEGY.md", "docs/roadmap/ROADMAP.md"],
       "confidence": "Medium",
-      "freshness": "Current",
-      "gap": "No approved partnership owner or pipeline."
+      "freshness": "Current"
+    },
+    {
+      "stakeholder_id": "BIZ-STK-011",
+      "name_or_role": "Controlled early testers",
+      "type": "user",
+      "responsibilities": "Provide first controlled feedback on whether the budget-first flow is understandable, useful, trusted, and quick.",
+      "decision_rights": "No formal decision rights; feedback informs Product, UX, Business, and Testing decisions.",
+      "related_domains": ["UX", "Product", "Business", "Testing"],
+      "related_product_areas": ["controlled user testing", "recommendation usefulness", "trust", "Rzeszow comprehension"],
+      "communication_needs": "Need clear test briefing, privacy-safe manual feedback, Rzeszow/mock-data framing, and no sensitive data collection.",
+      "source": ["docs/testing/USER_TESTING_PLAN.md", "docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "stakeholder_id": "BIZ-STK-012",
+      "name_or_role": "Target MVP users: students, young working people, quick nearby decision users",
+      "type": "user",
+      "responsibilities": "Represent the user segments Makdolan is intended to serve during MVP validation.",
+      "decision_rights": "No formal decision rights; validated behavior and feedback should shape Product/Business priorities.",
+      "related_domains": ["Product", "UX", "Business", "Testing"],
+      "related_product_areas": ["budget-first search", "recommendations", "Rzeszow MVP", "repeat usage"],
+      "communication_needs": "Need simple value proposition, estimated-price transparency, clear budget flow, and feedback path when testing occurs.",
+      "source": ["docs/product/PRODUCT_DECISIONS.md", "docs/product/PRD.md", "docs/product/MVP_SCOPE.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "stakeholder_id": "BIZ-STK-013",
+      "name_or_role": "Future restaurant or food venue partners",
+      "type": "partner",
+      "responsibilities": "Potential future source of verified deals, menu/price data, self-service subscription interest, or partnership demand.",
+      "decision_rights": "No current decision rights; partner scope is not approved for MVP.",
+      "related_domains": ["Business", "Product", "Operations", "Architecture"],
+      "related_product_areas": ["featured deals", "restaurant self-service", "official data", "partnerships"],
+      "communication_needs": "Need approved outreach plan, demand validation, partner value proposition, data rights, and support model before contact.",
+      "source": ["docs/product/MONETIZATION_PLAN.md", "docs/data/DATA_STRATEGY.md", "docs/roadmap/ROADMAP.md"],
+      "confidence": "Medium",
+      "freshness": "Current"
+    },
+    {
+      "stakeholder_id": "BIZ-STK-014",
+      "name_or_role": "Future data/API providers",
+      "type": "vendor",
+      "responsibilities": "Potential future source of place/menu/price/location data if approved and compliant.",
+      "decision_rights": "No current decision rights; vendor choice requires Product, Architecture, Operations, Data, and compliance review.",
+      "related_domains": ["Architecture", "Operations", "Business", "Product", "Data"],
+      "related_product_areas": ["provider boundary", "place discovery", "data freshness", "public data reliability"],
+      "communication_needs": "Need provider terms review, cost model, integration architecture, monitoring, fallback, and data-quality policy.",
+      "source": ["docs/data/DATA_STRATEGY.md", "docs/data/SCRAPING_POLICY.md", ".ai/brain/domains/architecture/system_boundary_map.md"],
+      "confidence": "Medium",
+      "freshness": "Current"
     }
   ],
-  "missing_ownership_report": [
-    {
-      "missing_owner": "Named Business owner",
-      "impact": "KPI thresholds, monetization, cost, and launch decisions remain role-based only.",
-      "required_before": "Phase certification or business decision approval."
-    },
-    {
-      "missing_owner": "Legal/compliance owner",
-      "impact": "Scraping, provider, location privacy, data rights, analytics, and partnership reviews cannot be approved.",
-      "required_before": "Public data use, analytics, scraping research, or partnerships."
-    },
-    {
-      "missing_owner": "Support owner",
-      "impact": "Public testing or launch support readiness cannot be claimed.",
-      "required_before": "Public MVP or broader beta."
-    },
-    {
-      "missing_owner": "Partner/sales owner",
-      "impact": "Partnership and restaurant self-service hypotheses cannot become actionable.",
-      "required_before": "Partnership outreach or monetization experiments."
-    }
+  "ownership_gap_report": [
+    {"gap_id": "BIZ-OWN-GAP-001", "ownership_gap": "Named Business owner is missing.", "impact": "KPI thresholds, monetization, cost, GTM, and launch decisions remain role-based only.", "required_before": "Business decision approval, public-readiness claims, monetization experiments.", "source": [".ai/brain/domains/business/domain.yaml", ".ai/brain/domains/business/kpi_map.md"], "confidence": "High"},
+    {"gap_id": "BIZ-OWN-GAP-002", "ownership_gap": "Named Product owner is missing.", "impact": "Business-driven scope changes cannot be promoted by a named accountable Product decision maker.", "required_before": "Scope changes, public test promotion, roadmap promotion.", "source": ["docs/product/PRODUCT_DECISIONS.md", "docs/product/MVP_SCOPE.md"], "confidence": "High"},
+    {"gap_id": "BIZ-OWN-GAP-003", "ownership_gap": "Named Operations owner and support owner are missing.", "impact": "Launch/support/incident readiness cannot be claimed for public testing or production.", "required_before": "Public testing, production deployment, incident routing.", "source": [".ai/brain/domains/operations/observability_map.md", ".ai/brain/domains/operations/deployment_runbook.md"], "confidence": "High"},
+    {"gap_id": "BIZ-OWN-GAP-004", "ownership_gap": "Legal/compliance decision owner is missing.", "impact": "Scraping, provider data, analytics, location privacy, and partnerships lack approval route.", "required_before": "Analytics, provider integration, scraping research, partnerships, public launch.", "source": ["docs/data/SCRAPING_POLICY.md", "docs/data/DATA_STRATEGY.md"], "confidence": "High"},
+    {"gap_id": "BIZ-OWN-GAP-005", "ownership_gap": "Partner/sales owner is missing.", "impact": "Partnership and restaurant monetization hypotheses cannot become actionable.", "required_before": "Partner outreach, affiliate/referral experiments, restaurant self-service work.", "source": ["docs/product/MONETIZATION_PLAN.md", "docs/roadmap/ROADMAP.md"], "confidence": "Medium"}
+  ],
+  "missing_decision_maker_report": [
+    {"decision_area": "KPI thresholds and success/failure gates", "missing_decision_maker": "Named Business owner, Product owner, Quality lead", "current_fallback": "Role-only owners in Business and Testing artifacts", "risk": "Agents may infer success from metric names."},
+    {"decision_area": "Public testing readiness", "missing_decision_maker": "Named Product owner, Operations owner, Quality lead, Support owner", "current_fallback": "Product Checkpoint 3 says controlled testing only", "risk": "Public readiness could be overstated."},
+    {"decision_area": "Monetization or pricing experiments", "missing_decision_maker": "Named Business owner, Product owner, Legal/compliance owner, Operations owner", "current_fallback": "Monetization plan treats ideas as hypotheses", "risk": "MVP scope could expand without validated demand."},
+    {"decision_area": "Analytics/data collection", "missing_decision_maker": "Named Product owner, Architecture reviewer, Legal/compliance owner, Operations owner", "current_fallback": "Analytics is missing and not approved", "risk": "Privacy and data collection could be implemented without approval."},
+    {"decision_area": "Partnerships or provider integrations", "missing_decision_maker": "Named Business owner, Partner/sales owner, Data owner, Architecture reviewer, Legal/compliance owner", "current_fallback": "Data strategy and roadmap list future options only", "risk": "Partner/vendor claims could be treated as current scope."},
+    {"decision_area": "Support and incident escalation", "missing_decision_maker": "Named Support owner, Operations owner", "current_fallback": "Operations artifacts mark support/incident gaps as TBD", "risk": "Users may have no support path during broader testing."}
+  ],
+  "conflicting_priority_report": [
+    {"conflict_id": "BIZ-PRI-001", "stakeholders": ["Business owner", "Product owner", "target users"], "priority_conflict": "Business may want launch or monetization signals before Product/user evidence exists.", "current_handling": "Keep monetization and public launch blocked until controlled-test results and Product approval exist.", "source": ["docs/product/MONETIZATION_PLAN.md", "docs/product/PRODUCT_CHECKPOINT_3.md"], "confidence": "High"},
+    {"conflict_id": "BIZ-PRI-002", "stakeholders": ["Target users", "controlled testers", "Data owner", "Operations owner"], "priority_conflict": "Users may expect real/local price accuracy while MVP uses controlled seed/mock Rzeszow data.", "current_handling": "Use explicit estimated/mock-data framing; do not claim real-market validation.", "source": ["docs/product/PRODUCT_CHECKPOINT_3.md", "docs/data/DATA_STRATEGY.md"], "confidence": "High"},
+    {"conflict_id": "BIZ-PRI-003", "stakeholders": ["Partner/sales owner", "Product owner", "Legal/compliance owner"], "priority_conflict": "Future partners may want promotions or paid placements, while Product trust and compliance are not validated.", "current_handling": "Treat partnerships and paid placements as post-MVP hypotheses.", "source": ["docs/product/MONETIZATION_PLAN.md", "docs/product/MVP_SCOPE.md"], "confidence": "Medium"},
+    {"conflict_id": "BIZ-PRI-004", "stakeholders": ["Business owner", "Operations owner", "Support owner"], "priority_conflict": "Business may want broader testing before deployment, monitoring, support, and incident processes exist.", "current_handling": "Operations readiness and support gaps block public readiness claims.", "source": [".ai/brain/domains/operations/deployment_runbook.md", ".ai/brain/domains/operations/observability_map.md"], "confidence": "High"},
+    {"conflict_id": "BIZ-PRI-005", "stakeholders": ["Vendor/data providers", "Architecture review board", "Legal/compliance owner"], "priority_conflict": "Vendor/provider integration could improve coverage but adds cost, compliance, privacy, and integration risk.", "current_handling": "Require Product, Architecture, Operations, Data, and compliance approval before provider use.", "source": ["docs/data/DATA_STRATEGY.md", "docs/data/SCRAPING_POLICY.md"], "confidence": "Medium"}
+  ],
+  "domain_ownership_implication_report": [
+    {"domain": "Business", "ownership_implication": "Business ownership is role-only; no named accountable decision maker is sourced.", "required_action": "Assign named Business owner before KPI threshold, monetization, cost, GTM, or public-readiness decisions."},
+    {"domain": "Product", "ownership_implication": "Product owner role controls scope, but no named owner is sourced.", "required_action": "Keep Product scope changes blocked until a named or explicit Product decision source exists."},
+    {"domain": "UX", "ownership_implication": "UX researcher is role-only and should synthesize feedback, not approve Product scope alone.", "required_action": "Route user-test findings through Product and Business decision paths."},
+    {"domain": "Testing", "ownership_implication": "Quality lead owns evidence quality, but named quality owner is missing.", "required_action": "Require validation evidence before KPI or readiness claims."},
+    {"domain": "Operations", "ownership_implication": "Operations/support ownership gaps block launch, support, observability, and incident claims.", "required_action": "Resolve Operations/support owners before public testing or production readiness."},
+    {"domain": "Architecture", "ownership_implication": "Architecture review is required for analytics, provider, payment, backend, and data-flow changes.", "required_action": "Require impact analysis before business-driven technical expansion."},
+    {"domain": "Development", "ownership_implication": "Development implements approved scope but does not own Business/Product decisions.", "required_action": "Do not implement stakeholder-driven scope without Product/Business approval and validation plan."},
+    {"domain": "Data/Compliance", "ownership_implication": "Data owner and legal/compliance owner are missing or role-only.", "required_action": "Do not approve scraping, providers, partnerships, analytics, or public data claims without owners and source-backed review."}
   ]
 }

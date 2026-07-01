@@ -648,7 +648,7 @@
     },
     {
       "path": ".ai/brain/domains/business/domain.yaml",
-      "sizeBytes": 20073,
+      "sizeBytes": 20119,
       "categories": [
         "important",
         "config"
@@ -666,7 +666,7 @@
     },
     {
       "path": ".ai/brain/domains/business/index.md",
-      "sizeBytes": 10221,
+      "sizeBytes": 10341,
       "categories": [
         "important",
         "doc"
@@ -763,7 +763,7 @@
     },
     {
       "path": ".ai/brain/domains/business/stakeholder_map.json",
-      "sizeBytes": 5480,
+      "sizeBytes": 21487,
       "categories": [
         "important"
       ],
@@ -771,7 +771,7 @@
     },
     {
       "path": ".ai/brain/domains/business/stakeholder_map.md",
-      "sizeBytes": 3889,
+      "sizeBytes": 16498,
       "categories": [
         "important",
         "doc"
@@ -780,7 +780,7 @@
     },
     {
       "path": ".ai/brain/domains/business/validation_report.md",
-      "sizeBytes": 6741,
+      "sizeBytes": 9054,
       "categories": [
         "important",
         "doc"
@@ -2411,7 +2411,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 143459,
+      "sizeBytes": 147089,
       "categories": [
         "important",
         "doc"
@@ -3554,7 +3554,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 17985,
+      "sizeBytes": 18130,
       "categories": [
         "important",
         "doc"
@@ -3580,7 +3580,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 31418,
+      "sizeBytes": 32650,
       "categories": [
         "important",
         "doc"

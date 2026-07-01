@@ -57,7 +57,7 @@ Current KPI status: metric signals exist, and BIZ-002 records definitions, formu
 
 Detailed map: `.ai/brain/domains/business/stakeholder_map.md` and `.ai/brain/domains/business/stakeholder_map.json`.
 
-Current stakeholder status: owner roles are mapped; real person names are unknown and must remain `TBD`.
+Current stakeholder status: 14 stakeholder roles/groups are mapped across internal role-only owners, controlled testers, target users, future partners, and vendors. Real person names and several decision makers remain `TBD`.
 
 ## Monetization And Revenue
 

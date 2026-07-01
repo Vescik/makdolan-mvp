@@ -37,6 +37,17 @@ Metadata:
 | Vanity metric risks flagged | PASS | `vanity_metric_risk_report` records risk and handling for all 8 KPIs. | High | Current |
 | Product feature success metric gaps reported | PASS | `product_feature_success_metric_gap_report` groups all 24 Product feature metric gaps from Product feature inventory evidence. | High | Current |
 
+## MIP-E2-BIZ-003 Stakeholder Map Status
+
+| Acceptance area | Result | Evidence | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Stakeholders are sourced | PASS | `stakeholder_map.md` and `stakeholder_map.json` list 14 stakeholders with source, confidence, and freshness. | High | Current |
+| Unknown people represented as roles | PASS | Internal owners and decision makers are represented as role-only stakeholders where named people are not sourced. | High | Current |
+| Decision rights included or marked missing | PASS | Every stakeholder record includes decision rights; missing decision makers are also listed in the missing decision-maker report. | High | Current |
+| Ownership gaps listed | PASS | Ownership gap report lists missing Business, Product, Operations/support, legal/compliance, and partner/sales ownership. | High | Current |
+| Conflicting priorities flagged | PASS | Conflicting priority report records five Business/Product/Operations/Data/partner/vendor priority risks. | High | Current |
+| Domain ownership implications reported | PASS | Domain ownership implication report maps impact across Business, Product, UX, Testing, Operations, Architecture, Development, and Data/Compliance. | High | Current |
+
 ## Required Validation For Business Changes
 
 | Change type | Required validation | Source | Confidence | Freshness |
@@ -52,10 +63,13 @@ Metadata:
 | --- | --- | --- | --- |
 | MIP-E2-BIZ-001/BIZ-002 structural baseline | PASS | Verified 9 required files, 8 dedicated Business artifacts, 14 source entries, 9 missing source entries, 8 KPI entries, 10 stakeholder entries, 10 risks, 10 Product alignment entries, 10 open questions, source/confidence/freshness coverage, and JSON/YAML validity. | Structural baseline for Business Knowledge Domain Builder plus KPI source-map expansion. |
 | MIP-E2-BIZ-002 structural check | PASS | Verified 8 KPI records with required source/confidence/freshness fields, formulas, missing data sources, owner gaps, target values, review cadence, Product feature links, operational metric links, undefined KPI report, missing data source report, missing owner report, vanity metric risk report, Product feature success metric gap report, and all 24 Product feature IDs represented. | Focused structural validation for Business KPI Extraction acceptance. |
+| MIP-E2-BIZ-003 structural check | PASS | Verified 14 stakeholder records with required id/name/type/responsibilities/decision-rights/domain/product/communication/source/confidence/freshness fields, allowed stakeholder types, ownership gap report, missing decision-maker report, conflicting priority report, and domain ownership implication report. | Focused structural validation for Stakeholder Knowledge Map acceptance. |
 | `npm run brain:index` | PASS | Indexed 461 files across 86 directories and refreshed `.ai/brain/index/`. | Required AI Brain index refresh after domain artifacts changed. |
 | `npm run brain:health` | PASS | AI Brain health check reported 0 errors and 0 warnings; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan passed. | Required AI Brain governance validation for broad domain artifacts. |
 | `bash scripts/diff-gate.sh` | PASS | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export. | Full local confidence gate for broad AI Brain/domain documentation changes. |
 | Local `codex review --uncommitted` | PARTIAL | Started with a 120-second bound after deterministic validation; it inspected the diff and ran JSON/YAML checks, but timed out without final verdict or actionable findings. | Local checker attempt for broad docs-only changes; deterministic gates remained PASS. |
 | Local `codex review --uncommitted` for MIP-E2-BIZ-002 | PARTIAL after fix | Started with a 120-second bound; review inspection surfaced missing `product-feature-003` coverage in the Product feature success metric gap report. That issue was fixed, but the review timed out before a final verdict. | Local checker attempt for KPI extraction; deterministic gates passed after the fix. |
+| Local `codex review --uncommitted` for MIP-E2-BIZ-003 | PARTIAL | Started with a 120-second bound after deterministic validation; it inspected the stakeholder-map diff but timed out without final verdict or actionable repository findings. | Local checker attempt for Stakeholder Knowledge Map; deterministic gates remained PASS. |
+| MIP-E2-BIZ-003 validation gates | PASS | Structural check passed; `npm run brain:index` indexed 461 files; `npm run brain:health` passed with 0 errors and 0 warnings; `bash scripts/diff-gate.sh` passed typecheck, lint, 28 tests, and web export. | Validation evidence for Stakeholder Knowledge Map acceptance. |
 
 Note: This build is documentation/AI Brain only. It does not implement analytics, payments, pricing, support tooling, partnerships, compliance approvals, deployment, or product behavior.
