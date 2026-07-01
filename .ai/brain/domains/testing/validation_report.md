@@ -24,6 +24,8 @@ Metadata:
 | Critical uncovered areas and backlog are represented. | PASS | `coverage_map.md`; `coverage_map.json` | High | Current |
 | Testing strategy covers required test levels. | PASS | `test_strategy.md`; `test_strategy.json` | High | Current |
 | Testing strategy quality gates, release blockers, naming, test data, mocking, CI, and missing capabilities are represented. | PASS | `test_strategy.md`; `test_strategy.json` | High | Current |
+| Acceptance criteria quality report reviews Product features and user stories. | PASS | `acceptance_criteria_quality_report.md`; `acceptance_criteria_quality_report.json` | High | Current |
+| Acceptance criteria gaps, proposal-only rewrites, and testing implications are represented. | PASS | `acceptance_criteria_quality_report.md`; `acceptance_criteria_quality_report.json` | High | Current |
 | Quality gates documented. | PASS | `index.md`; `rules.md`; `validation_report.md` | High | Current |
 | Uncovered critical areas flagged. | PASS | `index.md`; `open_questions.md`; `dependency_map.md` | High | Current |
 | Release-blocking criteria represented. | PASS | `index.md`; `rules.md`; `docs/local-phase-certification.md` | High | Current |
@@ -36,10 +38,11 @@ Metadata:
 | Focused MIP-E2-TEST-001 structural check | yes | `PASS` | Passed on 2026-06-30; verified 9 required Testing files, 9 source-map entries, test strategy, coverage matrix, quality gates, 9 test gaps, release-blocking criteria, 7 cross-domain dependencies, registry wiring, Epic tracking, and memory entry. |
 | Focused MIP-E2-TEST-002 coverage-map structural check | yes | `PASS` | Passed on 2026-06-30; verified `coverage_map.json` validity, 99 mapped items, required fields, allowed item types, allowed coverage statuses, all required item types, source Product feature IDs, source Development data-model IDs, critical uncovered area report, outdated/flaky/duplicate test reports, and recommended backlog. |
 | Focused MIP-E2-TEST-003 test-strategy structural check | yes | `PASS` | Passed on 2026-07-01; verified `test_strategy.json` validity, 11 required test levels, required fields, 7 quality gates, 6 release blockers, naming conventions, test data rules, mocking rules, CI requirements, and 10 missing testing capabilities. |
-| `npm run brain:index` | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-003; indexed 444 files across 86 directories and refreshed `.ai/brain/index/`. |
-| `npm run brain:health` | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-003 with metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passing; 0 errors and 0 warnings. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-003; diff hygiene, staged diff hygiene, untracked file hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
-| Local `codex review --uncommitted` | yes | `PASS after fixes` | Completed on 2026-07-01 for MIP-E2-TEST-003; P2 findings for component/widget test routing, hardcoded phase-certificate command, and stale validation evidence were corrected before commit. |
+| Focused MIP-E2-TEST-004 acceptance-criteria structural check | yes | `PASS` | Passed on 2026-07-01; verified `acceptance_criteria_quality_report.json` validity, 32 reviewed items, 24 Product features, 8 user stories, reviewed item quality statuses, 16 issues with severity fields and proposal-marked rewrites, 8 missing criteria entries, 10 untestable criteria entries, suggested improved criteria, and testing implications. |
+| `npm run brain:index` | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-004; indexed 446 files across 86 directories and refreshed `.ai/brain/index/`. |
+| `npm run brain:health` | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-004 with metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passing; 0 errors and 0 warnings. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-004; diff hygiene, staged diff hygiene, untracked hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
+| Local `codex review --uncommitted` | yes | `PASS after fixes` | First review on 2026-07-01 reported a P2 omission for the `Review Data Quality Later` user story. The report was updated to 32 reviewed items, including all 8 user stories, and the second review completed with no blocking correctness, consistency, or validation-gate findings. |
 
 ## Automated Test Evidence
 
@@ -62,6 +65,7 @@ Metadata:
 | `TEST-VAL-GAP-006` | Native iOS/Android production build validation path is missing. | Blocks native release readiness. | Operations owner; Quality lead | Mobile release readiness. | workflows; manual smoke checklist | High | Current |
 | `TEST-VAL-GAP-007` | No performance benchmark thresholds. | Blocks performance claims. | Architecture; Quality lead | Performance/readiness claims. | `docs/VERIFY_MATRIX.md` | Medium | Review soon |
 | `TEST-VAL-GAP-008` | No completed controlled user-test result summary. | Blocks user-value and market-readiness claims. | UX researcher; Business owner; Quality lead | User-value/market claims. | user testing docs; Business domain | Medium | Review soon |
+| `TEST-VAL-GAP-009` | Some Product acceptance criteria are missing, untestable, or proposal-only for future scope. | Blocks converting those items into tests or readiness gates without Product approval. | Product owner; Quality lead | Feedback, persistence, provider, analytics, native smoke, data reliability, future advanced scope, or Product success claims. | `acceptance_criteria_quality_report.md` | High | Current |
 
 ## Release-Blocking Criteria
 

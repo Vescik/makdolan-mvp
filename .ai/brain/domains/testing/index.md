@@ -66,6 +66,20 @@ Use `.ai/brain/domains/testing/coverage_map.md` and `.ai/brain/domains/testing/c
 
 The detailed map distinguishes `covered`, `partially covered`, `uncovered`, and `unknown` items. It also records critical uncovered areas, outdated-test findings, flaky-test findings, duplicate-test findings, and a recommended test backlog with source, confidence, and freshness.
 
+## Acceptance Criteria Quality
+
+Use `.ai/brain/domains/testing/acceptance_criteria_quality_report.md` and `.ai/brain/domains/testing/acceptance_criteria_quality_report.json` for MIP-E2-TEST-004 acceptance criteria validation across Product features and user stories.
+
+The report reviews 24 Product features and 8 user stories. It assigns each reviewed item a quality status of `ready`, `partial`, `missing`, `untestable`, or `unknown`; flags 16 criteria issues; lists missing criteria and untestable criteria; marks suggested rewrites as proposal-only; and records Testing implications for rendered UI, manual location scope, future feature contracts, native smoke, data reliability, and success-metric gaps.
+
+| Criteria area | Current status | Evidence | Confidence | Freshness | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Current deterministic recommendation criteria | Ready/partial depending on rendered evidence. | Product feature inventory; scoring tests; coverage map | High | Current | Pure scoring and seed-data criteria are strongest. |
+| Shipped rendered UI criteria | Partial. | Coverage map; manual smoke checklist; UX and Design maps | High | Current | Budget, preferences, results, details, invalid/empty states, and price copy still need rendered smoke or component/route automation evidence. |
+| Manual location criteria | Untestable. | User stories; Product feature inventory; current HomeBudgetScreen evidence | High | Current | Current MVP appears fixed to Rzeszow context; manual location requires Product decision before tests. |
+| Proposed/future feature criteria | Missing or untestable. | Product feature inventory; roadmap/backlog sources; Testing strategy | Medium | Review soon | Feedback, persistence, provider, analytics, advanced personalization, maps/payments, AI, and owner tools need Product approval and implementation contracts before test design. |
+| Native smoke and data reliability criteria | Untestable until thresholds and evidence paths exist. | Testing strategy; Operations domain; feature inventory | High | Current | Native environments, pass/fail steps, and data reliability thresholds are TBD. |
+
 ## Quality Gates
 
 | Gate ID | Gate | Required evidence | Blocks release/readiness when missing? | Source | Confidence | Freshness |

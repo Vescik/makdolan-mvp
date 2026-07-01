@@ -1138,7 +1138,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 12598,
+      "sizeBytes": 13103,
       "categories": [
         "important",
         "doc"
@@ -1147,7 +1147,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 21720,
+      "sizeBytes": 22458,
       "categories": [
         "important",
         "config"
@@ -1611,6 +1611,23 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/testing/acceptance_criteria_quality_report.json",
+      "sizeBytes": 54532,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/testing/acceptance_criteria_quality_report.md",
+      "sizeBytes": 24890,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/testing/coverage_map.json",
       "sizeBytes": 46771,
       "categories": [
@@ -1665,7 +1682,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/domain.yaml",
-      "sizeBytes": 23014,
+      "sizeBytes": 25264,
       "categories": [
         "important",
         "config"
@@ -1683,7 +1700,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/index.md",
-      "sizeBytes": 12408,
+      "sizeBytes": 14558,
       "categories": [
         "important",
         "doc"
@@ -1692,7 +1709,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/open_questions.md",
-      "sizeBytes": 2387,
+      "sizeBytes": 2726,
       "categories": [
         "important",
         "doc"
@@ -1729,7 +1746,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/source_map.json",
-      "sizeBytes": 8278,
+      "sizeBytes": 10770,
       "categories": [
         "important"
       ],
@@ -1763,7 +1780,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/validation_report.md",
-      "sizeBytes": 8286,
+      "sizeBytes": 9617,
       "categories": [
         "important",
         "doc"
@@ -2266,7 +2283,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 118672,
+      "sizeBytes": 121451,
       "categories": [
         "important",
         "doc"
@@ -3409,7 +3426,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 13873,
+      "sizeBytes": 14239,
       "categories": [
         "important",
         "doc"
@@ -3435,7 +3452,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 24260,
+      "sizeBytes": 25220,
       "categories": [
         "important",
         "doc"
@@ -4336,6 +4353,8 @@
         ".ai/brain/domains/source_inventory.md",
         ".ai/brain/domains/source_of_truth_resolver.json",
         ".ai/brain/domains/source_of_truth_resolver.md",
+        ".ai/brain/domains/testing/acceptance_criteria_quality_report.json",
+        ".ai/brain/domains/testing/acceptance_criteria_quality_report.md",
         ".ai/brain/domains/testing/coverage_map.json",
         ".ai/brain/domains/testing/coverage_map.md",
         ".ai/brain/domains/testing/decision-log.md",
@@ -4490,6 +4509,7 @@
         ".ai/brain/domains/source_confidence_policy.md",
         ".ai/brain/domains/source_inventory.md",
         ".ai/brain/domains/source_of_truth_resolver.md",
+        ".ai/brain/domains/testing/acceptance_criteria_quality_report.md",
         ".ai/brain/domains/testing/coverage_map.md",
         ".ai/brain/domains/testing/decision-log.md",
         ".ai/brain/domains/testing/decisions.md",

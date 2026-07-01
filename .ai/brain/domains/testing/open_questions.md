@@ -11,8 +11,8 @@ Metadata:
 | authority | Tracks unresolved Testing questions and required review timing. |
 | domain | Testing |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-30 |
-| review_after | 2026-07-30 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
 | Question ID | Question | Owner | Source | Status | Review timing | Confidence | Freshness |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -23,3 +23,4 @@ Metadata:
 | `TEST-Q005` | What backend/API contract test strategy will be used if provider, persistence, feedback, or auth work begins? | Quality lead; Architecture review board; Engineering lead | Architecture and Development maps | Deferred | Before backend/API implementation. | High | Current |
 | `TEST-Q006` | Where will completed controlled user-test results be stored and linked to coverage/readiness claims? | Quality lead; UX researcher; Business owner | user testing docs; Business domain | Open | Before user-value or market-readiness claims. | Medium | Review soon |
 | `TEST-Q007` | What source-level secret scan should be used for app/source changes beyond AI Brain generated-text scanning? | Quality lead; Security owner; Engineering lead | Development rules; security/privacy context | Open | Before security-sensitive app/source changes. | High | Current |
+| `TEST-Q008` | Which proposed acceptance-criteria rewrites should Product accept, reject, or supersede? | Product owner; Quality lead | acceptance criteria quality report; Product feature inventory; user stories | Open | Before converting proposed rewrites into tests, Product readiness gates, or implementation scope. | High | Current |

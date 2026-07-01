@@ -1456,3 +1456,28 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-TEST-003`.
+
+## 2026-07-01: Epic 2 Acceptance Criteria Validator
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-acceptance-criteria-validator`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-TEST-004` by adding a Testing-domain acceptance criteria quality report for Product features and user stories.
+- Changed: Reviewed 32 acceptance items, including 24 Product features and 8 user stories; assigned quality statuses, recorded 16 issues with severity, listed 8 missing criteria entries, listed 10 untestable criteria entries, marked suggested rewrites as proposal-only, and captured Testing implications for rendered UI, manual location scope, future feature contracts, native smoke, data reliability, and success-metric gaps.
+- Source evidence: `.ai/brain/domains/testing/acceptance_criteria_quality_report.md`.
+- Source evidence: `.ai/brain/domains/testing/acceptance_criteria_quality_report.json`.
+- Source evidence: `.ai/brain/domains/product/feature_inventory.json`.
+- Source evidence: `docs/product/USER_STORIES.md`.
+- Source evidence: `.ai/brain/domains/testing/coverage_map.json`.
+- Source evidence: `.ai/brain/domains/testing/test_strategy.json`.
+- Files or areas: `.ai/brain/domains/testing/`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `.ai/brain/index/`.
+- Validation: MIP-E2-TEST-004 acceptance criteria structural check: PASS, verified JSON validity, 32 reviewed items, 24 Product features, 8 user stories, reviewed item quality statuses, 16 issues with severity fields and proposal-marked rewrites, 8 missing criteria entries, 10 untestable criteria entries, suggested improved criteria, and testing implications.
+- Validation: npm run brain:index: PASS, indexed 446 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked file hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` completed on 2026-07-01. First review found a P2 omission for the `Review Data Quality Later` user story; the report was updated to 32 reviewed items including all 8 user stories, and the second review completed with no blocking correctness, consistency, or validation-gate findings.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-TEST-004`.

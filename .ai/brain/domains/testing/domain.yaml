@@ -11,7 +11,7 @@ lifecycle:
   review_after: "2026-08-01"
   supersedes: null
   superseded_by: null
-  change_summary: "Built sourced Testing domain artifacts for MIP-E2-TEST-001, added the MIP-E2-TEST-002 coverage map, and added the MIP-E2-TEST-003 test strategy for test levels, quality gates, release blockers, missing capabilities, naming, data, mocking, and CI requirements."
+  change_summary: "Built sourced Testing domain artifacts for MIP-E2-TEST-001, added the MIP-E2-TEST-002 coverage map, added the MIP-E2-TEST-003 test strategy, and added the MIP-E2-TEST-004 acceptance criteria quality report for Product feature and user-story testability."
 source_of_truth:
   - id: TEST-SRC-001
     path: "package.json"
@@ -159,6 +159,13 @@ entities:
     source: ".ai/brain/domains/testing/test_strategy.md; .ai/brain/domains/testing/test_strategy.json"
     confidence: High
     freshness: Current
+  - id: TEST-ACCEPTANCE-CRITERIA-REPORT
+    name: "Acceptance criteria quality report"
+    entity_type: "acceptance_criteria_artifact"
+    description: "Reviews Product feature and user-story acceptance criteria for specificity, testability, user-centeredness, completeness, cross-domain links, missing criteria, untestable criteria, proposed rewrites, and testing implications."
+    source: ".ai/brain/domains/testing/acceptance_criteria_quality_report.md; .ai/brain/domains/testing/acceptance_criteria_quality_report.json"
+    confidence: High
+    freshness: Current
 relationships:
   - from_entity: TEST-LEVEL-UNIT
     to_entity: TEST-GATE-LOCAL-FULL
@@ -193,6 +200,13 @@ relationships:
     relationship_type: "defines_usage_of"
     description: "Testing strategy defines when the full local confidence gate is required and when missing test levels block readiness claims."
     source: ".ai/brain/domains/testing/test_strategy.md; scripts/diff-gate.sh"
+    confidence: High
+    freshness: Current
+  - from_entity: TEST-ACCEPTANCE-CRITERIA-REPORT
+    to_entity: TEST-COVERAGE-MAP
+    relationship_type: "uses"
+    description: "Acceptance criteria quality report uses the coverage map to separate criteria quality from current test coverage evidence."
+    source: ".ai/brain/domains/testing/acceptance_criteria_quality_report.md; .ai/brain/domains/testing/coverage_map.md"
     confidence: High
     freshness: Current
 decisions:
@@ -291,13 +305,16 @@ freshness_policy:
     - .github/workflows validation gate changes
     - Product, UX, Design, Architecture, Development, Operations, or Business domain changes that alter test obligations
     - test_strategy.md or test_strategy.json changes
+    - acceptance_criteria_quality_report.md or acceptance_criteria_quality_report.json changes
+    - Product feature inventory or user-story acceptance criteria changes
     - Release-readiness or certification boundary
-  stale_action: "Refresh source_map.json, index coverage matrix, coverage_map, test_strategy, rules, dependency map, open questions, validation report, registry, Epic tracking, and memory before major use."
+  stale_action: "Refresh source_map.json, index coverage matrix, coverage_map, test_strategy, acceptance criteria quality report, rules, dependency map, open questions, validation report, registry, Epic tracking, and memory before major use."
 validation_policy:
   required_checks:
     - "Focused MIP-E2-TEST-001 structural check"
     - "Focused MIP-E2-TEST-002 coverage-map structural check"
     - "Focused MIP-E2-TEST-003 test-strategy structural check"
+    - "Focused MIP-E2-TEST-004 acceptance-criteria structural check"
     - "npm run brain:index"
     - "npm run brain:health"
     - "bash scripts/diff-gate.sh"
@@ -332,6 +349,7 @@ agent_usage_policy:
     - .ai/brain/domains/testing/index.md
     - .ai/brain/domains/testing/coverage_map.md
     - .ai/brain/domains/testing/test_strategy.md
+    - .ai/brain/domains/testing/acceptance_criteria_quality_report.md
     - .ai/brain/domains/testing/source_map.json
     - .ai/brain/domains/testing/validation_report.md
     - .ai/brain/governance/validation-profiles.md
@@ -361,6 +379,10 @@ quality_gates:
     gate: "Testing strategy is source-backed"
     pass_condition: "Every required test level has purpose, scope, tools, ownership, run timing, required coverage, quality gate, failure handling, related domains, source, confidence, and freshness; quality gates, release blockers, CI rules, and missing capabilities are explicit."
     evidence: ".ai/brain/domains/testing/test_strategy.md; .ai/brain/domains/testing/test_strategy.json"
+  - id: TEST-QG-007
+    gate: "Acceptance criteria quality is source-backed"
+    pass_condition: "Every reviewed Product feature or user story has a quality status, missing criteria and untestable criteria are explicit, proposed rewrites are proposal-only, and testing implications are recorded."
+    evidence: ".ai/brain/domains/testing/acceptance_criteria_quality_report.md; .ai/brain/domains/testing/acceptance_criteria_quality_report.json"
 open_questions:
   - id: TEST-Q001
     question: "What is the release-grade iOS/Android validation path?"
@@ -404,12 +426,18 @@ open_questions:
     status: Open
     source: ".ai/brain/domains/development/rules.md; project-context/SECURITY_PRIVACY.md"
     review_after: "2026-07-30"
+  - id: TEST-Q008
+    question: "Which proposed acceptance-criteria rewrites should Product accept, reject, or supersede?"
+    owner_role: "Product owner; Quality lead"
+    status: Open
+    source: ".ai/brain/domains/testing/acceptance_criteria_quality_report.md; .ai/brain/domains/product/feature_inventory.json; docs/product/USER_STORIES.md"
+    review_after: "2026-08-01"
 dependencies:
   - domain: Product
     direction: upstream
     dependency: "Product acceptance criteria define which features and recovery paths need tests."
-    impact: "Unclear or unmeasured Product criteria become Testing gaps, not inferred pass/fail coverage."
-    validation: "Inspect Product feature inventory and acceptance criteria before mapping coverage."
+    impact: "Unclear, untestable, or unmeasured Product criteria become Testing gaps or proposal-only rewrites, not inferred pass/fail coverage."
+    validation: "Inspect Product feature inventory, user-story acceptance criteria, and the acceptance criteria quality report before mapping or certifying coverage."
   - domain: UX
     direction: upstream
     dependency: "UX flows and screen states define flow, state, and accessibility test obligations."

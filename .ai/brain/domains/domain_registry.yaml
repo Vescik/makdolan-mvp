@@ -278,7 +278,7 @@
     {
       "id": "testing",
       "name": "Testing",
-      "purpose": "Own test strategy, test levels, coverage mapping, quality gates, validation rules, release evidence, and explicit test gaps.",
+      "purpose": "Own test strategy, test levels, coverage mapping, acceptance criteria quality, quality gates, validation rules, release evidence, and explicit test gaps.",
       "owner_role": "Quality lead",
       "status": "active",
       "folder": ".ai/brain/domains/testing/",
@@ -290,6 +290,8 @@
         ".ai/brain/domains/testing/test_strategy.json",
         ".ai/brain/domains/testing/coverage_map.md",
         ".ai/brain/domains/testing/coverage_map.json",
+        ".ai/brain/domains/testing/acceptance_criteria_quality_report.md",
+        ".ai/brain/domains/testing/acceptance_criteria_quality_report.json",
         ".ai/brain/domains/testing/glossary.md",
         ".ai/brain/domains/testing/decisions.md",
         ".ai/brain/domains/testing/rules.md",
@@ -305,17 +307,20 @@
         "scripts/verify-local.sh",
         ".github/workflows/*.yml",
         ".ai/brain/governance/validation-profiles.md",
-        "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+        "docs/product/USER_STORIES.md",
+        ".ai/brain/domains/product/feature_inventory.json"
       ],
-      "update_frequency": "Monthly, and after validation profile, package script, test config, test suite, CI workflow, gate script, route, UI, API, data-model, service/module, accessibility, release, or certification changes.",
+      "update_frequency": "Monthly, and after validation profile, package script, test config, test strategy, acceptance criteria, Product feature inventory, test suite, CI workflow, gate script, route, UI, API, data-model, service/module, accessibility, release, or certification changes.",
       "dependency_links": ["product", "ux", "design", "architecture", "development", "operations", "business"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
         "Use executable tests, package scripts, gate scripts, and workflows as current coverage and gate authority.",
         "Use test_strategy.md or test_strategy.json for test-level strategy, quality gate, release-blocker, CI, naming, data, mocking, and missing-capability routing.",
         "Use coverage_map.md or coverage_map.json for item-level coverage status and backlog routing.",
-        "Do not treat manual checklists, user-test plans, templates, or workflow YAML as completed evidence.",
-        "Keep uncovered routes, components, accessibility, visual, native release, backend/API, persistence, performance, security, and user-test evidence gaps marked TBD until sourced.",
+        "Use acceptance_criteria_quality_report.md or acceptance_criteria_quality_report.json to identify Product criteria gaps, untestable criteria, and proposal-only rewrites before converting acceptance criteria into tests.",
+        "Do not treat manual checklists, user-test plans, templates, workflow YAML, or proposed criteria rewrites as completed evidence or approved Product scope.",
+        "Keep uncovered routes, components, accessibility, visual, native release, backend/API, persistence, performance, security, user-test evidence, and missing Product criteria gaps marked TBD until sourced.",
         "Run npm run brain:index, npm run brain:health, and scripts/diff-gate.sh for broad Testing-domain changes."
       ],
       "missing_source_of_truth": [
@@ -328,6 +333,7 @@
         "TBD: persistence/migration tests",
         "TBD: performance thresholds",
         "TBD: controlled user-test result summary",
+        "TBD: accepted Product decisions for proposed acceptance-criteria rewrites",
         "TBD: native iOS/Android production build validation path"
       ]
     },

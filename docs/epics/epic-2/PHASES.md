@@ -53,6 +53,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Populate the Testing domain with sourced test strategy, test levels, coverage matrix, quality gates, test gap report, release-blocking criteria, dependency map, open questions, source map, rules, decisions, glossary, and validation evidence.
 - Map Testing coverage across Product features, Development APIs, Design components, UX flows, Development data models, and service/module areas with source-backed coverage statuses, critical uncovered areas, outdated/flaky/duplicate test reports, and recommended backlog.
 - Define the detailed Testing strategy with unit, component/widget, integration, end-to-end, contract, accessibility, visual regression, performance, security, smoke, and release regression levels, quality gates, release-blocking criteria, naming conventions, test data rules, mocking rules, CI requirements, and missing testing capabilities.
+- Validate Product feature and user-story acceptance criteria for specificity, testability, user-centeredness, completeness, cross-domain links, missing criteria, untestable criteria, proposal-only rewrites, and testing implications.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
 
@@ -98,6 +99,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Testing domain artifacts include test strategy, test levels, unit/integration/E2E/contract/accessibility/visual/performance/security/release validation status, coverage matrix, quality gates, test gap report, release-blocking criteria, cross-domain dependency map, source evidence, confidence, freshness, and explicit `TBD` gaps.
 - [ ] Testing coverage map includes features, APIs, components, flows, models, and services with related tests, test type, coverage status, criticality, owner, source, confidence, freshness, critical uncovered area report, outdated/flaky/duplicate test reports, and recommended backlog.
 - [ ] Testing strategy includes the test strategy document, test-level matrix, quality gates, release-blocking criteria, naming conventions, test data rules, mocking rules, CI requirements, and missing testing capability report.
+- [ ] Testing acceptance criteria quality report includes every reviewed Product feature and user story with a quality status, missing criteria list, untestable criteria list, proposal-only suggested rewrites, source evidence, confidence, freshness, and testing implications.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -123,11 +125,12 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Testing domain structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-TEST-001; verified 9 required Testing files, 9 source-map entries, test strategy, coverage matrix, quality gates, 9 test gaps, release-blocking criteria, 7 cross-domain dependencies, registry wiring, Epic tracking, and memory entry. |
 | Testing coverage-map structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-TEST-002; verified `coverage_map.json` validity, 99 mapped items, required fields, allowed coverage statuses, required item types, source Product feature IDs, source Development data-model IDs, critical uncovered areas, outdated/flaky/duplicate reports, and recommended backlog. |
 | Testing strategy structural check | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-003; verified `test_strategy.json` validity, 11 required test levels, required fields, 7 quality gates, 6 release blockers, naming conventions, test data rules, mocking rules, CI requirements, and 10 missing testing capabilities. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-07-01 after MIP-E2-TEST-003. |
-| `npm run brain:index` | yes | `PASS` | Indexed 444 files across 86 directories on 2026-07-01 after MIP-E2-TEST-003. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-07-01 after MIP-E2-TEST-003. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-07-01 after MIP-E2-TEST-003. |
-| Local `codex review --uncommitted` | yes | `PASS after fixes` | Completed on 2026-07-01 for MIP-E2-TEST-003; P2 findings for component/widget test routing, hardcoded phase-certificate command, and stale validation evidence were corrected before commit. |
+| Acceptance criteria validator structural check | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-004; verified `acceptance_criteria_quality_report.json` validity, 32 reviewed items, 24 Product features, 8 user stories, quality statuses, 16 issue severity fields, 8 missing criteria entries, 10 untestable criteria entries, proposal-only rewrites, and testing implications. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-07-01 after MIP-E2-TEST-004. |
+| `npm run brain:index` | yes | `PASS` | Indexed 446 files across 86 directories on 2026-07-01 after MIP-E2-TEST-004. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-07-01 after MIP-E2-TEST-004. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-07-01 after MIP-E2-TEST-004. |
+| Local `codex review --uncommitted` | yes | `PASS after fixes` | First review on 2026-07-01 reported a P2 omission for the `Review Data Quality Later` user story. The report was updated to include all 8 user stories, and the second review completed with no blocking correctness, consistency, or validation-gate findings. |
 
 #### Certification Requirement
 

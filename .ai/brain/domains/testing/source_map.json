@@ -4,7 +4,7 @@
   "domain_name": "Testing",
   "owner_role": "Quality lead",
   "status": "active",
-  "last_updated": "2026-06-30",
+  "last_updated": "2026-07-01",
   "review_cycle": "monthly",
   "sources": [
     {
@@ -123,6 +123,19 @@
       "last_verified": "2026-06-30",
       "risks": ["Generated domain maps can drift from source."],
       "limitations": ["Must not override tests, config, scripts, or canonical docs."]
+    },
+    {
+      "id": "TEST-SRC-010",
+      "path": "docs/product/USER_STORIES.md, .ai/brain/domains/product/feature_inventory.json, .ai/brain/domains/testing/acceptance_criteria_quality_report.md, .ai/brain/domains/testing/acceptance_criteria_quality_report.json",
+      "source_class": "canonical",
+      "source_subtype": "Product acceptance criteria and Testing quality analysis",
+      "usage": "Acceptance criteria validation for Product features and user stories, including missing criteria, untestable criteria, proposal-only rewrites, and testing implications.",
+      "authority": "docs/product/USER_STORIES.md is Product evidence; the Testing acceptance report is Testing-domain quality analysis and does not approve Product scope.",
+      "confidence": "High for shipped criteria; Medium for future/proposed criteria",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "risks": ["Proposal-only rewrites could be mistaken for accepted Product scope if not checked against Product sources."],
+      "limitations": ["Does not prove test coverage by itself; coverage_map and completed validation evidence still decide coverage claims."]
     }
   ],
   "missing_sources": [
@@ -135,7 +148,8 @@
     "TBD: backend/API contract tests because backend/API is not shipped.",
     "TBD: persistence/migration tests because database persistence is not shipped.",
     "TBD: performance benchmark thresholds.",
-    "TBD: completed user-test result summary."
+    "TBD: completed user-test result summary.",
+    "TBD: accepted Product decisions for proposed acceptance-criteria rewrites in the acceptance criteria quality report."
   ],
   "conflicts": [
     {
@@ -149,6 +163,18 @@
       "sources": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", "validation_report.md"],
       "issue": "Manual checklist defines expected smoke coverage, but no completed smoke evidence is recorded in the Testing domain.",
       "handling": "Treat checklist as requirement, not pass evidence."
+    },
+    {
+      "id": "TEST-CONFLICT-003",
+      "sources": ["docs/product/USER_STORIES.md", "src/screens/HomeBudgetScreen.tsx", ".ai/brain/domains/product/feature_inventory.json"],
+      "issue": "User-story acceptance criteria allow mocked/default or manual location, while current shipped UI uses fixed Rzeszow test-market context and no manual-location input.",
+      "handling": "Treat manual-location criteria as untestable until Product resolves scope; test fixed Rzeszow copy for current MVP."
+    },
+    {
+      "id": "TEST-CONFLICT-004",
+      "sources": ["docs/product/USER_STORIES.md", "src/domain/recommendations/mockRecommendations.ts", ".ai/brain/domains/product/feature_inventory.json"],
+      "issue": "User-story acceptance criteria say seed data can be reviewed and replaced without code changes, while current controlled seed data is source-controlled code.",
+      "handling": "Treat no-code seed replacement as future data-pipeline scope; validate current source-controlled seed data through source review and scoring tests."
     }
   ],
   "recommended_source_of_truth": [
@@ -158,6 +184,7 @@
     "Use scripts/diff-gate.sh for full local confidence gate behavior.",
     "Use .github/workflows/*.yml for configured remote gate definitions, not remote pass evidence.",
     "Use docs/testing/MANUAL_SMOKE_CHECKLIST.md for manual smoke requirements.",
-    "Use validation-profiles.md for profile selection and evidence format."
+    "Use validation-profiles.md for profile selection and evidence format.",
+    "Use acceptance_criteria_quality_report.md/json to identify criteria quality gaps before converting Product acceptance criteria into tests."
   ]
 }
