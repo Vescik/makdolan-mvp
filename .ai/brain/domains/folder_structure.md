@@ -21,6 +21,7 @@ Metadata:
   folder_structure.md
   domain_registry.yaml
   cross_domain_dependency_map.md
+  cross_domain_dependency_map.json
   source_confidence_policy.md
   freshness_policy.md
   validation_checklist.md
@@ -149,7 +150,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | File | Purpose |
 | --- | --- |
 | `domain_registry.yaml` | Machine-readable registry of all eight domains, owner roles, source-of-truth routing, artifacts, update frequency, dependency links, access level, validation requirements, and status. |
-| `cross_domain_dependency_map.md` | Human-readable dependency model for cross-domain impact analysis. |
+| `cross_domain_dependency_map.md` | Human-readable dependency model for cross-domain impact analysis, high-impact dependency reporting, circular dependency reporting, hidden dependency reporting, missing-owner reporting, and Epic 3 seed routing. |
+| `cross_domain_dependency_map.json` | Machine-readable cross-domain dependency graph for Epic 3 impact analysis, dependency reasoning, and retrieval ranking. |
 | `source_confidence_policy.md` | Confidence scoring rules for claims, sources, and generated summaries. |
 | `freshness_policy.md` | Freshness, review, stale-artifact, and refresh rules for domain files. |
 | `validation_checklist.md` | Required checks before accepting domain changes or handing artifacts to Epic 3. |

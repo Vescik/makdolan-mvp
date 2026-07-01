@@ -4,27 +4,16 @@ Metadata:
 
 | Field | Value |
 | --- | --- |
-| id | `ai-brain-cross-domain-dependencies` |
-| class | `canonical` |
+| id | `ai-brain-cross-domain-dependencies-compatibility` |
+| class | `compatibility` |
 | owner | AI Brain maintainers |
 | status | `active` |
-| authority | Defines dependency routing between Knowledge Domains for impact analysis and future agent retrieval. |
+| authority | Compatibility entrypoint for the normalized cross-domain dependency map. |
 | domain | Knowledge domains |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
-| Relationship | Source domain | Target domain | Source | Confidence | Freshness |
-| --- | --- | --- | --- | --- | --- |
-| MVP scope drives UX flows. | Product | UX | `docs/product/MVP_SCOPE.md`, `app/`, `src/screens/` | High | Current |
-| Product boundaries constrain implementation and tests. | Product | Development, Testing | `docs/product/PRODUCT_DECISIONS.md`, `docs/data/SCORING_MODEL.md` | High | Current |
-| UX research informs backlog promotion. | UX | Product, Business, Development | `docs/testing/USER_TESTING_PLAN.md`, `docs/product/SPRINT_3_BACKLOG_CANDIDATES.md` | Medium | Review soon |
-| Design gaps affect UX and development risk. | Design | UX, Development, Testing | `src/ui/`, `src/screens/`, `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | Medium | Review soon |
-| ADRs and architecture docs constrain implementation. | Architecture | Development, Operations | `docs/architecture/`, `project-context/TECH_STACK.md` | High | Current |
-| Validation profiles gate every domain change. | Testing | All domains | `.ai/brain/governance/validation-profiles.md`, `scripts/diff-gate.sh` | High | Current |
-| Operations controls automation, CI, release, and security preflight. | Operations | Development, Testing, Business | `.ai/brain/governance/security-preflight.md`, `.github/workflows/` | High | Current |
-| Business hypotheses must not expand MVP scope by themselves. | Business | Product, Architecture | `docs/product/MONETIZATION_PLAN.md`, `docs/product/PRODUCT_DECISIONS.md` | High | Current |
+Use `.ai/brain/domains/cross_domain_dependency_map.md` and `.ai/brain/domains/cross_domain_dependency_map.json` as the canonical cross-domain dependency map for Epic 2 and Epic 3 consumers.
 
-## Impact Rule
-
-Before changing a domain, inspect its upstream dependencies and validate downstream effects using the stricter affected validation profile.
+Do not treat this compatibility file as a separate source of truth.

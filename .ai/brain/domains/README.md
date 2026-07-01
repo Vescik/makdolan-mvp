@@ -44,6 +44,7 @@ Knowledge Domains organize Makdolan project knowledge into thin, source-aware, v
 | `freshness_policy.md` | Freshness and review policy for domain claims and files. |
 | `CROSS_DOMAIN_DEPENDENCIES.md` | Cross-domain dependency and impact model. |
 | `cross_domain_dependency_map.md` | Normalized cross-domain dependency map for Epic 3. |
+| `cross_domain_dependency_map.json` | Machine-readable cross-domain dependency graph and Epic 3 impact-analysis seed list. |
 | `VALIDATION_MODEL.md` | Validation requirements for domain changes. |
 | `validation_checklist.md` | Structural and command checks for accepting domain changes. |
 | `SOURCE_AUDIT.md` | Audited source inventory used for initial population. |

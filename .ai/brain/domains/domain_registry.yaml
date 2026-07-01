@@ -9,7 +9,8 @@
     ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
     ".ai/brain/domains/folder_structure.md",
     ".ai/brain/domains/source_of_truth_resolver.json",
-    ".ai/brain/domains/cross_domain_dependency_map.md"
+    ".ai/brain/domains/cross_domain_dependency_map.md",
+    ".ai/brain/domains/cross_domain_dependency_map.json"
   ],
   "registry_rules": [
     "Use this registry to discover domains, owners, artifacts, dependencies, access level, and validation requirements.",

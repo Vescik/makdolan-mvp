@@ -816,7 +816,7 @@
     },
     {
       "path": ".ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md",
-      "sizeBytes": 2105,
+      "sizeBytes": 685,
       "categories": [
         "important",
         "doc"
@@ -824,8 +824,16 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/cross_domain_dependency_map.json",
+      "sizeBytes": 37327,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/cross_domain_dependency_map.md",
-      "sizeBytes": 2790,
+      "sizeBytes": 29288,
       "categories": [
         "important",
         "doc"
@@ -1215,7 +1223,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 25456,
+      "sizeBytes": 25514,
       "categories": [
         "important",
         "config"
@@ -1242,7 +1250,7 @@
     },
     {
       "path": ".ai/brain/domains/epic_2_acceptance_report.md",
-      "sizeBytes": 7722,
+      "sizeBytes": 8392,
       "categories": [
         "important",
         "doc"
@@ -1251,15 +1259,6 @@
     },
     {
       "path": ".ai/brain/domains/epic_3_handoff_packet.md",
-      "sizeBytes": 3216,
-      "categories": [
-        "important",
-        "doc"
-      ],
-      "module": ".ai/brain/domains"
-    },
-    {
-      "path": ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
       "sizeBytes": 3496,
       "categories": [
         "important",
@@ -1268,8 +1267,17 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
+      "sizeBytes": 3776,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 13178,
+      "sizeBytes": 13518,
       "categories": [
         "important",
         "doc"
@@ -1669,7 +1677,7 @@
     },
     {
       "path": ".ai/brain/domains/README.md",
-      "sizeBytes": 4354,
+      "sizeBytes": 4480,
       "categories": [
         "important",
         "doc",
@@ -2411,7 +2419,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 150775,
+      "sizeBytes": 155268,
       "categories": [
         "important",
         "doc"
@@ -3554,7 +3562,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 18303,
+      "sizeBytes": 18833,
       "categories": [
         "important",
         "doc"
@@ -3580,7 +3588,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 33918,
+      "sizeBytes": 35650,
       "categories": [
         "important",
         "doc"
@@ -4393,6 +4401,7 @@
         ".ai/brain/domains/contradiction_report.md",
         ".ai/brain/domains/CONTRADICTIONS_AND_GAPS.md",
         ".ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md",
+        ".ai/brain/domains/cross_domain_dependency_map.json",
         ".ai/brain/domains/cross_domain_dependency_map.md",
         ".ai/brain/domains/design/component_map.json",
         ".ai/brain/domains/design/component_map.md",

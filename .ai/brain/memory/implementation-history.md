@@ -1775,3 +1775,42 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-BIZ-004`.
+
+## 2026-07-01: Epic 2 Cross-Domain Dependency Map
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-cross-domain-dependency-map`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-XDOMAIN-001` by replacing the coarse shared dependency map with a structured cross-domain dependency graph.
+- Changed: Added `.ai/brain/domains/cross_domain_dependency_map.json` as the machine-readable Epic 3 impact-analysis graph.
+- Changed: Documented 27 dependencies across Product, UX, Design, Architecture, Development, Testing, Operations, and Business.
+- Changed: Added dependency IDs, source domains, target domains, dependency types, descriptions, related artifacts, related feature/component/service/metric references, impact if changed, owner roles, confidence, source evidence, and flags.
+- Changed: Added high-impact dependency report, circular dependency report, hidden dependency report, missing-owner report, and Epic 3 impact-analysis seed list.
+- Changed: Converted `.ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md` into a compatibility pointer to the normalized map to reduce drift.
+- Changed: Updated folder structure, domain registry, Epic 3 handoff packets, domain README, Epic 2 acceptance report, Epic 2 acceptance, and Epic 2 phase tracking for XDOMAIN-001.
+- Source evidence: `.ai/brain/domains/product/dependency_map.md`.
+- Source evidence: `.ai/brain/domains/ux/dependency_map.md`.
+- Source evidence: `.ai/brain/domains/design/dependency_map.md`.
+- Source evidence: `.ai/brain/domains/architecture/dependency_map.md`.
+- Source evidence: `.ai/brain/domains/development/dependency_map.md`.
+- Source evidence: `.ai/brain/domains/testing/dependency_map.md`.
+- Source evidence: `.ai/brain/domains/operations/dependency_map.md`.
+- Source evidence: `.ai/brain/domains/business/dependency_map.md`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/PRODUCT_DECISIONS.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/architecture/ADR-0002-data-sources.md`.
+- Source evidence: `docs/architecture/ADR-0003-recommendation-engine.md`.
+- Source evidence: `docs/epic-branch-policy.md`.
+- Source evidence: `docs/local-phase-certification.md`.
+- Files or areas: `.ai/brain/domains/cross_domain_dependency_map.md`, `.ai/brain/domains/cross_domain_dependency_map.json`, `.ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md`, `.ai/brain/domains/folder_structure.md`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/epic_3_handoff_packet.md`, `.ai/brain/domains/EPIC3_HANDOFF_PACKET.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, `.ai/brain/domains/README.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-XDOMAIN-001 structural check: PASS, verified 27 dependencies across all eight domains with required fields, source/confidence/impact, high-impact report, closed circular report, reciprocal circular flags, hidden report, missing-owner report, and Epic 3 seed list.
+- Validation: npm run brain:index: PASS, indexed 462 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted with a 120-second bound after deterministic validation on 2026-07-01; captured output showed it inspected circular dependency rows and exposed that two circular report entries were not closed cycles. The cross-domain map was updated to remove the non-cycle UX/Testing/Business row and add a sourced Operations -> Architecture dependency so Architecture/Operations is a closed cycle. A final bounded checker rerun timed out but surfaced a Markdown/JSON flag drift for `XD-005`; the Markdown flag was aligned to `circular-with-XD-020`, and stale non-reciprocal circular flags were normalized. A post-normalization bounded checker run timed out after inspecting the updated map without a new actionable finding in captured output. Deterministic gates were rerun after the fixes.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-XDOMAIN-001`.
