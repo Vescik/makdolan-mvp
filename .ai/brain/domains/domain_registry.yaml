@@ -400,14 +400,22 @@
     {
       "id": "business",
       "name": "Business",
-      "purpose": "Own monetization stance, market assumptions, success metrics, commercial unknowns, and business evidence gaps.",
+      "purpose": "Own business goals, target markets, customers, stakeholders, KPIs, monetization and revenue hypotheses, cost gaps, go-to-market assumptions, compliance needs, support gaps, risks, business decisions, and Product/Operations dependencies.",
       "owner_role": "Business owner",
-      "status": "needs-review",
+      "status": "active",
       "folder": ".ai/brain/domains/business/",
       "key_artifacts": [
         ".ai/brain/domains/business/domain.yaml",
         ".ai/brain/domains/business/index.md",
         ".ai/brain/domains/business/source_map.json",
+        ".ai/brain/domains/business/kpi_map.md",
+        ".ai/brain/domains/business/kpi_map.json",
+        ".ai/brain/domains/business/stakeholder_map.md",
+        ".ai/brain/domains/business/stakeholder_map.json",
+        ".ai/brain/domains/business/business_risk_report.md",
+        ".ai/brain/domains/business/business_risk_report.json",
+        ".ai/brain/domains/business/product_alignment_report.md",
+        ".ai/brain/domains/business/product_alignment_report.json",
         ".ai/brain/domains/business/glossary.md",
         ".ai/brain/domains/business/decisions.md",
         ".ai/brain/domains/business/rules.md",
@@ -416,23 +424,35 @@
         ".ai/brain/domains/business/validation_report.md"
       ],
       "source_of_truth": [
-        "docs/product/MONETIZATION_PLAN.md",
         "docs/product/PRODUCT_DECISIONS.md",
-        "docs/product/PRD.md"
+        "docs/product/MVP_SCOPE.md",
+        "docs/product/MONETIZATION_PLAN.md",
+        "docs/product/PRD.md",
+        "docs/product/PRODUCT_CHECKPOINT_3.md",
+        "docs/testing/USER_TESTING_PLAN.md",
+        "docs/data/DATA_STRATEGY.md",
+        "docs/data/SCRAPING_POLICY.md",
+        "docs/data/PRICE_VERIFICATION_PROCESS.md"
       ],
       "update_frequency": "Monthly, and after monetization, success-metric, user-test, analytics, or product-scope changes.",
-      "dependency_links": ["product", "operations", "ux", "architecture"],
+      "dependency_links": ["product", "operations", "testing", "ux", "architecture"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
-        "Treat monetization plan content as hypotheses unless validated by metrics or explicit product decisions.",
+        "Treat monetization plan and roadmap content as hypotheses unless validated by metrics or explicit product decisions.",
         "Do not let business hypotheses expand MVP scope without Product domain approval.",
-        "Keep missing business metrics, monetization validation, and user-test results marked TBD.",
+        "Keep missing KPI thresholds, stakeholder names, cost model, go-to-market plan, compliance approvals, support model, monetization validation, and user-test results marked TBD.",
         "Escalate validation when business decisions affect product scope, release, privacy, payment, or analytics behavior."
       ],
       "missing_source_of_truth": [
-        "TBD: business metrics evidence",
-        "TBD: monetization validation evidence",
-        "TBD: actual user-test result evidence"
+        "TBD: completed controlled user-test result summary",
+        "TBD: numeric KPI thresholds and measurement plan",
+        "TBD: named business stakeholders or owner roster",
+        "TBD: revenue model approval and pricing decision",
+        "TBD: cost model or operating budget",
+        "TBD: go-to-market plan for public MVP",
+        "TBD: compliance/legal review for public data, location privacy, analytics, partnerships, or scraping research",
+        "TBD: support model and incident/customer-contact process",
+        "TBD: partnership approval or partner pipeline"
       ]
     }
   ],
@@ -441,6 +461,6 @@
   ],
   "missing_source_of_truth_notes": [
     "UX, Design, Architecture, Development, Testing, Operations, and Business keep explicit TBD gaps where authoritative evidence is unavailable.",
-    "Design has active source-aware artifacts, but formal design-system evidence remains TBD; Business remains needs-review because validated business evidence is missing."
+    "Design and Business have active source-aware artifacts, but formal design-system evidence and validated Business KPI/user-test/monetization evidence remain TBD."
   ]
 }

@@ -11,8 +11,8 @@ Metadata:
 | authority | Records acceptance evidence for the Epic 2 Knowledge Domain folder structure. |
 | domain | Knowledge domains |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
 ## Acceptance Status
 
@@ -29,6 +29,7 @@ Metadata:
 | Product feature extraction exists | Product feature inventory includes 24 feature records with status, source evidence, source authority, confidence, freshness, duplicate/conflict reports, missing acceptance criteria, and missing success metrics. | PASS |
 | Product roadmap extraction exists | Product roadmap inventory includes 20 roadmap records with phase/status, source evidence, confidence, freshness, now/next/later grouping, blocked items, deprecated items, roadmap gaps, and priority inconsistencies. | PASS |
 | Design domain is populated | Design domain artifacts include visual principles, brand-rule gaps, implemented token candidates, component map, layout rules, typography, colors, spacing, motion/icon gaps, responsive behavior, component states, Design decisions, governance rules, dependencies, open questions, validation report, and design-code mismatch report. | PASS |
+| Business domain is populated | Business domain artifacts include sourced goals, target markets, customer segments, stakeholder roles, KPI signals, monetization constraints, cost/revenue gaps, go-to-market gaps, compliance needs, support gaps, risks, decisions, Product alignment, Operations dependencies, open questions, validation report, and explicit `TBD` gaps for unsupported assumptions. | PASS |
 | Source confidence policy exists | `source_confidence_policy.md`. | PASS |
 | Freshness policy exists | `freshness_policy.md`. | PASS |
 | Epic 3 can locate artifacts predictably | `epic_3_handoff_packet.md` and `folder_structure.md` define stable paths; `npm run brain:search` includes `.ai/brain/domains` and YAML files. | PASS |
@@ -50,6 +51,7 @@ Metadata:
 | Product feature extraction check | PASS | Product `feature_inventory.json` parses; 24 features include status, source evidence policy, source authority legend, confidence, and freshness; Markdown includes status groups, duplicate report, conflict report, missing acceptance criteria, and missing success metrics. |
 | Product roadmap extraction check | PASS | Product `roadmap.json` parses; 20 roadmap items include phase/status, source evidence, confidence, freshness, acceptance criteria, dependencies, risks, and owner roles; Markdown includes roadmap table, now/next/later grouping, blocked items, deprecated items, gap report, and priority inconsistency report. |
 | Design domain structural check | PASS | Parsed Design YAML/JSON artifacts; verified 15 required/new files, shared `DOMAIN_SCHEMA.yaml` keys/enums for entities/relationships/decisions/constraints, 10 source records, token/component/mismatch source-confidence-freshness coverage, component state fields, mismatch severity/owner fields, and central registry/folder/resolver contract wiring on 2026-06-29. |
+| Business domain structural check | PASS | Parsed Business YAML/JSON artifacts; verified 9 required files, 8 dedicated Business artifacts, 13 source entries, 9 missing source entries, 8 KPI entries, 10 stakeholder entries, 10 risks, 10 Product alignment entries, 10 open questions, source/confidence/freshness coverage, and central registry/Epic wiring on 2026-07-01. |
 | `node --check .ai/brain/scripts/health-check.mjs` | PASS | Health-check script syntax is valid after adding `.ai/brain/domains` scan roots. |
 | `npm run brain:index` | PASS | Indexed 428 files across 86 directories after adding Design token/component/mismatch artifacts. |
 | `npm run brain:search -- "domain_registry.yaml" --limit=5` | PASS | Top result is `.ai/brain/domains/domain_registry.yaml`. |

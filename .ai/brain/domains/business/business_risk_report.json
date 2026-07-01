@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "business",
+  "artifact_id": "business-risk-report",
+  "last_updated": "2026-07-01",
+  "owner_role": "Business owner",
+  "status": "active",
+  "risks": [
+    {
+      "risk_id": "BIZ-RISK-001",
+      "risk": "Demand validation is not complete.",
+      "severity": "High",
+      "status": "Open",
+      "impact": "Public readiness, market fit, repeat usage, and monetization claims cannot be proven.",
+      "mitigation": "Run controlled tests, summarize results, and define KPI thresholds before broader launch claims.",
+      "source": ["docs/product/PRODUCT_CHECKPOINT_3.md", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "risk_id": "BIZ-RISK-002",
+      "risk": "KPI thresholds are missing.",
+      "severity": "High",
+      "status": "Open",
+      "impact": "Named metrics cannot support pass/fail business decisions.",
+      "mitigation": "Define thresholds, owner, measurement method, and evidence source for each KPI.",
+      "source": ["docs/product/PRD.md", ".ai/brain/domains/business/kpi_map.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "risk_id": "BIZ-RISK-003",
+      "risk": "Premature monetization could damage recommendation trust.",
+      "severity": "High",
+      "status": "Open",
+      "impact": "Paid placements, premium, subscriptions, or search limits could conflict with MVP trust and Product scope.",
+      "mitigation": "Keep monetization out of MVP; require demand/trust evidence and Product approval before experiments.",
+      "source": ["docs/product/MONETIZATION_PLAN.md", "docs/product/PRODUCT_DECISIONS.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "risk_id": "BIZ-RISK-004",
+      "risk": "Public launch readiness is blocked by Operations gaps.",
+      "severity": "High",
+      "status": "Open",
+      "impact": "Missing production deployment, observability, support, native release, and incident readiness can invalidate launch claims.",
+      "mitigation": "Use Operations readiness artifacts before public testing or launch approval.",
+      "source": [".ai/brain/domains/operations/", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "Medium",
+      "freshness": "Current"
+    },
+    {
+      "risk_id": "BIZ-RISK-005",
+      "risk": "Data reliability and price accuracy can erode trust.",
+      "severity": "High",
+      "status": "Open",
+      "impact": "Handcrafted prices and missing production verification can mislead users if claims are overstated.",
+      "mitigation": "Keep estimated-price copy, controlled seed data stance, price verification process, and data-quality review before public use.",
+      "source": ["docs/data/DATA_STRATEGY.md", "docs/data/PRICE_VERIFICATION_PROCESS.md", "docs/product/MVP_SCOPE.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "risk_id": "BIZ-RISK-006",
+      "risk": "Scraping or provider misuse can create legal/compliance exposure.",
+      "severity": "High",
+      "status": "Open",
+      "impact": "Unapproved data acquisition can cause legal, provider, operational, or reputational harm.",
+      "mitigation": "Follow scraping policy and provider terms; require legal/compliance approval before research or production data use.",
+      "source": ["docs/data/SCRAPING_POLICY.md", "docs/data/DATA_STRATEGY.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "risk_id": "BIZ-RISK-007",
+      "risk": "Stakeholder ownership is role-based only.",
+      "severity": "Medium",
+      "status": "Open",
+      "impact": "Decisions may lack accountable human owners for business, legal, support, partnerships, and launch.",
+      "mitigation": "Assign named owners before approval-sensitive business decisions.",
+      "source": [".ai/brain/domains/business/stakeholder_map.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "risk_id": "BIZ-RISK-008",
+      "risk": "Cost and operating model are unknown.",
+      "severity": "Medium",
+      "status": "Open",
+      "impact": "Provider costs, hosting, support, data review, and acquisition assumptions cannot be evaluated.",
+      "mitigation": "Define cost model before provider, launch, or monetization commitments.",
+      "source": ["Repository inspection", "docs/product/MONETIZATION_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "risk_id": "BIZ-RISK-009",
+      "risk": "Partnership and revenue hypotheses can be mistaken for approved scope.",
+      "severity": "Medium",
+      "status": "Open",
+      "impact": "Future ideas may drive premature owner tools, paid placements, affiliate links, or integrations.",
+      "mitigation": "Keep hypotheses marked post-MVP and require Product/Architecture/Operations review.",
+      "source": ["docs/product/MONETIZATION_PLAN.md", "docs/roadmap/ROADMAP.md", "docs/data/DATA_STRATEGY.md"],
+      "confidence": "Medium",
+      "freshness": "Current"
+    },
+    {
+      "risk_id": "BIZ-RISK-010",
+      "risk": "Support model is missing.",
+      "severity": "Medium",
+      "status": "Open",
+      "impact": "Public testing or launch may create feedback, data-quality, or user issue volume without a process.",
+      "mitigation": "Define support owner, intake channel, triage rules, and escalation before public testing.",
+      "source": ["Repository inspection", "Operations domain"],
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ]
+}

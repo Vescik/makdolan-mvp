@@ -1626,3 +1626,42 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-OPS-004`.
+
+## 2026-07-01: Epic 2 Business Domain Builder
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-business-domain-builder`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-BIZ-001` by expanding `.ai/brain/domains/business/` into a source-aware Business Knowledge Domain.
+- Changed: Documented Business goals, target markets, customer segments, stakeholder roles, KPI signals, monetization constraints, cost/revenue gaps, go-to-market gaps, compliance needs, support gaps, business decisions, dependency map, open questions, Product alignment, and Operations dependencies.
+- Changed: Added dedicated Business artifacts for KPI map, stakeholder map, business risk report, Product alignment report, and machine-readable JSON companions.
+- Changed: Updated central registry, Epic 2 acceptance/risk/rollback/phase tracking, knowledge gap reporting, Epic 3 handoff risk routing, and AI Brain index artifacts.
+- Source evidence: `.ai/brain/domains/business/domain.yaml`.
+- Source evidence: `.ai/brain/domains/business/index.md`.
+- Source evidence: `.ai/brain/domains/business/source_map.json`.
+- Source evidence: `.ai/brain/domains/business/kpi_map.md`.
+- Source evidence: `.ai/brain/domains/business/stakeholder_map.md`.
+- Source evidence: `.ai/brain/domains/business/business_risk_report.md`.
+- Source evidence: `.ai/brain/domains/business/product_alignment_report.md`.
+- Source evidence: `docs/product/PRODUCT_DECISIONS.md`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/PRD.md`.
+- Source evidence: `docs/product/MONETIZATION_PLAN.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/testing/USER_TESTING_PLAN.md`.
+- Source evidence: `docs/data/DATA_STRATEGY.md`.
+- Source evidence: `docs/data/SCRAPING_POLICY.md`.
+- Source evidence: `.ai/brain/domains/operations/environment_map.md`.
+- Source evidence: `.ai/brain/domains/operations/deployment_runbook.md`.
+- Source evidence: `.ai/brain/domains/operations/observability_map.md`.
+- Files or areas: `.ai/brain/domains/business/`, `.ai/brain/domains/domain_registry.yaml`, `.ai/brain/domains/knowledge_gap_report.md`, `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, `.ai/brain/domains/EPIC3_HANDOFF_PACKET.md`, `.ai/brain/index/`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-BIZ-001 structural check: PASS, verified 9 required files, 8 dedicated Business artifacts, 13 source entries, 9 missing source entries, 8 KPI entries, 10 stakeholder entries, 10 risks, 10 Product alignment entries, 10 open questions, source/confidence/freshness coverage, and JSON/YAML validity.
+- Validation: npm run brain:index: PASS, indexed 461 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted with a 120-second bound after deterministic validation on 2026-07-01; it inspected the diff and ran JSON/YAML checks, but timed out without final verdict or actionable findings. Deterministic gates remained PASS.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-BIZ-001`.

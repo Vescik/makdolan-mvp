@@ -11,8 +11,8 @@ Metadata:
 | authority | Provides the Layer 2 to Layer 3 handoff for future Intelligence Layer work. |
 | domain | Knowledge domains |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
 ## Task
 
@@ -53,3 +53,4 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 | Retrieval ranks advisory/generated artifacts too highly. | Epic 3 should use class/authority fields from registry and source maps. |
 | Missing facts are inferred by agents. | Preserve `TBD` values and open-question files in retrieval results. |
 | Search cannot answer cross-domain impact questions. | Use `cross_domain_dependency_map.md` as the initial dependency graph and keep `CROSS_DOMAIN_DEPENDENCIES.md` as the compatibility reference. |
+| Business hypotheses are retrieved as approved scope. | Use Business `source_map.json`, `kpi_map.md`, `stakeholder_map.md`, `business_risk_report.md`, and `product_alignment_report.md` to preserve `TBD` status, Product-scope constraints, and Operations readiness dependencies. |

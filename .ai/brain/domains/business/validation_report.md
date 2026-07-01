@@ -7,16 +7,42 @@ Metadata:
 | id | `domain-business-validation-report` |
 | class | `canonical` |
 | owner | Business owner |
-| status | `needs-review` |
-| authority | Records Business validation status and required checks. |
+| status | `active` |
+| authority | Records Business validation status, required checks, and MIP-E2-BIZ-001 acceptance evidence. |
 | domain | Business |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
-| Check | Result | Source | Confidence | Freshness |
+## MIP-E2-BIZ-001 Build Status
+
+| Acceptance area | Result | Evidence | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
-| Monetization stance inspected. | PASS | `docs/product/MONETIZATION_PLAN.md` | High | Current |
-| Product scope constraints inspected. | PASS | `docs/product/MVP_SCOPE.md`, `docs/product/PRODUCT_DECISIONS.md` | High | Current |
-| Actual demand/user-test results found. | TBD | Repo inspection | High | Current |
-| Business-domain validation profile. | Docs-Only or AI Brain Governance; app/release profiles if scope changes behavior or release. | `.ai/brain/governance/validation-profiles.md` | High | Current |
+| Business goals sourced or marked TBD | PASS | `index.md` and `domain.yaml` include sourced goals for demand validation and controlled testing; public launch remains blocked/TBD. | High | Current |
+| KPIs defined or flagged missing | PASS | `kpi_map.md` and `kpi_map.json` list 8 KPI signals and missing thresholds, owners, analytics, privacy review, and result evidence. | High | Current |
+| Stakeholders mapped or flagged missing | PASS | `stakeholder_map.md` and `stakeholder_map.json` map 10 stakeholder roles and missing named owner gaps. | High | Current |
+| Unsupported assumptions marked | PASS | `product_alignment_report.md`, `business_risk_report.md`, and `open_questions.md` mark unsupported revenue, public launch, partnership, Rzeszow rationale, support, and KPI assumptions as TBD. | High | Current |
+| Product dependencies mapped | PASS | `product_alignment_report.md` and `dependency_map.md` route Product decision and MVP scope constraints. | High | Current |
+| Operations dependencies mapped | PASS | `dependency_map.md`, `business_risk_report.md`, and `product_alignment_report.md` route release, deployment, observability, support, and incident readiness gaps to Operations. | High | Current |
+| Compliance risks flagged | PASS | `business_risk_report.md` covers scraping, provider terms, location privacy, data quality, partnerships, and analytics review gaps. | High | Current |
+
+## Required Validation For Business Changes
+
+| Change type | Required validation | Source | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Business docs/artifacts only | `git diff --check`, `npm run brain:index`, `npm run brain:health`; broad domain builds should run `bash scripts/diff-gate.sh`. | `.ai/brain/governance/validation-profiles.md` | High | Current |
+| Monetization/pricing/payment changes | Product, Architecture, Operations, Testing, privacy/security review, and full app validation. | `docs/product/PRODUCT_DECISIONS.md`, `docs/product/MONETIZATION_PLAN.md` | High | Current |
+| Analytics or data collection changes | Privacy/compliance review plus Architecture, Product, Testing, and Operations validation. | `docs/data/DATA_STRATEGY.md`, `docs/product/PRODUCT_CHECKPOINT_3.md` | High | Current |
+| Public launch or support claims | Product readiness, Testing evidence, Operations readiness, and Business owner approval. | `docs/product/PRODUCT_CHECKPOINT_3.md`, `.ai/brain/domains/operations/` | High | Current |
+
+## Validation Evidence
+
+| Command or check | Result | Key output | Scope reason |
+| --- | --- | --- | --- |
+| MIP-E2-BIZ-001 structural check | PASS | Verified 9 required files, 8 dedicated Business artifacts, 13 source entries, 9 missing source entries, 8 KPI entries, 10 stakeholder entries, 10 risks, 10 Product alignment entries, 10 open questions, source/confidence/freshness coverage, and JSON/YAML validity. | Focused structural validation for Business Knowledge Domain Builder acceptance. |
+| `npm run brain:index` | PASS | Indexed 461 files across 86 directories and refreshed `.ai/brain/index/`. | Required AI Brain index refresh after domain artifacts changed. |
+| `npm run brain:health` | PASS | AI Brain health check reported 0 errors and 0 warnings; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan passed. | Required AI Brain governance validation for broad domain artifacts. |
+| `bash scripts/diff-gate.sh` | PASS | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export. | Full local confidence gate for broad AI Brain/domain documentation changes. |
+| Local `codex review --uncommitted` | PARTIAL | Started with a 120-second bound after deterministic validation; it inspected the diff and ran JSON/YAML checks, but timed out without final verdict or actionable findings. | Local checker attempt for broad docs-only changes; deterministic gates remained PASS. |
+
+Note: This build is documentation/AI Brain only. It does not implement analytics, payments, pricing, support tooling, partnerships, compliance approvals, deployment, or product behavior.

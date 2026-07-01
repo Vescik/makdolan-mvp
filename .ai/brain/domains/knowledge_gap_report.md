@@ -11,8 +11,8 @@ Metadata:
 | authority | Tracks missing evidence and TBDs for Epic 2 Knowledge Domains. |
 | domain | Knowledge domains |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-30 |
-| review_after | 2026-07-30 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
 ## Knowledge Gaps
 
@@ -31,6 +31,7 @@ Metadata:
 | `KD-GAP-11` | Backend/API contract and integration tests are not present because no backend/API implementation is shipped. | Architecture, Development, Testing, Operations | `.ai/brain/domains/development/api_map.md`; `.ai/brain/domains/architecture/system_boundary_map.md`; `.ai/brain/domains/testing/validation_report.md`. | `TBD` |
 | `KD-GAP-12` | Persistence, migration, and schema validation tests are not present because database persistence is not shipped. | Architecture, Development, Testing, Operations | `.ai/brain/domains/development/data_model_map.md`; `.ai/brain/domains/architecture/data_flow_map.md`; `.ai/brain/domains/testing/validation_report.md`. | `TBD` |
 | `KD-GAP-13` | Performance thresholds and benchmark scripts for recommendation flow or web build are not defined. | Architecture, Development, Testing, Operations | `docs/VERIFY_MATRIX.md`; `.ai/brain/domains/testing/open_questions.md`; `.ai/brain/domains/testing/validation_report.md`. | `TBD` |
+| `KD-GAP-14` | Business owner names, numeric KPI thresholds, completed user-test results, approved monetization path, cost model, go-to-market plan, compliance review, support model, and partnership readiness are not sourced. | Business, Product, Operations, Testing, UX | `.ai/brain/domains/business/kpi_map.md`; `.ai/brain/domains/business/stakeholder_map.md`; `.ai/brain/domains/business/business_risk_report.md`; `.ai/brain/domains/business/product_alignment_report.md`. | `TBD` |
 
 ## Gap Rule
 

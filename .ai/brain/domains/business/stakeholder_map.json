@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "business",
+  "artifact_id": "business-stakeholder-map",
+  "last_updated": "2026-07-01",
+  "owner_role": "Business owner",
+  "status": "active",
+  "stakeholders": [
+    {
+      "stakeholder_id": "BIZ-STK-001",
+      "role": "Business owner",
+      "decision_area": "Business goals, KPIs, monetization hypotheses, go-to-market assumptions, stakeholder review.",
+      "current_owner_status": "Role known, real person TBD",
+      "source": ["Business domain ownership model"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "gap": "No named owner."
+    },
+    {
+      "stakeholder_id": "BIZ-STK-002",
+      "role": "Product owner",
+      "decision_area": "Product decisions, MVP scope, target users, public-readiness scope.",
+      "current_owner_status": "Role known, real person TBD",
+      "source": ["docs/product/PRODUCT_DECISIONS.md", "docs/product/MVP_SCOPE.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "No named owner."
+    },
+    {
+      "stakeholder_id": "BIZ-STK-003",
+      "role": "Operations owner",
+      "decision_area": "Release/deployment readiness, support readiness, observability, incident routing.",
+      "current_owner_status": "Role known, real person TBD",
+      "source": [".ai/brain/domains/operations/"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "gap": "No named owner."
+    },
+    {
+      "stakeholder_id": "BIZ-STK-004",
+      "role": "Quality lead",
+      "decision_area": "Controlled test validation, smoke checks, release validation, KPI evidence quality.",
+      "current_owner_status": "Role known, real person TBD",
+      "source": ["docs/testing/USER_TESTING_PLAN.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "No named owner."
+    },
+    {
+      "stakeholder_id": "BIZ-STK-005",
+      "role": "UX researcher",
+      "decision_area": "Controlled testing, user comprehension, trust signals, feedback synthesis.",
+      "current_owner_status": "Role inferred from testing plan, real person TBD",
+      "source": ["docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "gap": "No named owner."
+    },
+    {
+      "stakeholder_id": "BIZ-STK-006",
+      "role": "Data owner",
+      "decision_area": "Price verification, coverage gaps, data quality, data-source compliance.",
+      "current_owner_status": "Role inferred, real person TBD",
+      "source": ["docs/data/DATA_STRATEGY.md", "docs/data/PRICE_VERIFICATION_PROCESS.md"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "gap": "No named owner."
+    },
+    {
+      "stakeholder_id": "BIZ-STK-007",
+      "role": "Architecture review board",
+      "decision_area": "Payments, analytics, providers, backend, data-source architecture, compliance-impacting integration.",
+      "current_owner_status": "Role known from domain conventions, real person TBD",
+      "source": [".ai/brain/domains/architecture/", "docs/data/DATA_STRATEGY.md"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "gap": "No named owner."
+    },
+    {
+      "stakeholder_id": "BIZ-STK-008",
+      "role": "Legal/compliance owner",
+      "decision_area": "Scraping research, provider terms, location privacy, partnerships, data rights.",
+      "current_owner_status": "Missing/TBD",
+      "source": ["docs/data/SCRAPING_POLICY.md", "docs/data/DATA_STRATEGY.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "No legal/compliance owner identified."
+    },
+    {
+      "stakeholder_id": "BIZ-STK-009",
+      "role": "Support owner",
+      "decision_area": "Public testing support model, user contact, issue escalation, customer feedback operations.",
+      "current_owner_status": "Missing/TBD",
+      "source": ["Repository inspection", "Operations domain"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "No support process or owner found."
+    },
+    {
+      "stakeholder_id": "BIZ-STK-010",
+      "role": "Partner/sales owner",
+      "decision_area": "Restaurant partnerships, affiliate/referral links, self-service subscription, official data relationships.",
+      "current_owner_status": "Missing/TBD",
+      "source": ["docs/product/MONETIZATION_PLAN.md", "docs/data/DATA_STRATEGY.md"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "gap": "No approved partnership owner or pipeline."
+    }
+  ],
+  "missing_ownership_report": [
+    {
+      "missing_owner": "Named Business owner",
+      "impact": "KPI thresholds, monetization, cost, and launch decisions remain role-based only.",
+      "required_before": "Phase certification or business decision approval."
+    },
+    {
+      "missing_owner": "Legal/compliance owner",
+      "impact": "Scraping, provider, location privacy, data rights, analytics, and partnership reviews cannot be approved.",
+      "required_before": "Public data use, analytics, scraping research, or partnerships."
+    },
+    {
+      "missing_owner": "Support owner",
+      "impact": "Public testing or launch support readiness cannot be claimed.",
+      "required_before": "Public MVP or broader beta."
+    },
+    {
+      "missing_owner": "Partner/sales owner",
+      "impact": "Partnership and restaurant self-service hypotheses cannot become actionable.",
+      "required_before": "Partnership outreach or monetization experiments."
+    }
+  ]
+}

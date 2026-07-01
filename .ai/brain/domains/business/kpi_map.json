@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "business",
+  "artifact_id": "business-kpi-map",
+  "last_updated": "2026-07-01",
+  "owner_role": "Business owner",
+  "status": "active",
+  "kpis": [
+    {
+      "kpi_id": "BIZ-KPI-001",
+      "name": "Budget search completion rate",
+      "kpi": "Budget search completion rate",
+      "business_question": "Can users complete budget-first searches successfully?",
+      "current_status": "Signal defined, not measured",
+      "threshold": "TBD",
+      "measurement_method": "Future controlled test notes or analytics, not implemented.",
+      "owner": "Business owner, Product owner, Quality lead",
+      "source": ["docs/product/PRD.md", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "Numeric threshold and measurement source missing."
+    },
+    {
+      "kpi_id": "BIZ-KPI-002",
+      "name": "Recommendation usefulness",
+      "kpi": "Recommendation usefulness",
+      "business_question": "Do recommendations help users choose food?",
+      "current_status": "Signal defined, not measured",
+      "threshold": "TBD",
+      "measurement_method": "Future details opens, usefulness feedback, or manual post-test answers.",
+      "owner": "Business owner, Product owner, UX researcher",
+      "source": ["docs/product/PRD.md", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "No completed user-test result summary or usefulness instrumentation."
+    },
+    {
+      "kpi_id": "BIZ-KPI-003",
+      "name": "Decision speed",
+      "kpi": "Decision speed",
+      "business_question": "Can users move from budget input to useful results quickly?",
+      "current_status": "Signal defined, not measured",
+      "threshold": "TBD",
+      "measurement_method": "Future moderated test observation or analytics, not implemented.",
+      "owner": "Business owner, UX researcher, Quality lead",
+      "source": ["docs/product/PRD.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "No timing baseline or success threshold."
+    },
+    {
+      "kpi_id": "BIZ-KPI-004",
+      "name": "Coverage gap rate",
+      "kpi": "Coverage gap rate",
+      "business_question": "Are no-result gaps decreasing as data improves?",
+      "current_status": "Signal defined, not measured",
+      "threshold": "TBD",
+      "measurement_method": "Future no-results tracking or manual test observations.",
+      "owner": "Business owner, Product owner, Data owner",
+      "source": ["docs/product/PRD.md", "docs/data/DATA_STRATEGY.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "No analytics, backend, or result summary."
+    },
+    {
+      "kpi_id": "BIZ-KPI-005",
+      "name": "Repeat usage",
+      "kpi": "Repeat usage",
+      "business_question": "Do users return for additional quick food decisions?",
+      "current_status": "Signal defined, not measured",
+      "threshold": "TBD",
+      "measurement_method": "Future analytics or longitudinal test, not implemented.",
+      "owner": "Business owner, Product owner",
+      "source": ["docs/product/PRD.md", "docs/product/MONETIZATION_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "No persistence, analytics, account, or repeat-use measurement source."
+    },
+    {
+      "kpi_id": "BIZ-KPI-006",
+      "name": "Recommendation trust",
+      "kpi": "Recommendation trust",
+      "business_question": "Do users trust estimated prices, tags, and reason chips enough to decide?",
+      "current_status": "Planned qualitative signal",
+      "threshold": "TBD",
+      "measurement_method": "Controlled user-test observations and post-test answers.",
+      "owner": "Business owner, UX researcher, Product owner",
+      "source": ["docs/product/PRODUCT_CHECKPOINT_3.md", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "gap": "No completed controlled-test evidence."
+    },
+    {
+      "kpi_id": "BIZ-KPI-007",
+      "name": "Price mismatch rate",
+      "kpi": "Price mismatch rate",
+      "business_question": "How often are prices wrong or distrusted?",
+      "current_status": "Future data-quality signal",
+      "threshold": "TBD",
+      "measurement_method": "Future user observations, review queue, or manual feedback.",
+      "owner": "Business owner, Data owner, Operations owner",
+      "source": ["docs/data/PRICE_VERIFICATION_PROCESS.md", "docs/data/DATA_STRATEGY.md"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "gap": "User observation flow and review queue are not implemented."
+    },
+    {
+      "kpi_id": "BIZ-KPI-008",
+      "name": "Willingness-to-pay or conversion signal",
+      "kpi": "Willingness-to-pay or conversion signal",
+      "business_question": "Is any monetization path viable without hurting trust?",
+      "current_status": "Post-MVP hypothesis",
+      "threshold": "TBD",
+      "measurement_method": "Future fake-door, partner, or billing experiment only after approval.",
+      "owner": "Business owner",
+      "source": ["docs/product/MONETIZATION_PLAN.md", "docs/roadmap/ROADMAP.md"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "gap": "No approved monetization experiment or demand validation."
+    }
+  ],
+  "missing_kpi_report": [
+    {
+      "missing_item": "Numeric thresholds for each KPI",
+      "impact": "Cannot declare success, failure, or readiness from metric names alone.",
+      "required_before": "Public-readiness or monetization claims."
+    },
+    {
+      "missing_item": "Measurement owner per KPI",
+      "impact": "Accountability remains role-based and incomplete.",
+      "required_before": "Controlled-test summary and backlog prioritization."
+    },
+    {
+      "missing_item": "Completed controlled-test result summary",
+      "impact": "Demand and recommendation usefulness remain unproven.",
+      "required_before": "Public testing or launch claims."
+    },
+    {
+      "missing_item": "Analytics/event taxonomy",
+      "impact": "Repeat usage, coverage gaps, and conversion cannot be measured automatically.",
+      "required_before": "Broader beta or public MVP instrumentation."
+    },
+    {
+      "missing_item": "Privacy/compliance review for analytics",
+      "impact": "Instrumentation could collect sensitive behavior without approval.",
+      "required_before": "Analytics implementation."
+    }
+  ]
+}

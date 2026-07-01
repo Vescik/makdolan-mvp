@@ -11,8 +11,8 @@ Metadata:
 | authority | Tracks cross-domain contradictions, source conflicts, and knowledge gaps discovered during the domain build. |
 | domain | Knowledge domains |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
 ## Contradictions Or Source Mismatches
 
@@ -34,3 +34,4 @@ Metadata:
 | `KD-GAP-04` | Business metrics and monetization experiments are not validated. | Business, Product, UX | `docs/product/MONETIZATION_PLAN.md`, `docs/product/PRD.md`. | `TBD` |
 | `KD-GAP-05` | Epic 3 retrieval output does not yet have authority-aware JSON implementation. | Development, Operations, Testing | `.ai/brain/governance/retrieval-contracts.md` defers JSON/authority-aware ranking. | `TBD` |
 | `KD-GAP-06` | Screen-reader, keyboard/focus, responsive screenshot, and native accessibility evidence is not recorded. | UX, Design, Testing, Development | `src/screens/` and `src/ui/` include accessibility props, but `docs/testing/MANUAL_SMOKE_CHECKLIST.md` has no completed assistive-tech evidence. | `TBD` |
+| `KD-GAP-14` | Business owner names, numeric KPI thresholds, completed user-test results, approved monetization path, cost model, go-to-market plan, compliance review, support model, and partnership readiness are not sourced. | Business, Product, Operations, Testing, UX | `.ai/brain/domains/business/kpi_map.md`; `.ai/brain/domains/business/stakeholder_map.md`; `.ai/brain/domains/business/business_risk_report.md`; `.ai/brain/domains/business/product_alignment_report.md`. | `TBD` |

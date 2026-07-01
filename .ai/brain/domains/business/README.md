@@ -7,32 +7,40 @@ Metadata:
 | id | `domain-business` |
 | class | `canonical` |
 | owner | Business owner |
-| status | `needs-review` |
-| authority | Routes business assumptions, monetization stance, success metrics, and commercial unknowns. |
+| status | `active` |
+| authority | Business domain entrypoint for goals, markets, customers, stakeholders, KPIs, monetization, risks, compliance, support gaps, decisions, and dependencies. |
 | domain | Business |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
-## Ownership
+Use these files:
 
-Owns market assumptions, business metrics, monetization stance, commercial risks, and business open questions.
+- `domain.yaml`
+- `index.md`
+- `source_map.json`
+- `source-map.md`
+- `kpi_map.md`
+- `kpi_map.json`
+- `stakeholder_map.md`
+- `stakeholder_map.json`
+- `business_risk_report.md`
+- `business_risk_report.json`
+- `product_alignment_report.md`
+- `product_alignment_report.json`
+- `glossary.md`
+- `decisions.md`
+- `rules.md`
+- `dependency_map.md`
+- `open_questions.md`
+- `validation_report.md`
 
-Does not own MVP feature scope without Product approval, implementation details, design system, or release operations.
+Do not infer revenue, pricing, KPI thresholds, cost model, stakeholders, partnerships, compliance approvals, support model, go-to-market plan, analytics readiness, or public launch readiness beyond the sourced evidence in those files.
 
-## Structured Knowledge
+For Product scope alignment, start with `product_alignment_report.md`.
 
-| Claim | Source | Confidence | Freshness |
-| --- | --- | --- | --- |
-| MVP monetization is not in scope. | `docs/product/MONETIZATION_PLAN.md`, `docs/product/MVP_SCOPE.md` | High | Current |
-| Future monetization options are hypotheses, not approved MVP features. | `docs/product/MONETIZATION_PLAN.md`, `docs/product/PRODUCT_DECISIONS.md` | High | Current |
-| Product success depends on validating user demand for budget-first food decisions. | `docs/product/PRD.md`, `project-context/PRODUCT_BRIEF.md` | High | Current |
-| Controlled user-test results and validated demand metrics are not present. | `docs/testing/USER_TESTING_PLAN.md`, repo inspection | High | Current |
+For success metrics, start with `kpi_map.md`; named metric signals are not pass/fail thresholds.
 
-## Validation And Freshness
+For Business risk and compliance routing, start with `business_risk_report.md`.
 
-Business docs use docs-only or AI Brain Governance validation. Any business change that expands product scope must go through Product and appropriate app validation if behavior changes.
-
-## Stop Conditions
-
-Stop before adding paywalls, subscriptions, pricing experiments, restaurant partnerships, production scraping, analytics collection, or commercial commitments without approved product/business decisions.
+For owner gaps, start with `stakeholder_map.md`.
