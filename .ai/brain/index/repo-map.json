@@ -1138,7 +1138,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 12463,
+      "sizeBytes": 12598,
       "categories": [
         "important",
         "doc"
@@ -1147,7 +1147,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 21441,
+      "sizeBytes": 21720,
       "categories": [
         "important",
         "config"
@@ -1665,7 +1665,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/domain.yaml",
-      "sizeBytes": 21527,
+      "sizeBytes": 23014,
       "categories": [
         "important",
         "config"
@@ -1683,7 +1683,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/index.md",
-      "sizeBytes": 11714,
+      "sizeBytes": 12408,
       "categories": [
         "important",
         "doc"
@@ -1745,8 +1745,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/testing/test_strategy.json",
+      "sizeBytes": 29513,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/testing/test_strategy.md",
+      "sizeBytes": 25958,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/testing/validation_report.md",
-      "sizeBytes": 7692,
+      "sizeBytes": 8286,
       "categories": [
         "important",
         "doc"
@@ -2249,7 +2266,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 115412,
+      "sizeBytes": 118672,
       "categories": [
         "important",
         "doc"
@@ -3392,7 +3409,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 13573,
+      "sizeBytes": 13873,
       "categories": [
         "important",
         "doc"
@@ -3418,7 +3435,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 23419,
+      "sizeBytes": 24260,
       "categories": [
         "important",
         "doc"
@@ -4334,6 +4351,8 @@
         ".ai/brain/domains/testing/rules.md",
         ".ai/brain/domains/testing/source_map.json",
         ".ai/brain/domains/testing/source-map.md",
+        ".ai/brain/domains/testing/test_strategy.json",
+        ".ai/brain/domains/testing/test_strategy.md",
         ".ai/brain/domains/testing/validation_report.md",
         ".ai/brain/domains/testing/validation-report.md",
         ".ai/brain/domains/ux/accessibility_audit.json",
@@ -4483,6 +4502,7 @@
         ".ai/brain/domains/testing/README.md",
         ".ai/brain/domains/testing/rules.md",
         ".ai/brain/domains/testing/source-map.md",
+        ".ai/brain/domains/testing/test_strategy.md",
         ".ai/brain/domains/testing/validation_report.md",
         ".ai/brain/domains/testing/validation-report.md",
         ".ai/brain/domains/ux/accessibility_audit.md",

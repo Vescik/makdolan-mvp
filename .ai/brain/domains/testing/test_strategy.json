@@ -1,0 +1,440 @@
+{
+  "schema_version": "1.0",
+  "id": "domain-testing-test-strategy",
+  "class": "canonical",
+  "owner_role": "Quality lead",
+  "status": "active",
+  "domain": "Testing",
+  "created": "2026-07-01",
+  "last_reviewed": "2026-07-01",
+  "review_after": "2026-08-01",
+  "authority": "Defines Testing strategy, test levels, quality gates, release blockers, and missing testing capabilities for Makdolan.",
+  "test_levels": [
+    {
+      "test_level": "unit",
+      "purpose": "Validate pure functions, deterministic recommendation behavior, seed data constraints, labels, reason chips, and budget validation.",
+      "scope": "src/domain/recommendations/ and src/screens/budgetValidation.ts.",
+      "tools_if_known": "Vitest via npm test; vitest.config.ts includes src/**/*.test.ts.",
+      "ownership": "Engineering lead; Quality lead.",
+      "when_it_runs": "Local development, scripts/diff-gate.sh, and CI workflows that run npm test.",
+      "required_coverage": "Current deterministic scoring, tag labels, reason chips, budget validation, and future pure helpers.",
+      "quality_gate": "Unit tests must pass in local gate and CI before readiness claims.",
+      "failure_handling": "Fix failing test or source behavior; do not skip without documented scope reason.",
+      "related_domains": ["Product", "Development", "Testing"],
+      "source": ["package.json", "vitest.config.ts", "src/**/*.test.ts", "scripts/diff-gate.sh", ".github/workflows/verify-mobile-web.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_level": "component/widget",
+      "purpose": "Validate rendered UI primitives, screen-level component states, accessibility props, responsive behavior, and component integration with UX flows.",
+      "scope": "Shared UI primitives, screen-level patterns, route-rendered UI states, and design component maps.",
+      "tools_if_known": "TBD; no React Native Testing Library, Storybook, screenshot, or widget/component harness found.",
+      "ownership": "Design system owner; Engineering lead; Quality lead; UX researcher.",
+      "when_it_runs": "Required before broad component/UI changes, formal component-library readiness, or UI regression claims; automated cadence TBD.",
+      "required_coverage": "Shared primitives, preference chips, result cards, screen states, accessibility props, and future formal design-system components.",
+      "quality_gate": "Missing component/widget tests block component-library and rendered UI coverage claims unless completed manual evidence is recorded.",
+      "failure_handling": "Keep affected UI items uncovered or manual-required; add rendered tests or manual evidence before readiness claims.",
+      "related_domains": ["Design", "UX", "Development", "Testing", "Product"],
+      "source": ["project-context/TEST_STRATEGY.md", "docs/VERIFY_MATRIX.md", ".ai/brain/domains/design/component_map.md", ".ai/brain/domains/testing/index.md", "repo inspection"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_level": "integration",
+      "purpose": "Validate interactions between app modules, services, APIs, persistence, and provider boundaries once they exist.",
+      "scope": "Current local-only app has no shipped backend/API/database integration boundary.",
+      "tools_if_known": "TBD; no integration harness found.",
+      "ownership": "Engineering lead; Quality lead; Architecture review board.",
+      "when_it_runs": "TBD; required before backend/API/persistence/provider work is marked done.",
+      "required_coverage": "Future backend/API, persistence, provider, auth, moderation, and remote-data flows.",
+      "quality_gate": "Missing integration tests block future shipped integration claims.",
+      "failure_handling": "Keep work blocked or mark gap until contracts, fixtures, and harness exist.",
+      "related_domains": ["Architecture", "Development", "Operations", "Testing"],
+      "source": [".ai/brain/domains/development/api_map.md", ".ai/brain/domains/architecture/architecture_risk_report.md", "repo inspection"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_level": "end-to-end",
+      "purpose": "Validate complete user journeys across budget entry, preferences, results, details, recovery, and profile placeholder routes.",
+      "scope": "Root, preferences, results, recommendation details, and local preferences routes.",
+      "tools_if_known": "TBD; no Playwright, Cypress, Detox, or equivalent harness found. Manual smoke checklist is current fallback.",
+      "ownership": "Quality lead; UX researcher; Engineering lead.",
+      "when_it_runs": "Manual smoke before broader user testing or release-readiness claims; automated cadence TBD.",
+      "required_coverage": "Core budget-to-detail route flow and route recovery readiness.",
+      "quality_gate": "E2E or completed manual smoke evidence required before route-flow readiness claims.",
+      "failure_handling": "Record failing step, owner, affected route, and block readiness until fixed or accepted.",
+      "related_domains": ["Product", "UX", "Development", "Operations", "Testing"],
+      "source": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", ".ai/brain/domains/testing/coverage_map.md", ".ai/brain/domains/development/api_map.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_level": "contract",
+      "purpose": "Validate request/response/event schemas, auth, authorization, validation, and error behavior for public or internal service contracts.",
+      "scope": "Current REST/GraphQL/RPC/event contracts are not shipped.",
+      "tools_if_known": "TBD; no contract-test tool or API schema found.",
+      "ownership": "Architecture review board; Engineering lead; Quality lead.",
+      "when_it_runs": "Required before backend/API/event/provider contract implementation.",
+      "required_coverage": "Future REST, GraphQL, RPC, event, queue, CLI contract, and provider-facing boundaries.",
+      "quality_gate": "Missing contract tests block backend/API/event readiness claims.",
+      "failure_handling": "Keep contracts marked TBD; add schemas, fixtures, and negative cases before implementation completion.",
+      "related_domains": ["Architecture", "Development", "Operations", "Testing", "Product"],
+      "source": [".ai/brain/domains/development/api_map.md", ".ai/brain/domains/architecture/system_boundary_map.md", ".ai/brain/domains/architecture/data_flow_map.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_level": "accessibility",
+      "purpose": "Validate keyboard traversal, focus behavior, screen-reader announcements, contrast, form labels, errors, motion, touch targets, and semantics.",
+      "scope": "Current UX accessibility audit maps requirements and gaps; completed execution evidence is missing.",
+      "tools_if_known": "Manual smoke checklist; automated tool TBD. No axe, native assistive-tech harness, or contrast report found.",
+      "ownership": "Quality lead; UX researcher; Design system owner; Engineering lead.",
+      "when_it_runs": "Before accessibility readiness claims, broad UI changes, route changes, or release-readiness claims.",
+      "required_coverage": "Budget-to-detail flow, errors, preference chips, result cards, details, not-found, touch targets, and contrast.",
+      "quality_gate": "Accessibility readiness is blocked until relevant manual or automated evidence exists.",
+      "failure_handling": "Record issue ID, severity, affected screen/flow/component, test requirement, and owner.",
+      "related_domains": ["UX", "Design", "Development", "Testing", "Product"],
+      "source": [".ai/brain/domains/ux/accessibility_audit.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md", "src/screens/", "src/ui/"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_level": "visual regression",
+      "purpose": "Detect unintended visual changes across components, screens, responsive states, and release assets.",
+      "scope": "Shared UI primitives, screen-level patterns, responsive web, icon/release assets.",
+      "tools_if_known": "TBD; no screenshot baseline or visual regression tool found.",
+      "ownership": "Design system owner; Quality lead.",
+      "when_it_runs": "Required before visual readiness claims or visual-regression-sensitive work; automated cadence TBD.",
+      "required_coverage": "Formal design-system, component-state, screenshot, contrast, and release-asset readiness claims.",
+      "quality_gate": "Missing baseline blocks visual regression readiness claims.",
+      "failure_handling": "Use manual visual QA evidence as interim; add baseline/tool before claiming automated visual coverage.",
+      "related_domains": ["Design", "UX", "Development", "Operations", "Testing"],
+      "source": [".ai/brain/domains/design/component_map.md", ".ai/brain/domains/design/design_code_mismatch_report.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_level": "performance",
+      "purpose": "Validate responsiveness, bundle/build characteristics, recommendation scoring runtime, and release performance thresholds.",
+      "scope": "Current app has no sourced performance thresholds or benchmark scripts.",
+      "tools_if_known": "TBD; no benchmark or performance script found.",
+      "ownership": "Architecture review board; Engineering lead; Quality lead.",
+      "when_it_runs": "Required before performance claims, production scaling claims, or performance-sensitive work.",
+      "required_coverage": "Required thresholds are TBD; define before using performance as a release gate.",
+      "quality_gate": "Performance claims are blocked until thresholds and evidence exist.",
+      "failure_handling": "Mark as gap; define metric, environment, command, threshold, and owner before enforcing.",
+      "related_domains": ["Architecture", "Development", "Operations", "Testing", "Business"],
+      "source": ["docs/VERIFY_MATRIX.md", ".ai/brain/domains/testing/validation_report.md", "repo inspection"],
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    },
+    {
+      "test_level": "security",
+      "purpose": "Validate secret handling, input validation, auth/authz, privacy boundaries, provider secrets, logging redaction, and abuse risks.",
+      "scope": "Current MVP is local-only; future backend/provider/auth/exact-location/feedback work is high risk.",
+      "tools_if_known": "Security preflight, validation profiles, scripts/diff-gate.sh, npm run brain:health generated-text secret scan; source-level secret scan tool TBD.",
+      "ownership": "Security owner; Engineering lead; Operations owner; Quality lead.",
+      "when_it_runs": "Before security-sensitive work and before release/readiness claims involving private data, auth, provider secrets, production data, or automation.",
+      "required_coverage": "Backend/API, persistence, auth, provider, user feedback, analytics, exact-location, production data, and automation activation.",
+      "quality_gate": "Security-sensitive changes block readiness without preflight, validation, and relevant tests.",
+      "failure_handling": "Stop and require plan, controls, tests, and documented risk review.",
+      "related_domains": ["Architecture", "Development", "Operations", "Product", "Testing", "Business"],
+      "source": [".ai/brain/governance/security-preflight.md", ".ai/brain/governance/validation-profiles.md", ".ai/brain/domains/architecture/architecture_risk_report.md", ".ai/brain/domains/development/api_map.md", ".ai/brain/domains/operations/index.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_level": "smoke",
+      "purpose": "Provide pragmatic end-to-end confidence for the current app when automated route/native harnesses are missing.",
+      "scope": "Budget -> preferences -> results -> details, invalid/empty states, responsive web, native placeholders, release assets.",
+      "tools_if_known": "docs/testing/MANUAL_SMOKE_CHECKLIST.md; no completed smoke evidence found in this strategy build.",
+      "ownership": "Quality lead; UX researcher; Design system owner; Operations owner.",
+      "when_it_runs": "Before broader testing, release-readiness claims, and after broad UI/route changes.",
+      "required_coverage": "Affected routes, responsive checks, accessibility observations, and release asset observations where automation is missing.",
+      "quality_gate": "Smoke checklist requirements do not pass until completed evidence is recorded.",
+      "failure_handling": "Record each failure, platform, viewport/device, severity, and owner; block readiness as needed.",
+      "related_domains": ["Product", "UX", "Design", "Development", "Operations", "Testing"],
+      "source": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", ".ai/brain/domains/testing/rules.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_level": "release regression",
+      "purpose": "Validate release candidate readiness across local gates, CI, manual smoke, phase certificates, final certification, and release workflows.",
+      "scope": "Current local and web CI gates exist; native production build/release path is missing.",
+      "tools_if_known": "scripts/diff-gate.sh, .github/workflows/verify-mobile-web.yml, .github/workflows/epic-pr-review.yml, final certification/release workflows, manual smoke checklist.",
+      "ownership": "Operations owner; Quality lead; Engineering lead.",
+      "when_it_runs": "Before push/PR update, merge, final certification, and GitHub Release.",
+      "required_coverage": "Required local gate, remote CI, Codex/human review as configured, phase certificate, final certificate, release notes, rollback notes, and applicable manual/native evidence.",
+      "quality_gate": "Any missing required gate blocks publication or release.",
+      "failure_handling": "Do not push, update PR, merge, or release until required gate evidence passes or is explicitly unavailable and accepted by policy.",
+      "related_domains": ["Operations", "Testing", "Development", "Product", "Business"],
+      "source": ["docs/epic-branch-policy.md", "docs/local-phase-certification.md", "scripts/check-phase-certificate.sh", ".github/workflows/*.yml", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "TEST-STRAT-GATE-001",
+      "gate": "Focused strategy structural check",
+      "applies_to": "Testing strategy artifacts",
+      "pass_condition": "test_strategy.md and test_strategy.json include all required test levels, gates, release blockers, missing capability report, source/confidence/freshness fields, and JSON validity.",
+      "blocks": "MIP-E2-TEST-003 completion",
+      "source": ["This artifact", ".ai/brain/domains/DOMAIN_SCHEMA.yaml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-GATE-002",
+      "gate": "Unit and app validation gate",
+      "applies_to": "Source, tests, scripts, and app behavior changes",
+      "pass_condition": "npm run typecheck, npm test, npm run lint, and npm run build:web pass directly or through scripts/diff-gate.sh.",
+      "blocks": "Meaningful source, route, test, package, build, or release-readiness changes",
+      "source": ["package.json", "scripts/diff-gate.sh", ".github/workflows/verify-mobile-web.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-GATE-003",
+      "gate": "AI Brain generated artifact gate",
+      "applies_to": "Domain, memory, registry, generated index, and AI Brain governance changes",
+      "pass_condition": "npm run brain:index and npm run brain:health pass.",
+      "blocks": "Broad AI Brain/domain changes",
+      "source": ["package.json", ".ai/brain/governance/validation-profiles.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-GATE-004",
+      "gate": "Coverage evidence gate",
+      "applies_to": "Feature, API, component, flow, model, and service readiness claims",
+      "pass_condition": "Coverage map points to existing tests/evidence or marks item partially covered, uncovered, or unknown.",
+      "blocks": "Unsupported coverage or readiness claims",
+      "source": [".ai/brain/domains/testing/coverage_map.md", ".ai/brain/domains/testing/rules.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-GATE-005",
+      "gate": "Accessibility evidence gate",
+      "applies_to": "Accessibility claims and broad UI/route changes",
+      "pass_condition": "Keyboard, focus, screen-reader, contrast, touch-target, semantic, and native evidence exists for affected claims, or gaps are explicit.",
+      "blocks": "Accessibility readiness claims",
+      "source": [".ai/brain/domains/ux/accessibility_audit.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-GATE-006",
+      "gate": "Future contract and integration gate",
+      "applies_to": "Backend/API/persistence/provider/auth/event work",
+      "pass_condition": "Contracts, validation rules, error behavior, security controls, integration tests, and contract tests exist before work is marked complete.",
+      "blocks": "Backend/API/persistence/provider/auth/event readiness claims",
+      "source": [".ai/brain/domains/development/api_map.md", ".ai/brain/domains/architecture/architecture_risk_report.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-GATE-007",
+      "gate": "Publication and release gate",
+      "applies_to": "Epic branch publication, merge, final certification, and GitHub Release",
+      "pass_condition": "Phase certificate and checker pass before push/PR update; remote CI/review pass before merge; final certificate passes before release.",
+      "blocks": "Push, PR update, merge, or release",
+      "source": ["docs/epic-branch-policy.md", "docs/local-phase-certification.md", ".github/workflows/*.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "release_blocking_criteria": [
+    {
+      "id": "TEST-STRAT-BLOCK-001",
+      "blocking_condition": "Required local validation command fails.",
+      "scope": "Any meaningful implementation, testing, build, script, workflow, or AI Brain generated artifact change.",
+      "required_action": "Fix and rerun, or report exact blocker and next action.",
+      "source": [".ai/brain/governance/validation-profiles.md", "scripts/diff-gate.sh"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-BLOCK-002",
+      "blocking_condition": "Current branch lacks a matching local phase certificate with PASS before push or PR update.",
+      "scope": "Epic phase publication.",
+      "required_action": "Create and validate the phase certificate after phase commit; run scripts/check-phase-certificate.sh <epic-id> <phase-number> for the current epic and phase.",
+      "source": ["docs/local-phase-certification.md", "docs/epic-branch-policy.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-BLOCK-003",
+      "blocking_condition": "Route-flow, accessibility, visual, native, or release-asset readiness is claimed without evidence.",
+      "scope": "UX, Design, Development, Operations, and Testing readiness.",
+      "required_action": "Complete manual or automated evidence, or keep readiness marked TBD.",
+      "source": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", ".ai/brain/domains/ux/accessibility_audit.md", ".ai/brain/domains/design/component_map.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-BLOCK-004",
+      "blocking_condition": "Backend/API, persistence, provider, auth, feedback, analytics, exact-location, automation, or production data work appears without required contracts, security review, and tests.",
+      "scope": "Future Architecture, Development, Product, Operations, and Business changes.",
+      "required_action": "Stop, plan architecture/security/test controls, and add contract/integration/security validation before completion.",
+      "source": [".ai/brain/domains/architecture/architecture_risk_report.md", ".ai/brain/domains/development/api_map.md", ".ai/brain/domains/operations/index.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-BLOCK-005",
+      "blocking_condition": "Workflow YAML is treated as proof that remote CI passed.",
+      "scope": "Remote gate evidence.",
+      "required_action": "Obtain workflow run evidence or keep remote pass evidence TBD.",
+      "source": [".github/workflows/*.yml", ".ai/brain/domains/testing/rules.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-BLOCK-006",
+      "blocking_condition": "Final release certification or required release notes/rollback notes are missing before release.",
+      "scope": "GitHub Release and production release process.",
+      "required_action": "Complete final certificate, release notes, rollback notes, and required workflow gates on main.",
+      "source": ["docs/epic-branch-policy.md", ".github/workflows/final-epic-certification.yml", ".github/workflows/create-github-release.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "test_naming_conventions": [
+    "Current automated tests must live under src/**/*.test.ts because vitest.config.ts discovers that pattern.",
+    "Test names should describe observable behavior or contract expectations, not implementation trivia.",
+    "Use describe blocks for the module, exported function, or behavior area under test.",
+    "Future E2E, contract, accessibility, visual, performance, and security test naming conventions are TBD until those harnesses exist."
+  ],
+  "test_data_rules": [
+    "Use controlled local seed data for the current Rzeszow MVP; do not use production scraping or live provider data in tests.",
+    "Preserve source, confidence, freshness, and approval metadata when testing recommendation data.",
+    "Keep future user observations, feedback, precise location, analytics, auth, and provider data out of tests until privacy/security controls and fixtures are approved.",
+    "Do not commit secrets, credentials, private user data, or .env.local values as fixtures."
+  ],
+  "mocking_rules": [
+    "Prefer deterministic local data and pure functions for current unit tests.",
+    "Do not call live providers, remote APIs, production services, scraping targets, or analytics from tests unless explicitly approved and isolated.",
+    "Future external integrations require explicit provider contracts, fixtures, auth/secret handling, error cases, and monitoring expectations before test completion claims.",
+    "Mocked behavior must not be used to claim provider, backend, persistence, or native release readiness."
+  ],
+  "ci_requirements": [
+    "Existing local gates use npm scripts in package.json; scripts/diff-gate.sh runs diff hygiene, typecheck, lint, tests, and web export where applicable.",
+    ".github/workflows/verify-mobile-web.yml defines remote typecheck, test, lint, and web build jobs on PR and push to main; its iOS job is a disabled placeholder.",
+    ".github/workflows/epic-pr-review.yml defines epic PR CI and Codex review when OPENAI_API_KEY is available.",
+    "Workflow YAML is configured gate evidence, not proof that a remote run passed.",
+    "Native iOS/Android production build validation remains TBD."
+  ],
+  "missing_testing_capability_report": [
+    {
+      "id": "TEST-STRAT-MISS-001",
+      "missing_capability": "Automated browser/native E2E harness.",
+      "impact": "Route-flow coverage remains manual-required.",
+      "required_before": "Release-readiness claims or broader route-flow changes.",
+      "owner": "Quality lead; Engineering lead.",
+      "source": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", "repo inspection"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-MISS-002",
+      "missing_capability": "Component/widget rendered test harness.",
+      "impact": "Shared UI primitives, screen states, and design component behavior remain manual-required.",
+      "required_before": "Broad UI/component changes, formal component-library readiness, or rendered UI coverage claims.",
+      "owner": "Design system owner; Engineering lead; Quality lead.",
+      "source": ["project-context/TEST_STRATEGY.md", "docs/VERIFY_MATRIX.md", ".ai/brain/domains/design/component_map.md", ".ai/brain/domains/testing/index.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-MISS-003",
+      "missing_capability": "Integration test harness for backend/API/persistence/provider boundaries.",
+      "impact": "Future remote-data and persistence work lacks integration validation.",
+      "required_before": "Backend/API, persistence, provider, auth, feedback, or moderation implementation.",
+      "owner": "Architecture review board; Engineering lead; Quality lead.",
+      "source": [".ai/brain/domains/development/api_map.md", ".ai/brain/domains/architecture/architecture_risk_report.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-MISS-004",
+      "missing_capability": "Contract test tooling and schemas.",
+      "impact": "Future APIs/events cannot be safely reasoned over by agents.",
+      "required_before": "REST, GraphQL, RPC, event, queue, or command contracts.",
+      "owner": "Architecture review board; Engineering lead.",
+      "source": [".ai/brain/domains/development/api_map.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-MISS-005",
+      "missing_capability": "Automated accessibility test harness and completed assistive-technology evidence.",
+      "impact": "Accessibility readiness cannot be claimed.",
+      "required_before": "Accessibility readiness or broad UI/route release claims.",
+      "owner": "UX researcher; Design system owner; Quality lead.",
+      "source": [".ai/brain/domains/ux/accessibility_audit.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-MISS-006",
+      "missing_capability": "Visual regression or screenshot baseline.",
+      "impact": "Visual drift cannot be detected automatically.",
+      "required_before": "Visual readiness, formal design-system, or visual-regression-sensitive changes.",
+      "owner": "Design system owner; Quality lead.",
+      "source": [".ai/brain/domains/design/design_code_mismatch_report.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-MISS-007",
+      "missing_capability": "Performance thresholds and benchmark scripts.",
+      "impact": "Performance/readiness claims cannot be validated.",
+      "required_before": "Performance-sensitive changes or production readiness claims.",
+      "owner": "Architecture review board; Engineering lead; Quality lead.",
+      "source": ["docs/VERIFY_MATRIX.md", "repo inspection"],
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    },
+    {
+      "id": "TEST-STRAT-MISS-008",
+      "missing_capability": "Native iOS/Android production build validation path.",
+      "impact": "Mobile production release readiness cannot be claimed.",
+      "required_before": "Native production release readiness.",
+      "owner": "Operations owner; Quality lead.",
+      "source": [".github/workflows/verify-mobile-web.yml", "app.json", "repo inspection"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-STRAT-MISS-009",
+      "missing_capability": "Completed controlled user-test results.",
+      "impact": "User-value, usability, and business-readiness claims remain TBD.",
+      "required_before": "User-value or market-readiness claims.",
+      "owner": "UX researcher; Product owner; Business owner; Quality lead.",
+      "source": ["docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md", ".ai/brain/domains/business/"],
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    },
+    {
+      "id": "TEST-STRAT-MISS-010",
+      "missing_capability": "Source-level secret scan policy/tool beyond generated text health checks.",
+      "impact": "Security confidence for app/source changes remains incomplete.",
+      "required_before": "Security-sensitive source changes or production release.",
+      "owner": "Security owner; Engineering lead; Operations owner.",
+      "source": [".ai/brain/governance/security-preflight.md", ".ai/brain/domains/development/rules.md"],
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    }
+  ],
+  "agent_usage_notes": [
+    "Use this strategy to select testing level, owner, gate, and missing capability before planning or certifying work.",
+    "Use coverage_map.md and coverage_map.json for item-level coverage status; this strategy defines policy and gates, not per-item coverage truth.",
+    "Use executable sources and completed evidence before marking tests complete.",
+    "Keep all unsupported or future capabilities as TBD; do not infer test coverage from implementation intent."
+  ]
+}

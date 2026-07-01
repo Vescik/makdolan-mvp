@@ -3,7 +3,7 @@
   "registry_id": "ai-brain-domain-registry",
   "status": "active",
   "owner_role": "AI Brain maintainers",
-  "last_updated": "2026-06-30",
+  "last_updated": "2026-07-01",
   "review_cycle": "monthly",
   "source_inputs": [
     ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
@@ -286,6 +286,8 @@
         ".ai/brain/domains/testing/domain.yaml",
         ".ai/brain/domains/testing/index.md",
         ".ai/brain/domains/testing/source_map.json",
+        ".ai/brain/domains/testing/test_strategy.md",
+        ".ai/brain/domains/testing/test_strategy.json",
         ".ai/brain/domains/testing/coverage_map.md",
         ".ai/brain/domains/testing/coverage_map.json",
         ".ai/brain/domains/testing/glossary.md",
@@ -310,6 +312,7 @@
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
         "Use executable tests, package scripts, gate scripts, and workflows as current coverage and gate authority.",
+        "Use test_strategy.md or test_strategy.json for test-level strategy, quality gate, release-blocker, CI, naming, data, mocking, and missing-capability routing.",
         "Use coverage_map.md or coverage_map.json for item-level coverage status and backlog routing.",
         "Do not treat manual checklists, user-test plans, templates, or workflow YAML as completed evidence.",
         "Keep uncovered routes, components, accessibility, visual, native release, backend/API, persistence, performance, security, and user-test evidence gaps marked TBD until sourced.",

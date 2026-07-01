@@ -1423,3 +1423,36 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-TEST-002`.
+
+## 2026-07-01: Epic 2 Testing Strategy
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-testing-strategy`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-TEST-003` by adding a dedicated Testing strategy document and machine-readable mirror for test levels, quality gates, release-blocking criteria, naming conventions, test data rules, mocking rules, CI requirements, and missing testing capabilities.
+- Changed: Defined unit, component/widget, integration, end-to-end, contract, accessibility, visual regression, performance, security, smoke, and release regression strategy using source-backed current capabilities and explicit `TBD` gaps where tools or evidence are missing.
+- Source evidence: `.ai/brain/domains/testing/test_strategy.md`.
+- Source evidence: `.ai/brain/domains/testing/test_strategy.json`.
+- Source evidence: `package.json`.
+- Source evidence: `vitest.config.ts`.
+- Source evidence: `src/**/*.test.ts`.
+- Source evidence: `scripts/diff-gate.sh`.
+- Source evidence: `.github/workflows/verify-mobile-web.yml`.
+- Source evidence: `.github/workflows/epic-pr-review.yml`.
+- Source evidence: `.ai/brain/governance/validation-profiles.md`.
+- Source evidence: `docs/testing/MANUAL_SMOKE_CHECKLIST.md`.
+- Source evidence: `.ai/brain/domains/ux/accessibility_audit.md`.
+- Source evidence: `.ai/brain/domains/development/api_map.md`.
+- Source evidence: `.ai/brain/domains/architecture/architecture_risk_report.md`.
+- Source evidence: `.ai/brain/domains/operations/index.md`.
+- Files or areas: `.ai/brain/domains/testing/test_strategy.md`, `.ai/brain/domains/testing/test_strategy.json`, `.ai/brain/domains/testing/domain.yaml`, `.ai/brain/domains/testing/index.md`, `.ai/brain/domains/testing/validation_report.md`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `.ai/brain/index/`.
+- Validation: MIP-E2-TEST-003 test-strategy structural check: PASS, verified `test_strategy.json` validity, 11 required test levels, required fields, 7 quality gates, 6 release blockers, naming conventions, test data rules, mocking rules, CI requirements, and 10 missing testing capabilities.
+- Validation: npm run brain:index: PASS, indexed 444 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked file hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` completed on 2026-07-01 and reported P2 gaps for missing component/widget test-level routing, a hardcoded phase certificate command, and stale validation evidence rows; the strategy matrix, missing capability report, publication command guidance, and validation evidence rows were updated before commit.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-TEST-003`.

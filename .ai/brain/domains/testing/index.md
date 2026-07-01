@@ -11,8 +11,8 @@ Metadata:
 | authority | Owns test strategy, coverage mapping, quality gates, validation rules, release-readiness evidence, and explicit test gaps. |
 | domain | Testing |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-30 |
-| review_after | 2026-07-30 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
 ## Ownership
 
@@ -21,6 +21,13 @@ Owns validation profile routing, local and remote gate mapping, test-level cover
 Does not own Product approval, UX behavior design, Design visual policy, Architecture implementation boundaries, Development source ownership, Operations publication approval, or Business success metrics.
 
 ## Test Strategy
+
+Detailed strategy artifacts:
+
+- Human-readable: `.ai/brain/domains/testing/test_strategy.md`.
+- Machine-readable: `.ai/brain/domains/testing/test_strategy.json`.
+
+The detailed strategy defines required test levels, quality gates, release-blocking criteria, naming conventions, test data rules, mocking rules, CI requirements, and missing testing capabilities for MIP-E2-TEST-003. It is policy and routing knowledge; executable tests, package scripts, gate scripts, workflows, and completed manual evidence remain the proof sources.
 
 | Test level | Current status | Evidence | Confidence | Freshness | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -97,6 +104,7 @@ The detailed map distinguishes `covered`, `partially covered`, `uncovered`, and 
 ## Agent Usage Notes
 
 - Treat automated coverage as limited to the four current Vitest test files unless new tests are added.
+- Use `test_strategy.md` or `test_strategy.json` to choose test level, owner, gate, failure handling, and missing capability before planning or certifying work.
 - Treat manual smoke checklist items as requirements until a completed smoke record exists.
 - Treat CI workflow YAML as configured gates, not successful remote execution evidence.
 - Refresh this domain after any package script, test config, test file, CI workflow, gate script, route, UI, API, data model, accessibility, release, or certification change.

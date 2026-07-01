@@ -6,12 +6,12 @@ owner_role: "Quality lead"
 status: active
 lifecycle:
   created_at: "2026-06-29"
-  last_updated: "2026-06-30"
-  last_reviewed: "2026-06-30"
-  review_after: "2026-07-30"
+  last_updated: "2026-07-01"
+  last_reviewed: "2026-07-01"
+  review_after: "2026-08-01"
   supersedes: null
   superseded_by: null
-  change_summary: "Built sourced Testing domain artifacts for MIP-E2-TEST-001 and added the MIP-E2-TEST-002 coverage map for requirements, features, APIs, components, flows, models, services, gaps, and recommended backlog."
+  change_summary: "Built sourced Testing domain artifacts for MIP-E2-TEST-001, added the MIP-E2-TEST-002 coverage map, and added the MIP-E2-TEST-003 test strategy for test levels, quality gates, release blockers, missing capabilities, naming, data, mocking, and CI requirements."
 source_of_truth:
   - id: TEST-SRC-001
     path: "package.json"
@@ -152,6 +152,13 @@ entities:
     source: ".ai/brain/domains/testing/coverage_map.md; .ai/brain/domains/testing/coverage_map.json"
     confidence: High
     freshness: Current
+  - id: TEST-STRATEGY
+    name: "Testing strategy"
+    entity_type: "strategy_artifact"
+    description: "Defines test levels, quality gates, release-blocking criteria, naming conventions, test data rules, mocking rules, CI requirements, and missing testing capabilities."
+    source: ".ai/brain/domains/testing/test_strategy.md; .ai/brain/domains/testing/test_strategy.json"
+    confidence: High
+    freshness: Current
 relationships:
   - from_entity: TEST-LEVEL-UNIT
     to_entity: TEST-GATE-LOCAL-FULL
@@ -179,6 +186,13 @@ relationships:
     relationship_type: "maps_to"
     description: "Coverage map links current Vitest unit tests to features, APIs, flows, models, components, and services."
     source: ".ai/brain/domains/testing/coverage_map.md; src/**/*.test.ts"
+    confidence: High
+    freshness: Current
+  - from_entity: TEST-STRATEGY
+    to_entity: TEST-GATE-LOCAL-FULL
+    relationship_type: "defines_usage_of"
+    description: "Testing strategy defines when the full local confidence gate is required and when missing test levels block readiness claims."
+    source: ".ai/brain/domains/testing/test_strategy.md; scripts/diff-gate.sh"
     confidence: High
     freshness: Current
 decisions:
@@ -276,12 +290,14 @@ freshness_policy:
     - scripts/diff-gate.sh or scripts/verify-local.sh changes
     - .github/workflows validation gate changes
     - Product, UX, Design, Architecture, Development, Operations, or Business domain changes that alter test obligations
+    - test_strategy.md or test_strategy.json changes
     - Release-readiness or certification boundary
-  stale_action: "Refresh source_map.json, index coverage matrix, coverage_map, rules, dependency map, open questions, validation report, registry, Epic tracking, and memory before major use."
+  stale_action: "Refresh source_map.json, index coverage matrix, coverage_map, test_strategy, rules, dependency map, open questions, validation report, registry, Epic tracking, and memory before major use."
 validation_policy:
   required_checks:
     - "Focused MIP-E2-TEST-001 structural check"
     - "Focused MIP-E2-TEST-002 coverage-map structural check"
+    - "Focused MIP-E2-TEST-003 test-strategy structural check"
     - "npm run brain:index"
     - "npm run brain:health"
     - "bash scripts/diff-gate.sh"
@@ -315,6 +331,7 @@ agent_usage_policy:
   must_read_before_use:
     - .ai/brain/domains/testing/index.md
     - .ai/brain/domains/testing/coverage_map.md
+    - .ai/brain/domains/testing/test_strategy.md
     - .ai/brain/domains/testing/source_map.json
     - .ai/brain/domains/testing/validation_report.md
     - .ai/brain/governance/validation-profiles.md
@@ -340,6 +357,10 @@ quality_gates:
     gate: "Coverage map is source-backed"
     pass_condition: "Every mapped item has item type, related tests, coverage status, criticality, owner, source, confidence, and freshness."
     evidence: ".ai/brain/domains/testing/coverage_map.md; .ai/brain/domains/testing/coverage_map.json"
+  - id: TEST-QG-006
+    gate: "Testing strategy is source-backed"
+    pass_condition: "Every required test level has purpose, scope, tools, ownership, run timing, required coverage, quality gate, failure handling, related domains, source, confidence, and freshness; quality gates, release blockers, CI rules, and missing capabilities are explicit."
+    evidence: ".ai/brain/domains/testing/test_strategy.md; .ai/brain/domains/testing/test_strategy.json"
 open_questions:
   - id: TEST-Q001
     question: "What is the release-grade iOS/Android validation path?"
@@ -419,5 +440,5 @@ dependencies:
     dependency: "Business metrics and user-test outcomes depend on reliable testing and measurement evidence."
     impact: "Business claims remain TBD until user-test and metric evidence exists."
     validation: "Inspect Business domain before using testing output for commercial readiness."
-last_updated: "2026-06-30"
+last_updated: "2026-07-01"
 review_cycle: monthly
