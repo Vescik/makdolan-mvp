@@ -11,7 +11,7 @@ lifecycle:
   review_after: "2026-08-01"
   supersedes: null
   superseded_by: null
-  change_summary: "Implemented MIP-E2-BIZ-001 Business domain with source-backed goals, markets, stakeholders, KPI signals, monetization/cost/revenue gaps, compliance risks, support gaps, Product alignment, Operations dependencies, and validation evidence."
+  change_summary: "Implemented MIP-E2-BIZ-002 KPI extraction with formula/data-source/owner/target/review-cadence/Product-feature/operational-metric fields, missing-source/owner reports, vanity risk report, and Product feature success-metric gap report."
 source_of_truth:
   - id: BIZ-SRC-001
     path: "docs/product/PRODUCT_DECISIONS.md"
@@ -124,8 +124,8 @@ entities:
   - id: BIZ-KPI-001
     entity_type: kpi_signal
     name: "Budget search completion rate"
-    description: "Named success metric signal; numeric target and measurement plan are missing."
-    source: "docs/product/PRD.md"
+    description: "Named success metric signal; target value, approved instrumentation, and data source remain missing."
+    source: "docs/product/PRD.md, .ai/brain/domains/business/kpi_map.md"
     confidence: High
     freshness: Current
   - id: BIZ-STAKEHOLDER-001

@@ -188,6 +188,20 @@
       "freshness": "Current",
       "last_verified": "2026-07-01",
       "limitations": "Generated artifacts do not override canonical workflow, policy, or source files."
+    },
+    {
+      "id": "BIZ-SRC-014",
+      "source_name": "Product Feature Inventory",
+      "path": ".ai/brain/domains/product/feature_inventory.md, .ai/brain/domains/product/feature_inventory.json",
+      "source_class": "generated",
+      "source_type": "Product domain feature inventory",
+      "usage": "Product feature success metric gaps, Product feature IDs, and metric-link evidence used by BIZ-002 KPI extraction.",
+      "authority": "Generated Product domain artifact; useful for routing feature metric gaps but not a replacement for Product source-of-truth documents.",
+      "related_domains": ["business", "product", "testing"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Verify underlying Product decisions, PRD, MVP scope, code, and tests before changing Product scope."
     }
   ],
   "missing_sources": [

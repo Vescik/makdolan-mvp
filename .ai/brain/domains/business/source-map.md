@@ -33,6 +33,7 @@ Machine-readable map: `.ai/brain/domains/business/source_map.json`.
 | `docs/data/PRICE_VERIFICATION_PROCESS.md` | canonical | Price trust, freshness windows, review queue, anti-abuse controls, and transparency copy. | High | Current | Process is documented; implementation remains local seed/mock data. |
 | `docs/project/MAKDOLAN_PROJECT_CONTEXT.md` | canonical supporting | Current context snapshot and not-implemented list. | Medium | Review soon | Snapshot from 2026-06-25; check newer domain artifacts first. |
 | Operations domain artifacts | generated | Operational readiness constraints for launch, observability, release, and deployment risk. | Medium | Current | Generated artifacts do not override underlying policies or workflows. |
+| `.ai/brain/domains/product/feature_inventory.md` | generated | Product feature success metric gaps and Product feature IDs used by BIZ-002 KPI extraction. | Medium | Current | Generated Product artifact; verify underlying Product sources before changing scope. |
 
 ## Missing Sources
 
@@ -50,4 +51,4 @@ Machine-readable map: `.ai/brain/domains/business/source_map.json`.
 
 ## Conflict Report
 
-No direct Business source conflicts were found during MIP-E2-BIZ-001. Future roadmap and monetization documents contain exploratory opportunities, but `docs/product/PRODUCT_DECISIONS.md` and `docs/product/MVP_SCOPE.md` keep monetization, payments, owner tools, delivery integrations, production scraping, analytics, and public launch expansion out of current MVP scope unless later approved.
+No direct Business source conflicts were found during MIP-E2-BIZ-001 or MIP-E2-BIZ-002. Future roadmap and monetization documents contain exploratory opportunities, but `docs/product/PRODUCT_DECISIONS.md` and `docs/product/MVP_SCOPE.md` keep monetization, payments, owner tools, delivery integrations, production scraping, analytics, and public launch expansion out of current MVP scope unless later approved.

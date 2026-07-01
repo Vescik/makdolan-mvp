@@ -51,7 +51,7 @@ Business does not own Product scope approval, UX behavior, design system decisio
 
 Detailed map: `.ai/brain/domains/business/kpi_map.md` and `.ai/brain/domains/business/kpi_map.json`.
 
-Current KPI status: metric signals exist, but numeric thresholds, instrumentation, owners, and completed result evidence are `TBD`.
+Current KPI status: metric signals exist, and BIZ-002 records definitions, formulas, data-source gaps, role owners, target values, review cadence, Product feature links, and operational metric links. Numeric thresholds, approved instrumentation, named owners, and completed result evidence remain `TBD`.
 
 ## Stakeholder Map
 

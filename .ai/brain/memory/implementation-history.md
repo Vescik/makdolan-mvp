@@ -1665,3 +1665,35 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-BIZ-001`.
+
+## 2026-07-01: Epic 2 Business KPI Extraction
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-business-kpi-extraction`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-BIZ-002` by expanding `.ai/brain/domains/business/kpi_map.md` and `.ai/brain/domains/business/kpi_map.json` into the canonical Business KPI extraction artifact.
+- Changed: Added KPI definitions, supported business goals, formulas marked `TBD` where measurement is unsupported, missing data sources, role owners with named-owner gaps, target values, review cadence, related Product features, related operational metrics, source evidence, confidence, and freshness for 8 Business KPIs.
+- Changed: Added undefined KPI report, missing data source report, missing owner report, vanity metric risk report, and Product feature success metric gap report.
+- Changed: Added Product feature inventory as Business source `BIZ-SRC-014` because BIZ-002 routes Product feature metric gaps through that generated Product-domain artifact.
+- Changed: Updated Business domain metadata, Business validation report, Epic 2 acceptance, and Epic 2 phase tracking for BIZ-002.
+- Source evidence: `.ai/brain/domains/business/kpi_map.md`.
+- Source evidence: `.ai/brain/domains/business/kpi_map.json`.
+- Source evidence: `.ai/brain/domains/business/source_map.json`.
+- Source evidence: `.ai/brain/domains/product/feature_inventory.md`.
+- Source evidence: `.ai/brain/domains/product/feature_inventory.json`.
+- Source evidence: `docs/product/PRD.md`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/testing/USER_TESTING_PLAN.md`.
+- Source evidence: `docs/data/DATA_STRATEGY.md`.
+- Source evidence: `docs/data/PRICE_VERIFICATION_PROCESS.md`.
+- Files or areas: `.ai/brain/domains/business/kpi_map.md`, `.ai/brain/domains/business/kpi_map.json`, `.ai/brain/domains/business/source-map.md`, `.ai/brain/domains/business/source_map.json`, `.ai/brain/domains/business/domain.yaml`, `.ai/brain/domains/business/index.md`, `.ai/brain/domains/business/validation_report.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-BIZ-002 structural check: PASS, verified 8 KPI records with required source/confidence/freshness fields, formulas, missing data sources, owner gaps, target values, review cadence, Product feature links, operational metric links, undefined KPI report, missing data source report, missing owner report, vanity metric risk report, Product feature success metric gap report, all 24 Product feature IDs represented, and 14-source Business source map.
+- Validation: npm run brain:index: PASS, indexed 461 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted with a 120-second bound on 2026-07-01; it inspected the diff and surfaced that `product-feature-003` was not represented in the KPI product feature success metric gap report. That issue was fixed. The review timed out before a final verdict.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-BIZ-002`.
