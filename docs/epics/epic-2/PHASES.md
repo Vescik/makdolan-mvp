@@ -129,11 +129,13 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Testing strategy structural check | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-003; verified `test_strategy.json` validity, 11 required test levels, required fields, 7 quality gates, 6 release blockers, naming conventions, test data rules, mocking rules, CI requirements, and 10 missing testing capabilities. |
 | Acceptance criteria validator structural check | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-004; verified `acceptance_criteria_quality_report.json` validity, 32 reviewed items, 24 Product features, 8 user stories, quality statuses, 16 issue severity fields, 8 missing criteria entries, 10 untestable criteria entries, proposal-only rewrites, and testing implications. |
 | Operations domain structural check | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-OPS-001; verified 9 required files, 6 compatibility files, 7 Operations artifacts, 19 sources, 8 environments, 6 observability capabilities, 8 operational risks, 9 YAML-mirrored open questions, source/confidence/freshness coverage, and explicit `TBD` gaps. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-07-01 after MIP-E2-OPS-001. |
-| `npm run brain:index` | yes | `PASS` | Indexed 453 files across 86 directories on 2026-07-01 after MIP-E2-OPS-001. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-07-01 after MIP-E2-OPS-001. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-07-01 after MIP-E2-OPS-001. |
-| Local `codex review --uncommitted` | yes | `PASS after fixes` | Passed on 2026-07-01 after MIP-E2-OPS-001. Earlier review runs reported Operations metadata/schema/source-routing/open-question issues; those were fixed, and the final review found no discrete correctness, security, validation, or release-gating issues. |
+| Operations environment map structural check | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-OPS-002; verified 14 environments, required environment fields, 5 required reports, 23 safe Operations sources with `.gitignore` replacing local secret-file presence as evidence, source/confidence/freshness coverage, secrets handling, access rules, all required environment types, and 12 YAML-mirrored open questions. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-07-01 after MIP-E2-OPS-002. |
+| `npm run brain:index` | yes | `PASS` | Indexed 453 files across 86 directories on 2026-07-01 after MIP-E2-OPS-002. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-07-01 after MIP-E2-OPS-002. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-07-01 after MIP-E2-OPS-002. |
+| Local `codex review --uncommitted` for MIP-E2-OPS-001 | yes | `PASS after fixes` | Passed on 2026-07-01 after MIP-E2-OPS-001. Earlier review runs reported Operations metadata/schema/source-routing/open-question issues; those were fixed, and the final OPS-001 review found no discrete correctness, security, validation, or release-gating issues. |
+| Local `codex review --uncommitted` for MIP-E2-OPS-002 | attempted | `PARTIAL after fixes` | Initial OPS-002 review found two P2 issues: `.env.local` was recorded as a source and OPS-002 phase evidence still referenced OPS-001. Both were fixed. Two follow-up review runs inspected the updated diff but stalled without final verdict; stale review processes were terminated. |
 
 #### Certification Requirement
 

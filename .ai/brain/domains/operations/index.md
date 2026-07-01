@@ -20,7 +20,7 @@ Operations owns:
 
 | Area | Ownership rule | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
-| Environments | Maps local developer, GitHub Actions, Expo web export, and missing production/native environment evidence. | `README.md`, `package.json`, `app.json`, `.github/workflows/verify-mobile-web.yml` | High | Current |
+| Environments | Maps local developer, local validation/test, local web export, GitHub Actions CI, Codex remote gates, final certification, GitHub Release, scheduled discovery, and missing remote development, hosted preview, staging, production web, and native production environments. | `README.md`, `package.json`, `app.json`, `.github/workflows/*.yml`, `docs/GITHUB_SETUP.md`, `.codex/automations/README.md` | High | Current |
 | CI/CD | Maps GitHub Actions CI, epic PR remote gate, Codex review workflows, and local validation helpers. | `.github/workflows/*.yml`, `scripts/verify-local.sh`, `scripts/diff-gate.sh` | High | Current |
 | Release process | Owns release gate routing from local phase certificates through final epic certification and manual GitHub Release creation. | `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, `.github/workflows/final-epic-certification.yml`, `.github/workflows/create-github-release.yml` | High | Current |
 | Monitoring and logging | Records observed monitoring/logging evidence and gaps. | Repository inspection, `.github/workflows/`, `package.json` | High | Current |
@@ -35,11 +35,19 @@ Detailed map: `.ai/brain/domains/operations/environment_map.md` and `.ai/brain/d
 
 | Environment | Status | Evidence | Confidence | Freshness | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Local developer environment | Active | `README.md` documents `npm install`, `npm run web`, optional `npm run ios`, `npm run android`; `package.json` defines those scripts. | High | Current | Node.js 24 or compatible current LTS and npm are documented. |
-| Local validation environment | Active | `package.json` defines `typecheck`, `test`, `lint`, `build:web`, `brain:index`, `brain:health`; `scripts/diff-gate.sh` runs diff hygiene and package checks. | High | Current | Full local gate is available through `bash scripts/diff-gate.sh`. |
-| GitHub Actions CI | Active | `.github/workflows/verify-mobile-web.yml` runs npm CI, typecheck, tests, lint, and web build on PRs and pushes to `main`. | High | Current | Uses Node 24 and npm cache. |
-| Epic PR remote gate | Active for `epic/*` PRs | `.github/workflows/epic-pr-review.yml` runs CI and remote Codex review for epic branches targeting `main`. | High | Current | Requires repository secret `OPENAI_API_KEY` for remote Codex review. |
-| Web production hosting | Missing/TBD | No hosting provider config such as Vercel, Render, Netlify, EAS Update, or equivalent was found. | High | Current | Deployment provider and environment variables are TBD. |
+| Local developer environment | Active | `README.md` documents `npm install`, `npm run web`, optional `npm run ios`, `npm run android`; `package.json` defines those scripts; `app.json` defines Expo app identity. | High | Current | Local `.env` files are repository-ignored; no local runtime secret requirement is sourced. |
+| Local validation/test environment | Active | `package.json` defines typecheck/test/lint/build and AI Brain scripts; `scripts/diff-gate.sh` and `scripts/verify-local.sh` define validation behavior. | High | Current | Full local gate is available through `bash scripts/diff-gate.sh`. |
+| Local web export artifact | Active local artifact | `npm run build:web` runs `expo export --platform web`. | High | Current | This is local artifact evidence, not hosted preview or production deployment evidence. |
+| GitHub Actions CI | Active | `.github/workflows/verify-mobile-web.yml` runs npm CI, typecheck, tests, lint, and web build on PRs and pushes to `main`. | High | Current | Branch protection state remains unproven locally. |
+| Epic PR Codex gate | Active for `epic/*` PRs | `.github/workflows/epic-pr-review.yml` runs CI and remote Codex review for epic branches targeting `main`. | High | Current | Requires repository secret `OPENAI_API_KEY`. |
+| General Codex PR review | Active when secret exists | `.github/workflows/codex-pr-review.yml` runs Codex review when `OPENAI_API_KEY` is present and skips when absent. | High | Current | No merge-gate claim is made by this file. |
+| Codex nightly discovery | Active workflow, gated by secret | `.github/workflows/codex-nightly-discovery.yml` defines scheduled/manual read-only discovery when `OPENAI_API_KEY` exists. | High | Current | Ownership and activation expectations remain `TBD`. |
+| Final epic certification | Manual release gate | `.github/workflows/final-epic-certification.yml` validates final epic readiness. | High | Current | Requires `OPENAI_API_KEY`. |
+| GitHub Release workflow | Manual after final certification | `.github/workflows/create-github-release.yml` creates tag/release only from `main` after final certificate validation. | High | Current | Uses GitHub-provided `GITHUB_TOKEN` with `contents: write`. |
+| Remote development deployment | Missing/TBD | No remote dev deployment config, URL, or runbook found. | High | Current | Local development remains the only sourced development environment. |
+| Hosted preview deployment | Missing/TBD | No Vercel, Netlify, Render, EAS Update, or equivalent preview config found. | High | Current | PR review must rely on local export and CI until preview exists. |
+| Staging environment | Missing/TBD | No staging config, URL, secrets, access rules, or monitoring found. | High | Current | Release rehearsal cannot be claimed. |
+| Production web hosting | Missing/TBD | No hosting provider config such as Vercel, Render, Netlify, EAS Update, or equivalent was found. | High | Current | Deployment provider and environment variables are TBD. |
 | Native production build/release | Missing/TBD | `.github/workflows/verify-mobile-web.yml` contains disabled iOS build placeholder; no native `ios/` or `android/` project folders are documented in AGENTS.md. | High | Current | Native production path requires future Expo/EAS or native build decision. |
 
 ## Deployment And Release Runbook

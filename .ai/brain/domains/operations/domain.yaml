@@ -11,7 +11,7 @@ lifecycle:
   review_after: "2026-08-01"
   supersedes: null
   superseded_by: null
-  change_summary: "Implemented MIP-E2-OPS-001 with source-backed environment, deployment, observability, runbook, risk, rollback, secrets, access, and dependency knowledge."
+  change_summary: "Implemented MIP-E2-OPS-002 environment map with local, test, CI, preview, release, automation, missing development, missing staging, missing production, access, secrets, drift, and monitoring knowledge."
 source_of_truth:
   - id: OPS-SRC-001
     path: "package.json"
@@ -146,8 +146,29 @@ source_of_truth:
     confidence: High
     freshness: Current
     last_verified: "2026-07-01"
+  - id: OPS-SRC-020
+    path: "docs/GITHUB_SETUP.md"
+    source_class: canonical
+    authority: "GitHub repository setup, branch protection recommendation, and OPENAI_API_KEY secret setup guidance."
+    confidence: Medium
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-021
+    path: ".codex/automations/README.md"
+    source_class: adapter
+    authority: "Disabled Codex automation template policy, activation checklist, and ownership expectations."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-022
+    path: ".ai/brain/governance/health-checks.md"
+    source_class: canonical
+    authority: "AI Brain health-check scope, generated text secret scan, and .env.local exclusion rules."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
 accepted_sources:
-  - source: "Executable package scripts, workflow YAML, shell scripts, Expo config, README, AGENTS.md, and governance docs listed in source_map.json."
+  - source: "Executable package scripts, workflow YAML, shell scripts, Expo config, README, AGENTS.md, GitHub/Codex setup docs, and governance docs listed in source_map.json."
     usage: "Use for operational claims only with source, confidence, and freshness metadata."
     confidence_floor: Medium
 rejected_sources:
@@ -184,6 +205,27 @@ entities:
     name: "Expo web export"
     description: "Web build command is npm run build:web, which runs expo export --platform web."
     source: "package.json"
+    confidence: High
+    freshness: Current
+  - id: OPS-ENV-LOCAL-WEB-EXPORT
+    entity_type: environment
+    name: "Local web export artifact"
+    description: "Local preview artifact exists as dist output from npm run build:web, but no hosted preview URL or provider is documented."
+    source: "package.json, AGENTS.md, environment_map.md"
+    confidence: High
+    freshness: Current
+  - id: OPS-ENV-CODEX-NIGHTLY
+    entity_type: environment
+    name: "Codex nightly discovery workflow"
+    description: "Scheduled/manual GitHub Actions workflow can run read-only Codex discovery when OPENAI_API_KEY is configured; ownership expectations remain TBD."
+    source: ".github/workflows/codex-nightly-discovery.yml, .codex/automations/README.md"
+    confidence: High
+    freshness: Current
+  - id: OPS-ENV-MISSING-REMOTE
+    entity_type: environment_gap
+    name: "Missing remote development, hosted preview, and staging environments"
+    description: "No remote development deployment, hosted preview deployment, or staging environment configuration was found."
+    source: "Repository inspection, environment_map.md"
     confidence: High
     freshness: Current
   - id: OPS-RELEASE-GITHUB
@@ -341,6 +383,10 @@ quality_gates:
     gate: "Release actions remain gated"
     pass_condition: "Release and publication rules point to local certificates, GitHub workflows, and manual approval paths; no push/PR/release action is performed by domain build."
     evidence: "docs/epic-branch-policy.md, docs/local-phase-certification.md, validation_report.md"
+  - id: OPS-QG-004
+    gate: "Environment map completeness"
+    pass_condition: "Local, development, staging, production, preview, test, CI, release, and other environments are mapped or explicitly marked missing with source, confidence, freshness, secrets handling, access rules, storage, integrations, logging, monitoring, drift, and gap reports."
+    evidence: ".ai/brain/domains/operations/environment_map.md, .ai/brain/domains/operations/environment_map.json"
 open_questions:
   - id: OPS-Q001
     question: "What production hosting/deployment provider is approved for web?"
@@ -392,6 +438,24 @@ open_questions:
     review_after: TBD
   - id: OPS-Q009
     question: "Should the missing Codex prompt convention document be restored or prompt references removed?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q010
+    question: "Should Makdolan add a hosted preview deployment for PRs or branches?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q011
+    question: "Should Makdolan maintain a shared remote development deployment?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q012
+    question: "What staging environment, if any, is required before production release?"
     owner_role: "Operations owner"
     status: TBD
     source: ".ai/brain/domains/operations/open_questions.md"

@@ -11,6 +11,7 @@ Track active Epic 2 risks here. Keep resolved risks for traceability.
 | Missing Codex prompt convention guidance remains a prompt-governance gap. | Low | Future prompt references may fail source checks. | Track as Operations/Development open question; do not invent contents. | `open` |
 | Broad AI Brain domain docs require full validation and memory/index updates. | Medium | Incomplete validation could reduce trust in the domain layer. | Run AI Brain Governance checks, full local gate, index refresh, and memory update. | `open` |
 | Production hosting, monitoring, alerting, health checks, incident ownership, and native release path remain undefined. | High | Future agents may overstate release readiness or assume deployment/incident capabilities that do not exist. | Keep Operations `environment_map`, `observability_map`, `operational_risk_report`, and `open_questions` explicit; block production readiness claims until sourced. | `open` |
+| Remote development, hosted preview, staging, and environment access rules are missing. | Medium | Future agents may route debugging, PR review, or release rehearsal to environments that do not exist. | Keep MIP-E2-OPS-002 environment map gaps explicit; require source-backed provider, URL/access method, secrets, monitoring, logging, and access rules before using these environments as evidence. | `open` |
 
 ## Risk Status Values
 

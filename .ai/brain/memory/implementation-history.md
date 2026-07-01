@@ -1520,3 +1520,40 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-OPS-001`.
+
+## 2026-07-01: Epic 2 Operations Environment Map
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-operations-environment-map`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-OPS-002` by expanding the Operations environment map into a source-aware environment inventory for local development, local validation/test, local web export, GitHub Actions CI, Epic PR Codex gate, general Codex PR review, Codex nightly discovery, final epic certification, GitHub Release workflow, missing remote development deployment, missing hosted preview deployment, missing staging, missing production web hosting, and missing native production release.
+- Changed: Added required environment-map reports for undocumented environments, environment drift, missing access rules, secrets risk, and monitoring gaps.
+- Changed: Added Operations open questions `OPS-Q010` through `OPS-Q012` for hosted preview, shared remote development, and staging readiness.
+- Source evidence: `.ai/brain/domains/operations/environment_map.md`.
+- Source evidence: `.ai/brain/domains/operations/environment_map.json`.
+- Source evidence: `.ai/brain/domains/operations/source_map.json`.
+- Source evidence: `README.md`.
+- Source evidence: `package.json`.
+- Source evidence: `app.json`.
+- Source evidence: `.github/workflows/verify-mobile-web.yml`.
+- Source evidence: `.github/workflows/epic-pr-review.yml`.
+- Source evidence: `.github/workflows/codex-pr-review.yml`.
+- Source evidence: `.github/workflows/codex-nightly-discovery.yml`.
+- Source evidence: `.github/workflows/final-epic-certification.yml`.
+- Source evidence: `.github/workflows/create-github-release.yml`.
+- Source evidence: `docs/GITHUB_SETUP.md`.
+- Source evidence: `.codex/automations/README.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `.ai/brain/governance/health-checks.md`.
+- Source evidence: `.gitignore`.
+- Files or areas: `.ai/brain/domains/operations/environment_map.md`, `.ai/brain/domains/operations/environment_map.json`, `.ai/brain/domains/operations/domain.yaml`, `.ai/brain/domains/operations/source_map.json`, `.ai/brain/domains/operations/source-map.md`, `.ai/brain/domains/operations/index.md`, `.ai/brain/domains/operations/open_questions.md`, `.ai/brain/domains/operations/validation_report.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-OPS-002 environment structural check: PASS, verified 14 environments, required environment fields, 5 required reports, 23 safe Operations sources with `.gitignore` replacing local secret-file presence as evidence, source/confidence/freshness coverage, secrets handling, access rules, all required environment types, and 12 YAML-mirrored open questions.
+- Validation: npm run brain:index: PASS, indexed 453 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` found P2 issues for recording `.env.local` as a source and stale OPS-001 phase validation rows; the source routing and phase evidence were corrected before commit. Two follow-up review runs inspected the updated diff but stalled without a final verdict; stale review processes were terminated, and deterministic gates remained PASS.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-OPS-002`.

@@ -39,6 +39,10 @@ Machine-readable map: `.ai/brain/domains/operations/source_map.json`.
 | `.ai/brain/governance/automation-activation-validation.md` | canonical | Automation activation validation requirements. | High | Current | Passing a record does not itself enable automation. |
 | `.ai/brain/governance/validation-profiles.md` | canonical | Validation profile routing and evidence format. | High | Current | Does not create missing operational capabilities. |
 | `AGENTS.md` | canonical | Codex-facing commands, validation expectations, epic delivery policy, AI Brain usage, and native release caveats. | High | Current | Adapts governance for Codex; canonical policy/source files still win for their own detailed facts. |
+| `docs/GITHUB_SETUP.md` | canonical | GitHub repository setup, branch protection recommendation, and `OPENAI_API_KEY` secret setup guidance. | Medium | Current | Setup guidance only; does not prove remote branch-protection settings are enabled. |
+| `.codex/automations/README.md` | adapter | Disabled automation template policy, activation checklist, and ownership expectations. | High | Current | Templates are disabled and do not prove active production automation readiness. |
+| `.ai/brain/governance/health-checks.md` | canonical | AI Brain health-check scope, generated text secret scan, and `.env.local` exclusion rules. | High | Current | Does not replace app validation, release readiness checks, or production monitoring. |
+| `.gitignore` | config | Documents local environment and secret file ignore patterns, including `.env` and `.env.*` while allowing `.env.example`. | High | Current | Does not prove any ignored local file exists and does not define required runtime environment variables. |
 
 ## Missing Sources
 
@@ -49,7 +53,11 @@ Machine-readable map: `.ai/brain/domains/operations/source_map.json`.
 | Native iOS/Android production release configuration | Mobile store release readiness cannot be claimed. | TBD |
 | Backup/restore policy | Not currently required for local-only MVP data, but required before backend/persistent production data exists. | TBD |
 | Production access-control and secrets-management configuration | Production access and credential handling cannot be considered ready. | TBD |
+| Remote development deployment configuration | A shared remote development environment cannot be assumed. | TBD |
+| Hosted preview deployment configuration | Pull request preview URLs and hosted preview validation cannot be assumed. | TBD |
+| Staging environment configuration | Release rehearsal, staging access, staging secrets, and staging monitoring cannot be claimed. | TBD |
+| Environment-specific URL/access inventory | Agents cannot route debugging or release checks to shared URLs beyond local commands and GitHub workflow pages. | TBD |
 
 ## Conflict Report
 
-No direct Operations source conflicts were found during MIP-E2-OPS-001. Missing production operational sources remain explicit gaps.
+No direct Operations source conflicts were found during MIP-E2-OPS-002. A drift risk remains between `docs/GITHUB_SETUP.md` branch-protection setup guidance and newer epic gate policy until live GitHub branch-protection settings are verified. Missing development, preview, staging, production, native release, access, and monitoring sources remain explicit gaps.

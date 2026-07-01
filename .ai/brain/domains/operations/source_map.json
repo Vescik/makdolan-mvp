@@ -253,6 +253,58 @@
       "freshness": "Current",
       "last_verified": "2026-07-01",
       "limitations": "Adapts governance for Codex; canonical policy/source files still win for their own detailed facts."
+    },
+    {
+      "id": "OPS-SRC-020",
+      "path": "docs/GITHUB_SETUP.md",
+      "source_class": "canonical",
+      "source_type": "remote repository setup guidance",
+      "usage": "GitHub repository setup, branch protection recommendation, and OPENAI_API_KEY secret setup guidance.",
+      "authority": "Remote setup guidance; local files do not prove remote settings are enabled.",
+      "related_domains": ["operations", "testing"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Contains setup instructions and recommendations, not live GitHub branch-protection evidence."
+    },
+    {
+      "id": "OPS-SRC-021",
+      "path": ".codex/automations/README.md",
+      "source_class": "adapter",
+      "source_type": "Codex automation guidance",
+      "usage": "Disabled automation template policy, activation checklist, and ownership expectations.",
+      "authority": "Codex automation adapter guidance; automation activation still requires governance validation and human sign-off.",
+      "related_domains": ["operations"],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Templates are disabled and do not prove active production automation readiness."
+    },
+    {
+      "id": "OPS-SRC-022",
+      "path": ".ai/brain/governance/health-checks.md",
+      "source_class": "canonical",
+      "source_type": "AI Brain validation governance",
+      "usage": "AI Brain health-check scope, generated text secret scan, and .env.local exclusion rules.",
+      "authority": "Canonical AI Brain health-check documentation.",
+      "related_domains": ["operations", "testing"],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not replace app validation, release readiness checks, or production monitoring."
+    },
+    {
+      "id": "OPS-SRC-023",
+      "path": ".gitignore",
+      "source_class": "config",
+      "source_type": "repository ignore policy",
+      "usage": "Documents local environment and secret file ignore patterns, including .env and .env.* while allowing .env.example.",
+      "authority": "Repository ignore policy for local secret files.",
+      "related_domains": ["operations", "security"],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not prove any ignored local file exists and does not define required runtime environment variables."
     }
   ],
   "missing_sources": [
@@ -289,6 +341,34 @@
       "source": "Production access-control and secrets-management configuration",
       "impact": "Production access and credential handling cannot be considered ready.",
       "related_domains": ["operations", "architecture", "development"],
+      "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-006",
+      "source": "Remote development deployment configuration",
+      "impact": "A shared remote development environment cannot be assumed.",
+      "related_domains": ["operations", "development", "testing"],
+      "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-007",
+      "source": "Hosted preview deployment configuration",
+      "impact": "Pull request preview URLs and hosted preview validation cannot be assumed.",
+      "related_domains": ["operations", "testing", "ux", "design"],
+      "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-008",
+      "source": "Staging environment configuration",
+      "impact": "Release rehearsal, staging access, staging secrets, and staging monitoring cannot be claimed.",
+      "related_domains": ["operations", "testing", "business"],
+      "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-009",
+      "source": "Environment-specific URL/access inventory",
+      "impact": "Agents cannot route debugging or release checks to shared URLs beyond local commands and GitHub workflow pages.",
+      "related_domains": ["operations", "testing"],
       "status": "TBD"
     }
   ],
