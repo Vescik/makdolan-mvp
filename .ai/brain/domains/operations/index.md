@@ -78,12 +78,14 @@ Detailed map: `.ai/brain/domains/operations/observability_map.md` and `.ai/brain
 
 | Capability | Status | Evidence | Confidence | Freshness | Operational impact |
 | --- | --- | --- | --- | --- | --- |
-| CI logs | Present | GitHub Actions workflows provide job output for verification, Codex review, final certification, and release creation. | High | Current | CI failures are visible in workflow logs. |
-| App runtime logging policy | Missing/TBD | No runtime logging policy or log aggregation config found. | High | Current | Future incident diagnosis has no sourced operational path. |
-| Production monitoring | Missing/TBD | No monitoring provider, health endpoint, metrics, or uptime workflow found. | High | Current | Production readiness cannot be claimed. |
-| Alerting | Missing/TBD | No alert owner, alert destination, or threshold config found. | High | Current | Incidents may go undetected without future implementation. |
-| Health checks | Missing/TBD for production | No application health endpoint or production health check config found. | High | Current | Release readiness must keep this gap explicit. |
-| Secret scanning for generated text | Present for AI Brain generated artifacts | `npm run brain:health` scans generated text for common secret patterns without reading `.env.local`. | High | Current | Helps prevent secret leakage in AI Brain artifacts. |
+| CI and workflow logs | Present | GitHub Actions workflows provide job output for verification, Codex review, final certification, release creation, and scheduled discovery. | High | Current | CI/release-gate failures are visible in workflow logs, but no separate alert destination is sourced. |
+| Local validation and AI Brain health signals | Present | `package.json`, `scripts/diff-gate.sh`, `scripts/verify-local.sh`, and `npm run brain:health` define local checks and generated-artifact health. | High | Current | Supports local completion evidence; does not prove runtime production observability. |
+| App runtime logging policy | Missing/TBD | No runtime logging policy, log aggregation config, log retention policy, or redaction policy found. | High | Current | Future incident diagnosis has no sourced operational path. |
+| Metrics and traces | Missing/TBD | No metrics provider, tracing provider, telemetry code, or runtime signal config found. | High | Current | Runtime behavior and reliability cannot be measured after deployment. |
+| Dashboards | Missing/TBD | No uptime, error, performance, release-health, or business/reliability dashboard source found. | High | Current | Operators have no sourced central view beyond workflow logs. |
+| Alerting and ownership | Missing/TBD | No alert owner, alert destination, threshold config, or escalation policy found. | High | Current | Incidents may go undetected without future implementation. |
+| Runtime health and uptime checks | Missing/TBD for production | No application health endpoint, provider health check, production URL, or uptime workflow found. | High | Current | Release readiness must keep this gap explicit. |
+| Error tracking and performance monitoring | Missing/TBD | No error tracking, crash reporting, source-map upload, web vitals, native performance telemetry, or performance budget config found. | High | Current | Runtime defects and performance regressions cannot be monitored. |
 
 ## Operational Risks
 

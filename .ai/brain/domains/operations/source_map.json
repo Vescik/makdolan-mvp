@@ -398,6 +398,27 @@
       "impact": "Production deploy, rollback, and incident authority cannot be claimed.",
       "related_domains": ["operations", "business"],
       "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-014",
+      "source": "Runtime logging and log aggregation policy",
+      "impact": "Application runtime diagnostics, redaction, retention, and log sink readiness cannot be claimed.",
+      "related_domains": ["operations", "development", "security"],
+      "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-015",
+      "source": "Metrics, tracing, and dashboard configuration",
+      "impact": "Production observability thresholds, SLOs, traces, and dashboards cannot be claimed.",
+      "related_domains": ["operations", "architecture", "testing", "business"],
+      "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-016",
+      "source": "Error tracking and performance monitoring configuration",
+      "impact": "Runtime error, crash, source-map, web vitals, and native performance monitoring cannot be claimed.",
+      "related_domains": ["operations", "development", "testing", "ux"],
+      "status": "TBD"
     }
   ],
   "conflicts": [],

@@ -8,7 +8,7 @@ Metadata:
 | class | `canonical` |
 | owner | Operations owner |
 | status | `active` |
-| authority | Records Operations validation status, required checks, and MIP-E2-OPS-001/MIP-E2-OPS-002/MIP-E2-OPS-003 acceptance evidence. |
+| authority | Records Operations validation status, required checks, and MIP-E2-OPS-001/MIP-E2-OPS-002/MIP-E2-OPS-003/MIP-E2-OPS-004 acceptance evidence. |
 | domain | Operations |
 | created | 2026-06-29 |
 | last_reviewed | 2026-07-01 |
@@ -50,6 +50,16 @@ Metadata:
 | Production access risks reported | PASS | `deployment_runbook.md` includes branch protection, production deployment permission, production secrets, incident escalation, and GitHub Release permission risks. | High | Current |
 | Release-blocking gaps listed | PASS | `deployment_runbook.md` lists release-blocking gaps for hosting, preview/staging, rollback, migration safety, smoke tests, observability/incident ownership, and native release path. | High | Current |
 
+## MIP-E2-OPS-004 Observability Map Status
+
+| Acceptance area | Result | Evidence | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Observability items are sourced | PASS | `observability_map.md` and `observability_map.json` list 17 observability items with item ID, type, status, monitored service/feature, signal, threshold, owner, alert destination, incident process, source, confidence, and freshness. | High | Current |
+| Critical gaps are flagged | PASS | Critical monitoring gap report covers production runtime observability, runtime diagnostics, native release telemetry, and workflow failure response gaps. | High | Current |
+| Ownership listed or marked missing | PASS | Present local/CI/AI Brain signals list owners; missing runtime logging, metrics, traces, dashboards, alerts, health checks, uptime, error tracking, and performance monitoring are marked `TBD`. | High | Current |
+| Incident links represented or marked missing | PASS | Incident linkage report maps local validation failure, CI failure, epic gate failure, final certification failure, release workflow failure, and missing production runtime alerts. | High | Current |
+| Required reports included | PASS | `observability_map.md` includes observability table, critical monitoring gap report, alert ownership report, dashboard gap report, health check gap report, and incident linkage report. | High | Current |
+
 ## Required Validation For Operations Changes
 
 | Change type | Required validation | Source | Confidence | Freshness |
@@ -73,5 +83,7 @@ Metadata:
 | Local `codex review --uncommitted` for MIP-E2-OPS-002 | PARTIAL after fixes | Initial OPS-002 review found two P2 issues: `.env.local` was recorded as a source and phase validation rows still referenced OPS-001. Both were corrected. Two follow-up review runs were started, inspected the updated diff, and then stalled without returning a final verdict; the stale review processes were terminated. | Local checker review attempted for OPS-002; deterministic gates remain the authoritative completed local validation evidence for this docs-only update. |
 | MIP-E2-OPS-003 deployment runbook structural check | PASS | Verified deployment runbook, rollback runbook, missing step report, migration safety report, smoke test gap report, production access risk report, release-blocking gaps, source/confidence/freshness coverage, and 15 YAML-mirrored open questions. | Focused structural validation for Deployment Runbook Builder acceptance. |
 | Local `codex review --uncommitted` for MIP-E2-OPS-003 | PARTIAL | Review was started after deterministic validation but stalled without returning a final verdict; the stale review process was terminated and no repository findings were returned. | Local checker review attempted for OPS-003; deterministic gates remain the completed local validation evidence for this docs-only update. |
+| MIP-E2-OPS-004 observability structural check | PASS | Verified 17 observability items, required observability types, required item fields, 4 critical monitoring gaps, 5 alert ownership rows, 5 dashboard gaps, 5 health-check gaps, 6 incident linkage rows, source/confidence/freshness coverage, and 17 YAML-mirrored open questions. | Focused structural validation for Observability Knowledge Map acceptance. |
+| Local `codex review --uncommitted` for MIP-E2-OPS-004 | PARTIAL | Review was started with a 120-second bound after deterministic validation; it inspected the diff but timed out without returning a final verdict or repository findings. | Local checker review attempted for OPS-004; deterministic gates remain the completed local validation evidence for this docs-only update. |
 
 Note: `npm run build:web` output named `.env.local` and `OPENAI_API_KEY` without printing secret values. No secret values were read, copied, or persisted in Operations artifacts.

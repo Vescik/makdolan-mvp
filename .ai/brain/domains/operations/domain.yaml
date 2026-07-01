@@ -11,7 +11,7 @@ lifecycle:
   review_after: "2026-08-01"
   supersedes: null
   superseded_by: null
-  change_summary: "Implemented MIP-E2-OPS-003 deployment and rollback runbook with source-backed local/CI/release steps plus explicit production deployment, migration, smoke-test, rollback, access, and incident gaps."
+  change_summary: "Implemented MIP-E2-OPS-004 observability map with source-backed CI/local/AI Brain signals plus explicit runtime logging, metrics, traces, dashboard, alert, health-check, uptime, error-tracking, performance-monitoring, ownership, and incident-linkage gaps."
 source_of_truth:
   - id: OPS-SRC-001
     path: "package.json"
@@ -249,6 +249,13 @@ entities:
     source: "Repository inspection for deployment/monitoring config, package.json, .github/workflows/"
     confidence: High
     freshness: Current
+  - id: OPS-OBS-MAP
+    entity_type: observability_map
+    name: "Operations observability map"
+    description: "Source-backed map for logs, metrics, traces, dashboards, alerts, health checks, uptime checks, error tracking, performance monitoring, ownership, and incident linkage."
+    source: ".ai/brain/domains/operations/observability_map.md, .ai/brain/domains/operations/observability_map.json"
+    confidence: High
+    freshness: Current
 relationships:
   - id: OPS-REL-001
     from_entity: OPS-DEPLOY-WEB-EXPORT
@@ -398,6 +405,10 @@ quality_gates:
     gate: "Deployment runbook evidence"
     pass_condition: "Deployment, rollback, verification, migration, smoke-test, monitoring, incident, owner, source, confidence, and freshness fields are documented or explicitly marked TBD with release-blocking gaps."
     evidence: ".ai/brain/domains/operations/deployment_runbook.md"
+  - id: OPS-QG-006
+    gate: "Observability map completeness"
+    pass_condition: "Logs, metrics, traces, dashboards, alerts, health checks, uptime checks, error tracking, performance monitoring, owners, alert destinations, thresholds, incident linkage, source, confidence, and freshness are documented or explicitly marked TBD with critical gaps."
+    evidence: ".ai/brain/domains/operations/observability_map.md, .ai/brain/domains/operations/observability_map.json"
 open_questions:
   - id: OPS-Q001
     question: "What production hosting/deployment provider is approved for web?"
@@ -485,6 +496,18 @@ open_questions:
     review_after: TBD
   - id: OPS-Q015
     question: "Who is authorized to execute production deploys, rollbacks, and incident escalation?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q016
+    question: "What observability thresholds, SLOs, and dashboard views are required before production readiness?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q017
+    question: "What error-tracking and performance-monitoring tooling should be used for web, iOS, and Android?"
     owner_role: "Operations owner"
     status: TBD
     source: ".ai/brain/domains/operations/open_questions.md"

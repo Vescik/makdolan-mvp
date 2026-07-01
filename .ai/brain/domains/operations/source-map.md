@@ -61,7 +61,10 @@ Machine-readable map: `.ai/brain/domains/operations/source_map.json`.
 | Migration safety process | Future persistent data changes cannot be released safely without migration, backup, rollback, and validation rules. | TBD |
 | Hosted smoke-test checklist or automation | Hosted preview, staging, and production releases cannot claim smoke-test readiness. | TBD |
 | Production deployment access and incident escalation policy | Production deploy, rollback, and incident authority cannot be claimed. | TBD |
+| Runtime logging and log aggregation policy | Application runtime diagnostics, redaction, retention, and log sink readiness cannot be claimed. | TBD |
+| Metrics, tracing, and dashboard configuration | Production observability thresholds, SLOs, traces, and dashboards cannot be claimed. | TBD |
+| Error tracking and performance monitoring configuration | Runtime error, crash, source-map, web vitals, and native performance monitoring cannot be claimed. | TBD |
 
 ## Conflict Report
 
-No direct Operations source conflicts were found during MIP-E2-OPS-003. A drift risk remains between `docs/GITHUB_SETUP.md` branch-protection setup guidance and newer epic gate policy until live GitHub branch-protection settings are verified. Missing development, preview, staging, production, native release, deployment provider, migration safety, hosted smoke-test, production access, incident escalation, and monitoring sources remain explicit gaps.
+No direct Operations source conflicts were found during MIP-E2-OPS-004. A drift risk remains between `docs/GITHUB_SETUP.md` branch-protection setup guidance and newer epic gate policy until live GitHub branch-protection settings are verified. Missing development, preview, staging, production, native release, deployment provider, migration safety, hosted smoke-test, production access, incident escalation, runtime logging, metrics, tracing, dashboards, alerting, health-check, uptime, error-tracking, and performance-monitoring sources remain explicit gaps.
