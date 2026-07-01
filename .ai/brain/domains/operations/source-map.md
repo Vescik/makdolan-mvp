@@ -57,7 +57,11 @@ Machine-readable map: `.ai/brain/domains/operations/source_map.json`.
 | Hosted preview deployment configuration | Pull request preview URLs and hosted preview validation cannot be assumed. | TBD |
 | Staging environment configuration | Release rehearsal, staging access, staging secrets, and staging monitoring cannot be claimed. | TBD |
 | Environment-specific URL/access inventory | Agents cannot route debugging or release checks to shared URLs beyond local commands and GitHub workflow pages. | TBD |
+| Hosted deployment runbook and provider configuration | Preview, staging, and production deployment steps cannot be treated as executable. | TBD |
+| Migration safety process | Future persistent data changes cannot be released safely without migration, backup, rollback, and validation rules. | TBD |
+| Hosted smoke-test checklist or automation | Hosted preview, staging, and production releases cannot claim smoke-test readiness. | TBD |
+| Production deployment access and incident escalation policy | Production deploy, rollback, and incident authority cannot be claimed. | TBD |
 
 ## Conflict Report
 
-No direct Operations source conflicts were found during MIP-E2-OPS-002. A drift risk remains between `docs/GITHUB_SETUP.md` branch-protection setup guidance and newer epic gate policy until live GitHub branch-protection settings are verified. Missing development, preview, staging, production, native release, access, and monitoring sources remain explicit gaps.
+No direct Operations source conflicts were found during MIP-E2-OPS-003. A drift risk remains between `docs/GITHUB_SETUP.md` branch-protection setup guidance and newer epic gate policy until live GitHub branch-protection settings are verified. Missing development, preview, staging, production, native release, deployment provider, migration safety, hosted smoke-test, production access, incident escalation, and monitoring sources remain explicit gaps.

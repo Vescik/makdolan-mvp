@@ -21,6 +21,7 @@ Operations owns:
 | Area | Ownership rule | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
 | Environments | Maps local developer, local validation/test, local web export, GitHub Actions CI, Codex remote gates, final certification, GitHub Release, scheduled discovery, and missing remote development, hosted preview, staging, production web, and native production environments. | `README.md`, `package.json`, `app.json`, `.github/workflows/*.yml`, `docs/GITHUB_SETUP.md`, `.codex/automations/README.md` | High | Current |
+| Deployment runbook | Maps source-backed local setup, validation, local web export, epic publication gates, final certification, GitHub Release, rollback procedures, missing deployment steps, migration safety gaps, smoke-test gaps, production access risks, and release-blocking gaps. | `deployment_runbook.md` | High | Current |
 | CI/CD | Maps GitHub Actions CI, epic PR remote gate, Codex review workflows, and local validation helpers. | `.github/workflows/*.yml`, `scripts/verify-local.sh`, `scripts/diff-gate.sh` | High | Current |
 | Release process | Owns release gate routing from local phase certificates through final epic certification and manual GitHub Release creation. | `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, `.github/workflows/final-epic-certification.yml`, `.github/workflows/create-github-release.yml` | High | Current |
 | Monitoring and logging | Records observed monitoring/logging evidence and gaps. | Repository inspection, `.github/workflows/`, `package.json` | High | Current |
@@ -32,6 +33,12 @@ Operations does not own feature implementation, product scope approval, UX behav
 ## Environment Map
 
 Detailed map: `.ai/brain/domains/operations/environment_map.md` and `.ai/brain/domains/operations/environment_map.json`.
+
+## Deployment Runbook
+
+Deployment and rollback map: `.ai/brain/domains/operations/deployment_runbook.md`.
+
+Use the runbook for local setup, build/test verification, local web export, epic publication gates, final certification, GitHub Release routing, rollback steps, missing hosted deployment steps, migration safety gaps, smoke-test gaps, production access risks, and release-blocking operational gaps. Do not infer preview, staging, production, migration, monitoring, incident, or native release readiness beyond the sourced evidence in that file.
 
 | Environment | Status | Evidence | Confidence | Freshness | Notes |
 | --- | --- | --- | --- | --- | --- |

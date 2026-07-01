@@ -8,7 +8,7 @@ Metadata:
 | class | `canonical` |
 | owner | Operations owner |
 | status | `active` |
-| authority | Records Operations validation status, required checks, and MIP-E2-OPS-001/MIP-E2-OPS-002 acceptance evidence. |
+| authority | Records Operations validation status, required checks, and MIP-E2-OPS-001/MIP-E2-OPS-002/MIP-E2-OPS-003 acceptance evidence. |
 | domain | Operations |
 | created | 2026-06-29 |
 | last_reviewed | 2026-07-01 |
@@ -37,6 +37,19 @@ Metadata:
 | Environment drift reported | PASS | `environment_drift_report` records branch-protection guidance drift risk, web export without hosted deployment, and local `.env` inference risk. | High | Current |
 | Monitoring gaps reported | PASS | `monitoring_gap_report` separates local/CI command visibility from missing hosted and production runtime monitoring. | High | Current |
 
+## MIP-E2-OPS-003 Deployment Runbook Status
+
+| Acceptance area | Result | Evidence | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Deployment steps evidence-backed or marked TBD | PASS | `deployment_runbook.md` lists local setup, build, validation, local run, epic publication, final certification, GitHub Release, and remote CI steps with sources; hosted preview, staging, production web, and native production deployment steps remain `TBD`. | High | Current |
+| Rollback documented or flagged missing | PASS | `deployment_runbook.md` documents local docs rollback, validation failure rollback, certificate/PR/release-gate rollback, and flags hosted production/native/database rollback as `TBD`. | High | Current |
+| Verification steps included | PASS | `deployment_runbook.md` includes typecheck, tests, lint, web export, AI Brain index/health, full diff gate, remote PR gate, hosted smoke gaps, native smoke gaps, and monitoring health gaps. | High | Current |
+| Missing steps reported | PASS | `deployment_runbook.md` includes missing step report for hosted preview, staging, production web, native production, hosted smoke tests, monitoring checks, and production access rules. | High | Current |
+| Migration safety reported | PASS | `deployment_runbook.md` includes migration safety report for missing database migrations, data backfills/repairs, local seed/mock data applicability, and production credential migrations. | High | Current |
+| Smoke test gaps reported | PASS | `deployment_runbook.md` includes local web, hosted preview, production web, iOS, Android, and accessibility smoke-test gaps. | High | Current |
+| Production access risks reported | PASS | `deployment_runbook.md` includes branch protection, production deployment permission, production secrets, incident escalation, and GitHub Release permission risks. | High | Current |
+| Release-blocking gaps listed | PASS | `deployment_runbook.md` lists release-blocking gaps for hosting, preview/staging, rollback, migration safety, smoke tests, observability/incident ownership, and native release path. | High | Current |
+
 ## Required Validation For Operations Changes
 
 | Change type | Required validation | Source | Confidence | Freshness |
@@ -58,5 +71,7 @@ Metadata:
 | Local `codex review --uncommitted` for MIP-E2-OPS-001 | PASS after fixes | Review found non-schema `source_class` values, non-schema entity/relationship/decision item fields, prose `open_questions.review_after` values, stale Operations source-of-truth resolver routing, incomplete `domain.yaml` open-question mirroring, dependency/source-routing mismatches, and a dropped prompt-governance open question; all findings were corrected, and the final OPS-001 review found no discrete correctness, security, validation, or release-gating issues. | Local checker review for broad Operations domain update. |
 | MIP-E2-OPS-002 environment structural check | PASS | Verified 14 environments, required environment fields, 5 required reports, 23 safe Operations sources with `.gitignore` replacing local secret-file presence as evidence, source/confidence/freshness coverage, secrets handling, access rules, all required environment types, and 12 YAML-mirrored open questions. | Focused structural validation for Environment Map Builder acceptance. |
 | Local `codex review --uncommitted` for MIP-E2-OPS-002 | PARTIAL after fixes | Initial OPS-002 review found two P2 issues: `.env.local` was recorded as a source and phase validation rows still referenced OPS-001. Both were corrected. Two follow-up review runs were started, inspected the updated diff, and then stalled without returning a final verdict; the stale review processes were terminated. | Local checker review attempted for OPS-002; deterministic gates remain the authoritative completed local validation evidence for this docs-only update. |
+| MIP-E2-OPS-003 deployment runbook structural check | PASS | Verified deployment runbook, rollback runbook, missing step report, migration safety report, smoke test gap report, production access risk report, release-blocking gaps, source/confidence/freshness coverage, and 15 YAML-mirrored open questions. | Focused structural validation for Deployment Runbook Builder acceptance. |
+| Local `codex review --uncommitted` for MIP-E2-OPS-003 | PARTIAL | Review was started after deterministic validation but stalled without returning a final verdict; the stale review process was terminated and no repository findings were returned. | Local checker review attempted for OPS-003; deterministic gates remain the completed local validation evidence for this docs-only update. |
 
 Note: `npm run build:web` output named `.env.local` and `OPENAI_API_KEY` without printing secret values. No secret values were read, copied, or persisted in Operations artifacts.

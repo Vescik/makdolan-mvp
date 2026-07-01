@@ -1557,3 +1557,37 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-OPS-002`.
+
+## 2026-07-01: Epic 2 Operations Deployment Runbook
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-operations-deployment-runbook`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-OPS-003` by expanding `.ai/brain/domains/operations/deployment_runbook.md` into a source-backed deployment and rollback runbook.
+- Changed: Documented deployment prerequisites, branch/release requirements, build steps, test steps, migration steps, deployment steps, verification steps, smoke tests, monitoring checks, rollback process, incident escalation, owners, sources, confidence, and freshness.
+- Changed: Added required OPS-003 reports for missing deployment steps, migration safety, smoke-test gaps, production access risks, and release-blocking gaps.
+- Changed: Added Operations open questions `OPS-Q013` through `OPS-Q015` for hosted smoke tests, migration safety, and production deploy/rollback/incident authorization.
+- Source evidence: `.ai/brain/domains/operations/deployment_runbook.md`.
+- Source evidence: `.ai/brain/domains/operations/environment_map.md`.
+- Source evidence: `.ai/brain/domains/operations/source_map.json`.
+- Source evidence: `README.md`.
+- Source evidence: `package.json`.
+- Source evidence: `.github/workflows/verify-mobile-web.yml`.
+- Source evidence: `.github/workflows/epic-pr-review.yml`.
+- Source evidence: `.github/workflows/final-epic-certification.yml`.
+- Source evidence: `.github/workflows/create-github-release.yml`.
+- Source evidence: `docs/epic-branch-policy.md`.
+- Source evidence: `docs/local-phase-certification.md`.
+- Source evidence: `scripts/diff-gate.sh`.
+- Source evidence: `scripts/verify-local.sh`.
+- Files or areas: `.ai/brain/domains/operations/deployment_runbook.md`, `.ai/brain/domains/operations/domain.yaml`, `.ai/brain/domains/operations/source_map.json`, `.ai/brain/domains/operations/source-map.md`, `.ai/brain/domains/operations/index.md`, `.ai/brain/domains/operations/open_questions.md`, `.ai/brain/domains/operations/validation_report.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-OPS-003 deployment runbook structural check: PASS, verified deployment runbook, rollback runbook, missing step report, migration safety report, smoke test gap report, production access risk report, release-blocking gaps, source/confidence/freshness coverage, and 15 YAML-mirrored open questions.
+- Validation: npm run brain:index: PASS, indexed 453 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted after deterministic validation on 2026-07-01; the process stalled without returning a final verdict and the stale process was terminated. No repository findings were returned; deterministic gates remained PASS.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-OPS-003`.

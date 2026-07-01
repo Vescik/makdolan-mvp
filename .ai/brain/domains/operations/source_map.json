@@ -370,6 +370,34 @@
       "impact": "Agents cannot route debugging or release checks to shared URLs beyond local commands and GitHub workflow pages.",
       "related_domains": ["operations", "testing"],
       "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-010",
+      "source": "Hosted deployment runbook and provider configuration",
+      "impact": "Preview, staging, and production deployment steps cannot be treated as executable.",
+      "related_domains": ["operations", "testing", "business"],
+      "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-011",
+      "source": "Migration safety process",
+      "impact": "Future persistent data changes cannot be released safely without migration, backup, rollback, and validation rules.",
+      "related_domains": ["operations", "architecture", "development", "testing"],
+      "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-012",
+      "source": "Hosted smoke-test checklist or automation",
+      "impact": "Hosted preview, staging, and production releases cannot claim smoke-test readiness.",
+      "related_domains": ["operations", "testing", "ux", "product"],
+      "status": "TBD"
+    },
+    {
+      "id": "OPS-MISSING-013",
+      "source": "Production deployment access and incident escalation policy",
+      "impact": "Production deploy, rollback, and incident authority cannot be claimed.",
+      "related_domains": ["operations", "business"],
+      "status": "TBD"
     }
   ],
   "conflicts": [],

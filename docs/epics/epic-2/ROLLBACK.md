@@ -11,6 +11,7 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | Phase 01 Knowledge Domains are incorrect or stale | Revert the local phase commit or amend domain files before certification. | `Makdolan maintainers` | `Minutes to hours` |
 | Operations domain artifacts overstate release/deployment readiness | Revert or amend the MIP-E2-OPS-001 commit before phase certification; keep production hosting, monitoring, alerting, health checks, incident ownership, backups, and native release gaps marked `TBD`. | `Makdolan maintainers` | `Minutes to hours` |
 | Operations environment map overstates environment readiness | Revert or amend the MIP-E2-OPS-002 commit before phase certification; keep remote development, hosted preview, staging, production web, native release, access rules, secrets, and monitoring gaps marked `TBD`. | `Makdolan maintainers` | `Minutes to hours` |
+| Operations deployment runbook overstates deployment or rollback readiness | Revert or amend the MIP-E2-OPS-003 commit before phase certification; keep hosted deployment, production rollback, migration safety, smoke tests, production access, monitoring, incident escalation, and native release gaps marked `TBD`. | `Makdolan maintainers` | `Minutes to hours` |
 
 ## Database Rollback Notes
 
@@ -42,6 +43,7 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | Verify Knowledge Domains can be removed without app behavior impact. | `Makdolan maintainers` | Domain changes are under `.ai/brain/domains/` plus docs/memory routing only. |
 | Verify Operations domain rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-001 changes are documentation/AI Brain artifacts only; no source code, workflow, deployment, or release files are modified. |
 | Verify Operations environment map rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-002 changes are documentation/AI Brain artifacts only; no source code, workflow, deployment config, `.env.local`, or release file is modified. |
+| Verify Operations deployment runbook rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-003 changes are documentation/AI Brain artifacts only; no source code, workflow, deployment config, migration, secret, `.env.local`, or release file is modified. |
 
 ## Rollback Validation
 

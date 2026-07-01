@@ -1273,7 +1273,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/deployment_runbook.md",
-      "sizeBytes": 5749,
+      "sizeBytes": 18181,
       "categories": [
         "important",
         "doc"
@@ -1282,7 +1282,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/domain.yaml",
-      "sizeBytes": 23694,
+      "sizeBytes": 25245,
       "categories": [
         "important",
         "config"
@@ -1317,7 +1317,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/index.md",
-      "sizeBytes": 12296,
+      "sizeBytes": 13178,
       "categories": [
         "important",
         "doc"
@@ -1343,7 +1343,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/open_questions.md",
-      "sizeBytes": 4155,
+      "sizeBytes": 5181,
       "categories": [
         "important",
         "doc"
@@ -1352,7 +1352,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/open-questions.md",
-      "sizeBytes": 453,
+      "sizeBytes": 627,
       "categories": [
         "important",
         "doc"
@@ -1378,7 +1378,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/README.md",
-      "sizeBytes": 995,
+      "sizeBytes": 1253,
       "categories": [
         "important",
         "doc",
@@ -1397,7 +1397,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/source_map.json",
-      "sizeBytes": 16492,
+      "sizeBytes": 17711,
       "categories": [
         "important"
       ],
@@ -1405,7 +1405,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/source-map.md",
-      "sizeBytes": 7013,
+      "sizeBytes": 7685,
       "categories": [
         "important",
         "doc"
@@ -1414,7 +1414,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/validation_report.md",
-      "sizeBytes": 7851,
+      "sizeBytes": 10747,
       "categories": [
         "important",
         "doc"
@@ -2343,7 +2343,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 129393,
+      "sizeBytes": 132712,
       "categories": [
         "important",
         "doc"
@@ -3486,7 +3486,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 15251,
+      "sizeBytes": 15761,
       "categories": [
         "important",
         "doc"
@@ -3512,7 +3512,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 27184,
+      "sizeBytes": 27803,
       "categories": [
         "important",
         "doc"
@@ -3530,7 +3530,7 @@
     },
     {
       "path": "docs/epics/epic-2/RISK_REGISTER.md",
-      "sizeBytes": 2832,
+      "sizeBytes": 3318,
       "categories": [
         "important",
         "doc"
@@ -3539,7 +3539,7 @@
     },
     {
       "path": "docs/epics/epic-2/ROLLBACK.md",
-      "sizeBytes": 3415,
+      "sizeBytes": 4056,
       "categories": [
         "important",
         "doc"

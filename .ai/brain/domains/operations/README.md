@@ -24,3 +24,5 @@ Use these source-backed artifacts for MIP-E2-OPS-001 and MIP-E2-OPS-002:
 Do not infer production hosting, monitoring, alerting, health checks, incident ownership, backups, access control, secrets management, branch protection state, or native release readiness beyond the sourced evidence in those files.
 
 For environment-specific work, start with `environment_map.md` and `environment_map.json`. They map local, development, test, CI, preview, staging, production, release, and automation environments or explicitly mark them missing.
+
+For deployment, rollback, migration, smoke-test, production access, and incident-escalation work, start with `deployment_runbook.md`. It marks unavailable hosted deployment, rollback, smoke-test, migration, monitoring, and production access steps as `TBD`.

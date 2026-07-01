@@ -11,7 +11,7 @@ lifecycle:
   review_after: "2026-08-01"
   supersedes: null
   superseded_by: null
-  change_summary: "Implemented MIP-E2-OPS-002 environment map with local, test, CI, preview, release, automation, missing development, missing staging, missing production, access, secrets, drift, and monitoring knowledge."
+  change_summary: "Implemented MIP-E2-OPS-003 deployment and rollback runbook with source-backed local/CI/release steps plus explicit production deployment, migration, smoke-test, rollback, access, and incident gaps."
 source_of_truth:
   - id: OPS-SRC-001
     path: "package.json"
@@ -228,6 +228,13 @@ entities:
     source: "Repository inspection, environment_map.md"
     confidence: High
     freshness: Current
+  - id: OPS-RUNBOOK-DEPLOYMENT
+    entity_type: runbook
+    name: "Deployment and rollback runbook"
+    description: "Source-backed runbook for local setup, validation, local web export, epic publication gates, final certification, GitHub Release, rollback, missing deployment steps, migration safety, smoke-test gaps, and production access risks."
+    source: ".ai/brain/domains/operations/deployment_runbook.md"
+    confidence: High
+    freshness: Current
   - id: OPS-RELEASE-GITHUB
     entity_type: release_process
     name: "Final certified GitHub Release workflow"
@@ -387,6 +394,10 @@ quality_gates:
     gate: "Environment map completeness"
     pass_condition: "Local, development, staging, production, preview, test, CI, release, and other environments are mapped or explicitly marked missing with source, confidence, freshness, secrets handling, access rules, storage, integrations, logging, monitoring, drift, and gap reports."
     evidence: ".ai/brain/domains/operations/environment_map.md, .ai/brain/domains/operations/environment_map.json"
+  - id: OPS-QG-005
+    gate: "Deployment runbook evidence"
+    pass_condition: "Deployment, rollback, verification, migration, smoke-test, monitoring, incident, owner, source, confidence, and freshness fields are documented or explicitly marked TBD with release-blocking gaps."
+    evidence: ".ai/brain/domains/operations/deployment_runbook.md"
 open_questions:
   - id: OPS-Q001
     question: "What production hosting/deployment provider is approved for web?"
@@ -456,6 +467,24 @@ open_questions:
     review_after: TBD
   - id: OPS-Q012
     question: "What staging environment, if any, is required before production release?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q013
+    question: "What hosted smoke tests are required for preview, staging, and production deployments?"
+    owner_role: "Quality lead"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q014
+    question: "What migration safety process is required before persistent production data exists?"
+    owner_role: "Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q015
+    question: "Who is authorized to execute production deploys, rollbacks, and incident escalation?"
     owner_role: "Operations owner"
     status: TBD
     source: ".ai/brain/domains/operations/open_questions.md"
