@@ -30,6 +30,8 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 | Freshness policy | `.ai/brain/domains/freshness_policy.md` | High | Current |
 | Normalized dependency map | `.ai/brain/domains/cross_domain_dependency_map.md` | High | Current |
 | Machine-readable dependency map | `.ai/brain/domains/cross_domain_dependency_map.json` | High | Current |
+| Impact analysis seed map | `.ai/brain/domains/epic_3_impact_analysis_seed_map.md` | High for routing; source docs still win | Current |
+| Machine-readable impact analysis seed map | `.ai/brain/domains/epic_3_impact_analysis_seed_map.json` | High for routing; source docs still win | Current |
 | Cross-domain dependency model | `.ai/brain/domains/CROSS_DOMAIN_DEPENDENCIES.md` | High | Current |
 | Knowledge source inventory | `.ai/brain/domains/source_inventory.md`, `.ai/brain/domains/source_inventory.json` | High | Current |
 | Source-of-truth resolver | `.ai/brain/domains/source_of_truth_resolver.md`, `.ai/brain/domains/source_of_truth_resolver.json` | High | Current |
@@ -42,6 +44,8 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 - Use `.ai/brain/domains/source_inventory.json` as the initial source authority corpus before ranking domain claims.
 - Use `.ai/brain/domains/source_of_truth_resolver.json` to decide which sources win per domain before ranking generated summaries or advisory notes.
 - Use `.ai/brain/domains/cross_domain_dependency_map.json` as the initial impact-analysis graph and seed list for dependency reasoning.
+- Use `.ai/brain/domains/epic_3_impact_analysis_seed_map.json` as the initial entity-level relationship seed graph across features, UX flows, Design components, APIs/interfaces, data models, tests, Operations signals, and Business KPIs.
+- Preserve `evidence_status`, `confidence`, `weak_evidence`, `high_impact`, `source`, and `example_question` fields when building Epic 3 structured context.
 - Prefer canonical/current source code and docs over generated/advisory artifacts.
 - Expose contradictions and `TBD` gaps instead of suppressing them.
 - Avoid remote services, embeddings, vector databases, or MCP unless explicitly approved by a later epic decision.
@@ -55,3 +59,4 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 | Retrieval ranks advisory/generated artifacts too highly. | Epic 3 should use class/authority fields from registry and source maps. |
 | Missing facts are inferred by agents. | Preserve `TBD` values and open-question files in retrieval results. |
 | Search cannot answer cross-domain impact questions. | Use `cross_domain_dependency_map.md` and `cross_domain_dependency_map.json` as the initial dependency graph; keep `CROSS_DOMAIN_DEPENDENCIES.md` as the compatibility reference. |
+| Entity-level impact analysis lacks seed edges. | Use `epic_3_impact_analysis_seed_map.md` and `epic_3_impact_analysis_seed_map.json` for feature-flow-component-code-test-operations-KPI relationship seeds. |

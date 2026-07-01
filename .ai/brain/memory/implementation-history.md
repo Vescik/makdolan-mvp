@@ -1885,3 +1885,35 @@ Each entry should include:
 - Supersedes: coarse gap rows in `.ai/brain/domains/knowledge_gap_report.md` and compact gap index entries in `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-XDOMAIN-003`.
+
+## 2026-07-01: Epic 2 Epic 3 Impact Analysis Seed Map
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-epic-3-impact-analysis-seed-map`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-XDOMAIN-004` by adding `.ai/brain/domains/epic_3_impact_analysis_seed_map.md` and `.ai/brain/domains/epic_3_impact_analysis_seed_map.json`.
+- Changed: Documented 30 impact-ready relationship seeds across Product features, UX flows, Design components, Development APIs/interfaces, Development data models, Testing coverage rows, Operations environments/observability signals, and Business KPIs.
+- Changed: Added source evidence, confidence, evidence status, change impact, example questions, high-impact flags, weak-evidence flags, high-impact relationship list, weak evidence report, Epic 3 retrieval implications, and Epic 3 ranking implications.
+- Changed: Updated folder structure, Epic 3 handoff packet, Epic 2 acceptance report, Epic 2 acceptance criteria, and Phase 01 tracking so future agents can discover the seed map.
+- Source evidence: `.ai/brain/domains/cross_domain_dependency_map.md`.
+- Source evidence: `.ai/brain/domains/product/feature_inventory.md`.
+- Source evidence: `.ai/brain/domains/ux/flow_inventory.md`.
+- Source evidence: `.ai/brain/domains/design/component_map.md`.
+- Source evidence: `.ai/brain/domains/development/api_map.md`.
+- Source evidence: `.ai/brain/domains/development/data_model_map.md`.
+- Source evidence: `.ai/brain/domains/testing/coverage_map.md`.
+- Source evidence: `.ai/brain/domains/operations/environment_map.md`.
+- Source evidence: `.ai/brain/domains/operations/observability_map.md`.
+- Source evidence: `.ai/brain/domains/business/kpi_map.md`.
+- Source evidence: `.ai/brain/domains/knowledge_gap_report.md`.
+- Files or areas: `.ai/brain/domains/epic_3_impact_analysis_seed_map.md`, `.ai/brain/domains/epic_3_impact_analysis_seed_map.json`, `.ai/brain/domains/folder_structure.md`, `.ai/brain/domains/epic_3_handoff_packet.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-XDOMAIN-004 structural check: PASS, verified 30 relationship seeds, 25 source-backed relationships, 1 inferred relationship, 5 weak-evidence relationships, 16 high-impact relationships, source/confidence/impact/example-question coverage, high-impact flag consistency, high-impact list, weak evidence report, retrieval implications, and ranking implications.
+- Validation: npm run brain:index: PASS, indexed 464 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted after deterministic validation on 2026-07-01; final result is recorded in `docs/epics/epic-2/PHASES.md`.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-XDOMAIN-004`.

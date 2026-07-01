@@ -1250,7 +1250,7 @@
     },
     {
       "path": ".ai/brain/domains/epic_2_acceptance_report.md",
-      "sizeBytes": 9651,
+      "sizeBytes": 10306,
       "categories": [
         "important",
         "doc"
@@ -1259,7 +1259,24 @@
     },
     {
       "path": ".ai/brain/domains/epic_3_handoff_packet.md",
-      "sizeBytes": 3496,
+      "sizeBytes": 4394,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/epic_3_impact_analysis_seed_map.json",
+      "sizeBytes": 30792,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/epic_3_impact_analysis_seed_map.md",
+      "sizeBytes": 22800,
       "categories": [
         "important",
         "doc"
@@ -1277,7 +1294,7 @@
     },
     {
       "path": ".ai/brain/domains/folder_structure.md",
-      "sizeBytes": 13518,
+      "sizeBytes": 13926,
       "categories": [
         "important",
         "doc"
@@ -2419,7 +2436,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 162606,
+      "sizeBytes": 165895,
       "categories": [
         "important",
         "doc"
@@ -3562,7 +3579,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 19577,
+      "sizeBytes": 20061,
       "categories": [
         "important",
         "doc"
@@ -3588,7 +3605,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 38591,
+      "sizeBytes": 40144,
       "categories": [
         "important",
         "doc"
@@ -4451,6 +4468,8 @@
         ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
         ".ai/brain/domains/epic_2_acceptance_report.md",
         ".ai/brain/domains/epic_3_handoff_packet.md",
+        ".ai/brain/domains/epic_3_impact_analysis_seed_map.json",
+        ".ai/brain/domains/epic_3_impact_analysis_seed_map.md",
         ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
         ".ai/brain/domains/folder_structure.md",
         ".ai/brain/domains/freshness_policy.md",
@@ -4626,6 +4645,7 @@
         ".ai/brain/domains/DOMAIN_SCHEMA.md",
         ".ai/brain/domains/epic_2_acceptance_report.md",
         ".ai/brain/domains/epic_3_handoff_packet.md",
+        ".ai/brain/domains/epic_3_impact_analysis_seed_map.md",
         ".ai/brain/domains/EPIC3_HANDOFF_PACKET.md",
         ".ai/brain/domains/folder_structure.md",
         ".ai/brain/domains/freshness_policy.md",
