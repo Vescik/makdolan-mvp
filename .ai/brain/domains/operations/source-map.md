@@ -8,18 +8,48 @@ Metadata:
 | class | `canonical` |
 | owner | Operations owner |
 | status | `active` |
-| authority | Maps Operations sources by authority, confidence, and freshness. |
+| authority | Maps Operations sources by authority, confidence, freshness, limitations, and missing source-of-truth gaps. |
 | domain | Operations |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
-| Source | Class | Use | Confidence | Freshness |
-| --- | --- | --- | --- | --- |
-| `docs/epic-branch-policy.md` | canonical | Epic branch, PR, release policy. | High | Current |
-| `docs/local-phase-certification.md` | canonical | Local phase certificate rules. | High | Current |
-| `.ai/brain/governance/security-preflight.md` | canonical | Security/session and automation preflight. | High | Current |
-| `.ai/brain/governance/automation-activation-validation.md` | canonical | Automation activation validation. | High | Current |
-| `.github/workflows/` | CI/release config | Remote gates and manual workflows. | High | Current |
-| `scripts/check-phase-certificate.sh`, `scripts/install-hooks.sh` | tooling | Local publication gate helpers. | High | Current |
-| `.codex/automations/README.md` | adapter/tooling | Local automation notes. | Medium | Current |
+Machine-readable map: `.ai/brain/domains/operations/source_map.json`.
+
+## Sources
+
+| Source | Class | Operational use | Confidence | Freshness | Limitations |
+| --- | --- | --- | --- | --- | --- |
+| `package.json` | config | Local npm commands for development, validation, web export, and AI Brain checks. | High | Current | Does not prove remote hosting, monitoring, or native release readiness. |
+| `README.md` | canonical | Current MVP run and verification instructions. | High | Current | Workflow files remain authority for actual CI behavior. |
+| `app.json` | config | Expo app identity and platform configuration. | High | Current | Does not define production deployment or store release process. |
+| `.github/workflows/verify-mobile-web.yml` | config | CI config for PR/main npm ci, typecheck, tests, lint, and web export. | High | Current | iOS build job is disabled with `if: false`. |
+| `.github/workflows/epic-pr-review.yml` | config | CI config for epic PR CI and remote Codex review for `epic/*` branches targeting `main`. | High | Current | Requires repository secret `OPENAI_API_KEY`. |
+| `.github/workflows/final-epic-certification.yml` | config | Release config for manual final epic certification. | High | Current | Does not publish a GitHub Release. |
+| `.github/workflows/create-github-release.yml` | config | Release config for manual GitHub Release creation after final certificate validation from `main`. | High | Current | Does not deploy a hosted web app or native store build. |
+| `.github/workflows/codex-pr-review.yml` | config | CI config for general PR Codex review when `OPENAI_API_KEY` exists. | High | Current | Skips when secret is absent. |
+| `.github/workflows/codex-nightly-discovery.yml` | config | Automation config for scheduled/manual read-only discovery when `OPENAI_API_KEY` exists. | High | Current | Does not edit files. |
+| `scripts/verify-local.sh` | config | Tooling config for local verification helper for detected stacks. | High | Current | Does not configure native project-specific build commands. |
+| `scripts/diff-gate.sh` | config | Tooling config for full local validation gate for diff hygiene and package-script checks. | High | Current | External hosting/native release checks require future setup. |
+| `scripts/check-phase-certificate.sh` | config | Tooling config for local phase certificate publication gate. | High | Current | Does not create certificates, push, create PRs, merge, or release. |
+| `scripts/install-hooks.sh`, `scripts/hooks/pre-push` | config | Tooling config for optional local pre-push certificate gate. | High | Current | Optional local hook; remote gates remain authoritative. |
+| `docs/epic-branch-policy.md` | canonical | Epic branch lifecycle, merge, certification, and release policy. | High | Current | Does not prove GitHub branch protection is currently enabled. |
+| `docs/local-phase-certification.md` | canonical | Certificate schema, PASS/FAIL rules, and checker usage. | High | Current | Local certificates are advisory publication gates. |
+| `.ai/brain/governance/security-preflight.md` | canonical | Secret hygiene, shell guardrails, stop conditions, and automation checklist. | High | Current | Does not configure production secret storage. |
+| `.ai/brain/governance/automation-activation-validation.md` | canonical | Automation activation validation requirements. | High | Current | Passing a record does not itself enable automation. |
+| `.ai/brain/governance/validation-profiles.md` | canonical | Validation profile routing and evidence format. | High | Current | Does not create missing operational capabilities. |
+| `AGENTS.md` | canonical | Codex-facing commands, validation expectations, epic delivery policy, AI Brain usage, and native release caveats. | High | Current | Adapts governance for Codex; canonical policy/source files still win for their own detailed facts. |
+
+## Missing Sources
+
+| Missing source | Impact | Status |
+| --- | --- | --- |
+| Production hosting/deployment configuration | Production deployment, rollback, environment variables, and health checks cannot be considered ready. | TBD |
+| Monitoring, alerting, and incident owner configuration | Production observability and incident response cannot be claimed. | TBD |
+| Native iOS/Android production release configuration | Mobile store release readiness cannot be claimed. | TBD |
+| Backup/restore policy | Not currently required for local-only MVP data, but required before backend/persistent production data exists. | TBD |
+| Production access-control and secrets-management configuration | Production access and credential handling cannot be considered ready. | TBD |
+
+## Conflict Report
+
+No direct Operations source conflicts were found during MIP-E2-OPS-001. Missing production operational sources remain explicit gaps.

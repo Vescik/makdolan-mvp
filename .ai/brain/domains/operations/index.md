@@ -8,32 +8,97 @@ Metadata:
 | class | `canonical` |
 | owner | Operations owner |
 | status | `active` |
-| authority | Routes CI, release gates, automation policy, security preflight, and operational runbook knowledge. |
+| authority | Routes environments, deployment/release process, CI/CD, monitoring/logging evidence, incident response, rollback, secrets handling, access control, runbooks, health checks, maintenance, and operational dependencies. |
 | domain | Operations |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
 ## Ownership
 
-Owns local/remote validation gates, CI workflow routing, epic publication gates, release boundaries, automation activation rules, and security preflight routing.
+Operations owns:
 
-Does not own feature implementation, product scope, visual design policy, or business model approval.
+| Area | Ownership rule | Source | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Environments | Maps local developer, GitHub Actions, Expo web export, and missing production/native environment evidence. | `README.md`, `package.json`, `app.json`, `.github/workflows/verify-mobile-web.yml` | High | Current |
+| CI/CD | Maps GitHub Actions CI, epic PR remote gate, Codex review workflows, and local validation helpers. | `.github/workflows/*.yml`, `scripts/verify-local.sh`, `scripts/diff-gate.sh` | High | Current |
+| Release process | Owns release gate routing from local phase certificates through final epic certification and manual GitHub Release creation. | `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, `.github/workflows/final-epic-certification.yml`, `.github/workflows/create-github-release.yml` | High | Current |
+| Monitoring and logging | Records observed monitoring/logging evidence and gaps. | Repository inspection, `.github/workflows/`, `package.json` | High | Current |
+| Incident response and rollback | Records available rollback/recovery paths and flags missing production incident runbooks. | `docs/epics/epic-2/ROLLBACK.md`, `docs/epic-branch-policy.md`, `.ai/brain/governance/security-preflight.md` | High | Current |
+| Secrets and access control | Records safe handling rules and workflow secret usage without exposing values. | `.ai/brain/governance/security-preflight.md`, `.github/workflows/*.yml` | High | Current |
 
-## Structured Knowledge
+Operations does not own feature implementation, product scope approval, UX behavior, design decisions, test coverage truth, architecture decisions, or business launch approval. It depends on those domains for source facts and readiness thresholds.
 
-| Claim | Source | Confidence | Freshness |
-| --- | --- | --- | --- |
-| Epic branches require local phase certificates before Codex may push or update PRs. | `docs/epic-branch-policy.md`, `docs/local-phase-certification.md` | High | Current |
-| GitHub Release creation is reserved for final certified epic after merge to `main`. | `docs/epic-branch-policy.md`, `.github/workflows/create-github-release.yml` | High | Current |
-| Automation must remain disabled unless activation validation and approval are in place. | `.ai/brain/governance/security-preflight.md`, `.ai/brain/governance/automation-activation-validation.md` | High | Current |
-| `.env.local` must not be read or copied into docs/memory. | `.ai/brain/governance/security-preflight.md`, `.ai/brain/knowledge/known-risks.md` | High | Current |
-| Production deployment/release path is not approved by this domain build. | `docs/epic-branch-policy.md`, `.ai/brain/certification/EPIC2_READINESS_CERTIFICATE.md` | High | Current |
+## Environment Map
 
-## Validation And Freshness
+Detailed map: `.ai/brain/domains/operations/environment_map.md` and `.ai/brain/domains/operations/environment_map.json`.
 
-Operations changes usually use AI Brain Governance, Scripts/Tooling, Security/Privacy, Release-Sensitive, or Full Confidence validation depending on scope.
+| Environment | Status | Evidence | Confidence | Freshness | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Local developer environment | Active | `README.md` documents `npm install`, `npm run web`, optional `npm run ios`, `npm run android`; `package.json` defines those scripts. | High | Current | Node.js 24 or compatible current LTS and npm are documented. |
+| Local validation environment | Active | `package.json` defines `typecheck`, `test`, `lint`, `build:web`, `brain:index`, `brain:health`; `scripts/diff-gate.sh` runs diff hygiene and package checks. | High | Current | Full local gate is available through `bash scripts/diff-gate.sh`. |
+| GitHub Actions CI | Active | `.github/workflows/verify-mobile-web.yml` runs npm CI, typecheck, tests, lint, and web build on PRs and pushes to `main`. | High | Current | Uses Node 24 and npm cache. |
+| Epic PR remote gate | Active for `epic/*` PRs | `.github/workflows/epic-pr-review.yml` runs CI and remote Codex review for epic branches targeting `main`. | High | Current | Requires repository secret `OPENAI_API_KEY` for remote Codex review. |
+| Web production hosting | Missing/TBD | No hosting provider config such as Vercel, Render, Netlify, EAS Update, or equivalent was found. | High | Current | Deployment provider and environment variables are TBD. |
+| Native production build/release | Missing/TBD | `.github/workflows/verify-mobile-web.yml` contains disabled iOS build placeholder; no native `ios/` or `android/` project folders are documented in AGENTS.md. | High | Current | Native production path requires future Expo/EAS or native build decision. |
 
-## Stop Conditions
+## Deployment And Release Runbook
 
-Stop before push, PR creation/update, release, credential operations, deployment, automation activation, destructive commands, migrations, auth, payment, or production data operations without explicit approval.
+Detailed runbook: `.ai/brain/domains/operations/deployment_runbook.md`.
+
+| Step | Current source-backed state | Source | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Local development start | Use npm scripts: `npm run web`, `npm run ios`, `npm run android`, or `npm run start`. | `README.md`, `package.json` | High | Current |
+| Local validation | Use package scripts and full local gate when scope requires it. | `package.json`, `scripts/diff-gate.sh`, `.ai/brain/governance/validation-profiles.md` | High | Current |
+| Web export | `npm run build:web` runs `expo export --platform web`. | `package.json` | High | Current |
+| Epic publication | Do not push/update PR until local phase certificate exists, returns PASS, and `scripts/check-phase-certificate.sh` passes. | `docs/local-phase-certification.md`, `scripts/check-phase-certificate.sh` | High | Current |
+| Remote PR checks | GitHub Actions runs mobile/web verification and epic PR Codex gate. | `.github/workflows/verify-mobile-web.yml`, `.github/workflows/epic-pr-review.yml` | High | Current |
+| Final certification | Manual workflow validates epic docs, phase certificates, and release readiness. | `.github/workflows/final-epic-certification.yml` | High | Current |
+| GitHub Release | Manual workflow creates tag/release only from `main` after final release certificate passes. | `.github/workflows/create-github-release.yml` | High | Current |
+| Production deployment | Missing/TBD. No production hosting or deploy workflow found. | Repository inspection | High | Current |
+
+## Observability Map
+
+Detailed map: `.ai/brain/domains/operations/observability_map.md` and `.ai/brain/domains/operations/observability_map.json`.
+
+| Capability | Status | Evidence | Confidence | Freshness | Operational impact |
+| --- | --- | --- | --- | --- | --- |
+| CI logs | Present | GitHub Actions workflows provide job output for verification, Codex review, final certification, and release creation. | High | Current | CI failures are visible in workflow logs. |
+| App runtime logging policy | Missing/TBD | No runtime logging policy or log aggregation config found. | High | Current | Future incident diagnosis has no sourced operational path. |
+| Production monitoring | Missing/TBD | No monitoring provider, health endpoint, metrics, or uptime workflow found. | High | Current | Production readiness cannot be claimed. |
+| Alerting | Missing/TBD | No alert owner, alert destination, or threshold config found. | High | Current | Incidents may go undetected without future implementation. |
+| Health checks | Missing/TBD for production | No application health endpoint or production health check config found. | High | Current | Release readiness must keep this gap explicit. |
+| Secret scanning for generated text | Present for AI Brain generated artifacts | `npm run brain:health` scans generated text for common secret patterns without reading `.env.local`. | High | Current | Helps prevent secret leakage in AI Brain artifacts. |
+
+## Operational Risks
+
+Detailed risk report: `.ai/brain/domains/operations/operational_risk_report.md` and `.ai/brain/domains/operations/operational_risk_report.json`.
+
+| Risk | Severity | Evidence | Confidence | Freshness | Mitigation |
+| --- | --- | --- | --- | --- | --- |
+| Production hosting/deployment path is missing. | High | No production hosting config found. | High | Current | Keep production deployment as TBD until provider, env, rollback, and validation are approved. |
+| Production monitoring and alerting are missing. | High | No monitoring/alert config found. | High | Current | Add monitoring, health checks, owners, and alert routing before production launch. |
+| Native production release path is missing. | High | Disabled iOS placeholder and no native release config. | High | Current | Decide Expo/EAS or native release process before mobile release. |
+| Rollback is documented for epic/release gates but not for production hosting. | Medium | Epic rollback docs exist; no hosting/deploy rollback config. | High | Current | Add provider-specific rollback runbook when deployment provider exists. |
+| Workflow secrets depend on repository secret configuration. | Medium | Codex workflows reference `OPENAI_API_KEY`. | High | Current | Keep workflows skipping/failing safely when secret is absent; never persist secret values. |
+| Alert owner and incident roles are TBD. | Medium | No incident/runbook owner source found. | High | Current | Assign accountable roles before production monitoring. |
+
+## Dependencies
+
+Detailed map: `.ai/brain/domains/operations/dependency_map.md`.
+
+| Related domain | Dependency | Source | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Development | Provides package scripts, app config, source structure, and operational scripts. | `package.json`, `app.json`, `scripts/` | High | Current |
+| Testing | Provides validation strategy, gate evidence, coverage gaps, and release readiness checks. | `.ai/brain/domains/testing/`, `.ai/brain/governance/validation-profiles.md` | High | Current |
+| Architecture | Provides current system boundaries and future backend/API/deployment constraints. | `.ai/brain/domains/architecture/`, `docs/architecture/` | Medium | Current |
+| Product | Defines MVP scope and release expectations that Operations must not expand. | `README.md`, `.ai/brain/domains/product/` | High | Current |
+| Business | Defines future launch, monetization, and market readiness constraints when available. | `.ai/brain/domains/business/` | Medium | Current |
+
+## Agent Usage Notes
+
+- Before operational changes, read `source_map.json`, this index, and the specific map/runbook relevant to the task.
+- Do not infer production deployment, monitoring, alerting, backup, hosting, or native release readiness without explicit implementation/config evidence.
+- Do not read or persist `.env.local` or secret values. Refer only to environment variable names already present in safe config.
+- Do not push, create/update PRs, create releases, deploy, or activate automation without the required policy gates and explicit approval.
+- Suggested operational improvements in this domain are backlog/risk evidence, not authorization to change CI, release, infrastructure, or app behavior.

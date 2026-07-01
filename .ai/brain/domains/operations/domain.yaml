@@ -1,197 +1,436 @@
-schema_version: "1.0"
+schema_version: "1.1"
 id: operations
 name: Operations
-description: "Operations Knowledge Domain for Makdolan Epic 2. Use index.md, domain.yaml, and source_map.json before relying on claims."
+description: "Operations Knowledge Domain for Makdolan Epic 2. Owns environments, deployment/release process, CI/CD, monitoring/logging evidence, incident response, rollback, secrets handling, access control, runbooks, health checks, and operational risk routing."
 owner_role: "Operations owner"
 status: active
 lifecycle:
   created_at: "2026-06-29"
-  last_updated: "2026-06-29"
-  last_reviewed: "2026-06-29"
-  review_after: "2026-07-29"
+  last_updated: "2026-07-01"
+  last_reviewed: "2026-07-01"
+  review_after: "2026-08-01"
   supersedes: null
   superseded_by: null
-  change_summary: "Added normalized Epic 2 folder-structure artifact conforming to DOMAIN_SCHEMA.yaml."
+  change_summary: "Implemented MIP-E2-OPS-001 with source-backed environment, deployment, observability, runbook, risk, rollback, secrets, access, and dependency knowledge."
 source_of_truth:
-  - id: operations-source-01
+  - id: OPS-SRC-001
+    path: "package.json"
+    source_class: config
+    authority: "Local npm operational commands for development, validation, web export, and AI Brain checks."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-002
+    path: "README.md"
+    source_class: canonical
+    authority: "Project run and verification instructions for the current MVP."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-003
+    path: "app.json"
+    source_class: config
+    authority: "Expo app identity and platform configuration."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-004
+    path: ".github/workflows/verify-mobile-web.yml"
+    source_class: config
+    authority: "GitHub CI verification workflow for pull requests and pushes to main."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-005
+    path: ".github/workflows/epic-pr-review.yml"
+    source_class: config
+    authority: "Remote epic PR CI and Codex gate."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-006
+    path: ".github/workflows/final-epic-certification.yml"
+    source_class: config
+    authority: "Manual final epic certification workflow."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-007
+    path: ".github/workflows/create-github-release.yml"
+    source_class: config
+    authority: "Manual GitHub Release creation workflow after final certificate validation."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-008
+    path: ".github/workflows/codex-pr-review.yml"
+    source_class: config
+    authority: "General Codex PR review workflow when OPENAI_API_KEY is configured."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-009
+    path: ".github/workflows/codex-nightly-discovery.yml"
+    source_class: config
+    authority: "Scheduled/read-only Codex discovery workflow gated by OPENAI_API_KEY."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-010
+    path: "scripts/verify-local.sh"
+    source_class: config
+    authority: "Local verification helper for detected project stacks."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-011
+    path: "scripts/diff-gate.sh"
+    source_class: config
+    authority: "Full local validation gate for diff hygiene and package-script checks."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-012
+    path: "scripts/check-phase-certificate.sh"
+    source_class: config
+    authority: "Local epic phase certificate publication gate."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-013
+    path: "scripts/install-hooks.sh, scripts/hooks/pre-push"
+    source_class: config
+    authority: "Optional local pre-push hook installer and hook behavior."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-014
     path: "docs/epic-branch-policy.md"
     source_class: canonical
-    authority: "Epic branch, PR, release policy."
+    authority: "Epic branch, certification, PR, merge, and release policy."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: operations-source-02
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-015
     path: "docs/local-phase-certification.md"
     source_class: canonical
-    authority: "Local phase certificate rules."
+    authority: "Local phase certificate schema and PASS/FAIL rules."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: operations-source-03
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-016
     path: ".ai/brain/governance/security-preflight.md"
     source_class: canonical
-    authority: "Security/session and automation preflight."
+    authority: "Security/session preflight, secret hygiene, stop conditions, and automation activation checklist."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: operations-source-04
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-017
     path: ".ai/brain/governance/automation-activation-validation.md"
     source_class: canonical
-    authority: "Automation activation validation."
+    authority: "Automation activation validation requirements."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: operations-source-05
-    path: ".github/workflows/"
-    source_class: config
-    authority: "Remote gates and manual workflows."
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-018
+    path: ".ai/brain/governance/validation-profiles.md"
+    source_class: canonical
+    authority: "Validation profile selection and evidence format."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: operations-source-06
-    path: "scripts/check-phase-certificate.sh, scripts/install-hooks.sh"
-    source_class: config
-    authority: "Local publication gate helpers."
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: OPS-SRC-019
+    path: "AGENTS.md"
+    source_class: canonical
+    authority: "Codex-facing operating rules for commands, validation, epic delivery, AI Brain usage, and native release caveats."
     confidence: High
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
-  - id: operations-source-07
-    path: ".codex/automations/README.md"
-    source_class: config
-    authority: "Local automation notes."
-    confidence: Medium
-    freshness: "Current"
-    last_verified: "2026-06-29"
-    notes: "Mapped from canonical domain source-map.md."
+    freshness: Current
+    last_verified: "2026-07-01"
 accepted_sources:
-  - source: "Domain source map and canonical project files listed there"
-    usage: "Support claims only with source, confidence, and freshness metadata."
+  - source: "Executable package scripts, workflow YAML, shell scripts, Expo config, README, AGENTS.md, and governance docs listed in source_map.json."
+    usage: "Use for operational claims only with source, confidence, and freshness metadata."
     confidence_floor: Medium
 rejected_sources:
   - source: "Unsourced generated summaries or raw chat transcripts"
-    rejection_reason: "Not source of truth and unsafe for durable domain claims."
-    allowed_use: "Navigation aid only after checking canonical sources."
-entities: []
-relationships: []
-decisions: []
+    rejection_reason: "Not source of truth and unsafe for durable operational claims."
+    allowed_use: "Navigation aid only after checking canonical or executable sources."
+  - source: ".env.local or secret values"
+    rejection_reason: "Secret values must not be read, copied, summarized, or persisted."
+    allowed_use: "Environment variable names may be referenced only when already named in safe config or command output."
+entities:
+  - id: OPS-ENV-LOCAL
+    entity_type: environment
+    name: "Local developer environment"
+    description: "Uses npm and Expo commands for local web/iOS/Android starts; Node 24 or compatible current LTS is documented."
+    source: "README.md, package.json"
+    confidence: High
+    freshness: Current
+  - id: OPS-ENV-GITHUB-ACTIONS
+    entity_type: environment
+    name: "GitHub Actions CI environment"
+    description: "Ubuntu workflows use actions/setup-node with Node 24 and npm ci for CI gates."
+    source: ".github/workflows/verify-mobile-web.yml, .github/workflows/epic-pr-review.yml"
+    confidence: High
+    freshness: Current
+  - id: OPS-ENV-IOS-PLACEHOLDER
+    entity_type: environment
+    name: "iOS production build path"
+    description: "Native iOS build is explicitly placeholder/disabled in CI; approved production path is TBD."
+    source: ".github/workflows/verify-mobile-web.yml"
+    confidence: High
+    freshness: Current
+  - id: OPS-DEPLOY-WEB-EXPORT
+    entity_type: deployment_artifact
+    name: "Expo web export"
+    description: "Web build command is npm run build:web, which runs expo export --platform web."
+    source: "package.json"
+    confidence: High
+    freshness: Current
+  - id: OPS-RELEASE-GITHUB
+    entity_type: release_process
+    name: "Final certified GitHub Release workflow"
+    description: "Manual workflow validates final release certificate, release notes, rollback notes, target branch main, and tag uniqueness before creating a release."
+    source: ".github/workflows/create-github-release.yml"
+    confidence: High
+    freshness: Current
+  - id: OPS-OBS-MISSING-PROD
+    entity_type: observability_gap
+    name: "Production monitoring and alerting"
+    description: "No production monitoring, alerting, log aggregation, alert owner, or health endpoint configuration was found."
+    source: "Repository inspection for deployment/monitoring config, package.json, .github/workflows/"
+    confidence: High
+    freshness: Current
+relationships:
+  - id: OPS-REL-001
+    from_entity: OPS-DEPLOY-WEB-EXPORT
+    to_entity: OPS-ENV-GITHUB-ACTIONS
+    relationship_type: verifies_in
+    description: "CI verifies web export on pull requests and pushes to main."
+    source: ".github/workflows/verify-mobile-web.yml"
+    confidence: High
+    freshness: Current
+  - id: OPS-REL-002
+    from_entity: OPS-RELEASE-GITHUB
+    to_entity: OPS-ENV-GITHUB-ACTIONS
+    relationship_type: runs_in
+    description: "Release creation runs as a manual GitHub Actions workflow."
+    source: ".github/workflows/create-github-release.yml"
+    confidence: High
+    freshness: Current
+decisions:
+  - id: OPS-DEC-001
+    decision: "Use local phase certificates before publishing epic phase work."
+    status: accepted
+    source: "docs/epic-branch-policy.md, docs/local-phase-certification.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: OPS-DEC-002
+    decision: "Use GitHub Actions for CI verification and remote Codex review gates."
+    status: accepted
+    source: ".github/workflows/verify-mobile-web.yml, .github/workflows/epic-pr-review.yml"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: OPS-DEC-003
+    decision: "Keep automation disabled unless an activation record passes validation and receives human sign-off."
+    status: accepted
+    source: ".ai/brain/governance/security-preflight.md, .ai/brain/governance/automation-activation-validation.md"
+    confidence: High
+    freshness: Current
+    review_required: true
 constraints:
-  - id: operations-constraint-01
-    constraint: "Unknowns must be marked TBD and must not be inferred."
+  - id: OPS-CON-001
+    constraint: "Do not read, print, summarize, or persist .env.local or secret values."
     severity: blocker
-    source: ".ai/brain/domains/DOMAIN_SCHEMA.yaml"
-    validation: "Check open_questions.md and knowledge_gap_report.md before using unresolved facts."
+    source: ".ai/brain/governance/security-preflight.md"
+    validation: "Run npm run brain:health for generated text secret hygiene on AI Brain changes."
+  - id: OPS-CON-002
+    constraint: "Do not push, update PRs, create releases, deploy, or activate automation without required approval and certification gates."
+    severity: blocker
+    source: "docs/epic-branch-policy.md, .ai/brain/governance/security-preflight.md"
+    validation: "Use local phase certificate checker before publication; use manual release workflows only after final certification."
+  - id: OPS-CON-003
+    constraint: "Production hosting, native production release path, monitoring, alerting, and backups are TBD until sourced."
+    severity: high
+    source: "Repository inspection, README.md, .github/workflows/verify-mobile-web.yml"
+    validation: "Keep open questions and risk report current."
 rules:
-  - id: operations-rule-01
-    rule: "Inspect index.md, source_map.json, and validation_report.md before using this domain for implementation planning."
-    applies_to:
-      - Maker agents
-      - Checker agents
-      - Epic 3 retrieval systems
-    source: ".ai/brain/domains/folder_structure.md"
+  - id: OPS-RULE-001
+    rule: "Use npm commands from package.json for local operations and validation."
+    applies_to: ["Maker agents", "Checker agents", "human maintainers"]
+    source: "package.json, README.md"
+    enforcement: required
+  - id: OPS-RULE-002
+    rule: "Run the affected validation profile before declaring operational knowledge or release-gate changes complete."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: ".ai/brain/governance/validation-profiles.md"
+    enforcement: required
+  - id: OPS-RULE-003
+    rule: "For epic branches, do not push or update PRs unless the current phase has a matching PASS certificate and the checker passes."
+    applies_to: ["Codex", "human maintainers"]
+    source: "docs/local-phase-certification.md, scripts/check-phase-certificate.sh"
+    enforcement: required
+  - id: OPS-RULE-004
+    rule: "Do not claim production monitoring, alerting, backups, hosting, or native release readiness until implementation/config evidence exists."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/operations/observability_map.md, .ai/brain/domains/operations/operational_risk_report.md"
     enforcement: required
 freshness_policy:
   review_cycle: monthly
   stale_after_days: 30
   refresh_triggers:
-    - Canonical source changes
-    - Domain owner review
-    - Epic boundary
-    - Retrieval schema change
-  stale_action: "Review canonical sources and refresh domain artifacts before major use after review_after."
+    - Package scripts or dependency runtime changes
+    - GitHub workflow changes
+    - Release, certificate, branch, or validation policy changes
+    - Deployment or hosting configuration changes
+    - Monitoring, logging, alerting, incident, runbook, backup, or access-control changes
+    - App identity or Expo config changes
+    - Secret, automation, or credential policy changes
+  stale_action: "Review executable/config sources and refresh Operations artifacts before major operational, release, or Epic 3 retrieval use."
 validation_policy:
   required_checks:
-    - npm run brain:health
     - npm run brain:index
+    - npm run brain:health
     - git diff --check
+    - bash scripts/diff-gate.sh
   escalation_triggers:
-    - Broad AI Brain domain change
-    - Generated-style artifact added
-    - Source-of-truth routing changed
+    - CI workflow or gate behavior changed
+    - Release or deployment workflow changed
+    - Secret, automation, access-control, or security policy changed
+    - Operational scripts changed
+    - New generated AI Brain artifacts added
   evidence_required:
     - Command
     - Result
     - Key output
     - Scope reason
-  skip_policy: "App checks may be skipped only for docs/artifact-only changes with an explicit reason; broad domain changes require the full local gate."
+  skip_policy: "App behavior checks may be skipped only when the change is strictly documentation/artifact-only and the selected validation profile allows it; broad Operations domain builds require full local confidence validation."
 agent_usage_policy:
   allowed_uses:
-    - Routing
-    - Source-aware planning
-    - Impact analysis
+    - Operational planning
+    - Release readiness routing
+    - CI/CD impact analysis
+    - Incident/runbook gap detection
     - Epic 3 retrieval preparation
   prohibited_uses:
-    - Overriding canonical product docs
-    - Overriding architecture docs or ADRs
-    - Overriding source code or tests
-    - Inventing TBD facts
+    - Inferring production hosting, branch protection, monitoring, alerting, backups, or native release readiness without source evidence
+    - Reading or persisting secret values
+    - Creating releases, tags, PRs, pushes, deployments, or automation without explicit approval and required gates
+    - Overriding canonical governance, workflow, script, or package config sources
   must_read_before_use:
     - .ai/brain/governance/source-of-truth-map.md
     - .ai/brain/domains/operations/index.md
     - .ai/brain/domains/operations/source_map.json
+    - .ai/brain/domains/operations/environment_map.md
+    - .ai/brain/domains/operations/deployment_runbook.md
+    - .ai/brain/domains/operations/observability_map.md
+    - .ai/brain/domains/operations/operational_risk_report.md
     - .ai/brain/domains/operations/validation_report.md
-  conflict_resolution: "Use the source-of-truth map first; if canonical sources conflict, record an open question before implementation."
+  conflict_resolution: "Use executable/config/canonical sources first. If sources conflict, record the conflict in open_questions.md and do not silently resolve it."
 quality_gates:
-  - id: operations-quality-gate-01
-    gate: "Source-aware claims"
-    pass_condition: "Important claims include source, confidence, and freshness."
-    evidence: ".ai/brain/domains/operations/index.md and source_map.json"
-  - id: operations-quality-gate-02
-    gate: "Contradictions visible"
-    pass_condition: "Contradictions are recorded instead of silently resolved."
-    evidence: ".ai/brain/domains/contradiction_report.md and domain open_questions.md"
+  - id: OPS-QG-001
+    gate: "Source-aware operational claims"
+    pass_condition: "Environment, deployment, CI/CD, rollback, monitoring, secrets, access, and runbook claims include source, confidence, and freshness."
+    evidence: ".ai/brain/domains/operations/index.md, source_map.json, environment_map.md, deployment_runbook.md, observability_map.md, operational_risk_report.md"
+  - id: OPS-QG-002
+    gate: "Missing operations capabilities are explicit"
+    pass_condition: "Production hosting, monitoring, alerting, backups, incident ownership, and native release gaps are listed instead of inferred."
+    evidence: ".ai/brain/domains/operations/open_questions.md, operational_risk_report.md"
+  - id: OPS-QG-003
+    gate: "Release actions remain gated"
+    pass_condition: "Release and publication rules point to local certificates, GitHub workflows, and manual approval paths; no push/PR/release action is performed by domain build."
+    evidence: "docs/epic-branch-policy.md, docs/local-phase-certification.md, validation_report.md"
 open_questions:
-  - id: operations-open-question-01
-    question: "Review domain-specific open_questions.md for active TBDs."
+  - id: OPS-Q001
+    question: "What production hosting/deployment provider is approved for web?"
     owner_role: "Operations owner"
     status: TBD
     source: ".ai/brain/domains/operations/open_questions.md"
-    review_after: "2026-07-29"
+    review_after: TBD
+  - id: OPS-Q002
+    question: "What is the approved native iOS/Android production build and release path?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q003
+    question: "Who owns production alerts and incident response?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q004
+    question: "What monitoring, logging, health-check, and alerting provider should be used?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q005
+    question: "What backup/restore policy is required once persistent backend data exists?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q006
+    question: "Which GitHub branch protection rules are actually enabled in the remote repository?"
+    owner_role: "Repository owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q007
+    question: "Should the scheduled Codex nightly discovery workflow remain enabled after automation approval rules are finalized?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q008
+    question: "What production access-control and secrets-management configuration is approved?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
+  - id: OPS-Q009
+    question: "Should the missing Codex prompt convention document be restored or prompt references removed?"
+    owner_role: "Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/operations/open_questions.md"
+    review_after: TBD
 dependencies:
-  - domain: Testing
-    direction: upstream
-    dependency: "Operations depends on Testing for source-aware planning and impact review."
-    impact: "Changes in Testing may affect Operations claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
-  - domain: Testing
-    direction: downstream
-    dependency: "Testing may depend on Operations when consuming this domain's claims."
-    impact: "Changes in Operations may require Testing review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
   - domain: Development
     direction: upstream
-    dependency: "Operations depends on Development for source-aware planning and impact review."
-    impact: "Changes in Development may affect Operations claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
-  - domain: Development
-    direction: downstream
-    dependency: "Development may depend on Operations when consuming this domain's claims."
-    impact: "Changes in Operations may require Development review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
+    dependency: "Package scripts, app config, source structure, and operational scripts define what Operations can run or release."
+    impact: "Script, workflow, config, or app identity changes can alter CI, release, and validation procedures."
+    validation: "Inspect package.json, app.json, scripts/, and workflow diffs; run affected validation profile."
+  - domain: Testing
+    direction: upstream
+    dependency: "Testing defines validation strategy, coverage gaps, and release-blocking checks."
+    impact: "Testing gaps can block release readiness or require operational risk notes."
+    validation: "Inspect Testing domain coverage/strategy and run full local gate for release-sensitive changes."
   - domain: Architecture
     direction: upstream
-    dependency: "Operations depends on Architecture for source-aware planning and impact review."
-    impact: "Changes in Architecture may affect Operations claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
-  - domain: Architecture
-    direction: downstream
-    dependency: "Architecture may depend on Operations when consuming this domain's claims."
-    impact: "Changes in Operations may require Architecture review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
-  - domain: Business
+    dependency: "Architecture defines shipped boundaries, future backend/API assumptions, and data-flow/security constraints."
+    impact: "Backend, API, database, provider, auth, monitoring, or deployment architecture changes require Operations updates."
+    validation: "Inspect Architecture domain maps and source/config changes."
+  - domain: Product
     direction: upstream
-    dependency: "Operations depends on Business for source-aware planning and impact review."
-    impact: "Changes in Business may affect Operations claims, validation, or downstream routing."
-    validation: "Inspect both domain maps and use the stricter affected validation profile."
+    dependency: "Product scope determines what release, monitoring, rollback, and incident procedures must support."
+    impact: "New product features may add operational requirements or release risks."
+    validation: "Inspect Product scope and acceptance criteria before release readiness."
   - domain: Business
     direction: downstream
-    dependency: "Business may depend on Operations when consuming this domain's claims."
-    impact: "Changes in Operations may require Business review before implementation or retrieval use."
-    validation: "Inspect both domain maps and update cross-domain dependency evidence when relevant."
-last_updated: "2026-06-29"
+    dependency: "Business launch expectations and market scope determine operational readiness thresholds."
+    impact: "Public launch, monetization, or analytics decisions may require hosting, monitoring, backup, and incident ownership."
+    validation: "Keep business assumptions marked TBD unless sourced."
+  - domain: UX
+    direction: downstream
+    dependency: "UX launch/readiness claims can depend on deployed environment behavior and operational smoke evidence."
+    impact: "Missing deployment or monitoring evidence limits production UX readiness claims."
+    validation: "Inspect UX flows, screen states, and smoke-test evidence before production readiness claims."
+  - domain: Design
+    direction: downstream
+    dependency: "Design release asset and visual readiness claims depend on build/export and native release evidence."
+    impact: "Missing native/web visual release validation remains a Design and Operations gap."
+    validation: "Inspect Design asset/component evidence and app build/export evidence before release claims."
+last_updated: "2026-07-01"
 review_cycle: monthly

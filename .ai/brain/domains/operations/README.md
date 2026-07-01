@@ -1,39 +1,24 @@
 # Operations Domain
 
-Metadata:
+Canonical Operations domain entrypoint: `.ai/brain/domains/operations/index.md`.
 
-| Field | Value |
-| --- | --- |
-| id | `domain-operations` |
-| class | `canonical` |
-| owner | Operations owner |
-| status | `active` |
-| authority | Routes CI, release gates, automation policy, security preflight, and operational runbook knowledge. |
-| domain | Operations |
-| created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+Use these source-backed artifacts for MIP-E2-OPS-001:
 
-## Ownership
+- `domain.yaml`
+- `index.md`
+- `source_map.json`
+- `environment_map.md`
+- `environment_map.json`
+- `deployment_runbook.md`
+- `observability_map.md`
+- `observability_map.json`
+- `operational_risk_report.md`
+- `operational_risk_report.json`
+- `glossary.md`
+- `decisions.md`
+- `rules.md`
+- `dependency_map.md`
+- `open_questions.md`
+- `validation_report.md`
 
-Owns local/remote validation gates, CI workflow routing, epic publication gates, release boundaries, automation activation rules, and security preflight routing.
-
-Does not own feature implementation, product scope, visual design policy, or business model approval.
-
-## Structured Knowledge
-
-| Claim | Source | Confidence | Freshness |
-| --- | --- | --- | --- |
-| Epic branches require local phase certificates before Codex may push or update PRs. | `docs/epic-branch-policy.md`, `docs/local-phase-certification.md` | High | Current |
-| GitHub Release creation is reserved for final certified epic after merge to `main`. | `docs/epic-branch-policy.md`, `.github/workflows/create-github-release.yml` | High | Current |
-| Automation must remain disabled unless activation validation and approval are in place. | `.ai/brain/governance/security-preflight.md`, `.ai/brain/governance/automation-activation-validation.md` | High | Current |
-| `.env.local` must not be read or copied into docs/memory. | `.ai/brain/governance/security-preflight.md`, `.ai/brain/knowledge/known-risks.md` | High | Current |
-| Production deployment/release path is not approved by this domain build. | `docs/epic-branch-policy.md`, `.ai/brain/certification/EPIC2_READINESS_CERTIFICATE.md` | High | Current |
-
-## Validation And Freshness
-
-Operations changes usually use AI Brain Governance, Scripts/Tooling, Security/Privacy, Release-Sensitive, or Full Confidence validation depending on scope.
-
-## Stop Conditions
-
-Stop before push, PR creation/update, release, credential operations, deployment, automation activation, destructive commands, migrations, auth, payment, or production data operations without explicit approval.
+Do not infer production hosting, monitoring, alerting, health checks, incident ownership, backups, access control, secrets management, branch protection state, or native release readiness beyond the sourced evidence in those files.

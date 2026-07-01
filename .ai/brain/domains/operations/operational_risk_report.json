@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "operations",
+  "artifact_id": "operations-operational-risk-report",
+  "last_updated": "2026-07-01",
+  "risks": [
+    {
+      "id": "OPS-RISK-001",
+      "risk": "Production hosting/deployment path is missing.",
+      "severity": "High",
+      "status": "open",
+      "impact": "Production deployment, rollback, environment variables, and health checks cannot be considered ready.",
+      "mitigation": "Choose and document a deployment provider, environment model, rollback path, and validation gate before production deployment.",
+      "owner": "Operations owner",
+      "source": ["Repository inspection", ".ai/brain/domains/operations/environment_map.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-RISK-002",
+      "risk": "Production monitoring and alerting are missing.",
+      "severity": "High",
+      "status": "open",
+      "impact": "Operational incidents may go undetected and release readiness cannot claim runtime observability.",
+      "mitigation": "Add monitoring, health checks, alert owners, alert destinations, thresholds, and incident response runbook before production launch.",
+      "owner": "Operations owner",
+      "source": ["Repository inspection", ".ai/brain/domains/operations/observability_map.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-RISK-003",
+      "risk": "Native production release path is missing.",
+      "severity": "High",
+      "status": "open",
+      "impact": "iOS and Android store release readiness cannot be claimed.",
+      "mitigation": "Define Expo/EAS or native release path, signing/secrets model, validation gates, and rollback/recovery steps before mobile release.",
+      "owner": "Operations owner",
+      "source": [".github/workflows/verify-mobile-web.yml", "AGENTS.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-RISK-004",
+      "risk": "Provider-specific production rollback is missing.",
+      "severity": "Medium",
+      "status": "open",
+      "impact": "Production recovery cannot be executed from current docs if a hosted deployment fails.",
+      "mitigation": "Add provider-specific rollback runbook when deployment provider is chosen.",
+      "owner": "Operations owner",
+      "source": ["Repository inspection", ".ai/brain/domains/operations/deployment_runbook.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-RISK-005",
+      "risk": "Remote branch protection settings are not proven by local files.",
+      "severity": "Medium",
+      "status": "open",
+      "impact": "Policy names required checks, but local repository evidence cannot prove GitHub settings are enabled.",
+      "mitigation": "Verify branch protection in GitHub before relying on remote settings as operational evidence.",
+      "owner": "Repository owner",
+      "source": ["docs/epic-branch-policy.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-RISK-006",
+      "risk": "Workflow secrets must be configured for Codex remote gates.",
+      "severity": "Medium",
+      "status": "open",
+      "impact": "Remote Codex PR review or final certification cannot run when OPENAI_API_KEY is absent.",
+      "mitigation": "Maintain repository secret configuration without exposing values; workflows already skip/fail safely depending on gate.",
+      "owner": "Repository owner",
+      "source": [".github/workflows/codex-pr-review.yml", ".github/workflows/epic-pr-review.yml", ".github/workflows/final-epic-certification.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-RISK-007",
+      "risk": "Backups and restore policy are undefined for future persistent data.",
+      "severity": "Low",
+      "status": "open",
+      "impact": "Current local-only MVP data does not require production backup, but future backend/persistent data would be exposed to recovery gaps.",
+      "mitigation": "Define backup and restore policy before adding backend persistence or production data storage.",
+      "owner": "Operations owner",
+      "source": ["Architecture domain current local-only evidence", "Repository inspection"],
+      "confidence": "Medium",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-RISK-008",
+      "risk": "Production access-control and secrets-management configuration is missing.",
+      "severity": "Medium",
+      "status": "open",
+      "impact": "Production access and credential handling cannot be claimed ready.",
+      "mitigation": "Define production roles, secret storage, rotation expectations, and access review before production deployment or production credential use.",
+      "owner": "Operations owner",
+      "source": ["Repository inspection", "Workflow secret references"],
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ]
+}

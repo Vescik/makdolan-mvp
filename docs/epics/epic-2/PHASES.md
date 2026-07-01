@@ -54,6 +54,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Map Testing coverage across Product features, Development APIs, Design components, UX flows, Development data models, and service/module areas with source-backed coverage statuses, critical uncovered areas, outdated/flaky/duplicate test reports, and recommended backlog.
 - Define the detailed Testing strategy with unit, component/widget, integration, end-to-end, contract, accessibility, visual regression, performance, security, smoke, and release regression levels, quality gates, release-blocking criteria, naming conventions, test data rules, mocking rules, CI requirements, and missing testing capabilities.
 - Validate Product feature and user-story acceptance criteria for specificity, testability, user-centeredness, completeness, cross-domain links, missing criteria, untestable criteria, proposal-only rewrites, and testing implications.
+- Populate the Operations domain with sourced environments, deployment/release process, CI/CD, monitoring/logging evidence, alerting gaps, incident response, rollback, backups, secrets handling, access-control gaps, runbooks, health-check gaps, maintenance procedures, dependencies, open questions, validation evidence, and operational risk report.
 - Update AI Brain routing docs so future agents can discover the domain layer.
 - Update Epic 2 workspace and AI Brain memory for durable context.
 
@@ -100,6 +101,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [ ] Testing coverage map includes features, APIs, components, flows, models, and services with related tests, test type, coverage status, criticality, owner, source, confidence, freshness, critical uncovered area report, outdated/flaky/duplicate test reports, and recommended backlog.
 - [ ] Testing strategy includes the test strategy document, test-level matrix, quality gates, release-blocking criteria, naming conventions, test data rules, mocking rules, CI requirements, and missing testing capability report.
 - [ ] Testing acceptance criteria quality report includes every reviewed Product feature and user story with a quality status, missing criteria list, untestable criteria list, proposal-only suggested rewrites, source evidence, confidence, freshness, and testing implications.
+- [ ] Operations domain artifacts include environment map, deployment runbook, observability map, operational risk report, source map, glossary, decisions, rules, dependency map, open questions, validation report, source evidence, confidence, freshness, and explicit `TBD` gaps for production hosting, monitoring, alerting, health checks, incident ownership, backups, access control, secrets management, branch protection state, and native release path.
 - [ ] Unknowns are marked explicitly as `TBD`.
 - [ ] Contradictions and gaps are recorded.
 - [ ] Epic 3 handoff packet exists.
@@ -126,11 +128,12 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Testing coverage-map structural check | yes | `PASS` | Passed on 2026-06-30 after MIP-E2-TEST-002; verified `coverage_map.json` validity, 99 mapped items, required fields, allowed coverage statuses, required item types, source Product feature IDs, source Development data-model IDs, critical uncovered areas, outdated/flaky/duplicate reports, and recommended backlog. |
 | Testing strategy structural check | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-003; verified `test_strategy.json` validity, 11 required test levels, required fields, 7 quality gates, 6 release blockers, naming conventions, test data rules, mocking rules, CI requirements, and 10 missing testing capabilities. |
 | Acceptance criteria validator structural check | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-004; verified `acceptance_criteria_quality_report.json` validity, 32 reviewed items, 24 Product features, 8 user stories, quality statuses, 16 issue severity fields, 8 missing criteria entries, 10 untestable criteria entries, proposal-only rewrites, and testing implications. |
-| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-07-01 after MIP-E2-TEST-004. |
-| `npm run brain:index` | yes | `PASS` | Indexed 446 files across 86 directories on 2026-07-01 after MIP-E2-TEST-004. |
-| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-07-01 after MIP-E2-TEST-004. |
-| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-07-01 after MIP-E2-TEST-004. |
-| Local `codex review --uncommitted` | yes | `PASS after fixes` | First review on 2026-07-01 reported a P2 omission for the `Review Data Quality Later` user story. The report was updated to include all 8 user stories, and the second review completed with no blocking correctness, consistency, or validation-gate findings. |
+| Operations domain structural check | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-OPS-001; verified 9 required files, 6 compatibility files, 7 Operations artifacts, 19 sources, 8 environments, 6 observability capabilities, 8 operational risks, 9 YAML-mirrored open questions, source/confidence/freshness coverage, and explicit `TBD` gaps. |
+| `npm run brain:health` | yes | `PASS` | Passed with 0 errors and 0 warnings on 2026-07-01 after MIP-E2-OPS-001. |
+| `npm run brain:index` | yes | `PASS` | Indexed 453 files across 86 directories on 2026-07-01 after MIP-E2-OPS-001. |
+| `git diff --check` | yes | `PASS` | Covered by `bash scripts/diff-gate.sh` on 2026-07-01 after MIP-E2-OPS-001. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export on 2026-07-01 after MIP-E2-OPS-001. |
+| Local `codex review --uncommitted` | yes | `PASS after fixes` | Passed on 2026-07-01 after MIP-E2-OPS-001. Earlier review runs reported Operations metadata/schema/source-routing/open-question issues; those were fixed, and the final review found no discrete correctness, security, validation, or release-gating issues. |
 
 #### Certification Requirement
 

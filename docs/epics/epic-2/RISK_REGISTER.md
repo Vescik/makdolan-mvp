@@ -10,6 +10,7 @@ Track active Epic 2 risks here. Keep resolved risks for traceability.
 | Design and Business domains have weaker source coverage than Product/Architecture/Development/Testing. | Medium | Agents may infer missing design or business facts. | Keep weak evidence explicit with `TBD` open questions; Design artifacts can be active while formal design-system authority remains missing. | `open` |
 | Missing Codex prompt convention guidance remains a prompt-governance gap. | Low | Future prompt references may fail source checks. | Track as Operations/Development open question; do not invent contents. | `open` |
 | Broad AI Brain domain docs require full validation and memory/index updates. | Medium | Incomplete validation could reduce trust in the domain layer. | Run AI Brain Governance checks, full local gate, index refresh, and memory update. | `open` |
+| Production hosting, monitoring, alerting, health checks, incident ownership, and native release path remain undefined. | High | Future agents may overstate release readiness or assume deployment/incident capabilities that do not exist. | Keep Operations `environment_map`, `observability_map`, `operational_risk_report`, and `open_questions` explicit; block production readiness claims until sourced. | `open` |
 
 ## Risk Status Values
 
@@ -26,7 +27,7 @@ Track active Epic 2 risks here. Keep resolved risks for traceability.
 | Field | Value |
 | --- | --- |
 | Review cadence | `Every phase certification` |
-| Last reviewed | `2026-06-29` |
+| Last reviewed | `2026-07-01` |
 | Next review | `Before phase-01 certification` |
 | Owner | `Makdolan maintainers` |
 

@@ -340,7 +340,7 @@
     {
       "id": "operations",
       "name": "Operations",
-      "purpose": "Own CI, release gates, automation policy, security preflight, epic publication gates, and operational runbooks.",
+      "purpose": "Own environments, deployment and release process, CI/CD, monitoring/logging evidence, alerting gaps, incident response, rollback, secrets handling, access control, runbooks, health checks, maintenance procedures, and operational risk routing.",
       "owner_role": "Operations owner",
       "status": "active",
       "folder": ".ai/brain/domains/operations/",
@@ -348,6 +348,13 @@
         ".ai/brain/domains/operations/domain.yaml",
         ".ai/brain/domains/operations/index.md",
         ".ai/brain/domains/operations/source_map.json",
+        ".ai/brain/domains/operations/environment_map.md",
+        ".ai/brain/domains/operations/environment_map.json",
+        ".ai/brain/domains/operations/deployment_runbook.md",
+        ".ai/brain/domains/operations/observability_map.md",
+        ".ai/brain/domains/operations/observability_map.json",
+        ".ai/brain/domains/operations/operational_risk_report.md",
+        ".ai/brain/domains/operations/operational_risk_report.json",
         ".ai/brain/domains/operations/glossary.md",
         ".ai/brain/domains/operations/decisions.md",
         ".ai/brain/domains/operations/rules.md",
@@ -358,24 +365,35 @@
       "source_of_truth": [
         "docs/epic-branch-policy.md",
         "docs/local-phase-certification.md",
+        "AGENTS.md",
+        "README.md",
+        "package.json",
+        "app.json",
         ".github/workflows/*.yml",
+        "scripts/verify-local.sh",
+        "scripts/diff-gate.sh",
         "scripts/check-phase-certificate.sh",
         "scripts/install-hooks.sh",
         ".ai/brain/governance/security-preflight.md",
-        ".ai/brain/governance/automation-activation-validation.md"
+        ".ai/brain/governance/automation-activation-validation.md",
+        ".ai/brain/governance/validation-profiles.md"
       ],
-      "update_frequency": "Monthly, and after CI, release, automation, security, certificate, or deployment/runbook changes.",
-      "dependency_links": ["testing", "development", "architecture", "business"],
+      "update_frequency": "Monthly, and after CI, release, automation, security, certificate, deployment/runbook, monitoring, alerting, incident-response, backup, access-control, package-script, app-config, or environment changes.",
+      "dependency_links": ["development", "testing", "architecture", "product", "business", "ux", "design"],
       "agent_access_level": "read_write_with_validation",
       "validation_requirements": [
-        "Verify workflow and gate claims against local workflow files, scripts, and governance docs.",
-        "Do not infer remote branch protection from local workflow files.",
-        "Keep missing production hosting/release and remote protection evidence marked TBD.",
-        "Escalate validation for CI, release, automation, credentials, security, or publication-gate changes."
+        "Verify operational claims against source_map.json plus executable/config/canonical sources including package.json, app.json, workflows, scripts, README, and governance docs.",
+        "Use environment_map and deployment_runbook for run/release routing; use observability_map and operational_risk_report for monitoring, alerting, incident, rollback, and readiness gaps.",
+        "Do not infer remote branch protection, production hosting, production monitoring, alerting, backup/restore, access-control, or native release readiness from local files.",
+        "Do not read, print, summarize, or persist .env.local or secret values.",
+        "Escalate validation for CI, release, automation, credentials, security, publication-gate, deployment, monitoring, access-control, or production-readiness changes."
       ],
       "missing_source_of_truth": [
         "TBD: remote branch protection state",
         "TBD: production deployment or hosting configuration",
+        "TBD: production monitoring, alerting, health-check, and incident-response configuration",
+        "TBD: production access-control and secrets-management configuration",
+        "TBD: backup/restore policy for future persistent backend data",
         "TBD: native production release path"
       ]
     },

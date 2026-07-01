@@ -8,14 +8,20 @@ Metadata:
 | class | `canonical` |
 | owner | Operations owner |
 | status | `active` |
-| authority | Tracks unresolved Operations questions. |
+| authority | Tracks unresolved Operations questions that agents must not infer. |
 | domain | Operations |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
-| Question | Owner | Source | Status | Review timing |
-| --- | --- | --- | --- | --- |
-| What is the approved native release validation path? | Operations owner, Quality lead | `.ai/brain/knowledge/testing-map.md` | TBD | Before mobile release/public testing. |
-| Should the missing Codex prompt convention document be restored or references removed? | Operations owner | Prompt references, repo inspection | TBD | Before prompt-governance work. |
-| When may automation be activated? | Operations owner | `.ai/brain/governance/automation-activation-validation.md` | TBD | Only after approval record. |
+| ID | Question | Owner | Source | Status | Review timing | Impact |
+| --- | --- | --- | --- | --- | --- | --- |
+| OPS-Q001 | What production hosting/deployment provider is approved for web? | Operations owner, Architecture review board | Repository inspection | TBD | Before production deployment. | Blocks production deploy runbook, rollback, env var handling, health checks, and monitoring claims. |
+| OPS-Q002 | What is the approved native iOS/Android production build and release path? | Operations owner, Quality lead | `.github/workflows/verify-mobile-web.yml`, AGENTS.md | TBD | Before mobile release/public testing. | Blocks mobile store release readiness and native production validation. |
+| OPS-Q003 | Who owns production alerts and incident response? | Operations owner | Repository inspection | TBD | Before enabling production monitoring. | Blocks alert routing and incident response readiness. |
+| OPS-Q004 | What monitoring, logging, health-check, and alerting provider should be used? | Operations owner, Architecture review board | Repository inspection | TBD | Before production deployment. | Blocks production observability readiness. |
+| OPS-Q005 | What backup/restore policy is required once persistent backend data exists? | Operations owner, Architecture review board | Architecture domain current local-only model | TBD | Before adding backend persistence. | Blocks recovery planning for future persistent data. |
+| OPS-Q006 | Which GitHub branch protection rules are actually enabled in the remote repository? | Repository owner | Local policy docs and workflow files only | TBD | Before relying on remote protection as evidence. | Local files define intended gates but do not prove remote settings. |
+| OPS-Q007 | Should the scheduled Codex nightly discovery workflow remain enabled after automation approval rules are finalized? | Operations owner | `.github/workflows/codex-nightly-discovery.yml`, automation governance | TBD | Before automation hardening. | Scheduled workflow exists, but activation/ownership expectations need review. |
+| OPS-Q008 | What production access-control and secrets-management configuration is approved? | Operations owner, Repository owner | Repository inspection, workflow secret references | TBD | Before production deployment or production credential use. | Blocks production access/secrets readiness claims. |
+| OPS-Q009 | Should the missing Codex prompt convention document be restored or prompt references removed? | Operations owner, Engineering lead | `docs/epics/epic-2/RISK_REGISTER.md`, `.ai/brain/domains/CONTRADICTIONS_AND_GAPS.md`, `.ai/brain/domains/development/open_questions.md` | TBD | Before future prompt-governance work. | Keeps the prompt-governance gap explicit until the missing policy is restored, replaced, or retired. |

@@ -3,7 +3,7 @@
   "resolver_id": "epic2-source-of-truth-resolver",
   "status": "active",
   "owner_role": "AI Brain maintainers",
-  "last_updated": "2026-06-30",
+  "last_updated": "2026-07-01",
   "review_cycle": "monthly",
   "rules": [
     "Prefer shipped implementation over outdated documentation for actual behavior.",
@@ -259,17 +259,28 @@
       "primary_source_of_truth": [
         "docs/epic-branch-policy.md",
         "docs/local-phase-certification.md",
+        "AGENTS.md",
+        "README.md",
+        "package.json",
+        "app.json",
         ".github/workflows/*.yml",
+        "scripts/verify-local.sh",
+        "scripts/diff-gate.sh",
         "scripts/check-phase-certificate.sh",
         "scripts/install-hooks.sh",
         ".ai/brain/governance/security-preflight.md",
-        ".ai/brain/governance/automation-activation-validation.md"
+        ".ai/brain/governance/automation-activation-validation.md",
+        ".ai/brain/governance/validation-profiles.md"
       ],
       "secondary_sources": [
         "docs/GITHUB_SETUP.md",
         "docs/CODEX_PIPELINE_SETUP.md",
         ".codex/automations/README.md",
-        ".ai/brain/domains/operations/source_map.json"
+        ".ai/brain/domains/operations/source_map.json",
+        ".ai/brain/domains/operations/environment_map.md",
+        ".ai/brain/domains/operations/deployment_runbook.md",
+        ".ai/brain/domains/operations/observability_map.md",
+        ".ai/brain/domains/operations/operational_risk_report.md"
       ],
       "informal_sources": [
         "Local Codex config",
@@ -281,16 +292,21 @@
       ],
       "conflicts": [
         "Local workflow files define remote checks, but local files do not prove GitHub branch protection is enabled remotely.",
-        "Production deployment/hosting configuration is missing beyond GitHub workflows and local Expo export."
+        "Production deployment/hosting configuration, monitoring, alerting, health checks, production access-control/secrets handling, backup/restore policy, and native production release configuration are missing beyond local scripts, GitHub workflows, Expo app config, and local web export."
       ],
       "unresolved_questions": [
         "Native production release path is missing.",
         "Production deployment/hosting configuration is missing.",
-        "Remote branch protection state is not visible locally."
+        "Production monitoring, logging, alerting, and health-check provider is missing.",
+        "Production access-control and secrets-management configuration is missing.",
+        "Alert and incident owner is missing.",
+        "Remote branch protection state is not visible locally.",
+        "Backup/restore policy for future persistent data is missing.",
+        "Scheduled automation ownership and activation expectations are TBD."
       ],
       "confidence_label": "Medium-high",
-      "confidence_score": 0.84,
-      "cleanup_recommendation": "Record remote branch protection evidence when available; add production hosting/EAS release runbooks before final release certification."
+      "confidence_score": 0.86,
+      "cleanup_recommendation": "Record remote branch protection evidence when available; add production hosting/EAS release runbooks, monitoring/alerting/incident ownership, production access-control/secrets handling, and backup/restore policy before final production release readiness claims."
     },
     {
       "domain_id": "business",

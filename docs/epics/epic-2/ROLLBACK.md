@@ -9,6 +9,7 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | Startup workspace is incorrect | Revert the local startup commit before publication. | `Makdolan maintainers` | `Minutes` |
 | A future phase introduces a blocking app regression | Revert the phase work commit or follow phase-specific rollback notes before push/merge. | `Makdolan maintainers` | `Phase-specific` |
 | Phase 01 Knowledge Domains are incorrect or stale | Revert the local phase commit or amend domain files before certification. | `Makdolan maintainers` | `Minutes to hours` |
+| Operations domain artifacts overstate release/deployment readiness | Revert or amend the MIP-E2-OPS-001 commit before phase certification; keep production hosting, monitoring, alerting, health checks, incident ownership, backups, and native release gaps marked `TBD`. | `Makdolan maintainers` | `Minutes to hours` |
 
 ## Database Rollback Notes
 
@@ -38,6 +39,7 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | --- | --- | --- |
 | Verify local branch and workspace before phase planning. | `Makdolan maintainers` | `git branch --show-current`; `test -d docs/epics/epic-2` |
 | Verify Knowledge Domains can be removed without app behavior impact. | `Makdolan maintainers` | Domain changes are under `.ai/brain/domains/` plus docs/memory routing only. |
+| Verify Operations domain rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-001 changes are documentation/AI Brain artifacts only; no source code, workflow, deployment, or release files are modified. |
 
 ## Rollback Validation
 

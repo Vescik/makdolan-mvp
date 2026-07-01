@@ -1138,7 +1138,7 @@
     },
     {
       "path": ".ai/brain/domains/DOMAIN_REGISTRY.md",
-      "sizeBytes": 13103,
+      "sizeBytes": 14194,
       "categories": [
         "important",
         "doc"
@@ -1147,7 +1147,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_registry.yaml",
-      "sizeBytes": 22458,
+      "sizeBytes": 24055,
       "categories": [
         "important",
         "config"
@@ -1237,7 +1237,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/decision-log.md",
-      "sizeBytes": 1211,
+      "sizeBytes": 234,
       "categories": [
         "important",
         "doc"
@@ -1246,7 +1246,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/decisions.md",
-      "sizeBytes": 1211,
+      "sizeBytes": 2656,
       "categories": [
         "important",
         "doc"
@@ -1255,7 +1255,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/dependencies.md",
-      "sizeBytes": 1085,
+      "sizeBytes": 241,
       "categories": [
         "important",
         "doc"
@@ -1264,7 +1264,16 @@
     },
     {
       "path": ".ai/brain/domains/operations/dependency_map.md",
-      "sizeBytes": 1085,
+      "sizeBytes": 3626,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/deployment_runbook.md",
+      "sizeBytes": 5749,
       "categories": [
         "important",
         "doc"
@@ -1273,7 +1282,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/domain.yaml",
-      "sizeBytes": 8663,
+      "sizeBytes": 20499,
       "categories": [
         "important",
         "config"
@@ -1281,8 +1290,25 @@
       "module": ".ai/brain/domains"
     },
     {
+      "path": ".ai/brain/domains/operations/environment_map.json",
+      "sizeBytes": 6608,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/environment_map.md",
+      "sizeBytes": 3362,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
       "path": ".ai/brain/domains/operations/glossary.md",
-      "sizeBytes": 1077,
+      "sizeBytes": 2642,
       "categories": [
         "important",
         "doc"
@@ -1291,7 +1317,24 @@
     },
     {
       "path": ".ai/brain/domains/operations/index.md",
-      "sizeBytes": 2107,
+      "sizeBytes": 10314,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/observability_map.json",
+      "sizeBytes": 3195,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/observability_map.md",
+      "sizeBytes": 2504,
       "categories": [
         "important",
         "doc"
@@ -1300,7 +1343,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/open_questions.md",
-      "sizeBytes": 960,
+      "sizeBytes": 3192,
       "categories": [
         "important",
         "doc"
@@ -1309,7 +1352,24 @@
     },
     {
       "path": ".ai/brain/domains/operations/open-questions.md",
-      "sizeBytes": 960,
+      "sizeBytes": 248,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/operational_risk_report.json",
+      "sizeBytes": 4944,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/domains"
+    },
+    {
+      "path": ".ai/brain/domains/operations/operational_risk_report.md",
+      "sizeBytes": 4000,
       "categories": [
         "important",
         "doc"
@@ -1318,7 +1378,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/README.md",
-      "sizeBytes": 2107,
+      "sizeBytes": 745,
       "categories": [
         "important",
         "doc",
@@ -1328,7 +1388,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/rules.md",
-      "sizeBytes": 1104,
+      "sizeBytes": 3192,
       "categories": [
         "important",
         "doc"
@@ -1337,7 +1397,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/source_map.json",
-      "sizeBytes": 3348,
+      "sizeBytes": 12777,
       "categories": [
         "important"
       ],
@@ -1345,7 +1405,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/source-map.md",
-      "sizeBytes": 1234,
+      "sizeBytes": 5227,
       "categories": [
         "important",
         "doc"
@@ -1354,7 +1414,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/validation_report.md",
-      "sizeBytes": 1060,
+      "sizeBytes": 5067,
       "categories": [
         "important",
         "doc"
@@ -1363,7 +1423,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/validation-report.md",
-      "sizeBytes": 1060,
+      "sizeBytes": 254,
       "categories": [
         "important",
         "doc"
@@ -1595,7 +1655,7 @@
     },
     {
       "path": ".ai/brain/domains/source_of_truth_resolver.json",
-      "sizeBytes": 15996,
+      "sizeBytes": 17136,
       "categories": [
         "important"
       ],
@@ -1603,7 +1663,7 @@
     },
     {
       "path": ".ai/brain/domains/source_of_truth_resolver.md",
-      "sizeBytes": 14244,
+      "sizeBytes": 15124,
       "categories": [
         "important",
         "doc"
@@ -2283,7 +2343,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 121451,
+      "sizeBytes": 125618,
       "categories": [
         "important",
         "doc"
@@ -3426,7 +3486,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 14239,
+      "sizeBytes": 14737,
       "categories": [
         "important",
         "doc"
@@ -3452,7 +3512,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 25220,
+      "sizeBytes": 26364,
       "categories": [
         "important",
         "doc"
@@ -3470,7 +3530,7 @@
     },
     {
       "path": "docs/epics/epic-2/RISK_REGISTER.md",
-      "sizeBytes": 2009,
+      "sizeBytes": 2423,
       "categories": [
         "important",
         "doc"
@@ -3479,7 +3539,7 @@
     },
     {
       "path": "docs/epics/epic-2/ROLLBACK.md",
-      "sizeBytes": 2290,
+      "sizeBytes": 2837,
       "categories": [
         "important",
         "doc"
@@ -4315,11 +4375,18 @@
         ".ai/brain/domains/operations/decisions.md",
         ".ai/brain/domains/operations/dependencies.md",
         ".ai/brain/domains/operations/dependency_map.md",
+        ".ai/brain/domains/operations/deployment_runbook.md",
         ".ai/brain/domains/operations/domain.yaml",
+        ".ai/brain/domains/operations/environment_map.json",
+        ".ai/brain/domains/operations/environment_map.md",
         ".ai/brain/domains/operations/glossary.md",
         ".ai/brain/domains/operations/index.md",
+        ".ai/brain/domains/operations/observability_map.json",
+        ".ai/brain/domains/operations/observability_map.md",
         ".ai/brain/domains/operations/open_questions.md",
         ".ai/brain/domains/operations/open-questions.md",
+        ".ai/brain/domains/operations/operational_risk_report.json",
+        ".ai/brain/domains/operations/operational_risk_report.md",
         ".ai/brain/domains/operations/README.md",
         ".ai/brain/domains/operations/rules.md",
         ".ai/brain/domains/operations/source_map.json",
@@ -4479,10 +4546,14 @@
         ".ai/brain/domains/operations/decisions.md",
         ".ai/brain/domains/operations/dependencies.md",
         ".ai/brain/domains/operations/dependency_map.md",
+        ".ai/brain/domains/operations/deployment_runbook.md",
+        ".ai/brain/domains/operations/environment_map.md",
         ".ai/brain/domains/operations/glossary.md",
         ".ai/brain/domains/operations/index.md",
+        ".ai/brain/domains/operations/observability_map.md",
         ".ai/brain/domains/operations/open_questions.md",
         ".ai/brain/domains/operations/open-questions.md",
+        ".ai/brain/domains/operations/operational_risk_report.md",
         ".ai/brain/domains/operations/README.md",
         ".ai/brain/domains/operations/rules.md",
         ".ai/brain/domains/operations/source-map.md",

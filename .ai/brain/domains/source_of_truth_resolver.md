@@ -11,8 +11,8 @@ Metadata:
 | authority | Resolves which sources are authoritative for each Epic 2 Knowledge Domain. |
 | domain | Knowledge domains |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-30 |
-| review_after | 2026-07-30 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
 ## Resolver Rules
 
@@ -112,14 +112,14 @@ Machine-readable companion: `.ai/brain/domains/source_of_truth_resolver.json`.
 
 | Field | Decision |
 | --- | --- |
-| Primary source-of-truth | `docs/epic-branch-policy.md`; `docs/local-phase-certification.md`; `.github/workflows/*.yml`; `scripts/check-phase-certificate.sh`; `scripts/install-hooks.sh`; `.ai/brain/governance/security-preflight.md`; `.ai/brain/governance/automation-activation-validation.md`. |
-| Secondary sources | `docs/GITHUB_SETUP.md`; `docs/CODEX_PIPELINE_SETUP.md`; `.codex/automations/README.md`; `.ai/brain/domains/operations/source_map.json`. |
+| Primary source-of-truth | `docs/epic-branch-policy.md`; `docs/local-phase-certification.md`; `AGENTS.md`; `README.md`; `package.json`; `app.json`; `.github/workflows/*.yml`; `scripts/verify-local.sh`; `scripts/diff-gate.sh`; `scripts/check-phase-certificate.sh`; `scripts/install-hooks.sh`; `.ai/brain/governance/security-preflight.md`; `.ai/brain/governance/automation-activation-validation.md`; `.ai/brain/governance/validation-profiles.md`. |
+| Secondary sources | `docs/GITHUB_SETUP.md`; `docs/CODEX_PIPELINE_SETUP.md`; `.codex/automations/README.md`; `.ai/brain/domains/operations/source_map.json`; `.ai/brain/domains/operations/environment_map.md`; `.ai/brain/domains/operations/deployment_runbook.md`; `.ai/brain/domains/operations/observability_map.md`; `.ai/brain/domains/operations/operational_risk_report.md`. |
 | Informal sources | Local Codex config and automation templates unless promoted by governance. |
 | Rejected/deprecated sources | Local workflow notes as proof of remote branch protection; generated summaries as release authority. |
-| Conflicts | Local workflow files define remote checks, but local files do not prove GitHub branch protection is enabled remotely. Production deployment/hosting configuration is missing beyond GitHub workflows and local Expo export. |
-| Unresolved questions | Native production release path and production deployment/hosting configuration are missing; remote branch protection state is not visible locally. |
-| Confidence score | Medium-high, `0.84`. |
-| Cleanup recommendation | Record remote branch protection evidence when available; add production hosting/EAS release runbooks before final release certification. |
+| Conflicts | Local workflow files define remote checks, but local files do not prove GitHub branch protection is enabled remotely. Production deployment/hosting configuration, monitoring, alerting, health checks, production access-control/secrets handling, backup/restore policy, and native production release configuration are missing beyond local scripts, GitHub workflows, Expo app config, and local web export. |
+| Unresolved questions | Native production release path, production deployment/hosting configuration, production monitoring/logging/alerting provider, production access-control and secrets-management configuration, alert/incident owner, remote branch protection state, backup/restore policy for future persistent data, and scheduled automation ownership are missing or `TBD`. |
+| Confidence score | Medium-high, `0.86`. |
+| Cleanup recommendation | Record remote branch protection evidence when available; add production hosting/EAS release runbooks, monitoring/alerting/incident ownership, production access-control/secrets handling, and backup/restore policy before final production release readiness claims. |
 
 ### Business
 

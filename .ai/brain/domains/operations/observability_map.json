@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "operations",
+  "artifact_id": "operations-observability-map",
+  "last_updated": "2026-07-01",
+  "capabilities": [
+    {
+      "id": "OPS-OBS-001",
+      "capability": "CI logs",
+      "status": "present",
+      "evidence": "GitHub Actions workflows provide job logs for verification, PR review, final certification, release creation, and nightly discovery.",
+      "source": [".github/workflows/*.yml"],
+      "confidence": "High",
+      "freshness": "Current",
+      "owner": "Operations owner",
+      "gap": null,
+      "testing_implication": "CI failures are visible but do not replace runtime monitoring."
+    },
+    {
+      "id": "OPS-OBS-002",
+      "capability": "AI Brain generated text secret scan",
+      "status": "present",
+      "evidence": "npm run brain:health is documented to scan generated text for common secret patterns without reading .env.local.",
+      "source": ["package.json", ".ai/brain/governance/security-preflight.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "owner": "AI Brain maintainers",
+      "gap": null,
+      "testing_implication": "Run for generated AI Brain domain artifacts."
+    },
+    {
+      "id": "OPS-OBS-003",
+      "capability": "Application runtime logging policy",
+      "status": "missing",
+      "evidence": "No runtime logging policy or log aggregation config found during repository inspection.",
+      "source": ["Repository inspection"],
+      "confidence": "High",
+      "freshness": "Current",
+      "owner": "TBD",
+      "gap": "No sourced app runtime log policy, retention, or sink.",
+      "testing_implication": "Runtime diagnostic readiness cannot be validated."
+    },
+    {
+      "id": "OPS-OBS-004",
+      "capability": "Production monitoring",
+      "status": "missing",
+      "evidence": "No monitoring provider, uptime check, health endpoint, metrics config, or monitoring workflow found.",
+      "source": ["Repository inspection"],
+      "confidence": "High",
+      "freshness": "Current",
+      "owner": "TBD",
+      "gap": "No production monitoring source-of-truth.",
+      "testing_implication": "Release readiness must flag monitoring as missing before production."
+    },
+    {
+      "id": "OPS-OBS-005",
+      "capability": "Alerting",
+      "status": "missing",
+      "evidence": "No alert destination, thresholds, escalation policy, or alert owner found.",
+      "source": ["Repository inspection"],
+      "confidence": "High",
+      "freshness": "Current",
+      "owner": "TBD",
+      "gap": "No alert owner or alerting configuration.",
+      "testing_implication": "Incident-response drills and alert tests cannot be defined yet."
+    },
+    {
+      "id": "OPS-OBS-006",
+      "capability": "Production health checks",
+      "status": "missing",
+      "evidence": "No application health endpoint or hosting health check configuration found.",
+      "source": ["Repository inspection"],
+      "confidence": "High",
+      "freshness": "Current",
+      "owner": "TBD",
+      "gap": "No health-check implementation or provider configuration.",
+      "testing_implication": "Smoke and health-check validation remain TBD for production."
+    }
+  ]
+}

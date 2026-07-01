@@ -1481,3 +1481,42 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-TEST-004`.
+
+## 2026-07-01: Epic 2 Operations Knowledge Domain
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-operations-domain`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-OPS-001` by expanding the Operations domain into sourced environment, deployment/release, CI/CD, monitoring/logging, incident response, rollback, secrets handling, access-control, runbook, health-check, maintenance, dependency, and risk knowledge.
+- Changed: Added dedicated Operations artifacts for environment map, deployment runbook, observability map, and operational risk report, with production hosting, monitoring, alerting, health checks, incident ownership, backups, production access control, secrets management, remote branch protection state, and native release path kept explicit as `TBD`.
+- Source evidence: `.ai/brain/domains/operations/`.
+- Source evidence: `README.md`.
+- Source evidence: `package.json`.
+- Source evidence: `app.json`.
+- Source evidence: `.github/workflows/verify-mobile-web.yml`.
+- Source evidence: `.github/workflows/epic-pr-review.yml`.
+- Source evidence: `.github/workflows/final-epic-certification.yml`.
+- Source evidence: `.github/workflows/create-github-release.yml`.
+- Source evidence: `.github/workflows/codex-pr-review.yml`.
+- Source evidence: `.github/workflows/codex-nightly-discovery.yml`.
+- Source evidence: `scripts/verify-local.sh`.
+- Source evidence: `scripts/diff-gate.sh`.
+- Source evidence: `scripts/check-phase-certificate.sh`.
+- Source evidence: `scripts/install-hooks.sh`.
+- Source evidence: `scripts/hooks/pre-push`.
+- Source evidence: `docs/epic-branch-policy.md`.
+- Source evidence: `docs/local-phase-certification.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `.ai/brain/governance/automation-activation-validation.md`.
+- Source evidence: `.ai/brain/governance/validation-profiles.md`.
+- Files or areas: `.ai/brain/domains/operations/`, `.ai/brain/domains/DOMAIN_REGISTRY.md`, `.ai/brain/domains/domain_registry.yaml`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `docs/epics/epic-2/RISK_REGISTER.md`, `docs/epics/epic-2/ROLLBACK.md`, `.ai/brain/index/`.
+- Validation: MIP-E2-OPS-001 structural check: PASS, verified 9 required Operations files, 6 compatibility files, 7 dedicated Operations artifacts, 19 source-map entries, 8 environments, 6 observability capabilities, 8 operational risks, 9 YAML-mirrored open questions, source/confidence/freshness coverage, and explicit `TBD` gaps.
+- Validation: npm run brain:index: PASS, indexed 453 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked file hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` first run on 2026-07-01 reported a P2 schema mismatch for Operations `source_class` values (`ci_config`, `release_config`, `automation_config`, `tooling`). The domain YAML and source map were updated to use schema-valid `config` values while retaining subtype detail in source metadata. Later review runs reported P2 mismatches for Operations `entities`, `relationships`, and `decisions`; prose `open_questions.review_after` values; stale Operations source-of-truth resolver routing; incomplete `domain.yaml` open-question mirroring; dependency/source-routing mismatches; and a P3 dropped prompt-governance open question. Operations artifacts were updated so schema fields are valid, resolver/registry/source routing is aligned, dependencies match the canonical map, and open questions include the prompt-governance gap. Final local review found no discrete correctness, security, validation, or release-gating issues.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-OPS-001`.
