@@ -1735,3 +1735,43 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-BIZ-003`.
+
+## 2026-07-01: Epic 2 Business Risk Knowledge Map
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-business-risk-map`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-BIZ-004` by expanding `.ai/brain/domains/business/business_risk_report.md` and `.ai/brain/domains/business/business_risk_report.json` into the canonical Business risk knowledge map.
+- Changed: Documented 15 Business risks across market, customer, delivery, operational, compliance, financial, and adoption categories.
+- Changed: Added affected business goal, affected product area, probability, impact, mitigation, owner status, related domains, source evidence, evidence status, confidence, and freshness for every risk.
+- Changed: Added grouped risk report, risks without mitigation report, risks without owner report, and cross-domain risk impact report.
+- Changed: Updated Business domain metadata, Business index, Business source map, Business validation report, Epic 2 acceptance, and Epic 2 phase tracking for BIZ-004.
+- Source evidence: `.ai/brain/domains/business/business_risk_report.md`.
+- Source evidence: `.ai/brain/domains/business/business_risk_report.json`.
+- Source evidence: `docs/product/PRODUCT_CHECKPOINT_3.md`.
+- Source evidence: `docs/testing/USER_TESTING_PLAN.md`.
+- Source evidence: `docs/product/PRD.md`.
+- Source evidence: `docs/product/PRODUCT_DECISIONS.md`.
+- Source evidence: `docs/product/MVP_SCOPE.md`.
+- Source evidence: `docs/product/MONETIZATION_PLAN.md`.
+- Source evidence: `docs/data/DATA_STRATEGY.md`.
+- Source evidence: `docs/data/PRICE_VERIFICATION_PROCESS.md`.
+- Source evidence: `docs/data/SCRAPING_POLICY.md`.
+- Source evidence: `.ai/brain/domains/business/kpi_map.md`.
+- Source evidence: `.ai/brain/domains/business/stakeholder_map.md`.
+- Source evidence: `.ai/brain/domains/business/source-map.md`.
+- Source evidence: `.ai/brain/domains/operations/operational_risk_report.md`.
+- Source evidence: `.ai/brain/domains/operations/observability_map.md`.
+- Source evidence: `.ai/brain/domains/operations/environment_map.md`.
+- Source evidence: `.ai/brain/domains/operations/deployment_runbook.md`.
+- Files or areas: `.ai/brain/domains/business/business_risk_report.md`, `.ai/brain/domains/business/business_risk_report.json`, `.ai/brain/domains/business/domain.yaml`, `.ai/brain/domains/business/index.md`, `.ai/brain/domains/business/source-map.md`, `.ai/brain/domains/business/validation_report.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-BIZ-004 structural check: PASS, verified 15 risks with required fields, all seven risk groups, owner/mitigation reports, inferred-risk labeling, and cross-domain impact report.
+- Validation: npm run brain:index: PASS, indexed 461 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted with a 120-second bound after deterministic validation on 2026-07-01; captured output showed the review reran `bash scripts/diff-gate.sh`, checked risk-report source paths, and timed out without a final verdict or actionable repository findings. Deterministic gates remained PASS.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-BIZ-004`.

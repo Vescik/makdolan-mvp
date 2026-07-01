@@ -8,7 +8,7 @@ Metadata:
 | class | `canonical` |
 | owner | Business owner |
 | status | `active` |
-| authority | Records Business validation status, required checks, and MIP-E2-BIZ-001 acceptance evidence. |
+| authority | Records Business validation status, required checks, and MIP-E2-BIZ-001 through MIP-E2-BIZ-004 acceptance evidence. |
 | domain | Business |
 | created | 2026-06-29 |
 | last_reviewed | 2026-07-01 |
@@ -48,6 +48,17 @@ Metadata:
 | Conflicting priorities flagged | PASS | Conflicting priority report records five Business/Product/Operations/Data/partner/vendor priority risks. | High | Current |
 | Domain ownership implications reported | PASS | Domain ownership implication report maps impact across Business, Product, UX, Testing, Operations, Architecture, Development, and Data/Compliance. | High | Current |
 
+## MIP-E2-BIZ-004 Business Risk Map Status
+
+| Acceptance area | Result | Evidence | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Risks are sourced or marked inferred | PASS | `business_risk_report.md` and `business_risk_report.json` list 15 risks with source arrays and `evidence_status`; BIZ-RISK-015 is explicitly marked inferred from validation-goal evidence and missing results. | High | Current |
+| Required risk groups represented | PASS | All seven required groups are present: market, customer, delivery, operational, compliance, financial, and adoption. | High | Current |
+| Owner listed or marked missing | PASS | Every risk includes owner roles; `risks_without_owner` records missing named-owner gaps for approval-sensitive risks. | High | Current |
+| Mitigation listed or marked missing | PASS | Every risk includes mitigation text; `risks_without_mitigation` is present and empty with a note that mitigations are routing requirements, not proof of resolution. | High | Current |
+| Impact assigned | PASS | Every risk includes `impact` plus affected business goal and affected product area. | High | Current |
+| Cross-domain impacts reported | PASS | Cross-domain risk impact report maps Product, UX, Testing, Operations, Architecture, Development, and Business impacts. | High | Current |
+
 ## Required Validation For Business Changes
 
 | Change type | Required validation | Source | Confidence | Freshness |
@@ -64,6 +75,7 @@ Metadata:
 | MIP-E2-BIZ-001/BIZ-002 structural baseline | PASS | Verified 9 required files, 8 dedicated Business artifacts, 14 source entries, 9 missing source entries, 8 KPI entries, 10 stakeholder entries, 10 risks, 10 Product alignment entries, 10 open questions, source/confidence/freshness coverage, and JSON/YAML validity. | Structural baseline for Business Knowledge Domain Builder plus KPI source-map expansion. |
 | MIP-E2-BIZ-002 structural check | PASS | Verified 8 KPI records with required source/confidence/freshness fields, formulas, missing data sources, owner gaps, target values, review cadence, Product feature links, operational metric links, undefined KPI report, missing data source report, missing owner report, vanity metric risk report, Product feature success metric gap report, and all 24 Product feature IDs represented. | Focused structural validation for Business KPI Extraction acceptance. |
 | MIP-E2-BIZ-003 structural check | PASS | Verified 14 stakeholder records with required id/name/type/responsibilities/decision-rights/domain/product/communication/source/confidence/freshness fields, allowed stakeholder types, ownership gap report, missing decision-maker report, conflicting priority report, and domain ownership implication report. | Focused structural validation for Stakeholder Knowledge Map acceptance. |
+| MIP-E2-BIZ-004 structural check | PASS | Verified 15 risks, required risk fields, all seven risk groups, owner/mitigation reports, inferred-risk labeling, and cross-domain impact report. | Focused structural validation for Business Risk Knowledge Map acceptance. |
 | `npm run brain:index` | PASS | Indexed 461 files across 86 directories and refreshed `.ai/brain/index/`. | Required AI Brain index refresh after domain artifacts changed. |
 | `npm run brain:health` | PASS | AI Brain health check reported 0 errors and 0 warnings; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan passed. | Required AI Brain governance validation for broad domain artifacts. |
 | `bash scripts/diff-gate.sh` | PASS | Passed diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, and web export. | Full local confidence gate for broad AI Brain/domain documentation changes. |
@@ -71,5 +83,7 @@ Metadata:
 | Local `codex review --uncommitted` for MIP-E2-BIZ-002 | PARTIAL after fix | Started with a 120-second bound; review inspection surfaced missing `product-feature-003` coverage in the Product feature success metric gap report. That issue was fixed, but the review timed out before a final verdict. | Local checker attempt for KPI extraction; deterministic gates passed after the fix. |
 | Local `codex review --uncommitted` for MIP-E2-BIZ-003 | PARTIAL | Started with a 120-second bound after deterministic validation; it inspected the stakeholder-map diff but timed out without final verdict or actionable repository findings. | Local checker attempt for Stakeholder Knowledge Map; deterministic gates remained PASS. |
 | MIP-E2-BIZ-003 validation gates | PASS | Structural check passed; `npm run brain:index` indexed 461 files; `npm run brain:health` passed with 0 errors and 0 warnings; `bash scripts/diff-gate.sh` passed typecheck, lint, 28 tests, and web export. | Validation evidence for Stakeholder Knowledge Map acceptance. |
+| Local `codex review --uncommitted` for MIP-E2-BIZ-004 | PARTIAL | Started with a 120-second bound after deterministic validation; captured output showed the review reran `bash scripts/diff-gate.sh`, checked risk-report source paths, and timed out without final verdict or actionable repository findings. | Local checker attempt for Business Risk Knowledge Map; deterministic gates remained PASS. |
+| MIP-E2-BIZ-004 validation gates | PASS | Structural check passed; `npm run brain:index` indexed 461 files; `npm run brain:health` passed with 0 errors and 0 warnings; `bash scripts/diff-gate.sh` passed diff hygiene, typecheck, lint, 28 tests, and web export. | Validation evidence for Business Risk Knowledge Map acceptance. |
 
 Note: This build is documentation/AI Brain only. It does not implement analytics, payments, pricing, support tooling, partnerships, compliance approvals, deployment, or product behavior.

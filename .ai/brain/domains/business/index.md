@@ -95,6 +95,8 @@ Current stakeholder status: 14 stakeholder roles/groups are mapped across intern
 
 Detailed risk report: `.ai/brain/domains/business/business_risk_report.md` and `.ai/brain/domains/business/business_risk_report.json`.
 
+Current risk status: BIZ-004 maps 15 risks across market, customer, delivery, operational, compliance, financial, and adoption categories. Every risk includes source evidence or an explicit inferred status, probability, impact, mitigation, owner status, related domains, confidence, and freshness. Named owners remain `TBD` for several approval-sensitive risks.
+
 ## Product Alignment
 
 Detailed alignment report: `.ai/brain/domains/business/product_alignment_report.md` and `.ai/brain/domains/business/product_alignment_report.json`.

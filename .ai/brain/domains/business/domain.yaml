@@ -11,7 +11,7 @@ lifecycle:
   review_after: "2026-08-01"
   supersedes: null
   superseded_by: null
-  change_summary: "Implemented MIP-E2-BIZ-003 stakeholder knowledge map with role-only stakeholders, users, partners, vendors, decision rights, communication needs, ownership gaps, missing decision-maker report, priority conflicts, and domain ownership implications."
+  change_summary: "Implemented MIP-E2-BIZ-004 Business risk knowledge map with 15 sourced or explicitly inferred risks, required risk groups, probability, impact, owner status, mitigation routing, owner-gap report, mitigation-gap report, and cross-domain risk impact report."
 source_of_truth:
   - id: BIZ-SRC-001
     path: "docs/product/PRODUCT_DECISIONS.md"
@@ -144,9 +144,9 @@ entities:
     freshness: Current
   - id: BIZ-RISK-001
     entity_type: business_risk
-    name: "Public readiness without validated demand"
-    description: "No completed controlled user-test results or KPI thresholds exist, so public readiness and demand validation claims remain TBD."
-    source: "docs/product/PRODUCT_CHECKPOINT_3.md, docs/testing/USER_TESTING_PLAN.md"
+    name: "Demand validation is not complete"
+    description: "BIZ-004 records this as one of 15 Business risks spanning market, customer, delivery, operational, compliance, financial, and adoption categories with source evidence, probability, impact, mitigation, owner status, confidence, and freshness."
+    source: ".ai/brain/domains/business/business_risk_report.md, docs/product/PRODUCT_CHECKPOINT_3.md, docs/testing/USER_TESTING_PLAN.md"
     confidence: High
     freshness: Current
 relationships:

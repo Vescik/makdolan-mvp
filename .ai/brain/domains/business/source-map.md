@@ -51,4 +51,4 @@ Machine-readable map: `.ai/brain/domains/business/source_map.json`.
 
 ## Conflict Report
 
-No direct Business source conflicts were found during MIP-E2-BIZ-001 or MIP-E2-BIZ-002. Future roadmap and monetization documents contain exploratory opportunities, but `docs/product/PRODUCT_DECISIONS.md` and `docs/product/MVP_SCOPE.md` keep monetization, payments, owner tools, delivery integrations, production scraping, analytics, and public launch expansion out of current MVP scope unless later approved.
+No direct Business source conflicts were found through MIP-E2-BIZ-004. Future roadmap and monetization documents contain exploratory opportunities, but `docs/product/PRODUCT_DECISIONS.md` and `docs/product/MVP_SCOPE.md` keep monetization, payments, owner tools, delivery integrations, production scraping, analytics, and public launch expansion out of current MVP scope unless later approved. BIZ-004 treats those exploratory items as risks or hypotheses, not approved implementation scope.
