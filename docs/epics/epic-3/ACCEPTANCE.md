@@ -19,34 +19,35 @@ The epic is done only when every applicable item below is complete and supported
 
 | Check | Required? | Evidence |
 | --- | --- | --- |
-| `npm run typecheck` | yes | `<evidence>` |
-| `npm run lint` | yes | `<evidence>` |
-| `npm run test` | yes | `<evidence>` |
-| `npm run build:web` | yes for web/app changes | `<evidence>` |
-| GitHub Actions required checks | yes | `<evidence>` |
-| Remote Codex review | when configured | `<evidence>` |
+| `jq empty` for Intelligence Layer JSON schemas | yes | Required before Phase 01 certificate. |
+| `npm run brain:health` | yes | Required before Phase 01 certificate. |
+| `npm run brain:index` | yes | Required before Phase 01 certificate. |
+| `git diff --check` | yes | Required before Phase 01 certificate. |
+| `bash scripts/diff-gate.sh` | yes | Required before Phase 01 certificate. |
+| GitHub Actions required checks | yes before merge | Not run until PR exists. |
+| Remote Codex review | when configured | Not run until PR exists. |
 
 ## Required Security Checks
 
 | Check | Required? | Evidence |
 | --- | --- | --- |
-| Security preflight reviewed | yes | `<evidence>` |
-| No secrets committed | yes | `<evidence>` |
-| Generated text secret scan | when AI Brain/docs/generated artifacts changed | `<evidence>` |
-| Auth/payment/database/release risk reviewed | when applicable | `<evidence>` |
-| Rollback/recovery reviewed | yes | `<evidence>` |
+| Security preflight reviewed | yes | `.ai/brain/governance/security-preflight.md` reviewed for Phase 01. |
+| No secrets committed | yes | `npm run brain:health` generated text secret scan required before certificate. |
+| Generated text secret scan | yes | `npm run brain:health` required before certificate. |
+| Auth/payment/database/release risk reviewed | yes | Phase 01 does not implement auth, payment, database, release, remote services, or runtime feature code. |
+| Rollback/recovery reviewed | yes | `ROLLBACK.md` documents contract-only rollback. |
 
 ## Required Documentation
 
 | Document | Required? | Status | Notes |
 | --- | --- | --- | --- |
-| `EPIC.md` | yes | `draft` | `<notes>` |
-| `PHASES.md` | yes | `draft` | `<notes>` |
-| `ACCEPTANCE.md` | yes | `draft` | `<notes>` |
-| `RELEASE_NOTES.md` | yes | `draft` | `<notes>` |
-| `ROLLBACK.md` | yes | `draft` | `<notes>` |
-| `RISK_REGISTER.md` | yes | `draft` | `<notes>` |
-| AI Brain memory update | when meaningful durable context changed | `not-started` | `<notes>` |
+| `EPIC.md` | yes | `active` | Epic 3 scope and non-goals defined. |
+| `PHASES.md` | yes | `active` | Phase 01 status and required checks defined. |
+| `ACCEPTANCE.md` | yes | `active` | Acceptance evidence requirements defined. |
+| `RELEASE_NOTES.md` | yes | `draft` | Contract-only release notes started. |
+| `ROLLBACK.md` | yes | `draft` | Contract-only rollback path defined. |
+| `RISK_REGISTER.md` | yes | `active` | Initial risks recorded. |
+| AI Brain memory update | when meaningful durable context changed | `complete` | `.ai/brain/memory/implementation-history.md` includes Epic 3 Phase 01 entry. |
 
 ## Required Release Notes
 
@@ -70,5 +71,5 @@ The epic is done only when every applicable item below is complete and supported
 | --- | --- |
 | Final verdict | `not-certified` |
 | Final release certificate | `certificates/final-release-certificate.json` |
-| Decision date | `<date>` |
-| Decision owner | `<owner-or-role>` |
+| Decision date | `none` |
+| Decision owner | `AI Brain maintainers` |

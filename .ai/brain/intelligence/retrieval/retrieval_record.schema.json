@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/intelligence/retrieval/retrieval_record.schema.json",
+  "title": "AI Brain Retrieval Record",
+  "description": "Contract for one future source-aware retrieval or JSON search result. Phase 01 defines schema only and does not implement search output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_type",
+    "query",
+    "rank",
+    "title",
+    "summary",
+    "snippets",
+    "source_path",
+    "source_id",
+    "source_class",
+    "authority",
+    "confidence",
+    "freshness",
+    "domain",
+    "owner_role",
+    "validation_status",
+    "contradictions",
+    "gaps",
+    "lifecycle_status",
+    "generated_at",
+    "generated_by",
+    "next_actions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "record_type": {
+      "enum": ["search_result", "source_record", "rejected_source"]
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rank": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "snippets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "heading", "line_start", "line_end"],
+        "properties": {
+          "text": { "type": "string" },
+          "heading": { "type": ["string", "null"] },
+          "line_start": { "type": ["integer", "null"], "minimum": 1 },
+          "line_end": { "type": ["integer", "null"], "minimum": 1 }
+        }
+      }
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": ["string", "null"]
+    },
+    "source_class": {
+      "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"]
+    },
+    "authority": {
+      "type": "string"
+    },
+    "confidence": {
+      "enum": ["High", "Medium", "Low", "TBD"]
+    },
+    "freshness": {
+      "$ref": "#/$defs/freshness"
+    },
+    "domain": {
+      "$ref": "#/$defs/domain"
+    },
+    "owner_role": {
+      "type": "string"
+    },
+    "validation_status": {
+      "$ref": "#/$defs/validation_status"
+    },
+    "contradictions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "gaps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "lifecycle_status": {
+      "$ref": "#/$defs/lifecycle_status"
+    },
+    "generated_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "generated_by": {
+      "type": ["string", "null"]
+    },
+    "rank_explanation": {
+      "type": ["string", "null"],
+      "description": "Human-readable explanation for the future ranking decision. Required by policy when ranking is implemented, but optional in Phase 01 schema examples."
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "domain": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      ]
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["last_reviewed", "review_after", "freshness_label", "stale"],
+      "properties": {
+        "last_reviewed": { "type": ["string", "null"], "pattern": "^(\\d{4}-\\d{2}-\\d{2}|TBD)$" },
+        "review_after": { "type": ["string", "null"], "pattern": "^(\\d{4}-\\d{2}-\\d{2}|TBD)$" },
+        "freshness_label": { "enum": ["Current", "Review soon", "Stale", "TBD"] },
+        "stale": {
+          "oneOf": [
+            { "type": "boolean" },
+            { "const": "TBD" }
+          ]
+        },
+        "source_last_updated": { "type": ["string", "null"], "pattern": "^(\\d{4}-\\d{2}-\\d{2}|TBD)$" }
+      }
+    },
+    "issue_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary"],
+      "properties": {
+        "id": { "type": "string" },
+        "summary": { "type": "string" },
+        "severity": { "type": ["string", "null"] },
+        "source_path": { "type": ["string", "null"] }
+      }
+    },
+    "validation_status": {
+      "enum": ["validated", "partially_validated", "needs-review", "blocked", "TBD"]
+    },
+    "lifecycle_status": {
+      "enum": ["draft", "active", "needs-review", "superseded", "archived", "TBD"]
+    }
+  }
+}

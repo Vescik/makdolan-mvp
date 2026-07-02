@@ -6,7 +6,10 @@ Track active epic risks here. Keep resolved risks for traceability.
 
 | Risk | Severity | Impact | Mitigation | Status |
 | --- | --- | --- | --- | --- |
-| `<risk>` | `Low/Medium/High/Critical` | `<impact>` | `<mitigation>` | `open` |
+| Generated intelligence output could be mistaken for source-of-truth | High | Future agents may overwrite or outrank canonical sources incorrectly. | Contracts require source class, authority, confidence, freshness, validation status, contradictions, and gaps; source-of-truth docs still win. | mitigated |
+| Phase 01 contracts could accidentally imply implemented retrieval/ranking behavior | Medium | Future work could overclaim readiness. | Docs explicitly state Phase 02-05 implementation boundaries and that Phase 01 is contract-only. | mitigated |
+| Remote services or embeddings could enter scope prematurely | High | Local-first deterministic AI Brain scope could expand without approval. | Non-goals and validation checklist forbid remote services, embeddings, vector DB, MCP, external APIs, and autonomous SDLC behavior. | mitigated |
+| Epic 3 branch/workspace started after initial implementation draft | Medium | Local evidence could be split across branch contexts. | WIP was moved to `epic/epic-3-intelligence-layer`, workspace was created with `scripts/start-epic.sh`, and Phase 01 must be certified before publication. | mitigated |
 
 ## Risk Status Values
 
@@ -23,9 +26,9 @@ Track active epic risks here. Keep resolved risks for traceability.
 | Field | Value |
 | --- | --- |
 | Review cadence | `Every phase certification` |
-| Last reviewed | `<date>` |
-| Next review | `<date>` |
-| Owner | `<owner-or-role>` |
+| Last reviewed | `2026-07-02` |
+| Next review | `Before Phase 01 certification` |
+| Owner | `AI Brain maintainers` |
 
 ## Notes
 

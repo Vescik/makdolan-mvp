@@ -1990,3 +1990,26 @@ Each entry should include:
 - Supersedes: stale Phase 01 status fields that still said `pending-certificate` or `not-opened`.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 remote PR review fixes.
+## 2026-07-02: Epic 3 Phase 01 Intelligence contracts
+
+- Memory ID: `memory-implementation-2026-07-02-epic-3-phase-01-intelligence-contracts`.
+- Status: `active`.
+- Created: 2026-07-02.
+- Last reviewed: 2026-07-02.
+- Review after: 2026-08-01.
+- Changed: Created the local source-aware Intelligence Layer contract folder with shared metadata, retrieval, context, impact, validation, and Epic 4 handoff schemas and docs; no runtime feature code was implemented.
+- Source evidence: .ai/brain/intelligence/README.md.
+- Source evidence: .ai/brain/intelligence/INTELLIGENCE_SCHEMA.md.
+- Source evidence: .ai/brain/intelligence/validation/validation_checklist.md.
+- Source evidence: .ai/brain/domains/epic_3_handoff_packet.md.
+- Source evidence: .ai/brain/governance/retrieval-contracts.md.
+- Files or areas: `.ai/brain/intelligence/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS.
+- Validation: npm run brain:index: PASS.
+- Validation: jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json .ai/brain/intelligence/context/context_packet.schema.json .ai/brain/intelligence/impact/impact_report.schema.json: PASS.
+- Validation: git diff --check: PASS.
+- Validation: bash scripts/diff-gate.sh: PASS.
+- Review: No separate checker review was run; scoped docs/schema-only Phase 01 contract work was validated with AI Brain health, schema parse checks, index refresh, diff hygiene, and full local diff gate.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: captured with `npm run brain:memory:update`.

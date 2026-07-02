@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/intelligence/impact/impact_report.schema.json",
+  "title": "AI Brain Impact Report",
+  "description": "Contract for future deterministic impact and dependency reasoning reports. Phase 01 defines schema only and does not implement traversal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_type",
+    "report_id",
+    "change_description",
+    "generated_at",
+    "generated_by",
+    "lifecycle_status",
+    "source_records",
+    "matched_domains",
+    "dependency_edges",
+    "impacted_files",
+    "validation_recommendations",
+    "contradictions",
+    "gaps",
+    "risk_level",
+    "confidence",
+    "stop_conditions",
+    "next_actions"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "report_type": { "enum": ["impact_report", "dependency_report", "release_readiness_impact"] },
+    "report_id": { "type": "string", "minLength": 1 },
+    "change_description": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": ["string", "null"], "format": "date-time" },
+    "generated_by": { "type": ["string", "null"] },
+    "lifecycle_status": { "$ref": "#/$defs/lifecycle_status" },
+    "source_records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source_record" },
+      "minItems": 1
+    },
+    "matched_domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["domain", "owner_role", "why_matched", "confidence"],
+        "properties": {
+          "domain": { "type": "string" },
+          "owner_role": { "type": "string" },
+          "why_matched": { "type": "string" },
+          "confidence": { "enum": ["High", "Medium", "Low", "TBD"] }
+        }
+      }
+    },
+    "dependency_edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dependency_id", "source_domain", "target_domain", "dependency_type", "impact_if_changed", "confidence", "source_path"],
+        "properties": {
+          "dependency_id": { "type": "string" },
+          "source_domain": { "type": "string" },
+          "target_domain": { "type": "string" },
+          "dependency_type": { "type": "string" },
+          "impact_if_changed": { "type": "string" },
+          "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+          "source_path": { "type": "string" }
+        }
+      }
+    },
+    "impacted_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "reason", "source_class", "validation_status"],
+        "properties": {
+          "path": { "type": "string" },
+          "reason": { "type": "string" },
+          "source_class": { "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"] },
+          "validation_status": { "$ref": "#/$defs/validation_status" }
+        }
+      }
+    },
+    "validation_recommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "gaps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "risk_level": { "enum": ["low", "medium", "high", "critical", "TBD"] },
+    "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "next_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "source_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_path", "source_id", "source_class", "authority", "confidence", "freshness", "domain", "owner_role", "validation_status", "lifecycle_status"],
+      "properties": {
+        "source_path": { "type": "string" },
+        "source_id": { "type": ["string", "null"] },
+        "source_class": { "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"] },
+        "authority": { "type": "string" },
+        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+        "freshness": { "$ref": "#/$defs/freshness" },
+        "domain": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          ]
+        },
+        "owner_role": { "type": "string" },
+        "validation_status": { "$ref": "#/$defs/validation_status" },
+        "lifecycle_status": { "$ref": "#/$defs/lifecycle_status" }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["last_reviewed", "review_after", "freshness_label", "stale"],
+      "properties": {
+        "last_reviewed": { "type": ["string", "null"] },
+        "review_after": { "type": ["string", "null"] },
+        "freshness_label": { "enum": ["Current", "Review soon", "Stale", "TBD"] },
+        "stale": {
+          "oneOf": [
+            { "type": "boolean" },
+            { "const": "TBD" }
+          ]
+        },
+        "source_last_updated": { "type": ["string", "null"] }
+      }
+    },
+    "issue_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary"],
+      "properties": {
+        "id": { "type": "string" },
+        "summary": { "type": "string" },
+        "severity": { "type": ["string", "null"] },
+        "source_path": { "type": ["string", "null"] }
+      }
+    },
+    "validation_status": {
+      "enum": ["validated", "partially_validated", "needs-review", "blocked", "TBD"]
+    },
+    "lifecycle_status": {
+      "enum": ["draft", "active", "needs-review", "superseded", "archived", "TBD"]
+    }
+  }
+}

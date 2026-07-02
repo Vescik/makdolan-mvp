@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/intelligence/context/context_packet.schema.json",
+  "title": "AI Brain Context Packet",
+  "description": "Contract for future deterministic Maker and Checker context packets. Phase 01 defines schema only and does not implement packet generation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "packet_type",
+    "packet_id",
+    "task",
+    "phase",
+    "audience",
+    "generated_at",
+    "generated_by",
+    "lifecycle_status",
+    "source_records",
+    "required_reads",
+    "context_summary",
+    "constraints",
+    "contradictions",
+    "gaps",
+    "validation_requirements",
+    "stop_conditions",
+    "handoff_notes"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "packet_type": { "enum": ["maker", "checker", "handoff", "review"] },
+    "packet_id": { "type": "string", "minLength": 1 },
+    "task": { "type": "string", "minLength": 1 },
+    "phase": { "enum": ["DISCOVER", "PLAN", "EXECUTE", "VERIFY", "ITERATE", "REVIEW", "HANDOFF"] },
+    "audience": { "type": "string" },
+    "generated_at": { "type": ["string", "null"], "format": "date-time" },
+    "generated_by": { "type": ["string", "null"] },
+    "lifecycle_status": { "$ref": "#/$defs/lifecycle_status" },
+    "source_records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source_record" },
+      "minItems": 1
+    },
+    "required_reads": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "context_summary": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "gaps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "validation_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "handoff_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "source_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_path",
+        "source_id",
+        "source_class",
+        "authority",
+        "confidence",
+        "freshness",
+        "domain",
+        "owner_role",
+        "validation_status",
+        "lifecycle_status"
+      ],
+      "properties": {
+        "source_path": { "type": "string" },
+        "source_id": { "type": ["string", "null"] },
+        "source_class": { "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"] },
+        "authority": { "type": "string" },
+        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+        "freshness": { "$ref": "#/$defs/freshness" },
+        "domain": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          ]
+        },
+        "owner_role": { "type": "string" },
+        "validation_status": { "$ref": "#/$defs/validation_status" },
+        "lifecycle_status": { "$ref": "#/$defs/lifecycle_status" }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["last_reviewed", "review_after", "freshness_label", "stale"],
+      "properties": {
+        "last_reviewed": { "type": ["string", "null"] },
+        "review_after": { "type": ["string", "null"] },
+        "freshness_label": { "enum": ["Current", "Review soon", "Stale", "TBD"] },
+        "stale": {
+          "oneOf": [
+            { "type": "boolean" },
+            { "const": "TBD" }
+          ]
+        },
+        "source_last_updated": { "type": ["string", "null"] }
+      }
+    },
+    "issue_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary"],
+      "properties": {
+        "id": { "type": "string" },
+        "summary": { "type": "string" },
+        "severity": { "type": ["string", "null"] },
+        "source_path": { "type": ["string", "null"] }
+      }
+    },
+    "validation_status": {
+      "enum": ["validated", "partially_validated", "needs-review", "blocked", "TBD"]
+    },
+    "lifecycle_status": {
+      "enum": ["draft", "active", "needs-review", "superseded", "archived", "TBD"]
+    }
+  }
+}

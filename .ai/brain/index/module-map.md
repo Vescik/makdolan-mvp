@@ -147,6 +147,28 @@ Key files:
 Key files:
 - `.ai/brain/index/README.md`
 
+### `.ai/brain/intelligence`
+
+- Files: 13
+- Source: 0
+- Tests: 0
+- Docs: 9
+- Configs: 2
+
+Key files:
+- `.ai/brain/intelligence/context/context_packet.schema.json`
+- `.ai/brain/intelligence/context/packet_examples.md`
+- `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`
+- `.ai/brain/intelligence/impact/dependency_reasoning_policy.md`
+- `.ai/brain/intelligence/impact/impact_examples.md`
+- `.ai/brain/intelligence/impact/impact_report.schema.json`
+- `.ai/brain/intelligence/INTELLIGENCE_SCHEMA.md`
+- `.ai/brain/intelligence/INTELLIGENCE_SCHEMA.yaml`
+- `.ai/brain/intelligence/README.md`
+- `.ai/brain/intelligence/retrieval/ranking_policy.md`
+- `.ai/brain/intelligence/retrieval/retrieval_record.schema.json`
+- `.ai/brain/intelligence/retrieval/search_examples.md`
+
 ### `.ai/brain/knowledge`
 
 - Files: 8
@@ -659,10 +681,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 17
+- Files: 25
 - Source: 0
 - Tests: 0
-- Docs: 14
+- Docs: 20
 - Configs: 1
 
 Key files:
@@ -675,9 +697,9 @@ Key files:
 - `docs/epics/_template/ROLLBACK.md`
 - `docs/epics/epic-2/ACCEPTANCE.md`
 - `docs/epics/epic-2/certificates/.gitkeep`
+- `docs/epics/epic-2/certificates/final-release-certificate.json`
 - `docs/epics/epic-2/certificates/phase-01-certificate.json`
 - `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`
-- `docs/epics/epic-2/EPIC.md`
 
 ### `docs/FEATURE_PLAN_TEMPLATE.md`
 

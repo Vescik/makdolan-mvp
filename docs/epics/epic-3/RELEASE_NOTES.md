@@ -4,19 +4,20 @@ Use this file as the draft source for the final GitHub Release notes after the e
 
 ## Summary
 
-Short summary of the completed epic.
+Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-aware contracts and later implementation phases for retrieval, ranking, context packets, impact analysis, dependency reasoning, validation, and Epic 4 handoff.
 
 ## User-Facing Changes
 
 | Change | Impact | Notes |
 | --- | --- | --- |
-| `<change>` | `<impact>` | `<notes>` |
+| None in Phase 01 | No user-facing app behavior changes. | Phase 01 is docs and schema contracts only. |
 
 ## Developer-Facing Changes
 
 | Change | Impact | Notes |
 | --- | --- | --- |
-| `<change>` | `<impact>` | `<notes>` |
+| Intelligence Layer contracts | Future AI Brain retrieval, ranking, context, and impact work has stable local schemas and policy docs. | `.ai/brain/intelligence/` |
+| Epic 4 handoff placeholder | Future Agent Harness work has an initial contract boundary. | No Epic 4 implementation in Phase 01. |
 
 ## Breaking Changes
 
@@ -34,13 +35,16 @@ Short summary of the completed epic.
 
 | Limitation | Impact | Follow-up |
 | --- | --- | --- |
-| `<limitation>` | `<impact>` | `<follow-up>` |
+| No JSON search output yet | Consumers cannot rely on structured search output until Phase 02. | Implement Phase 02 source-aware retrieval and JSON search output. |
+| No ranking implementation yet | Authority-aware ranking remains policy only. | Implement Phase 03 ranking. |
+| No context packet generator yet | Maker/Checker packets remain examples only. | Implement Phase 04 context packet generation. |
+| No impact traversal yet | Impact reports remain schema/examples only. | Implement Phase 05 dependency reasoning. |
 
 ## Validation Summary
 
 | Evidence | Result |
 | --- | --- |
-| `<command-or-check>` | `<result>` |
+| Local Phase 01 validation | Pending final certification rerun on `epic/epic-3-intelligence-layer`. |
 
 ## Release Readiness
 
