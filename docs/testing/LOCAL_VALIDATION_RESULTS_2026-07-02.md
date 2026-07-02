@@ -48,4 +48,4 @@ It does not claim browser E2E, completed manual UI smoke, native iOS/Android smo
 
 ## Clean-Pass Impact
 
-This evidence strengthens local validation confidence for the domain artifact layer, AI Brain helper scripts, exported web shell, and static accessibility source checks. It does not by itself convert Epic 2 from `PASS_WITH_DOWNSTREAM_BLOCKERS` to unconditional clean pass because the remaining blockers require owner decisions, completed user testing, interactive UI/accessibility execution evidence, native evidence, production/operations evidence, or approved scope deferrals.
+This evidence strengthens local validation confidence for the domain artifact layer, AI Brain helper scripts, exported web shell, and static accessibility source checks. After owner decisions on 2026-07-02, Epic 2 clean pass is limited to the current MVP knowledge-domain scope. Public/production readiness, Product/Business measurement evidence, richer interactive UI/accessibility execution evidence, native production release evidence, and launch operations evidence are future-scope guardrails rather than current clean-pass blockers.

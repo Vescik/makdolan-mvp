@@ -16,7 +16,7 @@ Metadata:
 
 ## Current Verdict
 
-Epic 2 Phase 01 remains locally certified for publication, but the domain quality layer is not yet a clean pass. The current clean-pass work has reduced local documentation contradictions, but external or owner-supplied evidence is still required before `PASS_WITH_DOWNSTREAM_BLOCKERS` can become an unconditional pass.
+Epic 2 Phase 01 Knowledge Domains now have a clean pass for the current MVP knowledge-domain scope. Owner decisions resolved the remaining scope questions by marking public/production readiness and Product/Business measurement evidence as future-scope guardrails rather than current clean-pass blockers.
 
 ## Owner Decisions Received
 
@@ -26,6 +26,9 @@ Epic 2 Phase 01 remains locally certified for publication, but the domain qualit
 | Controlled user-test results | "on mvp stage user-test is not needed." | Completed controlled user-test results are not required for current MVP clean-pass scope. User-testing plans and result templates remain future validation inputs. | Resolved for current MVP clean-pass scope. |
 | Ownership model | "role owners are fine." | Role-only owners are accepted for current Epic 2 domain artifacts. Named owners remain recommended before public launch, incident operations, KPI accountability, or formal release readiness claims. | Resolved for current Epic 2 clean-pass scope. |
 | Browser/component/accessibility tooling | "not needed for now but you can mark it as something for later." | New browser, rendered-component, visual regression, or accessibility execution tooling is not required now. Static dependency-free smoke checks remain current local evidence; richer tooling is future scope. | Resolved for current MVP clean-pass scope. |
+| Public/production readiness | "yes add for future." | Hosted environments, deployment/rollback, monitoring/alerts, incident ownership, secrets/access, backup/restore, support/compliance, and native release paths are future scope for Epic 2 clean pass. | Resolved for current MVP clean-pass scope; future launch-readiness guardrail. |
+| Product success thresholds and Business KPI evidence | "for future." | Numeric Product thresholds, KPI formulas, target values, data sources, and baselines are future scope for Epic 2 clean pass. | Resolved for current MVP clean-pass scope; future measurement-readiness guardrail. |
+| Safe reason chips owner approval | "no needed owner approval." | Product Decisions v2 is sufficient authority for current safe reason chips; no separate owner approval is required. | Resolved for current MVP clean-pass scope. |
 
 Decision record: `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`.
 
@@ -47,19 +50,20 @@ Decision record: `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`.
 | Web export smoke evidence | Web export shell and route entrypoints were not checked by a repeatable local command. | Added dependency-free `npm run smoke:web-export` and wired it into `bash scripts/diff-gate.sh` after `build:web`. | `scripts/smoke-web-export.mjs`; `package.json`; `scripts/diff-gate.sh`; `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md` |
 | Static accessibility source evidence | Accessibility evidence was requirements-only and not checked by a repeatable local command. | Added dependency-free `npm run smoke:a11y-static` and wired it into `bash scripts/diff-gate.sh` after web export smoke. | `scripts/smoke-accessibility-static.mjs`; `package.json`; `scripts/diff-gate.sh`; `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md` |
 
-## Still Blocking Clean Pass
+## Clean-Pass Blockers
 
-| Blocker | Why it cannot be closed from current repo evidence | Needed from owner or external evidence |
+| Blocker | Status | Evidence |
 | --- | --- | --- |
-| Public/production readiness scope | The owner asked for clarification, but has not yet decided whether clean pass must prove launch readiness. This affects hosting, deployment, rollback, observability, incident response, secrets/access, backup/restore, support/compliance, and native release evidence. | Approve public/production readiness as future scope for MVP clean pass, or provide the missing launch-readiness evidence. |
-| Numeric Product success thresholds | PRD metric signals exist, user testing is deferred for MVP, but no pass/fail thresholds or public-readiness thresholds are approved. | Provide thresholds for success, public readiness, and release-readiness claims, or approve deferral from clean-pass scope. |
-| Business KPI formulas, targets, data sources, and baselines | Business artifacts intentionally mark formulas, targets, baselines, and data sources as `TBD`; role-only owners are now accepted. | Provide KPI formulas, target values, data sources, and baselines, or approve measurement evidence as future scope for MVP clean pass. |
+| Current MVP knowledge-domain clean-pass blockers | None. | Owner decisions recorded in `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`; validation evidence recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`; local validation commands pass. |
 
-## Owner Questions
+## Future-Scope Guardrails
 
-1. Should public/production readiness be future scope for Epic 2 MVP clean pass? Recommended answer: yes, because Epic 2 is a knowledge-domain/artifact epic, not a launch-readiness certification.
-2. Should numeric Product success thresholds and Business KPI formulas, target values, data sources, and baselines be future scope for MVP clean pass? Recommended answer: yes, unless measurement readiness is required now.
+| Guardrail | Future requirement |
+| --- | --- |
+| Public/production readiness | Before any launch-readiness claim, provide hosted environment, deployment, rollback, observability, incident, secrets/access, backup/restore, support/compliance, and native release evidence. |
+| Product/Business measurement readiness | Before any measured Product or Business success claim, provide numeric thresholds, KPI formulas, target values, data sources, baselines, review cadence, and applicable owner/accountability evidence. |
+| Expanded UI/accessibility validation | Before claiming accessibility compliance, visual regression readiness, or interactive route/component coverage, add the approved future validation tooling or manual evidence. |
 
 ## Next Action
 
-Do not change the domain quality verdict to unconditional pass until the remaining owner questions are resolved and the affected domain artifacts, contradiction report, knowledge gap report, quality report, Epic 3 handoff, validation evidence, and phase certificate are refreshed.
+Refresh the local Phase 01 certificate for the current clean-pass commit before pushing or opening/updating any PR.

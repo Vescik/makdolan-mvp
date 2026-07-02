@@ -63,4 +63,4 @@ Prepare Epic 3 Intelligence Layer to consume structured Knowledge Domains for re
 | Missing facts are inferred by agents. | Preserve `TBD` values and open-question files in retrieval results. |
 | Search cannot answer cross-domain impact questions. | Use `cross_domain_dependency_map.md` and `cross_domain_dependency_map.json` as the initial dependency graph; keep `CROSS_DOMAIN_DEPENDENCIES.md` as the compatibility reference. |
 | Entity-level impact analysis lacks seed edges. | Use `epic_3_impact_analysis_seed_map.md` and `epic_3_impact_analysis_seed_map.json` for feature-flow-component-code-test-operations-KPI relationship seeds. |
-| Domain artifact PASS is overread as implementation or release readiness. | Use `domain_quality_report.md` and `domain_quality_report.json`; preserve `PASS_WITH_DOWNSTREAM_BLOCKERS` and domain quality scores in retrieved context. |
+| Domain artifact PASS is overread as implementation or release readiness. | Use `domain_quality_report.md` and `domain_quality_report.json`; preserve the `PASS` verdict together with future-scope guardrails and domain quality scores in retrieved context. |

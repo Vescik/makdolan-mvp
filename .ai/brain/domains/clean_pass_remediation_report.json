@@ -4,7 +4,7 @@
   "status": "active",
   "created": "2026-07-02",
   "last_reviewed": "2026-07-02",
-  "current_verdict": "conditional_remediation_in_progress",
+  "current_verdict": "PASS",
   "owner_decisions_received": [
     {
       "topic": "MVP location scope",
@@ -31,6 +31,27 @@
       "topic": "Browser/component/accessibility tooling",
       "owner_input": "not needed for now but you can mark it as something for later.",
       "clean_pass_impact": "New browser, rendered-component, visual regression, or accessibility execution tooling is not required now. Static dependency-free smoke checks remain current local evidence; richer tooling is future scope.",
+      "status": "resolved_current_mvp_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Public/production readiness",
+      "owner_input": "yes add for future.",
+      "clean_pass_impact": "Hosted environments, deployment and rollback, monitoring and alerts, incident ownership, secrets and access, backup and restore, support and compliance, and native app release paths are future scope for Epic 2 clean pass.",
+      "status": "resolved_current_mvp_scope_future_launch_guardrail",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Product success thresholds and Business KPI evidence",
+      "owner_input": "for future.",
+      "clean_pass_impact": "Numeric Product thresholds, Business KPI formulas, target values, data sources, and baselines are future scope for Epic 2 clean pass.",
+      "status": "resolved_current_mvp_scope_future_measurement_guardrail",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Safe reason chips owner approval",
+      "owner_input": "no needed owner approval.",
+      "clean_pass_impact": "Product Decisions v2 is sufficient authority for current safe reason chips; no separate owner approval is required.",
       "status": "resolved_current_mvp_scope",
       "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
     }
@@ -128,13 +149,11 @@
       ]
     }
   ],
-  "still_blocking_clean_pass": [
-    "Public/production readiness scope decision",
-    "Numeric Product success thresholds",
-    "Business KPI formulas, targets, data sources, and baselines"
-  ],
-  "owner_questions": [
-    "Should public/production readiness be future scope for Epic 2 MVP clean pass?",
-    "Should numeric Product success thresholds and Business KPI formulas, target values, data sources, and baselines be future scope for MVP clean pass?"
+  "still_blocking_clean_pass": [],
+  "owner_questions": [],
+  "future_scope_guardrails": [
+    "Public/production readiness requires hosted environment, deployment, rollback, observability, incident, secrets/access, backup/restore, support/compliance, and native release evidence before launch-readiness claims.",
+    "Product/Business measurement readiness requires numeric thresholds, KPI formulas, target values, data sources, baselines, review cadence, and applicable accountability evidence before measured success claims.",
+    "Accessibility compliance, visual regression readiness, and interactive route/component coverage require future approved tooling or manual evidence before those claims."
   ]
 }
