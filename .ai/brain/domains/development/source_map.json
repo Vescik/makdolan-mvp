@@ -17,8 +17,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Dependency versions can become stale; package scripts do not prove remote CI success."],
-      "limitations": ["Does not document module purposes or product scope by itself."]
+      "risks": [
+        "Dependency versions can become stale; package scripts do not prove remote CI success."
+      ],
+      "limitations": [
+        "Does not document module purposes or product scope by itself."
+      ]
     },
     {
       "id": "DEV-SRC-002",
@@ -30,8 +34,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Config does not prove native store release readiness."],
-      "limitations": ["No native ios/ or android/ folders are present."]
+      "risks": [
+        "Config does not prove native store release readiness."
+      ],
+      "limitations": [
+        "No native ios/ or android/ folders are present."
+      ]
     },
     {
       "id": "DEV-SRC-003",
@@ -43,8 +51,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Config enforces syntax/type/test structure but not full UI/native smoke behavior."],
-      "limitations": ["No component/e2e test runner is configured."]
+      "risks": [
+        "Config enforces syntax/type/test structure but not full UI/native smoke behavior."
+      ],
+      "limitations": [
+        "No component/e2e test runner is configured."
+      ]
     },
     {
       "id": "DEV-SRC-004",
@@ -56,8 +68,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Route params are client input and require validation before use."],
-      "limitations": ["Route files are thin wrappers; screen behavior lives in src/screens/."]
+      "risks": [
+        "Route params are client input and require validation before use."
+      ],
+      "limitations": [
+        "Route files are thin wrappers; screen behavior lives in src/screens/."
+      ]
     },
     {
       "id": "DEV-SRC-005",
@@ -69,8 +85,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Screen behavior has unit coverage for budget validation but no automated UI/e2e coverage."],
-      "limitations": ["Does not define product approval by itself."]
+      "risks": [
+        "Screen behavior has unit coverage for budget validation but no automated UI/e2e coverage."
+      ],
+      "limitations": [
+        "Does not define product approval by itself."
+      ]
     },
     {
       "id": "DEV-SRC-006",
@@ -82,8 +102,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Local seed data is not production-verified and has manual freshness/confidence fields."],
-      "limitations": ["No backend, database, provider, queue, or API boundary is implemented."]
+      "risks": [
+        "Local seed data is not production-verified and has manual freshness/confidence fields."
+      ],
+      "limitations": [
+        "No backend, database, provider, queue, or API boundary is implemented."
+      ]
     },
     {
       "id": "DEV-SRC-007",
@@ -95,8 +119,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["No formal component library or Storybook source exists."],
-      "limitations": ["Visual policy belongs to Design domain."]
+      "risks": [
+        "No formal component library or Storybook source exists."
+      ],
+      "limitations": [
+        "Visual policy belongs to Design domain."
+      ]
     },
     {
       "id": "DEV-SRC-008",
@@ -108,8 +136,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Scripts may enforce policy locally but do not prove remote branch protection state."],
-      "limitations": ["Some scripts call external tools such as npx or codex when invoked by a user."]
+      "risks": [
+        "Scripts may enforce policy locally but do not prove remote branch protection state."
+      ],
+      "limitations": [
+        "Some scripts call external tools such as npx or codex when invoked by a user."
+      ]
     },
     {
       "id": "DEV-SRC-009",
@@ -121,8 +153,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Local workflow files do not prove remote secret availability or branch protection settings."],
-      "limitations": ["Remote execution results are not available in the local checkout."]
+      "risks": [
+        "Local workflow files do not prove remote secret availability or branch protection settings."
+      ],
+      "limitations": [
+        "Remote execution results are not available in the local checkout."
+      ]
     },
     {
       "id": "DEV-SRC-010",
@@ -134,8 +170,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Setup docs can drift from package scripts."],
-      "limitations": ["Use package/config/source as implementation truth."]
+      "risks": [
+        "Setup docs can drift from package scripts."
+      ],
+      "limitations": [
+        "Use package/config/source as implementation truth."
+      ]
     },
     {
       "id": "DEV-SRC-011",
@@ -147,8 +187,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Some docs describe future architecture, not shipped modules."],
-      "limitations": ["Do not infer implemented backend/database/API contracts from planning docs."]
+      "risks": [
+        "Some docs describe future architecture, not shipped modules."
+      ],
+      "limitations": [
+        "Do not infer implemented backend/database/API contracts from planning docs."
+      ]
     },
     {
       "id": "DEV-SRC-012",
@@ -160,28 +204,105 @@
       "confidence": "Medium",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Generated summaries can drift from original sources."],
-      "limitations": ["Must not override source code, docs, tests, scripts, or governance."]
+      "risks": [
+        "Generated summaries can drift from original sources."
+      ],
+      "limitations": [
+        "Must not override source code, docs, tests, scripts, or governance."
+      ]
     }
   ],
   "missing_sources": [
-    "TBD: shipped backend/API route handlers or controller files; none are present in the current repository.",
-    "TBD: database migration/schema files; current database model is conceptual documentation only.",
-    "TBD: Storybook or formal component API docs.",
-    "TBD: remote GitHub issue/task details unavailable in the local checkout.",
-    "TBD: native iOS/Android project files or EAS build configuration.",
-    "TBD: completed browser/native smoke evidence for route APIs."
+    {
+      "id": "DEV-MISSING-001",
+      "missing_source": "shipped backend/API route handlers or controller files; none are present in the current repository",
+      "source": "shipped backend/API route handlers or controller files; none are present in the current repository",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "development"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-MISSING-002",
+      "missing_source": "database migration/schema files; current database model is conceptual documentation only",
+      "source": "database migration/schema files; current database model is conceptual documentation only",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "development"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-MISSING-003",
+      "missing_source": "Storybook or formal component API docs",
+      "source": "Storybook or formal component API docs",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "development"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-MISSING-004",
+      "missing_source": "remote GitHub issue/task details unavailable in the local checkout",
+      "source": "remote GitHub issue/task details unavailable in the local checkout",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "development"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-MISSING-005",
+      "missing_source": "native iOS/Android project files or EAS build configuration",
+      "source": "native iOS/Android project files or EAS build configuration",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "development"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "DEV-MISSING-006",
+      "missing_source": "completed browser/native smoke evidence for route APIs",
+      "source": "completed browser/native smoke evidence for route APIs",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "development"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    }
   ],
   "conflicts": [
     {
       "id": "DEV-CONFLICT-001",
-      "sources": ["docs/data/DATABASE_MODEL.md", "src/domain/recommendations/types.ts"],
+      "sources": [
+        "docs/data/DATABASE_MODEL.md",
+        "src/domain/recommendations/types.ts"
+      ],
       "issue": "Conceptual data docs define future entities and enum values that are broader than the shipped local TypeScript types.",
       "handling": "Use src/domain/recommendations/types.ts for shipped data model; use docs/data/DATABASE_MODEL.md for planned future persistence only."
     },
     {
       "id": "DEV-CONFLICT-002",
-      "sources": ["docs/architecture/ARCHITECTURE.md", "app/", "src/"],
+      "sources": [
+        "docs/architecture/ARCHITECTURE.md",
+        "app/",
+        "src/"
+      ],
       "issue": "Architecture docs describe future API/backend/database services, while current source implements a local-only app.",
       "handling": "Mark REST/GraphQL/RPC/backend/database APIs as missing/TBD until source exists."
     }

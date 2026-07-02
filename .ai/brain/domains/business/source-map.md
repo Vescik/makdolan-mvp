@@ -37,17 +37,17 @@ Machine-readable map: `.ai/brain/domains/business/source_map.json`.
 
 ## Missing Sources
 
-| Missing source | Impact | Status |
-| --- | --- | --- |
-| Completed controlled user-test result summary | Demand validation, usefulness claims, and public-readiness claims cannot be proven. | TBD |
-| Numeric KPI thresholds and measurement plan | Business success cannot be evaluated beyond named signals. | TBD |
-| Named business stakeholders or owner roster | Accountability remains role-based only. | TBD |
-| Revenue model approval and pricing decision | Pricing, revenue, payment, and subscription claims remain unsupported. | TBD |
-| Cost model or operating budget | Provider, hosting, support, data operation, and acquisition-cost assumptions cannot be quantified. | TBD |
-| Go-to-market plan for public MVP | Launch channels, market sequencing, support readiness, and public positioning remain TBD. | TBD |
-| Compliance/legal review for public data, location privacy, and partnerships | Public launch, scraping research, partner data, and analytics readiness cannot be claimed. | TBD |
-| Support model and incident/customer-contact process | Public testing or launch support readiness cannot be claimed. | TBD |
-| Partnership approval or partner pipeline | Restaurant, affiliate, official API, or POS partnership claims remain hypotheses. | TBD |
+| Missing source | Impact | Status | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Completed controlled user-test result summary | Demand validation, usefulness claims, and public-readiness claims cannot be proven. | TBD | High | Current |
+| Numeric KPI thresholds and measurement plan | Business success cannot be evaluated beyond named signals. | TBD | High | Current |
+| Named business stakeholders or owner roster | Accountability remains role-based only. | TBD | High | Current |
+| Revenue model approval and pricing decision | Pricing, revenue, payment, and subscription claims remain unsupported. | TBD | High | Current |
+| Cost model or operating budget | Provider, hosting, support, data operation, and acquisition-cost assumptions cannot be quantified. | TBD | High | Current |
+| Go-to-market plan for public MVP | Launch channels, market sequencing, support readiness, and public positioning remain TBD. | TBD | High | Current |
+| Compliance/legal review for public data, location privacy, and partnerships | Public launch, scraping research, partner data, and analytics readiness cannot be claimed. | TBD | High | Current |
+| Support model and incident/customer-contact process | Public testing or launch support readiness cannot be claimed. | TBD | High | Current |
+| Partnership approval or partner pipeline | Restaurant, affiliate, official API, or POS partnership claims remain hypotheses. | TBD | High | Current |
 
 ## Conflict Report
 

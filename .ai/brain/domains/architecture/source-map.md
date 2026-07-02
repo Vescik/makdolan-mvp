@@ -22,3 +22,14 @@ Metadata:
 | `docs/architecture/ARCHITECTURE.md` | canonical | Future architecture direction. | High | Current |
 | `docs/data/*.md` | canonical | Data, scoring, seed, scraping, database constraints. | High | Current |
 | `package.json`, `app/`, `src/` | source code/config | Current implemented architecture. | High | Current |
+
+## Missing Sources
+
+| Missing source | Impact | Status | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Shipped backend/API contract | Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists. | TBD | High | Current |
+| Database migration/schema for production persistence | Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists. | TBD | High | Current |
+| Google Places/provider integration contract | Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists. | TBD | High | Current |
+| Authentication and authorization architecture | Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists. | TBD | High | Current |
+| Production monitoring/logging/observability configuration | Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists. | TBD | High | Current |
+| Native production release or EAS build architecture | Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists. | TBD | High | Current |

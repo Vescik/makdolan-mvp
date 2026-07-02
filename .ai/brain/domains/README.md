@@ -11,8 +11,8 @@ Metadata:
 | authority | Defines the Layer 2 Knowledge Domains entrypoint and routes agents to source-aware domain knowledge. |
 | domain | Knowledge domains |
 | created | 2026-06-29 |
-| last_reviewed | 2026-06-29 |
-| review_after | 2026-07-29 |
+| last_reviewed | 2026-07-01 |
+| review_after | 2026-08-01 |
 
 Knowledge Domains organize Makdolan project knowledge into thin, source-aware, validated domain entrypoints. They do not replace canonical project sources, app source code, tests, AI Brain governance, or epic workspaces.
 
@@ -27,7 +27,7 @@ Knowledge Domains organize Makdolan project knowledge into thin, source-aware, v
 | Development | Engineering lead | `active` | `development/README.md` |
 | Testing | Quality lead | `active` | `testing/README.md` |
 | Operations | Operations owner | `active` | `operations/README.md` |
-| Business | Business owner | `needs-review` | `business/README.md` |
+| Business | Business owner | `active` | `business/README.md` |
 
 ## Root Contracts
 
@@ -55,6 +55,8 @@ Knowledge Domains organize Makdolan project knowledge into thin, source-aware, v
 | `CONTRADICTIONS_AND_GAPS.md` | Known contradictions and knowledge gaps. |
 | `contradiction_report.md` | Normalized contradiction report. |
 | `knowledge_gap_report.md` | Normalized knowledge gap report. |
+| `domain_quality_report.md` | Strict domain quality validation with pass/fail, scores, blockers, warnings, fixes, and Epic 3 readiness. |
+| `domain_quality_report.json` | Machine-readable quality-check result for Epic 3 gating. |
 | `epic_2_acceptance_report.md` | Acceptance evidence for the normalized Epic 2 structure. |
 | `EPIC3_HANDOFF_PACKET.md` | Handoff packet for Epic 3 Intelligence Layer consumption. |
 | `epic_3_handoff_packet.md` | Normalized Epic 3 handoff packet path. |

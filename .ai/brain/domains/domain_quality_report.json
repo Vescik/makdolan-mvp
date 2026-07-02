@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "epic2-domain-quality-report",
+  "prompt_id": "MIP-E2-VAL-001",
+  "last_updated": "2026-07-01",
+  "owner_role": "AI Brain maintainers",
+  "status": "active",
+  "overall_verdict": "PASS_WITH_DOWNSTREAM_BLOCKERS",
+  "quality_score": 81,
+  "epic_3_readiness_score": 78,
+  "scoring_policy": {
+    "required_files": "20 points",
+    "schema_and_parseability": "15 points",
+    "source_confidence_and_freshness": "20 points",
+    "ownership_rules_dependencies_open_questions": "20 points",
+    "contradiction_gap_handling": "15 points",
+    "epic_3_readiness": "10 points",
+    "score_penalty_rule": "Unresolved contradictions and high-severity knowledge gaps reduce readiness score but do not fail artifact quality when they are explicitly recorded and routed."
+  },
+  "acceptance_gate": {
+    "required_files_missing": false,
+    "critical_unsupported_claims_unmarked": false,
+    "source_confidence_present": true,
+    "freshness_present": true,
+    "owner_roles_present": true,
+    "blockers_clearly_listed": true,
+    "result": "PASS"
+  },
+  "domain_results": [
+    {
+      "domain": "Product",
+      "pass_fail": "PASS",
+      "quality_score": 88,
+      "epic_3_readiness": "conditional",
+      "required_files_missing": [],
+      "source_count": 11,
+      "source_confidence": "present for source and missing-source records",
+      "freshness": "present for source and missing-source records",
+      "owner_role": "Product owner",
+      "blocking_issues": [
+        "KC-001",
+        "KC-002",
+        "KC-003",
+        "KG-SOT-001",
+        "KG-REQ-001"
+      ],
+      "non_blocking_warnings": [
+        "Reason-chip Product approval needs reconciliation before explanation-scope expansion.",
+        "Success metrics are named but thresholds and measured results remain missing."
+      ],
+      "recommended_fixes": [
+        "Reconcile location and reason-chip Product decisions.",
+        "Define measurable release-readiness and success thresholds.",
+        "Promote accepted criteria from proposal-only status before future implementation."
+      ],
+      "missing_source_count": 2
+    },
+    {
+      "domain": "UX",
+      "pass_fail": "PASS",
+      "quality_score": 84,
+      "epic_3_readiness": "conditional",
+      "required_files_missing": [],
+      "source_count": 16,
+      "source_confidence": "present for source and missing-source records",
+      "freshness": "present for source and missing-source records",
+      "owner_role": "UX researcher",
+      "blocking_issues": [
+        "KC-001",
+        "KC-002",
+        "KC-004",
+        "KG-REQ-002",
+        "KG-DES-001"
+      ],
+      "non_blocking_warnings": [
+        "Controlled user-test results are absent.",
+        "Native UX/accessibility behavior is not recorded.",
+        "Several flow claims remain source-backed by implementation rather than observed user evidence."
+      ],
+      "recommended_fixes": [
+        "Add completed user-test result summary.",
+        "Record keyboard, focus, screen-reader, and native accessibility observations.",
+        "Keep manual-location flow work blocked until Product resolves scope."
+      ],
+      "missing_source_count": 0
+    },
+    {
+      "domain": "Design",
+      "pass_fail": "PASS",
+      "quality_score": 79,
+      "epic_3_readiness": "conditional",
+      "required_files_missing": [],
+      "source_count": 12,
+      "source_confidence": "present for source and missing-source records",
+      "freshness": "present for source and missing-source records",
+      "owner_role": "Design system owner",
+      "blocking_issues": [
+        "KC-004",
+        "KC-005",
+        "KG-SOT-003",
+        "KG-DES-001"
+      ],
+      "non_blocking_warnings": [
+        "Implemented style values are not formal approved tokens.",
+        "Screenshot, visual regression, contrast, focus, and touch-target evidence remains missing.",
+        "Brand/release asset approval is not separately sourced."
+      ],
+      "recommended_fixes": [
+        "Create or approve a minimal Design authority source.",
+        "Add visual/accessibility evidence for contrast, focus, touch targets, native rendering, and screenshots.",
+        "Do not promote implementation-local values to formal tokens until approved."
+      ],
+      "missing_source_count": 0
+    },
+    {
+      "domain": "Architecture",
+      "pass_fail": "PASS",
+      "quality_score": 78,
+      "epic_3_readiness": "conditional",
+      "required_files_missing": [],
+      "source_count": 12,
+      "source_confidence": "present for source and missing-source records",
+      "freshness": "present for source and missing-source records",
+      "owner_role": "Architecture review board",
+      "blocking_issues": [
+        "KC-006",
+        "KC-010",
+        "KG-SOT-004",
+        "KG-IMP-001",
+        "KG-IMP-002"
+      ],
+      "non_blocking_warnings": [
+        "Some ADRs remain proposed while implementation evidence has moved ahead.",
+        "Current local-only architecture and future service architecture need stronger separation."
+      ],
+      "recommended_fixes": [
+        "Split current and future architecture in canonical architecture docs.",
+        "Keep backend/API/database/provider/auth contracts marked TBD until approved and implemented.",
+        "Add security/Operations stop conditions for any future service work."
+      ],
+      "missing_source_count": 6
+    },
+    {
+      "domain": "Development",
+      "pass_fail": "PASS",
+      "quality_score": 83,
+      "epic_3_readiness": "conditional",
+      "required_files_missing": [],
+      "source_count": 12,
+      "source_confidence": "present for source and missing-source records",
+      "freshness": "present for source and missing-source records",
+      "owner_role": "Engineering lead",
+      "blocking_issues": [
+        "KC-006",
+        "KC-007",
+        "KG-IMP-001",
+        "KG-IMP-002",
+        "KG-IMP-003"
+      ],
+      "non_blocking_warnings": [
+        "Repository map is strong for current code but future backend, persistence, native release, and issue provenance remain incomplete.",
+        "Development PASS must not be read as runtime/UI/release coverage."
+      ],
+      "recommended_fixes": [
+        "Keep future APIs and persistence blocked until contracts, tests, and operations controls exist.",
+        "Add native release implementation mapping when approved.",
+        "Link external issue/task provenance if needed for traceability."
+      ],
+      "missing_source_count": 6
+    },
+    {
+      "domain": "Testing",
+      "pass_fail": "PASS",
+      "quality_score": 80,
+      "epic_3_readiness": "conditional",
+      "required_files_missing": [],
+      "source_count": 10,
+      "source_confidence": "present for source and missing-source records",
+      "freshness": "present for source and missing-source records",
+      "owner_role": "Quality lead",
+      "blocking_issues": [
+        "KC-007",
+        "KC-008",
+        "KG-TEST-001",
+        "KG-TEST-002",
+        "KG-TEST-003"
+      ],
+      "non_blocking_warnings": [
+        "Testing open questions are marked Open/Deferred rather than literal TBD.",
+        "Route E2E, rendered component, accessibility execution, visual regression, performance, native, contract, and security tests remain missing or future-scoped."
+      ],
+      "recommended_fixes": [
+        "Add route-flow E2E or completed manual smoke evidence.",
+        "Add rendered component/accessibility evidence.",
+        "Define future contract/security/migration tests before backend or persistence implementation."
+      ],
+      "missing_source_count": 11
+    },
+    {
+      "domain": "Operations",
+      "pass_fail": "PASS",
+      "quality_score": 76,
+      "epic_3_readiness": "conditional",
+      "required_files_missing": [],
+      "source_count": 23,
+      "source_confidence": "present for source and missing-source records",
+      "freshness": "present for source and missing-source records",
+      "owner_role": "Operations owner",
+      "blocking_issues": [
+        "KC-008",
+        "KC-009",
+        "KC-010",
+        "KG-OPS-001",
+        "KG-OPS-002",
+        "KG-OPS-003"
+      ],
+      "non_blocking_warnings": [
+        "Local and CI operations are mapped, but hosted preview/staging/production, runtime observability, incident ownership, secrets/access, backup/restore, branch protection proof, and native release path remain missing."
+      ],
+      "recommended_fixes": [
+        "Add hosted environment and deployment evidence before public readiness.",
+        "Add observability, alerting, health-check, incident, secrets/access, and backup/restore runbooks.",
+        "Capture remote branch-protection evidence before publication claims."
+      ],
+      "missing_source_count": 16
+    },
+    {
+      "domain": "Business",
+      "pass_fail": "PASS",
+      "quality_score": 77,
+      "epic_3_readiness": "conditional",
+      "required_files_missing": [],
+      "source_count": 14,
+      "source_confidence": "present for source and missing-source records",
+      "freshness": "present for source and missing-source records",
+      "owner_role": "Business owner",
+      "blocking_issues": [
+        "KC-003",
+        "KC-009",
+        "KG-OWN-001",
+        "KG-BIZ-001",
+        "KG-BIZ-002",
+        "KG-BIZ-003"
+      ],
+      "non_blocking_warnings": [
+        "KPIs are mapped as signals but formulas, data sources, targets, baselines, and named owners remain missing.",
+        "Monetization, partnership, public launch, support, and compliance assumptions remain hypotheses."
+      ],
+      "recommended_fixes": [
+        "Add KPI formulas, data sources, targets, baselines, and owners after approved measurement evidence exists.",
+        "Keep monetization, partnership, pricing, public launch, and support work blocked until Product/Operations/Business evidence exists.",
+        "Add compliance/support/provider-terms review before public or provider-backed expansion."
+      ],
+      "missing_source_count": 9
+    }
+  ],
+  "blocking_issue_summary": {
+    "artifact_acceptance_blockers": [],
+    "downstream_epic_3_blockers": [
+      "Unresolved Product scope contradictions around location and reason chips.",
+      "No completed controlled user-test result evidence.",
+      "No formal Design authority or completed visual/accessibility evidence.",
+      "Current/future architecture separation is incomplete for backend/API/database/provider/auth claims.",
+      "Route E2E, rendered component, accessibility execution, native, contract, security, and performance test evidence remains missing.",
+      "Hosted environments, production deployment, runtime observability, incident ownership, secrets/access, and native release path remain missing.",
+      "Business KPIs lack formulas, data sources, targets, baselines, and named owners."
+    ]
+  },
+  "recommended_resolution_order": [
+    "Resolve Product source-of-truth contradictions for location and reason chips.",
+    "Complete controlled user testing and update Product, UX, Business, and Testing artifacts.",
+    "Create Design authority and accessibility/visual evidence.",
+    "Separate current and future architecture and define service/persistence stop conditions.",
+    "Add route-flow, component, accessibility, native, and performance validation evidence.",
+    "Add Operations hosted deployment, observability, incident, secrets/access, branch-protection, and native release evidence.",
+    "Add Business KPI ownership, formulas, targets, data sources, and compliance/support evidence."
+  ]
+}

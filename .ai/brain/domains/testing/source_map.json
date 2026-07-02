@@ -17,8 +17,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Scripts do not prove remote CI pass by themselves."],
-      "limitations": ["Does not describe coverage contents."]
+      "risks": [
+        "Scripts do not prove remote CI pass by themselves."
+      ],
+      "limitations": [
+        "Does not describe coverage contents."
+      ]
     },
     {
       "id": "TEST-SRC-002",
@@ -30,8 +34,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Only src/**/*.test.ts is discovered."],
-      "limitations": ["No browser, native, component, visual, contract, or E2E runner is configured."]
+      "risks": [
+        "Only src/**/*.test.ts is discovered."
+      ],
+      "limitations": [
+        "No browser, native, component, visual, contract, or E2E runner is configured."
+      ]
     },
     {
       "id": "TEST-SRC-003",
@@ -43,8 +51,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Tests cover pure logic and helpers, not rendered UI, routes, native behavior, visual states, or remote integrations."],
-      "limitations": ["Coverage percentage is not recorded in the domain artifact."]
+      "risks": [
+        "Tests cover pure logic and helpers, not rendered UI, routes, native behavior, visual states, or remote integrations."
+      ],
+      "limitations": [
+        "Coverage percentage is not recorded in the domain artifact."
+      ]
     },
     {
       "id": "TEST-SRC-004",
@@ -56,8 +68,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Scripts validate current local environment, not remote branch protection or native release artifacts."],
-      "limitations": ["Script-specific unit tests are not present."]
+      "risks": [
+        "Scripts validate current local environment, not remote branch protection or native release artifacts."
+      ],
+      "limitations": [
+        "Script-specific unit tests are not present."
+      ]
     },
     {
       "id": "TEST-SRC-005",
@@ -69,8 +85,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Local workflow definitions do not prove successful remote runs, required-check settings, branch protection, or secret availability."],
-      "limitations": ["iOS build job is disabled placeholder; no Android native production job exists."]
+      "risks": [
+        "Local workflow definitions do not prove successful remote runs, required-check settings, branch protection, or secret availability."
+      ],
+      "limitations": [
+        "iOS build job is disabled placeholder; no Android native production job exists."
+      ]
     },
     {
       "id": "TEST-SRC-006",
@@ -82,8 +102,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Profile selection still requires scope judgment."],
-      "limitations": ["Does not by itself execute tests."]
+      "risks": [
+        "Profile selection still requires scope judgment."
+      ],
+      "limitations": [
+        "Does not by itself execute tests."
+      ]
     },
     {
       "id": "TEST-SRC-007",
@@ -95,8 +119,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Checklist items are requirements, not completed evidence unless a smoke run is recorded."],
-      "limitations": ["No automated browser/native execution."]
+      "risks": [
+        "Checklist items are requirements, not completed evidence unless a smoke run is recorded."
+      ],
+      "limitations": [
+        "No automated browser/native execution."
+      ]
     },
     {
       "id": "TEST-SRC-008",
@@ -108,8 +136,12 @@
       "confidence": "Medium",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Broad/generic test levels exceed current MVP implementation."],
-      "limitations": ["Does not prove tests exist."]
+      "risks": [
+        "Broad/generic test levels exceed current MVP implementation."
+      ],
+      "limitations": [
+        "Does not prove tests exist."
+      ]
     },
     {
       "id": "TEST-SRC-009",
@@ -121,8 +153,12 @@
       "confidence": "Medium",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Generated domain maps can drift from source."],
-      "limitations": ["Must not override tests, config, scripts, or canonical docs."]
+      "risks": [
+        "Generated domain maps can drift from source."
+      ],
+      "limitations": [
+        "Must not override tests, config, scripts, or canonical docs."
+      ]
     },
     {
       "id": "TEST-SRC-010",
@@ -134,45 +170,186 @@
       "confidence": "High for shipped criteria; Medium for future/proposed criteria",
       "freshness": "Current",
       "last_verified": "2026-07-01",
-      "risks": ["Proposal-only rewrites could be mistaken for accepted Product scope if not checked against Product sources."],
-      "limitations": ["Does not prove test coverage by itself; coverage_map and completed validation evidence still decide coverage claims."]
+      "risks": [
+        "Proposal-only rewrites could be mistaken for accepted Product scope if not checked against Product sources."
+      ],
+      "limitations": [
+        "Does not prove test coverage by itself; coverage_map and completed validation evidence still decide coverage claims."
+      ]
     }
   ],
   "missing_sources": [
-    "TBD: completed manual smoke run evidence for budget-to-details flow.",
-    "TBD: automated browser E2E harness and route smoke results.",
-    "TBD: component/widget test runner and rendered component coverage.",
-    "TBD: accessibility audit execution results for keyboard, focus, screen reader, contrast, and touch targets.",
-    "TBD: visual regression or screenshot baseline.",
-    "TBD: native iOS/Android production build and release asset validation path.",
-    "TBD: backend/API contract tests because backend/API is not shipped.",
-    "TBD: persistence/migration tests because database persistence is not shipped.",
-    "TBD: performance benchmark thresholds.",
-    "TBD: completed user-test result summary.",
-    "TBD: accepted Product decisions for proposed acceptance-criteria rewrites in the acceptance criteria quality report."
+    {
+      "id": "TEST-MISSING-001",
+      "missing_source": "completed manual smoke run evidence for budget-to-details flow",
+      "source": "completed manual smoke run evidence for budget-to-details flow",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-002",
+      "missing_source": "automated browser E2E harness and route smoke results",
+      "source": "automated browser E2E harness and route smoke results",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-003",
+      "missing_source": "component/widget test runner and rendered component coverage",
+      "source": "component/widget test runner and rendered component coverage",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-004",
+      "missing_source": "accessibility audit execution results for keyboard, focus, screen reader, contrast, and touch targets",
+      "source": "accessibility audit execution results for keyboard, focus, screen reader, contrast, and touch targets",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-005",
+      "missing_source": "visual regression or screenshot baseline",
+      "source": "visual regression or screenshot baseline",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-006",
+      "missing_source": "native iOS/Android production build and release asset validation path",
+      "source": "native iOS/Android production build and release asset validation path",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-007",
+      "missing_source": "backend/API contract tests because backend/API is not shipped",
+      "source": "backend/API contract tests because backend/API is not shipped",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-008",
+      "missing_source": "persistence/migration tests because database persistence is not shipped",
+      "source": "persistence/migration tests because database persistence is not shipped",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-009",
+      "missing_source": "performance benchmark thresholds",
+      "source": "performance benchmark thresholds",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-010",
+      "missing_source": "completed user-test result summary",
+      "source": "completed user-test result summary",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-011",
+      "missing_source": "accepted Product decisions for proposed acceptance-criteria rewrites in the acceptance criteria quality report",
+      "source": "accepted Product decisions for proposed acceptance-criteria rewrites in the acceptance criteria quality report",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    }
   ],
   "conflicts": [
     {
       "id": "TEST-CONFLICT-001",
-      "sources": ["project-context/TEST_STRATEGY.md", "package.json", "vitest.config.ts", "repo inspection"],
+      "sources": [
+        "project-context/TEST_STRATEGY.md",
+        "package.json",
+        "vitest.config.ts",
+        "repo inspection"
+      ],
       "issue": "Broad test strategy lists integration, component, E2E, and CI checks, while current executable test config only proves Vitest unit tests and local/CI build commands.",
       "handling": "Use executable config/tests for current coverage; keep missing test levels explicit."
     },
     {
       "id": "TEST-CONFLICT-002",
-      "sources": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", "validation_report.md"],
+      "sources": [
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+        "validation_report.md"
+      ],
       "issue": "Manual checklist defines expected smoke coverage, but no completed smoke evidence is recorded in the Testing domain.",
       "handling": "Treat checklist as requirement, not pass evidence."
     },
     {
       "id": "TEST-CONFLICT-003",
-      "sources": ["docs/product/USER_STORIES.md", "src/screens/HomeBudgetScreen.tsx", ".ai/brain/domains/product/feature_inventory.json"],
+      "sources": [
+        "docs/product/USER_STORIES.md",
+        "src/screens/HomeBudgetScreen.tsx",
+        ".ai/brain/domains/product/feature_inventory.json"
+      ],
       "issue": "User-story acceptance criteria allow mocked/default or manual location, while current shipped UI uses fixed Rzeszow test-market context and no manual-location input.",
       "handling": "Treat manual-location criteria as untestable until Product resolves scope; test fixed Rzeszow copy for current MVP."
     },
     {
       "id": "TEST-CONFLICT-004",
-      "sources": ["docs/product/USER_STORIES.md", "src/domain/recommendations/mockRecommendations.ts", ".ai/brain/domains/product/feature_inventory.json"],
+      "sources": [
+        "docs/product/USER_STORIES.md",
+        "src/domain/recommendations/mockRecommendations.ts",
+        ".ai/brain/domains/product/feature_inventory.json"
+      ],
       "issue": "User-story acceptance criteria say seed data can be reviewed and replaced without code changes, while current controlled seed data is source-controlled code.",
       "handling": "Treat no-code seed replacement as future data-pipeline scope; validate current source-controlled seed data through source review and scoring tests."
     }

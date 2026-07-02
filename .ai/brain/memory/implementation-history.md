@@ -1917,3 +1917,34 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-XDOMAIN-004`.
+
+## 2026-07-01: Epic 2 Domain Quality Checker
+
+- Memory ID: `memory-implementation-2026-07-01-epic-2-domain-quality-checker`.
+- Status: `active`.
+- Created: 2026-07-01.
+- Last reviewed: 2026-07-01.
+- Review after: 2026-08-01.
+- Changed: Completed `MIP-E2-VAL-001` by adding `.ai/brain/domains/domain_quality_report.md` and `.ai/brain/domains/domain_quality_report.json`.
+- Changed: Validated Product, UX, Design, Architecture, Development, Testing, Operations, and Business domains for required files, schema/parseability, source confidence, freshness, owner roles, rules, dependencies, open questions, contradictions, knowledge gaps, domain scores, recommended fixes, and Epic 3 readiness.
+- Changed: Recorded overall verdict `PASS_WITH_DOWNSTREAM_BLOCKERS`, overall quality score 81/100, and Epic 3 readiness score 78/100.
+- Changed: Added confidence and freshness metadata to Product, Architecture, Development, Testing, Operations, and Business `missing_sources` records after strict checker inspection showed they should be treated as source-quality records.
+- Changed: Updated folder structure, Epic 3 handoff packet, Epic 2 acceptance report, Epic 2 acceptance criteria, and Phase 01 tracking so future agents can discover the quality gate.
+- Source evidence: `.ai/brain/domains/product/domain.yaml`, `.ai/brain/domains/product/source_map.json`, and `.ai/brain/domains/product/validation_report.md`.
+- Source evidence: `.ai/brain/domains/ux/domain.yaml`, `.ai/brain/domains/ux/source_map.json`, and `.ai/brain/domains/ux/validation_report.md`.
+- Source evidence: `.ai/brain/domains/design/domain.yaml`, `.ai/brain/domains/design/source_map.json`, and `.ai/brain/domains/design/validation_report.md`.
+- Source evidence: `.ai/brain/domains/architecture/domain.yaml`, `.ai/brain/domains/architecture/source_map.json`, and `.ai/brain/domains/architecture/validation_report.md`.
+- Source evidence: `.ai/brain/domains/development/domain.yaml`, `.ai/brain/domains/development/source_map.json`, and `.ai/brain/domains/development/validation_report.md`.
+- Source evidence: `.ai/brain/domains/testing/domain.yaml`, `.ai/brain/domains/testing/source_map.json`, and `.ai/brain/domains/testing/validation_report.md`.
+- Source evidence: `.ai/brain/domains/operations/domain.yaml`, `.ai/brain/domains/operations/source_map.json`, and `.ai/brain/domains/operations/validation_report.md`.
+- Source evidence: `.ai/brain/domains/business/domain.yaml`, `.ai/brain/domains/business/source_map.json`, and `.ai/brain/domains/business/validation_report.md`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md` and `.ai/brain/domains/knowledge_gap_report.md`.
+- Files or areas: `.ai/brain/domains/domain_quality_report.md`, `.ai/brain/domains/domain_quality_report.json`, `.ai/brain/domains/product/source-map.md`, `.ai/brain/domains/product/source_map.json`, `.ai/brain/domains/architecture/source-map.md`, `.ai/brain/domains/architecture/source_map.json`, `.ai/brain/domains/development/source-map.md`, `.ai/brain/domains/development/source_map.json`, `.ai/brain/domains/testing/source-map.md`, `.ai/brain/domains/testing/source_map.json`, `.ai/brain/domains/operations/source-map.md`, `.ai/brain/domains/operations/source_map.json`, `.ai/brain/domains/business/source-map.md`, `.ai/brain/domains/business/source_map.json`, `.ai/brain/domains/folder_structure.md`, `.ai/brain/domains/README.md`, `.ai/brain/domains/epic_3_handoff_packet.md`, `.ai/brain/domains/epic_2_acceptance_report.md`, `docs/epics/epic-2/`.
+- Validation: MIP-E2-VAL-001 structural check: PASS, verified 8 domains, required files, parseable source maps, source confidence/freshness, owner roles, rules, dependencies, open questions, visible contradictions/gaps, quality score 81, and Epic 3 readiness score 78.
+- Validation: npm run brain:index: PASS, indexed 466 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Local `codex review --uncommitted` was attempted twice with a 120-second bound on 2026-07-01. The first run surfaced missing confidence/freshness metadata on Operations and Business `missing_sources` records; those were fixed. Follow-up strict validation exposed the same metadata gap in Product, Architecture, Development, and Testing `missing_sources` records; those were also fixed. The final bounded review inspected the updated quality report and source-map diffs, then timed out without a final verdict or new actionable repository finding in captured output.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-VAL-001`.

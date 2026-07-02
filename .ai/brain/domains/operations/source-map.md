@@ -46,24 +46,24 @@ Machine-readable map: `.ai/brain/domains/operations/source_map.json`.
 
 ## Missing Sources
 
-| Missing source | Impact | Status |
-| --- | --- | --- |
-| Production hosting/deployment configuration | Production deployment, rollback, environment variables, and health checks cannot be considered ready. | TBD |
-| Monitoring, alerting, and incident owner configuration | Production observability and incident response cannot be claimed. | TBD |
-| Native iOS/Android production release configuration | Mobile store release readiness cannot be claimed. | TBD |
-| Backup/restore policy | Not currently required for local-only MVP data, but required before backend/persistent production data exists. | TBD |
-| Production access-control and secrets-management configuration | Production access and credential handling cannot be considered ready. | TBD |
-| Remote development deployment configuration | A shared remote development environment cannot be assumed. | TBD |
-| Hosted preview deployment configuration | Pull request preview URLs and hosted preview validation cannot be assumed. | TBD |
-| Staging environment configuration | Release rehearsal, staging access, staging secrets, and staging monitoring cannot be claimed. | TBD |
-| Environment-specific URL/access inventory | Agents cannot route debugging or release checks to shared URLs beyond local commands and GitHub workflow pages. | TBD |
-| Hosted deployment runbook and provider configuration | Preview, staging, and production deployment steps cannot be treated as executable. | TBD |
-| Migration safety process | Future persistent data changes cannot be released safely without migration, backup, rollback, and validation rules. | TBD |
-| Hosted smoke-test checklist or automation | Hosted preview, staging, and production releases cannot claim smoke-test readiness. | TBD |
-| Production deployment access and incident escalation policy | Production deploy, rollback, and incident authority cannot be claimed. | TBD |
-| Runtime logging and log aggregation policy | Application runtime diagnostics, redaction, retention, and log sink readiness cannot be claimed. | TBD |
-| Metrics, tracing, and dashboard configuration | Production observability thresholds, SLOs, traces, and dashboards cannot be claimed. | TBD |
-| Error tracking and performance monitoring configuration | Runtime error, crash, source-map, web vitals, and native performance monitoring cannot be claimed. | TBD |
+| Missing source | Impact | Status | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Production hosting/deployment configuration | Production deployment, rollback, environment variables, and health checks cannot be considered ready. | TBD | High | Current |
+| Monitoring, alerting, and incident owner configuration | Production observability and incident response cannot be claimed. | TBD | High | Current |
+| Native iOS/Android production release configuration | Mobile store release readiness cannot be claimed. | TBD | High | Current |
+| Backup/restore policy | Not currently required for local-only MVP data, but required before backend/persistent production data exists. | TBD | High | Current |
+| Production access-control and secrets-management configuration | Production access and credential handling cannot be considered ready. | TBD | High | Current |
+| Remote development deployment configuration | A shared remote development environment cannot be assumed. | TBD | High | Current |
+| Hosted preview deployment configuration | Pull request preview URLs and hosted preview validation cannot be assumed. | TBD | High | Current |
+| Staging environment configuration | Release rehearsal, staging access, staging secrets, and staging monitoring cannot be claimed. | TBD | High | Current |
+| Environment-specific URL/access inventory | Agents cannot route debugging or release checks to shared URLs beyond local commands and GitHub workflow pages. | TBD | High | Current |
+| Hosted deployment runbook and provider configuration | Preview, staging, and production deployment steps cannot be treated as executable. | TBD | High | Current |
+| Migration safety process | Future persistent data changes cannot be released safely without migration, backup, rollback, and validation rules. | TBD | High | Current |
+| Hosted smoke-test checklist or automation | Hosted preview, staging, and production releases cannot claim smoke-test readiness. | TBD | High | Current |
+| Production deployment access and incident escalation policy | Production deploy, rollback, and incident authority cannot be claimed. | TBD | High | Current |
+| Runtime logging and log aggregation policy | Application runtime diagnostics, redaction, retention, and log sink readiness cannot be claimed. | TBD | High | Current |
+| Metrics, tracing, and dashboard configuration | Production observability thresholds, SLOs, traces, and dashboards cannot be claimed. | TBD | High | Current |
+| Error tracking and performance monitoring configuration | Runtime error, crash, source-map, web vitals, and native performance monitoring cannot be claimed. | TBD | High | Current |
 
 ## Conflict Report
 

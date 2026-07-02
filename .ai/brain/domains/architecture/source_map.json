@@ -17,8 +17,12 @@
       "confidence": "High",
       "freshness": "Review soon",
       "last_verified": "2026-06-30",
-      "risks": ["ADR status is Proposed even though implementation now uses Expo React Native."],
-      "limitations": ["Context section says no app stack had been implemented yet; current source code supersedes that sentence for shipped behavior."]
+      "risks": [
+        "ADR status is Proposed even though implementation now uses Expo React Native."
+      ],
+      "limitations": [
+        "Context section says no app stack had been implemented yet; current source code supersedes that sentence for shipped behavior."
+      ]
     },
     {
       "id": "ARCH-SRC-002",
@@ -30,8 +34,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Google Places, user observations, self-service, partnerships, and official APIs are future architecture, not shipped implementation."],
-      "limitations": ["Does not define a shipped provider integration or persistence layer."]
+      "risks": [
+        "Google Places, user observations, self-service, partnerships, and official APIs are future architecture, not shipped implementation."
+      ],
+      "limitations": [
+        "Does not define a shipped provider integration or persistence layer."
+      ]
     },
     {
       "id": "ARCH-SRC-003",
@@ -43,8 +51,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["ADR status is Proposed while source code implements deterministic scoring."],
-      "limitations": ["Does not by itself prove exact shipped weights; source code and tests do that."]
+      "risks": [
+        "ADR status is Proposed while source code implements deterministic scoring."
+      ],
+      "limitations": [
+        "Does not by itself prove exact shipped weights; source code and tests do that."
+      ]
     },
     {
       "id": "ARCH-SRC-004",
@@ -56,8 +68,12 @@
       "confidence": "Medium",
       "freshness": "Review soon",
       "last_verified": "2026-06-30",
-      "risks": ["Backend/API/database/provider services are described but not shipped."],
-      "limitations": ["Must not be used as evidence that services exist."]
+      "risks": [
+        "Backend/API/database/provider services are described but not shipped."
+      ],
+      "limitations": [
+        "Must not be used as evidence that services exist."
+      ]
     },
     {
       "id": "ARCH-SRC-005",
@@ -69,8 +85,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Conceptual database entities are not migrations or shipped tables."],
-      "limitations": ["Use source code for current in-memory model."]
+      "risks": [
+        "Conceptual database entities are not migrations or shipped tables."
+      ],
+      "limitations": [
+        "Use source code for current in-memory model."
+      ]
     },
     {
       "id": "ARCH-SRC-006",
@@ -82,8 +102,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Config does not prove native production release readiness."],
-      "limitations": ["No production backend, database, or hosting configuration is present."]
+      "risks": [
+        "Config does not prove native production release readiness."
+      ],
+      "limitations": [
+        "No production backend, database, or hosting configuration is present."
+      ]
     },
     {
       "id": "ARCH-SRC-007",
@@ -95,8 +119,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Route params are local client navigation data, not persisted request records."],
-      "limitations": ["Route files are thin wrappers; screen and domain modules define behavior."]
+      "risks": [
+        "Route params are local client navigation data, not persisted request records."
+      ],
+      "limitations": [
+        "Route files are thin wrappers; screen and domain modules define behavior."
+      ]
     },
     {
       "id": "ARCH-SRC-008",
@@ -108,8 +136,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Local mock data is not production-verified and has no persistence."],
-      "limitations": ["No remote service, provider sync, database, queue, or API boundary is implemented."]
+      "risks": [
+        "Local mock data is not production-verified and has no persistence."
+      ],
+      "limitations": [
+        "No remote service, provider sync, database, queue, or API boundary is implemented."
+      ]
     },
     {
       "id": "ARCH-SRC-009",
@@ -121,8 +153,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["No completed native or accessibility smoke evidence is implied by source inspection."],
-      "limitations": ["Does not define product scope beyond shipped behavior."]
+      "risks": [
+        "No completed native or accessibility smoke evidence is implied by source inspection."
+      ],
+      "limitations": [
+        "Does not define product scope beyond shipped behavior."
+      ]
     },
     {
       "id": "ARCH-SRC-010",
@@ -134,8 +170,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Tests do not cover full UI/browser/native flows."],
-      "limitations": ["No API, persistence, or native production build tests exist."]
+      "risks": [
+        "Tests do not cover full UI/browser/native flows."
+      ],
+      "limitations": [
+        "No API, persistence, or native production build tests exist."
+      ]
     },
     {
       "id": "ARCH-SRC-011",
@@ -147,8 +187,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-30",
-      "risks": ["Local workflow files do not prove remote branch protection state."],
-      "limitations": ["Not production hosting or EAS release configuration."]
+      "risks": [
+        "Local workflow files do not prove remote branch protection state."
+      ],
+      "limitations": [
+        "Not production hosting or EAS release configuration."
+      ]
     },
     {
       "id": "ARCH-SRC-012",
@@ -160,28 +204,107 @@
       "confidence": "Medium",
       "freshness": "Review soon",
       "last_verified": "2026-06-30",
-      "risks": ["Tech stack context still says proposed; use package/source/ADR for current truth."],
-      "limitations": ["Does not override shipped source code, executable scripts, or ADRs."]
+      "risks": [
+        "Tech stack context still says proposed; use package/source/ADR for current truth."
+      ],
+      "limitations": [
+        "Does not override shipped source code, executable scripts, or ADRs."
+      ]
     }
   ],
   "missing_sources": [
-    "TBD: shipped backend/API contract.",
-    "TBD: database migration/schema for production persistence.",
-    "TBD: Google Places/provider integration contract.",
-    "TBD: authentication and authorization architecture.",
-    "TBD: production monitoring/logging/observability configuration.",
-    "TBD: native production release or EAS build architecture."
+    {
+      "id": "ARCH-MISSING-001",
+      "missing_source": "shipped backend/API contract",
+      "source": "shipped backend/API contract",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "architecture"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "ARCH-MISSING-002",
+      "missing_source": "database migration/schema for production persistence",
+      "source": "database migration/schema for production persistence",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "architecture"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "ARCH-MISSING-003",
+      "missing_source": "Google Places/provider integration contract",
+      "source": "Google Places/provider integration contract",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "architecture"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "ARCH-MISSING-004",
+      "missing_source": "authentication and authorization architecture",
+      "source": "authentication and authorization architecture",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "architecture"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "ARCH-MISSING-005",
+      "missing_source": "production monitoring/logging/observability configuration",
+      "source": "production monitoring/logging/observability configuration",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "architecture"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "ARCH-MISSING-006",
+      "missing_source": "native production release or EAS build architecture",
+      "source": "native production release or EAS build architecture",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "architecture"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    }
   ],
   "conflicts": [
     {
       "id": "ARCH-CONFLICT-001",
-      "sources": ["docs/architecture/ADR-0001-cross-platform-stack.md", "package.json", "app/", "src/"],
+      "sources": [
+        "docs/architecture/ADR-0001-cross-platform-stack.md",
+        "package.json",
+        "app/",
+        "src/"
+      ],
       "issue": "ADR context says no app stack had been implemented, while current source/config implement Expo React Native.",
       "handling": "Use ADR for stack decision rationale; use package/source files for current shipped behavior."
     },
     {
       "id": "ARCH-CONFLICT-002",
-      "sources": ["docs/architecture/ARCHITECTURE.md", "docs/data/DATABASE_MODEL.md", "src/domain/recommendations/"],
+      "sources": [
+        "docs/architecture/ARCHITECTURE.md",
+        "docs/data/DATABASE_MODEL.md",
+        "src/domain/recommendations/"
+      ],
       "issue": "Architecture/data docs describe future API/database/provider architecture while shipped MVP uses local seed data and pure TypeScript scoring.",
       "handling": "Mark service/database/provider content as planned or TBD until implemented."
     }

@@ -39,7 +39,7 @@ Machine-readable companion: `.ai/brain/domains/product/source_map.json`.
 
 ## Missing Sources
 
-| Missing source | Impact | Status |
-| --- | --- | --- |
-| Controlled user-test result summary | Recommendation usefulness, reason-chip comprehension, public-readiness, and Sprint 3 backlog promotion remain unsupported. | `TBD` |
-| Numeric product success thresholds for public MVP expansion | PRD metric signals cannot be used as pass/fail gates. | `TBD` |
+| Missing source | Impact | Status | Confidence | Freshness |
+| --- | --- | --- | --- | --- |
+| Controlled user-test result summary | Recommendation usefulness, reason-chip comprehension, public-readiness, and Sprint 3 backlog promotion remain unsupported. | `TBD` | High | Current |
+| Numeric product success thresholds for public MVP expansion | PRD metric signals cannot be used as pass/fail gates. | `TBD` | High | Current |

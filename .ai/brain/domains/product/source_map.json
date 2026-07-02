@@ -27,7 +27,12 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["domain.yaml", "index.md", "decisions.md", "rules.md"]
+      "related_artifacts": [
+        "domain.yaml",
+        "index.md",
+        "decisions.md",
+        "rules.md"
+      ]
     },
     {
       "id": "product-source-02",
@@ -40,7 +45,11 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["index.md", "rules.md", "validation_report.md"]
+      "related_artifacts": [
+        "index.md",
+        "rules.md",
+        "validation_report.md"
+      ]
     },
     {
       "id": "product-source-03",
@@ -53,7 +62,10 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["index.md", "validation_report.md"]
+      "related_artifacts": [
+        "index.md",
+        "validation_report.md"
+      ]
     },
     {
       "id": "product-source-04",
@@ -66,7 +78,11 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["index.md", "decisions.md", "validation_report.md"]
+      "related_artifacts": [
+        "index.md",
+        "decisions.md",
+        "validation_report.md"
+      ]
     },
     {
       "id": "product-source-05",
@@ -79,7 +95,9 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["index.md"]
+      "related_artifacts": [
+        "index.md"
+      ]
     },
     {
       "id": "product-source-06",
@@ -92,7 +110,10 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["index.md", "validation_report.md"]
+      "related_artifacts": [
+        "index.md",
+        "validation_report.md"
+      ]
     },
     {
       "id": "product-source-07",
@@ -105,7 +126,10 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["index.md", "validation_report.md"]
+      "related_artifacts": [
+        "index.md",
+        "validation_report.md"
+      ]
     },
     {
       "id": "product-source-08",
@@ -118,7 +142,10 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["index.md", "rules.md"]
+      "related_artifacts": [
+        "index.md",
+        "rules.md"
+      ]
     },
     {
       "id": "product-source-09",
@@ -131,7 +158,10 @@
       "confidence": "Medium",
       "freshness": "Current",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["open_questions.md", "validation_report.md"]
+      "related_artifacts": [
+        "open_questions.md",
+        "validation_report.md"
+      ]
     },
     {
       "id": "product-source-10",
@@ -144,7 +174,10 @@
       "confidence": "Medium",
       "freshness": "Review soon",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["open_questions.md", "rules.md"]
+      "related_artifacts": [
+        "open_questions.md",
+        "rules.md"
+      ]
     },
     {
       "id": "product-source-11",
@@ -157,7 +190,9 @@
       "confidence": "Medium",
       "freshness": "Review soon",
       "last_verified": "2026-06-29",
-      "related_artifacts": ["open_questions.md"]
+      "related_artifacts": [
+        "open_questions.md"
+      ]
     }
   ],
   "conflicts": [
@@ -165,25 +200,48 @@
       "id": "product-conflict-01",
       "issue": "Product brief includes broader location/provider/user-observation scope while approved MVP and shipped behavior are local controlled seed/mock data.",
       "handling": "Use PRODUCT_DECISIONS.md, MVP_SCOPE.md, README, and current source code for current MVP scope.",
-      "sources": ["project-context/PRODUCT_BRIEF.md", "docs/product/MVP_SCOPE.md", "docs/product/PRODUCT_DECISIONS.md", "src/domain/recommendations/"]
+      "sources": [
+        "project-context/PRODUCT_BRIEF.md",
+        "docs/product/MVP_SCOPE.md",
+        "docs/product/PRODUCT_DECISIONS.md",
+        "src/domain/recommendations/"
+      ]
     },
     {
       "id": "product-conflict-02",
       "issue": "Roadmap and backlog contain future provider, feedback, persistence, analytics, and public-testing items that are not committed scope.",
       "handling": "Keep as advisory until promoted by product decision and evidence.",
-      "sources": ["docs/roadmap/ROADMAP.md", "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md", "docs/product/PRODUCT_CHECKPOINT_3.md"]
+      "sources": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md",
+        "docs/product/PRODUCT_CHECKPOINT_3.md"
+      ]
     }
   ],
   "missing_sources": [
     {
       "id": "product-missing-01",
       "missing_source": "Controlled user-test result summary",
-      "impact": "Recommendation usefulness, reason-chip comprehension, public-readiness, and Sprint 3 backlog promotion remain TBD."
+      "impact": "Recommendation usefulness, reason-chip comprehension, public-readiness, and Sprint 3 backlog promotion remain TBD.",
+      "source": "Controlled user-test result summary",
+      "related_domains": [
+        "product"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
     },
     {
       "id": "product-missing-02",
       "missing_source": "Numeric product success thresholds for public MVP expansion",
-      "impact": "PRD metrics exist as target signals but do not define pass/fail thresholds."
+      "impact": "PRD metrics exist as target signals but do not define pass/fail thresholds.",
+      "source": "Numeric product success thresholds for public MVP expansion",
+      "related_domains": [
+        "product"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
     }
   ],
   "source_map_markdown": ".ai/brain/domains/product/source-map.md"

@@ -31,6 +31,8 @@ Metadata:
   source_of_truth_resolver.json
   contradiction_report.md
   knowledge_gap_report.md
+  domain_quality_report.md
+  domain_quality_report.json
   epic_2_acceptance_report.md
   epic_3_impact_analysis_seed_map.md
   epic_3_impact_analysis_seed_map.json
@@ -163,6 +165,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `source_of_truth_resolver.json` | Machine-readable source-of-truth resolver for future agents and Epic 3 retrieval ranking. |
 | `contradiction_report.md` | Known source mismatches and contradiction handling decisions. |
 | `knowledge_gap_report.md` | Known TBDs and missing evidence that agents must not invent. |
+| `domain_quality_report.md` | Human-readable strict domain quality validation for completeness, source quality, schema compliance, contradictions, blockers, domain scores, and Epic 3 readiness. |
+| `domain_quality_report.json` | Machine-readable quality-check result for Epic 3 retrieval gating and future validator consumption. |
 | `epic_2_acceptance_report.md` | Epic 2 structure acceptance evidence and current pass status. |
 | `epic_3_impact_analysis_seed_map.md` | Human-readable feature, flow, component, API, model, test, operations, and KPI relationship seeds for Epic 3 impact analysis. |
 | `epic_3_impact_analysis_seed_map.json` | Machine-readable relationship seed graph for Epic 3 retrieval, ranking, structured context, and dependency reasoning. |
