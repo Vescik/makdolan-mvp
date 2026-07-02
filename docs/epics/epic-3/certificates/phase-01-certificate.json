@@ -4,10 +4,10 @@
   "epic_id": "epic-3",
   "phase": "phase-01",
   "branch": "epic/epic-3-intelligence-layer",
-  "head_sha": "72ddc31006c75e76d2a7c2ae617297a5df09835a",
+  "head_sha": "5f5a5f60ebb1aa2b6aa593f66fb89fd85606d00a",
   "base_branch": "main",
-  "base_sha": "a125099e840968edbe7176df6ad9d7f42a08f147",
-  "created_at": "2026-07-02T21:45:33Z",
+  "base_sha": "4d49fb5f63c7ba5003e190a8c5148538d5695cae",
+  "created_at": "2026-07-02T21:48:17Z",
   "summary": "Reviewed Epic 3 Phase 01 contract-only Intelligence Layer work: shared source-aware metadata schema, retrieval/context/impact schemas, ranking and dependency policies, examples, validation checklist, Epic 4 handoff placeholder, Epic 3 workspace updates, AI Brain memory, and generated index refresh. No runtime feature code, retrieval engine, ranking engine, context generator, impact traversal, remote service, embedding, vector DB, MCP, external API, or autonomous SDLC behavior was added.",
   "tests_run": [
     "jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json .ai/brain/intelligence/context/context_packet.schema.json .ai/brain/intelligence/impact/impact_report.schema.json: PASS",
@@ -46,7 +46,8 @@
     "Phase 01 is contract-only; Phase 02 must implement source-aware retrieval and JSON search output before consumers rely on structured search output.",
     "Phase 03 authority-aware ranking, Phase 04 context packet generation, and Phase 05 impact/dependency reasoning remain planned future phases.",
     "GitHub PR and remote checks have not run for Epic 3 because the branch has not been pushed or opened as a PR yet.",
-    "The initial Epic 3 WIP was moved from a non-epic branch onto epic/epic-3-intelligence-layer before certification."
+    "The initial Epic 3 WIP was moved from a non-epic branch onto epic/epic-3-intelligence-layer before certification.",
+    "The branch was merged with origin/main after PR #14 landed, then revalidated and recertified for the new merge HEAD."
   ],
   "push_allowed": true
 }
