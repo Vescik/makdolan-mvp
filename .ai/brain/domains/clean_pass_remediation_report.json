@@ -51,6 +51,17 @@
         "app.json",
         "assets/"
       ]
+    },
+    {
+      "area": "Local command validation evidence",
+      "previous_blocker": "Clean-pass remediation lacked a durable local command evidence artifact.",
+      "evidence": [
+        "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
+        "npm run brain:smoke",
+        "npm run brain:index",
+        "npm run brain:health",
+        "bash scripts/diff-gate.sh"
+      ]
     }
   ],
   "still_blocking_clean_pass": [

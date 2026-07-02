@@ -4,7 +4,7 @@
   "domain_name": "Testing",
   "owner_role": "Quality lead",
   "status": "active",
-  "last_updated": "2026-07-01",
+  "last_updated": "2026-07-02",
   "review_cycle": "monthly",
   "sources": [
     {
@@ -175,6 +175,23 @@
       ],
       "limitations": [
         "Does not prove test coverage by itself; coverage_map and completed validation evidence still decide coverage claims."
+      ]
+    },
+    {
+      "id": "TEST-SRC-011",
+      "path": "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
+      "source_class": "canonical",
+      "source_subtype": "local validation result",
+      "usage": "Command-level validation evidence for Epic 2 clean-pass remediation, including JSON/source structure checks, AI Brain smoke checks, index, health, and diff gate evidence.",
+      "authority": "Primary source for the recorded 2026-07-02 local command validation results.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "risks": [
+        "Command-level validation does not prove rendered route behavior, manual UI smoke, native behavior, accessibility execution, production readiness, remote CI, or branch protection."
+      ],
+      "limitations": [
+        "Must not be used as browser E2E, manual smoke, native, accessibility compliance, production, or release readiness evidence."
       ]
     }
   ],
@@ -361,6 +378,7 @@
     "Use scripts/diff-gate.sh for full local confidence gate behavior.",
     "Use .github/workflows/*.yml for configured remote gate definitions, not remote pass evidence.",
     "Use docs/testing/MANUAL_SMOKE_CHECKLIST.md for manual smoke requirements.",
+    "Use docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md for clean-pass remediation command evidence only.",
     "Use validation-profiles.md for profile selection and evidence format.",
     "Use acceptance_criteria_quality_report.md/json to identify criteria quality gaps before converting Product acceptance criteria into tests."
   ]

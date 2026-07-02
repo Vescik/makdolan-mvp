@@ -799,7 +799,7 @@
     },
     {
       "path": ".ai/brain/domains/clean_pass_remediation_report.json",
-      "sizeBytes": 3429,
+      "sizeBytes": 3816,
       "categories": [
         "important"
       ],
@@ -807,7 +807,7 @@
     },
     {
       "path": ".ai/brain/domains/clean_pass_remediation_report.md",
-      "sizeBytes": 6834,
+      "sizeBytes": 7275,
       "categories": [
         "important",
         "doc"
@@ -1232,7 +1232,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_quality_report.json",
-      "sizeBytes": 12978,
+      "sizeBytes": 13177,
       "categories": [
         "important"
       ],
@@ -1240,7 +1240,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_quality_report.md",
-      "sizeBytes": 13150,
+      "sizeBytes": 13503,
       "categories": [
         "important",
         "doc"
@@ -1934,7 +1934,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/source_map.json",
-      "sizeBytes": 15882,
+      "sizeBytes": 16954,
       "categories": [
         "important"
       ],
@@ -1942,7 +1942,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/source-map.md",
-      "sizeBytes": 4395,
+      "sizeBytes": 4741,
       "categories": [
         "important",
         "doc"
@@ -1968,7 +1968,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/validation_report.md",
-      "sizeBytes": 9617,
+      "sizeBytes": 10860,
       "categories": [
         "important",
         "doc"
@@ -3855,6 +3855,15 @@
       "module": "docs/roadmap"
     },
     {
+      "path": "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
+      "sizeBytes": 4199,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/testing"
+    },
+    {
       "path": "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
       "sizeBytes": 5010,
       "categories": [
@@ -5689,6 +5698,7 @@
     {
       "name": "docs/testing",
       "files": [
+        "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
         "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
         "docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md",
         "docs/testing/USER_TESTING_PLAN.md"
@@ -5696,6 +5706,7 @@
       "sourceFiles": [],
       "testFiles": [],
       "docs": [
+        "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
         "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
         "docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md",
         "docs/testing/USER_TESTING_PLAN.md"

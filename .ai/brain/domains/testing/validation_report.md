@@ -43,6 +43,11 @@ Metadata:
 | `npm run brain:health` | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-004 with metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passing; 0 errors and 0 warnings. |
 | `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-07-01 after MIP-E2-TEST-004; diff hygiene, staged diff hygiene, untracked hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
 | Local `codex review --uncommitted` | yes | `PASS after fixes` | First review on 2026-07-01 reported a P2 omission for the `Review Data Quality Later` user story. The report was updated to 32 reviewed items, including all 8 user stories, and the second review completed with no blocking correctness, consistency, or validation-gate findings. |
+| Clean-pass remediation JSON/source structure check | yes | `PASS` | Passed on 2026-07-02; parsed touched machine-readable domain artifacts and verified required clean-pass report and minimal Design authority files exist. Evidence recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. |
+| `npm run brain:smoke` | yes | `PASS` | Passed on 2026-07-02 with `RESULT: PASS (7 smoke groups)` for AI Brain helper script smoke fixtures. Evidence recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. |
+| Clean-pass remediation `npm run brain:index` | yes | `PASS` | Passed on 2026-07-02 during clean-pass remediation; refreshed `.ai/brain/index/`. Evidence recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. |
+| Clean-pass remediation `npm run brain:health` | yes | `PASS` | Passed on 2026-07-02 with 0 errors and 0 warnings. Evidence recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. |
+| Clean-pass remediation `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-07-02 after `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md` was added; diff hygiene, staged diff hygiene, untracked hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
 
 ## Automated Test Evidence
 

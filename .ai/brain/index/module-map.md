@@ -778,13 +778,14 @@ Key files:
 
 ### `docs/testing`
 
-- Files: 3
+- Files: 4
 - Source: 0
 - Tests: 0
-- Docs: 3
+- Docs: 4
 - Configs: 0
 
 Key files:
+- `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`
 - `docs/testing/MANUAL_SMOKE_CHECKLIST.md`
 - `docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md`
 - `docs/testing/USER_TESTING_PLAN.md`

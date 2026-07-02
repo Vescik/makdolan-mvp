@@ -34,8 +34,10 @@
       "Product location scope now states fixed/default Rzeszow test-market behavior for the current MVP.",
       "Product reason-chip scope now permits up to 3 safe result-card reason chips without exposing internal metadata.",
       "Architecture source now separates the shipped local Expo MVP from future backend/API/database/provider/auth/queue/event targets.",
-      "Design has a current minimal MVP authority source while preserving full design-system and evidence gaps."
+      "Design has a current minimal MVP authority source while preserving full design-system and evidence gaps.",
+      "Local command validation evidence is recorded in docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md."
     ],
+    "local_validation_evidence": "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
     "owner_input_required": true,
     "remaining_clean_pass_blockers": [
       "controlled_user_test_results",
