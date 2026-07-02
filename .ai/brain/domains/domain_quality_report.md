@@ -34,6 +34,17 @@ Overall quality score: **81/100**.
 
 Epic 3 readiness score: **78/100**.
 
+## Clean-Pass Remediation Update
+
+As of 2026-07-02, local remediation work has updated Product, Architecture, and Design source evidence to reduce the most actionable source mismatches:
+
+- Product location scope now states fixed/default Rzeszow test-market behavior for the current MVP and defers manual location, multi-city, distance, and provider discovery behavior.
+- Product reason-chip scope now permits up to 3 simple result-card reason chips when they do not expose scoring, confidence, distance, source, or price-observation metadata.
+- Architecture documentation now separates the current shipped local Expo MVP from future backend/API/database/provider/auth/queue/event targets.
+- Design has a current minimal MVP authority source while preserving the absence of a full formal token system, visual regression evidence, or accessibility compliance evidence.
+
+The quality verdict remains `PASS_WITH_DOWNSTREAM_BLOCKERS` rather than unconditional pass. Owner decisions and external evidence are still required for user-test results, numeric success thresholds, Business KPI evidence, production/preview/native readiness, observability, secrets/access, support/compliance, accessibility execution evidence, and browser/component/E2E evidence. See `.ai/brain/domains/clean_pass_remediation_report.md`.
+
 ## Scoring Policy
 
 | Category | Points |

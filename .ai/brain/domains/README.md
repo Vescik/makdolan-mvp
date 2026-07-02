@@ -57,6 +57,8 @@ Knowledge Domains organize Makdolan project knowledge into thin, source-aware, v
 | `knowledge_gap_report.md` | Normalized knowledge gap report. |
 | `domain_quality_report.md` | Strict domain quality validation with pass/fail, scores, blockers, warnings, fixes, and Epic 3 readiness. |
 | `domain_quality_report.json` | Machine-readable quality-check result for Epic 3 gating. |
+| `clean_pass_remediation_report.md` | Tracks local remediation completed after the conditional quality pass and the owner or evidence decisions still blocking clean pass. |
+| `clean_pass_remediation_report.json` | Machine-readable clean-pass remediation status, unresolved blockers, and owner questions. |
 | `epic_2_acceptance_report.md` | Acceptance evidence for the normalized Epic 2 structure. |
 | `EPIC3_HANDOFF_PACKET.md` | Handoff packet for Epic 3 Intelligence Layer consumption. |
 | `epic_3_handoff_packet.md` | Normalized Epic 3 handoff packet path. |

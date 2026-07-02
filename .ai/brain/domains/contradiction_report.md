@@ -19,6 +19,20 @@ Metadata:
 
 This report checks contradictions and source mismatches across the required Epic 2 domain pairs. It does not silently choose a winner. When the evidence is aligned but incomplete, the pair is recorded in pair coverage as `no active contradiction; explicit gap remains` instead of being promoted into the contradiction table.
 
+## Remediation Update
+
+As of 2026-07-02, local clean-pass remediation has reduced several contradictions but does not close the report as an unconditional pass:
+
+| Contradiction ID | Updated disposition | Evidence |
+| --- | --- | --- |
+| `KC-001` | Locally remediated in Product scope docs; pending owner acceptance and downstream artifact refresh before the row can be retired. | `docs/product/PRODUCT_DECISIONS.md`; `docs/product/MVP_SCOPE.md`; `docs/product/USER_STORIES.md`; `.ai/brain/domains/clean_pass_remediation_report.md` |
+| `KC-002` | Locally remediated in Product scope docs; pending owner acceptance and downstream artifact refresh before the row can be retired. | `docs/product/PRODUCT_DECISIONS.md`; `docs/product/USER_STORIES.md`; `.ai/brain/domains/clean_pass_remediation_report.md` |
+| `KC-005` | Partially remediated for the current MVP by a minimal Design authority source; full formal token/component governance and visual/accessibility evidence remain unresolved. | `docs/design/MINIMAL_DESIGN_AUTHORITY.md`; `.ai/brain/domains/clean_pass_remediation_report.md` |
+| `KC-006` | Locally remediated for current-vs-future architecture separation; future backend/API/database/provider/auth contracts remain blocked until approved and implemented. | `docs/architecture/ARCHITECTURE.md`; `.ai/brain/domains/clean_pass_remediation_report.md` |
+| `KC-003`; `KC-004`; `KC-007`; `KC-008`; `KC-009`; `KC-010` | Still unresolved or evidence-dependent. | `.ai/brain/domains/clean_pass_remediation_report.md` |
+
+Future agents must continue using the contradiction table below until the affected domain artifacts, quality report, Epic 3 handoff, and certification evidence are refreshed.
+
 ## Pair Coverage
 
 | Required pair | Finding status | Related contradiction IDs | Evidence basis |

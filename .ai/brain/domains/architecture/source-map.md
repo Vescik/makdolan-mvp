@@ -19,7 +19,7 @@ Metadata:
 | `docs/architecture/ADR-0001-cross-platform-stack.md` | canonical ADR | Stack rationale. | High | Review soon |
 | `docs/architecture/ADR-0002-data-sources.md` | canonical ADR | Data-source strategy. | High | Current |
 | `docs/architecture/ADR-0003-recommendation-engine.md` | canonical ADR | Deterministic recommendation decision. | High | Current |
-| `docs/architecture/ARCHITECTURE.md` | canonical | Future architecture direction. | High | Current |
+| `docs/architecture/ARCHITECTURE.md` | canonical | Current shipped MVP architecture plus explicit future target architecture separation. | High | Current |
 | `docs/data/*.md` | canonical | Data, scoring, seed, scraping, database constraints. | High | Current |
 | `package.json`, `app/`, `src/` | source code/config | Current implemented architecture. | High | Current |
 

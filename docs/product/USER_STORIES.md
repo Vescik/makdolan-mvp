@@ -12,7 +12,8 @@ Acceptance criteria:
 
 - User can enter a budget amount on the first screen.
 - Currency defaults to `PLN` for the Rzeszow MVP.
-- User can continue with a mocked/default location or manual location.
+- User continues with the fixed/default Rzeszow test market.
+- Manual location input and multi-city selection are not part of the current MVP.
 - Results are filtered to food item prices that fit the budget.
 
 ### Story: Choose Simple Preferences
@@ -35,6 +36,7 @@ Acceptance criteria:
 - Each result card shows menu item name.
 - Each result card shows estimated item price.
 - Each result card shows 1 to 3 simple matching tags.
+- Each result card may show up to 3 simple reason chips such as "fits your budget" or "matches chicken" when they do not expose internal metadata.
 - Result cards do not show distance, confidence score, price source, `sourceUrl`, `lastVerifiedAt`, scoring breakdown, or price observation details.
 - User-facing copy can say "estimated price" or "price may vary by location."
 

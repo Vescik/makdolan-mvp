@@ -96,10 +96,10 @@ Key files:
 
 ### `.ai/brain/domains`
 
-- Files: 199
+- Files: 201
 - Source: 0
 - Tests: 0
-- Docs: 152
+- Docs: 153
 - Configs: 19
 
 Key files:
@@ -635,6 +635,17 @@ Key files:
 - `docs/data/SCORING_MODEL.md`
 - `docs/data/SCRAPING_POLICY.md`
 
+### `docs/design`
+
+- Files: 1
+- Source: 0
+- Tests: 0
+- Docs: 1
+- Configs: 0
+
+Key files:
+- `docs/design/MINIMAL_DESIGN_AUTHORITY.md`
+
 ### `docs/epic-branch-policy.md`
 
 - Files: 1
@@ -648,7 +659,7 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 15
+- Files: 16
 - Source: 0
 - Tests: 0
 - Docs: 13
@@ -664,9 +675,9 @@ Key files:
 - `docs/epics/_template/ROLLBACK.md`
 - `docs/epics/epic-2/ACCEPTANCE.md`
 - `docs/epics/epic-2/certificates/.gitkeep`
+- `docs/epics/epic-2/certificates/phase-01-certificate.json`
 - `docs/epics/epic-2/EPIC.md`
 - `docs/epics/epic-2/PHASES.md`
-- `docs/epics/epic-2/RELEASE_NOTES.md`
 
 ### `docs/FEATURE_PLAN_TEMPLATE.md`
 

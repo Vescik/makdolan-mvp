@@ -33,6 +33,8 @@ Metadata:
   knowledge_gap_report.md
   domain_quality_report.md
   domain_quality_report.json
+  clean_pass_remediation_report.md
+  clean_pass_remediation_report.json
   epic_2_acceptance_report.md
   epic_3_impact_analysis_seed_map.md
   epic_3_impact_analysis_seed_map.json
@@ -167,6 +169,8 @@ Historical uppercase and dash-case files may remain as compatibility artifacts, 
 | `knowledge_gap_report.md` | Known TBDs and missing evidence that agents must not invent. |
 | `domain_quality_report.md` | Human-readable strict domain quality validation for completeness, source quality, schema compliance, contradictions, blockers, domain scores, and Epic 3 readiness. |
 | `domain_quality_report.json` | Machine-readable quality-check result for Epic 3 retrieval gating and future validator consumption. |
+| `clean_pass_remediation_report.md` | Human-readable tracker for local clean-pass remediation, remaining external or owner-supplied blockers, owner questions, and next action before unconditional pass claims. |
+| `clean_pass_remediation_report.json` | Machine-readable clean-pass remediation status for future validators and Epic 3 readiness gating. |
 | `epic_2_acceptance_report.md` | Epic 2 structure acceptance evidence and current pass status. |
 | `epic_3_impact_analysis_seed_map.md` | Human-readable feature, flow, component, API, model, test, operations, and KPI relationship seeds for Epic 3 impact analysis. |
 | `epic_3_impact_analysis_seed_map.json` | Machine-readable relationship seed graph for Epic 3 retrieval, ranking, structured context, and dependency reasoning. |

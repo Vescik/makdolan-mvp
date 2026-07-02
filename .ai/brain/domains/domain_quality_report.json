@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "artifact_id": "epic2-domain-quality-report",
   "prompt_id": "MIP-E2-VAL-001",
-  "last_updated": "2026-07-01",
+  "last_updated": "2026-07-02",
   "owner_role": "AI Brain maintainers",
   "status": "active",
   "overall_verdict": "PASS_WITH_DOWNSTREAM_BLOCKERS",
@@ -25,6 +25,31 @@
     "owner_roles_present": true,
     "blockers_clearly_listed": true,
     "result": "PASS"
+  },
+  "clean_pass_remediation": {
+    "status": "in_progress",
+    "report": ".ai/brain/domains/clean_pass_remediation_report.md",
+    "machine_readable_report": ".ai/brain/domains/clean_pass_remediation_report.json",
+    "locally_remediated": [
+      "Product location scope now states fixed/default Rzeszow test-market behavior for the current MVP.",
+      "Product reason-chip scope now permits up to 3 safe result-card reason chips without exposing internal metadata.",
+      "Architecture source now separates the shipped local Expo MVP from future backend/API/database/provider/auth/queue/event targets.",
+      "Design has a current minimal MVP authority source while preserving full design-system and evidence gaps."
+    ],
+    "owner_input_required": true,
+    "remaining_clean_pass_blockers": [
+      "controlled_user_test_results",
+      "numeric_product_success_thresholds",
+      "business_kpi_formulas_targets_data_sources_baselines_and_owners",
+      "named_or_approved_role_only_owners",
+      "production_preview_staging_hosting_and_deployment_evidence",
+      "runtime_observability_alerting_health_checks_and_incident_ownership",
+      "secrets_access_backup_restore_compliance_and_support_readiness",
+      "native_production_release_path",
+      "accessibility_and_visual_execution_evidence",
+      "browser_route_component_and_e2e_evidence"
+    ],
+    "verdict_after_remediation": "PASS_WITH_DOWNSTREAM_BLOCKERS"
   },
   "domain_results": [
     {

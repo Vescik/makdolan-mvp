@@ -21,6 +21,20 @@ This report reviews Product, UX, Design, Architecture, Development, Testing, Ope
 
 This report does not close gaps or invent missing answers. A gap is resolved only when a source artifact is created or updated, owner review is recorded, and affected domain artifacts are refreshed.
 
+## Remediation Update
+
+As of 2026-07-02, local clean-pass remediation has produced candidate resolutions for several source-of-truth gaps:
+
+| Gap ID | Updated disposition | Evidence |
+| --- | --- | --- |
+| `KG-SOT-001` | Locally remediated by current Product scope docs; pending owner acceptance and downstream artifact refresh before removal from the gap table. | `docs/product/PRODUCT_DECISIONS.md`; `docs/product/MVP_SCOPE.md`; `docs/product/USER_STORIES.md`; `.ai/brain/domains/clean_pass_remediation_report.md` |
+| `KG-SOT-002` | Locally remediated by Product reason-chip decision updates; pending owner acceptance and downstream artifact refresh before removal from the gap table. | `docs/product/PRODUCT_DECISIONS.md`; `docs/product/USER_STORIES.md`; `.ai/brain/domains/clean_pass_remediation_report.md` |
+| `KG-SOT-003` | Partially remediated for the current MVP by a minimal Design authority source; full token/component governance and visual/accessibility evidence remain open. | `docs/design/MINIMAL_DESIGN_AUTHORITY.md`; `.ai/brain/domains/clean_pass_remediation_report.md` |
+| `KG-SOT-004` | Locally remediated by current-vs-future Architecture source separation; future service contracts remain blocked until approved and implemented. | `docs/architecture/ARCHITECTURE.md`; `.ai/brain/domains/clean_pass_remediation_report.md` |
+| `KG-REQ-003` | Locally remediated for current MVP by fixed/default Rzeszow acceptance criteria; future location behavior remains blocked. | `docs/product/USER_STORIES.md`; `docs/product/MVP_SCOPE.md`; `.ai/brain/domains/clean_pass_remediation_report.md` |
+
+The remaining clean-pass blockers require owner decisions, controlled-test evidence, Product thresholds, Business KPI evidence, Operations readiness evidence, accessibility/visual execution evidence, or browser/component/E2E evidence. Do not change this report to clean pass until those inputs are provided or explicitly scoped out.
+
 ## Domain Review Coverage
 
 | Domain | Review status | Primary evidence reviewed | Gap disposition |

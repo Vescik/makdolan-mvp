@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "report_id": "epic2-clean-pass-remediation-report",
+  "status": "active",
+  "created": "2026-07-02",
+  "last_reviewed": "2026-07-02",
+  "current_verdict": "conditional_remediation_in_progress",
+  "locally_remediated": [
+    {
+      "area": "Product location scope",
+      "previous_blocker": "Manual/default location conflicted with shipped fixed Rzeszow behavior.",
+      "evidence": [
+        "docs/product/PRODUCT_DECISIONS.md",
+        "docs/product/MVP_SCOPE.md",
+        "docs/product/USER_STORIES.md",
+        "src/screens/HomeBudgetScreen.tsx",
+        "src/screens/RecommendationResultsScreen.tsx"
+      ]
+    },
+    {
+      "area": "Product reason chips",
+      "previous_blocker": "Product decision authority omitted reason chips while shipped implementation included safe reason chips.",
+      "evidence": [
+        "docs/product/PRODUCT_DECISIONS.md",
+        "docs/product/USER_STORIES.md",
+        "src/domain/recommendations/reasonChips.ts",
+        "src/domain/recommendations/reasonChips.test.ts",
+        "src/screens/RecommendationResultsScreen.tsx"
+      ]
+    },
+    {
+      "area": "Architecture current/future separation",
+      "previous_blocker": "Future backend/API/database/provider/auth architecture could be mistaken for shipped capability.",
+      "evidence": [
+        "docs/architecture/ARCHITECTURE.md",
+        "package.json",
+        "app/",
+        "src/domain/recommendations/",
+        "src/screens/",
+        "src/ui/"
+      ]
+    },
+    {
+      "area": "Current MVP design authority",
+      "previous_blocker": "No current Design authority source distinguished implemented values from formal design-system claims.",
+      "evidence": [
+        "docs/design/MINIMAL_DESIGN_AUTHORITY.md",
+        "src/ui/",
+        "src/screens/",
+        "app/_layout.tsx",
+        "app.json",
+        "assets/"
+      ]
+    }
+  ],
+  "still_blocking_clean_pass": [
+    "Controlled user-test results",
+    "Numeric Product success thresholds",
+    "Business KPI formulas, targets, data sources, baselines, and owners",
+    "Named or approved role-only owners",
+    "Production/preview/staging hosting and deployment evidence",
+    "Runtime observability, alerting, health checks, incident ownership",
+    "Secrets/access, backup/restore, compliance/support readiness",
+    "Native production release path",
+    "Accessibility and visual execution evidence",
+    "Browser route/component/E2E evidence"
+  ],
+  "owner_questions": [
+    "Should clean pass require public/production readiness, or should production hosting, observability, incident response, secrets/access, backup/restore, support, compliance, and native release remain explicit future-scope non-blockers?",
+    "Do you approve the current MVP Product decisions: fixed/default Rzeszow only, no manual location input, and up to 3 safe reason chips on result cards?",
+    "Can you provide controlled user-test results and Product success thresholds, or should clean pass explicitly defer these until after controlled testing?",
+    "Are role-only owners sufficient for clean pass, or should the domain artifacts require named owners for Product, Business, Operations, Design, Testing, support, incidents, and KPIs?",
+    "Should local browser/component/accessibility tooling be added to create stronger evidence, or should dependency/tooling changes be avoided and documented manual smoke evidence used only?"
+  ]
+}

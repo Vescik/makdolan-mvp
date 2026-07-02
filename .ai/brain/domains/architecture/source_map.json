@@ -4,7 +4,7 @@
   "domain_name": "Architecture",
   "owner_role": "Architecture review board",
   "status": "active",
-  "last_updated": "2026-06-30",
+  "last_updated": "2026-07-02",
   "review_cycle": "monthly",
   "sources": [
     {
@@ -63,16 +63,16 @@
       "path": "docs/architecture/ARCHITECTURE.md",
       "source_class": "canonical",
       "source_subtype": "architecture overview",
-      "usage": "Target/future high-level architecture and security/privacy notes.",
-      "authority": "Future architecture direction.",
-      "confidence": "Medium",
-      "freshness": "Review soon",
-      "last_verified": "2026-06-30",
+      "usage": "Current shipped MVP architecture, explicit future target architecture, current-vs-future data flow separation, and security/privacy notes.",
+      "authority": "Primary source for current-vs-future architecture separation; current source code still wins for exact shipped behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
       "risks": [
-        "Backend/API/database/provider services are described but not shipped."
+        "Future backend/API/database/provider services are planning guidance only until implemented."
       ],
       "limitations": [
-        "Must not be used as evidence that services exist."
+        "Must not be used alone as evidence that future services exist."
       ]
     },
     {

@@ -38,7 +38,7 @@ Machine-readable companion: `.ai/brain/domains/source_of_truth_resolver.json`.
 | Secondary sources | `docs/product/PRD.md`; `docs/product/USER_STORIES.md`; `README.md`; `docs/data/SCORING_MODEL.md`; `src/domain/recommendations/*.test.ts`; `.ai/brain/domains/product/source_map.json`. |
 | Informal sources | `project-context/PRODUCT_BRIEF.md`; `docs/product/PRODUCT_CHECKPOINT_2.md`; `docs/product/PRODUCT_CHECKPOINT_3.md`; `docs/product/SPRINT_3_BACKLOG_CANDIDATES.md`; AI Brain memory. |
 | Rejected/deprecated sources | Generated summaries without source checks; backlog candidates as committed scope; `project-context/PRODUCT_BRIEF.md` where it exceeds approved MVP scope. |
-| Conflicts | `project-context/PRODUCT_BRIEF.md` includes broader location/provider/user-observation scope while `docs/product/MVP_SCOPE.md`, `docs/product/PRODUCT_DECISIONS.md`, `README.md`, and source code constrain the shipped MVP to local controlled seed/mock data and approved MVP boundaries. |
+| Conflicts | Broader provider/user-observation scope remains advisory in `project-context/PRODUCT_BRIEF.md`. Manual location and reason-chip scope were reconciled in `docs/product/PRODUCT_DECISIONS.md` v2 and `docs/product/MVP_SCOPE.md`; current shipped MVP uses fixed/default Rzeszow behavior and approved simple reason chips only. |
 | Unresolved questions | Controlled user-test result summary is missing; GitHub issue/task descriptions are not available in the checkout. |
 | Confidence score | High, `0.90`. |
 | Cleanup recommendation | Keep product checkpoint/backlog files clearly labeled advisory until promoted into `PRODUCT_DECISIONS.md`; add user-test result summary after controlled tests. |
@@ -60,27 +60,27 @@ Machine-readable companion: `.ai/brain/domains/source_of_truth_resolver.json`.
 
 | Field | Decision |
 | --- | --- |
-| Primary source-of-truth | Current implemented UI primitives in `src/ui/`, screen-level styling in `src/screens/`, route-shell styling in `app/_layout.tsx`, and release/brand asset configuration in `app.json` plus referenced files in `assets/`. |
+| Primary source-of-truth | `docs/design/MINIMAL_DESIGN_AUTHORITY.md` plus current implemented UI primitives in `src/ui/`, screen-level styling in `src/screens/`, route-shell styling in `app/_layout.tsx`, and release/brand asset configuration in `app.json` plus referenced files in `assets/`. |
 | Secondary sources | `.ai/brain/domains/ux/screen_state_map.md` for behavior/component context; `.ai/brain/domains/ux/accessibility_audit.md` for accessibility visual-gap routing; `docs/testing/MANUAL_SMOKE_CHECKLIST.md` for validation expectations; `docs/product/MVP_SCOPE.md` for Product scope constraints; `.ai/brain/domains/design/source_map.json` for Design source routing. |
 | Informal sources | Design-domain summaries, token/component/mismatch maps, and open questions until reviewed; product/UX docs that imply visual constraints beyond their owning domain. |
 | Rejected/deprecated sources | Missing design-system assumptions; one-off generated summaries; any visual claims not backed by source code or a reviewed design artifact. |
-| Conflicts | Dedicated design system, approved tokens, component spec, screenshot baseline, contrast report, focus evidence, touch-target evidence, native visual evidence, formal brand approval, and visual QA source are missing; implemented UI and configured release assets are authoritative only for current behavior, not for a complete design or brand system. |
-| Unresolved questions | Dedicated design-system/tokens/visual QA baseline is missing; design mockups or research artifacts are missing; contrast/focus/touch-target/native visual evidence is missing; formal brand approval and native/web rendering evidence for release assets are missing. |
-| Confidence score | Medium-high, `0.74`. |
-| Cleanup recommendation | Create a reviewed design-system source or explicitly document that `src/ui/`, `src/screens/`, `app/_layout.tsx`, `app.json`, and `assets/` are the current minimal Design implementation baseline; keep UX/Testing/Product sources as secondary context rather than formal Design authority. |
+| Conflicts | Minimal current Design authority now exists, but a full design system, formal token taxonomy, Storybook-equivalent component spec, screenshot baseline, contrast report, focus evidence, touch-target evidence, native visual evidence, formal brand approval, and visual QA source remain missing for broader readiness claims. |
+| Unresolved questions | Full design-system/tokens/visual QA baseline is missing; design mockups or research artifacts are missing; contrast/focus/touch-target/native visual evidence is missing; formal brand approval and native/web rendering evidence for release assets are missing. |
+| Confidence score | Medium-high, `0.82`. |
+| Cleanup recommendation | Use `docs/design/MINIMAL_DESIGN_AUTHORITY.md` as current MVP Design authority; create a full design-system source, token taxonomy, component spec, and visual/accessibility evidence before broader Design readiness claims. |
 
 ### Architecture
 
 | Field | Decision |
 | --- | --- |
-| Primary source-of-truth | ADRs in `docs/architecture/ADR-*.md` for accepted architectural decisions; `package.json`, `app/`, and `src/` for current shipped architecture. |
-| Secondary sources | `docs/architecture/ARCHITECTURE.md` for target/future architecture; `docs/data/*.md`; `knowledge-base/architecture.md`; `.ai/brain/domains/architecture/source_map.json`. |
+| Primary source-of-truth | ADRs in `docs/architecture/ADR-*.md` for architectural decisions; `docs/architecture/ARCHITECTURE.md` for current-vs-future architecture separation; `package.json`, `app/`, and `src/` for exact current shipped architecture. |
+| Secondary sources | `docs/data/*.md` for future data architecture and scoring constraints; `knowledge-base/architecture.md`; `.ai/brain/domains/architecture/source_map.json`. |
 | Informal sources | `project-context/TECH_STACK.md`; planning reports; AI Brain memory. |
 | Rejected/deprecated sources | Proposed-stack language in `project-context/TECH_STACK.md` as current truth; future backend/API/database sections as shipped architecture. |
-| Conflicts | `project-context/TECH_STACK.md` still frames Expo as proposed while implementation and ADRs establish Expo React Native as current. `docs/architecture/ARCHITECTURE.md` and `docs/data/DATABASE_MODEL.md` describe future API/database/provider services while shipped MVP behavior is local deterministic code. |
+| Conflicts | `project-context/TECH_STACK.md` still frames Expo as proposed while implementation and ADRs establish Expo React Native as current. Future API/database/provider services remain planning guidance and are explicitly separated from current shipped local deterministic code in `docs/architecture/ARCHITECTURE.md`. |
 | Unresolved questions | Backend/API contract and database implementation docs for shipped code are missing because no backend/API/database is currently shipped. |
 | Confidence score | High, `0.88`. |
-| Cleanup recommendation | Split current architecture from future architecture in `docs/architecture/ARCHITECTURE.md`; update `project-context/TECH_STACK.md` to historical/supporting status. |
+| Cleanup recommendation | Keep current-vs-future architecture separation current when backend/API/database/provider/auth work is approved; update `project-context/TECH_STACK.md` to historical/supporting status. |
 
 ### Development
 
@@ -139,7 +139,7 @@ Machine-readable companion: `.ai/brain/domains/source_of_truth_resolver.json`.
 | Issue | Domains | Resolution |
 | --- | --- | --- |
 | Proposed stack vs implemented stack | Architecture, Development, Operations | Source code, `package.json`, and ADRs win for current implementation; proposed context remains historical/supporting. |
-| Future backend/API/database vs local MVP | Product, Architecture, Development, Testing, Operations | Current source code and tests win for shipped behavior; future docs remain target architecture until implemented. |
+| Future backend/API/database vs local MVP | Product, Architecture, Development, Testing, Operations | Current source code and tests win for shipped behavior; `docs/architecture/ARCHITECTURE.md` now labels future docs as target architecture until implemented. |
 | Broader product brief vs MVP scope | Product, UX, Business | `PRODUCT_DECISIONS.md`, `MVP_SCOPE.md`, and current implementation win for current scope. |
 | Missing design system | Design, UX, Development, Testing | `src/ui/` and `src/screens/` define current implemented design behavior; full design system remains `TBD`. |
 | Missing user-test/business evidence | Product, UX, Testing, Business | User-test and metrics claims remain `TBD` until result artifacts exist. |
