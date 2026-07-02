@@ -1,0 +1,185 @@
+name: store-final-release-certificate
+
+on:
+  workflow_dispatch:
+    inputs:
+      epic_id:
+        description: Epic ID, for example billing-v2
+        required: true
+        type: string
+      version:
+        description: Release version, for example v1.4.0
+        required: true
+        type: string
+      certification_run_id:
+        description: GitHub Actions run ID from final-epic-certification
+        required: true
+        type: string
+      target_branch:
+        description: Branch that should receive the certificate
+        required: true
+        default: main
+        type: string
+      branch_name:
+        description: Optional certificate PR branch name
+        required: false
+        type: string
+
+jobs:
+  store_certificate:
+    name: store_final_release_certificate
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout target branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.target_branch }}
+          fetch-depth: 0
+
+      - name: Download final certification artifact
+        uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.certification_run_id }}
+          name: final-release-certificate-${{ inputs.epic_id }}-${{ inputs.version }}
+          path: .final-release-certificate-artifact
+
+      - name: Validate certificate artifact and create certificate-only PR
+        env:
+          EPIC_ID: ${{ inputs.epic_id }}
+          VERSION: ${{ inputs.version }}
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+          REQUESTED_BRANCH_NAME: ${{ inputs.branch_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const cp = require("node:child_process");
+
+          const epicId = process.env.EPIC_ID;
+          const version = process.env.VERSION;
+          const targetBranch = process.env.TARGET_BRANCH;
+          const artifactPath = path.join(".final-release-certificate-artifact", "final-release-certificate.json");
+          const certPath = path.join("docs", "epics", epicId, "certificates", "final-release-certificate.json");
+
+          function fail(message) {
+            console.error(`::error::${message}`);
+            process.exit(1);
+          }
+
+          if (!epicId || !/^[a-z0-9][a-z0-9._-]*$/i.test(epicId)) {
+            fail("epic_id input is required and must be path-safe.");
+          }
+
+          if (!version || !/^v?\d+\.\d+\.\d+([-.+][A-Za-z0-9.-]+)?$/.test(version)) {
+            fail("version input is required and should look like v1.4.0.");
+          }
+
+          if (targetBranch !== "main") {
+            fail(`Final release certificates may be stored only on main. Received target_branch=${targetBranch}.`);
+          }
+
+          if (!fs.existsSync(artifactPath)) {
+            fail(`Final release certificate artifact is missing: ${artifactPath}`);
+          }
+
+          let cert;
+          try {
+            cert = JSON.parse(fs.readFileSync(artifactPath, "utf8"));
+          } catch (error) {
+            fail(`Final release certificate artifact is not valid JSON: ${error.message}`);
+          }
+
+          if (cert.certificate_type !== "final_epic_release_certificate") {
+            fail("certificate_type must be final_epic_release_certificate.");
+          }
+
+          if (cert.verdict !== "PASS") {
+            fail(`Final certificate verdict must be PASS. Received ${cert.verdict}.`);
+          }
+
+          if (cert.release_allowed !== true) {
+            fail("Final certificate release_allowed must be true.");
+          }
+
+          if (cert.epic_id !== epicId) {
+            fail(`Final certificate epic_id ${cert.epic_id} does not match input ${epicId}.`);
+          }
+
+          if (cert.version !== version) {
+            fail(`Final certificate version ${cert.version} does not match input ${version}.`);
+          }
+
+          if (cert.target_branch !== targetBranch) {
+            fail(`Final certificate target_branch ${cert.target_branch} does not match input ${targetBranch}.`);
+          }
+
+          if (!Array.isArray(cert.blocking_findings) || cert.blocking_findings.length !== 0) {
+            fail("Final certificate blocking_findings must be an empty array.");
+          }
+
+          if (typeof cert.target_sha !== "string" || !/^[0-9a-f]{40}$/i.test(cert.target_sha)) {
+            fail("Final certificate target_sha must be a 40-character commit SHA.");
+          }
+
+          const currentSha = cp.execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+          if (cert.target_sha !== currentSha) {
+            fail(
+              `Final certificate target_sha ${cert.target_sha} does not match current ${targetBranch} HEAD ${currentSha}. ` +
+                "Re-run final certification after main changes.",
+            );
+          }
+
+          try {
+            cp.execFileSync("git", ["cat-file", "-e", `${cert.target_sha}^{commit}`], { stdio: "ignore" });
+          } catch {
+            fail(`Final certificate target_sha ${cert.target_sha} is not present in repository history.`);
+          }
+
+          if (fs.existsSync(certPath)) {
+            fail(`${certPath} already exists on ${targetBranch}. Run create-github-release instead of storing it again.`);
+          }
+
+          fs.mkdirSync(path.dirname(certPath), { recursive: true });
+          fs.writeFileSync(certPath, `${JSON.stringify(cert, null, 2)}\n`);
+          console.log(`Validated and staged final certificate content at ${certPath}.`);
+          NODE
+
+          BRANCH_NAME="${REQUESTED_BRANCH_NAME:-codex/${EPIC_ID}-final-certificate}"
+
+          if ! printf '%s' "$BRANCH_NAME" | grep -Eq '^codex/[A-Za-z0-9._/-]+$'; then
+            echo "::error::Certificate branch name must start with codex/ and contain only path-safe characters."
+            exit 1
+          fi
+
+          if git ls-remote --exit-code --heads origin "$BRANCH_NAME" >/dev/null 2>&1; then
+            echo "::error::Remote branch already exists: $BRANCH_NAME"
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH_NAME"
+
+          CERT_PATH="docs/epics/${EPIC_ID}/certificates/final-release-certificate.json"
+          git add "$CERT_PATH"
+
+          CHANGED_FILES="$(git diff --cached --name-only)"
+          if [ "$CHANGED_FILES" != "$CERT_PATH" ]; then
+            echo "::error::Certificate storage commit must change only $CERT_PATH. Changed files: $CHANGED_FILES"
+            exit 1
+          fi
+
+          git commit -m "epic(${EPIC_ID}): store final release certificate"
+          git push --set-upstream origin "$BRANCH_NAME"
+
+          gh pr create \
+            --base "$TARGET_BRANCH" \
+            --head "$BRANCH_NAME" \
+            --title "epic(${EPIC_ID}): store final release certificate" \
+            --body "Stores the final release certificate for ${EPIC_ID} ${VERSION} as a certificate-only PR. Merge this before running create-github-release."

@@ -132,6 +132,15 @@ For each phase:
 4. Preserve validation evidence.
 5. Update relevant AI Brain memory, planning, or knowledge artifacts when the phase creates durable context.
 
+Commit hygiene:
+
+- Prefer a small number of reviewable commits per phase instead of one commit per prompt or micro-task.
+- Use one planning commit when the phase needs a durable plan.
+- Use one or a few grouped implementation commits for related phase work.
+- Use one remediation or validation-evidence commit when needed.
+- Use one certificate-only commit after local `PASS` when the certificate should be included as PR evidence.
+- For broad documentation or knowledge-domain epics, group commits by milestone, for example shared schema/registry, source inventory/resolution, domain groups, cross-domain validation, and handoff.
+
 ### 3. Certify Local Phase
 
 Before Codex pushes or updates a PR, Codex must produce a local AI phase certificate.
@@ -173,6 +182,21 @@ Rules:
 - Do not update a PR from a local branch whose latest `HEAD` SHA is not covered by a `PASS` certificate.
 - Do not bypass branch protection.
 - Do not force-push shared epic branches unless a maintainer explicitly approves recovery work.
+
+Before opening or updating a PR, run the local publication preflight:
+
+```bash
+npm run epic:preflight -- --epic-id <epic-id> --phase <phase-number> --require-remote-branch --require-openai-env
+```
+
+Use `--require-remote-branch` when the next action assumes the epic branch already exists on GitHub. If the branch is still local, first run the local phase certificate checker, then publish the certified branch:
+
+```bash
+./scripts/check-phase-certificate.sh <epic-id> <phase-number>
+git push -u origin <epic-branch>
+```
+
+Use `--require-openai-env` only in environments where the Codex-backed gate runs from `OPENAI_API_KEY`. GitHub workflows still validate their own repository secret availability and should fail early with a clear message when the secret is missing or quota is exhausted.
 
 ### 5. Run Remote GitHub Gates
 
@@ -279,6 +303,23 @@ This workflow intentionally does not create a GitHub Release, push commits, merg
 
 Because the workflow does not push, the final certificate artifact must be added to the target branch through the normal protected-branch process before running `create-github-release`. The release workflow intentionally refuses to publish unless `docs/epics/<epic-id>/certificates/final-release-certificate.json` is present on `main`, matches the release inputs, and either targets the checked-out `main` HEAD or targets an ancestor of `main` where the only later delta is the final certificate file itself. In the certificate-only case, the release tag points to the certified target SHA, not to the certificate-storage commit.
 
+Certificate storage workflow:
+
+Use `.github/workflows/store-final-release-certificate.yml` after `final-epic-certification` returns `PASS`. The workflow downloads the final certification artifact from a supplied workflow run ID, validates that the certificate is a `PASS` for the current `main` HEAD, creates a `codex/<epic-id>-final-certificate` branch, commits only:
+
+```text
+docs/epics/<epic-id>/certificates/final-release-certificate.json
+```
+
+and opens a PR to `main`.
+
+Rules:
+
+- The certificate-storage PR must contain only the final certificate file.
+- If `main` advances after final certification, rerun final certification instead of storing a stale certificate.
+- Merge the certificate-storage PR through normal branch protection before running `create-github-release`.
+- Do not use the release workflow to create branches, commits, PRs, or certificate evidence.
+
 ### 8. Create GitHub Release
 
 GitHub Release creation is allowed only after final release certification returns `PASS`.
@@ -291,6 +332,7 @@ Rules:
 - Do not create a GitHub Release from an uncertified branch.
 - Do not create a GitHub Release before the epic PR is merged to `main`.
 - Do not create a GitHub Release without release notes and rollback notes.
+- Do not use the GitHub Release workflow to create branches, commits, PRs, or missing certificate evidence.
 
 Manual release workflow:
 
@@ -316,6 +358,7 @@ The workflow:
 - Uploads `final-release-certificate.json` as a release asset.
 - Uses only `GITHUB_TOKEN` with `contents: write`.
 - Does not deploy to production.
+- Does not create branches, commits, PRs, or final certificate evidence.
 
 This workflow must not run on `push` or `pull_request`, release from feature branches, release without a final certification `PASS`, release when certificate metadata does not match the inputs, or overwrite an existing tag.
 
