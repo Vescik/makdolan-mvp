@@ -48,6 +48,7 @@
     "build:web": "expo export --platform web",
     "smoke:web-export": "node scripts/smoke-web-export.mjs",
     "smoke:a11y-static": "node scripts/smoke-accessibility-static.mjs",
+    "epic:preflight": "node scripts/check-epic-publication-readiness.mjs",
     "brain:context": "node .ai/brain/scripts/create-context-pack.mjs",
     "brain:index": "node .ai/brain/scripts/create-repo-index.mjs",
     "brain:search": "node .ai/brain/scripts/search-brain.mjs",
@@ -2217,7 +2218,7 @@
     },
     {
       "path": ".ai/brain/governance/developer-onboarding.md",
-      "sizeBytes": 5771,
+      "sizeBytes": 5928,
       "categories": [
         "important",
         "doc"
@@ -2271,7 +2272,7 @@
     },
     {
       "path": ".ai/brain/governance/source-of-truth-map.md",
-      "sizeBytes": 14749,
+      "sizeBytes": 14880,
       "categories": [
         "important",
         "doc"
@@ -2595,7 +2596,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 177104,
+      "sizeBytes": 179741,
       "categories": [
         "important",
         "doc"
@@ -3418,6 +3419,14 @@
       "module": ".github/workflows"
     },
     {
+      "path": ".github/workflows/store-final-release-certificate.yml",
+      "sizeBytes": 7222,
+      "categories": [
+        "config"
+      ],
+      "module": ".github/workflows"
+    },
+    {
       "path": ".github/workflows/verify-mobile-web.yml",
       "sizeBytes": 835,
       "categories": [
@@ -3435,7 +3444,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sizeBytes": 19942,
+      "sizeBytes": 20622,
       "categories": [
         "important",
         "doc",
@@ -3676,7 +3685,7 @@
     },
     {
       "path": "docs/epic-branch-policy.md",
-      "sizeBytes": 15322,
+      "sizeBytes": 17799,
       "categories": [
         "important",
         "doc"
@@ -3844,6 +3853,14 @@
     {
       "path": "docs/epics/epic-3/certificates/.gitkeep",
       "sizeBytes": 1,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-3/certificates/phase-01-certificate.json",
+      "sizeBytes": 3180,
       "categories": [
         "important"
       ],
@@ -4161,7 +4178,7 @@
     },
     {
       "path": "package.json",
-      "sizeBytes": 1904,
+      "sizeBytes": 1978,
       "categories": [
         "important",
         "config"
@@ -4261,6 +4278,14 @@
         "config"
       ],
       "module": "README.md"
+    },
+    {
+      "path": "scripts/check-epic-publication-readiness.mjs",
+      "sizeBytes": 4109,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
     },
     {
       "path": "scripts/check-phase-certificate.sh",
@@ -5557,6 +5582,7 @@
         ".github/workflows/create-github-release.yml",
         ".github/workflows/epic-pr-review.yml",
         ".github/workflows/final-epic-certification.yml",
+        ".github/workflows/store-final-release-certificate.yml",
         ".github/workflows/verify-mobile-web.yml"
       ],
       "sourceFiles": [],
@@ -5568,6 +5594,7 @@
         ".github/workflows/create-github-release.yml",
         ".github/workflows/epic-pr-review.yml",
         ".github/workflows/final-epic-certification.yml",
+        ".github/workflows/store-final-release-certificate.yml",
         ".github/workflows/verify-mobile-web.yml"
       ]
     },
@@ -5816,6 +5843,7 @@
         "docs/epics/epic-2/ROLLBACK.md",
         "docs/epics/epic-3/ACCEPTANCE.md",
         "docs/epics/epic-3/certificates/.gitkeep",
+        "docs/epics/epic-3/certificates/phase-01-certificate.json",
         "docs/epics/epic-3/EPIC.md",
         "docs/epics/epic-3/PHASES.md",
         "docs/epics/epic-3/RELEASE_NOTES.md",
@@ -6112,6 +6140,7 @@
     {
       "name": "scripts",
       "files": [
+        "scripts/check-epic-publication-readiness.mjs",
         "scripts/check-phase-certificate.sh",
         "scripts/codex-loop.sh",
         "scripts/collect-context.sh",
@@ -6125,6 +6154,7 @@
         "scripts/verify-local.sh"
       ],
       "sourceFiles": [
+        "scripts/check-epic-publication-readiness.mjs",
         "scripts/lint-workflows.mjs",
         "scripts/smoke-accessibility-static.mjs",
         "scripts/smoke-web-export.mjs"

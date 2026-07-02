@@ -465,11 +465,11 @@ Key files:
 
 ### `.github/workflows`
 
-- Files: 6
+- Files: 7
 - Source: 0
 - Tests: 0
 - Docs: 0
-- Configs: 6
+- Configs: 7
 
 Key files:
 - `.github/workflows/codex-nightly-discovery.yml`
@@ -477,6 +477,7 @@ Key files:
 - `.github/workflows/create-github-release.yml`
 - `.github/workflows/epic-pr-review.yml`
 - `.github/workflows/final-epic-certification.yml`
+- `.github/workflows/store-final-release-certificate.yml`
 - `.github/workflows/verify-mobile-web.yml`
 
 ### `.gitignore`
@@ -681,7 +682,7 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 25
+- Files: 26
 - Source: 0
 - Tests: 0
 - Docs: 20
@@ -913,13 +914,14 @@ Key files:
 
 ### `scripts`
 
-- Files: 11
-- Source: 3
+- Files: 12
+- Source: 4
 - Tests: 0
 - Docs: 0
 - Configs: 0
 
 Key files:
+- `scripts/check-epic-publication-readiness.mjs`
 - `scripts/check-phase-certificate.sh`
 - `scripts/codex-loop.sh`
 - `scripts/collect-context.sh`

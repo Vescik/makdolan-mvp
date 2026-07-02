@@ -1990,6 +1990,30 @@ Each entry should include:
 - Supersedes: stale Phase 01 status fields that still said `pending-certificate` or `not-opened`.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 remote PR review fixes.
+## 2026-07-02: Future Epic Workflow Simplification
+
+- Memory ID: `memory-implementation-2026-07-02-future-epic-workflow-simplification`.
+- Status: `active`.
+- Created: 2026-07-02.
+- Last reviewed: 2026-07-02.
+- Review after: 2026-08-02.
+- Changed: Added a reusable epic publication preflight command that wraps local phase certificate checking and can require the remote epic branch and `OPENAI_API_KEY` before PR-facing work.
+- Changed: Added a separate `store-final-release-certificate` GitHub workflow that downloads a final certification artifact, validates it against current `main`, creates a certificate-only `codex/<epic-id>-final-certificate` branch, and opens a PR to store `final-release-certificate.json`.
+- Changed: Updated epic delivery policy, Codex-facing guidance, developer onboarding, and AI Brain source-of-truth routing so future epics keep release creation branchless and use grouped phase commits.
+- Source evidence: `scripts/check-epic-publication-readiness.mjs`, `.github/workflows/store-final-release-certificate.yml`, `docs/epic-branch-policy.md`, `AGENTS.md`, `.ai/brain/governance/developer-onboarding.md`, `.ai/brain/governance/source-of-truth-map.md`, `package.json`.
+- Files or areas: epic branch delivery policy, GitHub release/certification workflows, local validation scripts, AI Brain governance memory.
+- Validation: `node --check scripts/check-epic-publication-readiness.mjs`: PASS.
+- Validation: `npm run epic:preflight -- --help`: PASS.
+- Validation: `npm run lint:workflows`: PASS using pinned `node-actionlint@1.2.2` fallback because local `actionlint` is not installed.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including typecheck, lint, 28 Vitest tests, web export, web export smoke, and static accessibility smoke.
+- Validation: `npm run brain:index`: SKIPPED because unrelated untracked duplicate files with ` 2` in their names are present in the workspace and the indexer walks the filesystem; refreshing the generated index would record user-local untracked files.
+- Review: Separate checker review not run yet; deterministic workflow lint, full local gate, and policy inspection covered the implementation path. Run remote PR checks before merge.
+- Supersedes: informal Epic 2 closure workaround notes about manually storing final certificates.
+- Superseded by: none.
+- Memory note: Future sessions should use the separate certificate-storage workflow before `create-github-release`; the release workflow remains branchless and must not create certificate evidence.
+
 ## 2026-07-02: Epic 3 Phase 01 Intelligence contracts
 
 - Memory ID: `memory-implementation-2026-07-02-epic-3-phase-01-intelligence-contracts`.

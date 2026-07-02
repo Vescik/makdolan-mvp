@@ -110,6 +110,7 @@ Goal: know how to distinguish canonical, generated, advisory, memory, archive, t
 | Add memory entry | `npm run brain:memory:update -- --type=implementation --title="Title" --summary="Summary"` |
 | Start an epic workspace | `./scripts/start-epic.sh <epic-id> <short-slug> <target-version>` |
 | Check local phase certificate | `./scripts/check-phase-certificate.sh <epic-id> <phase-number>` |
+| Check epic PR publication readiness | `npm run epic:preflight -- --epic-id <epic-id> --phase <phase-number> --require-remote-branch --require-openai-env` |
 | Install optional pre-push gate | `./scripts/install-hooks.sh` |
 
 ## Task-Size Workflow Modes
