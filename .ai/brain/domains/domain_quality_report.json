@@ -36,7 +36,8 @@
       "Architecture source now separates the shipped local Expo MVP from future backend/API/database/provider/auth/queue/event targets.",
       "Design has a current minimal MVP authority source while preserving full design-system and evidence gaps.",
       "Local command validation evidence is recorded in docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md.",
-      "Static web export smoke evidence is provided by scripts/smoke-web-export.mjs and wired into scripts/diff-gate.sh."
+      "Static web export smoke evidence is provided by scripts/smoke-web-export.mjs and wired into scripts/diff-gate.sh.",
+      "Static accessibility source and contrast smoke evidence is provided by scripts/smoke-accessibility-static.mjs and wired into scripts/diff-gate.sh."
     ],
     "local_validation_evidence": "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
     "owner_input_required": true,
@@ -49,7 +50,7 @@
       "runtime_observability_alerting_health_checks_and_incident_ownership",
       "secrets_access_backup_restore_compliance_and_support_readiness",
       "native_production_release_path",
-      "accessibility_and_visual_execution_evidence",
+      "interactive_accessibility_and_visual_execution_evidence",
       "interactive_browser_route_component_and_e2e_evidence"
     ],
     "verdict_after_remediation": "PASS_WITH_DOWNSTREAM_BLOCKERS"

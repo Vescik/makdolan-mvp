@@ -12,7 +12,7 @@
       "path": "package.json",
       "source_class": "config",
       "source_subtype": "npm scripts",
-      "usage": "Runnable local validation scripts: typecheck, test, lint, build:web, smoke:web-export, brain:index, brain:health, and related helpers.",
+      "usage": "Runnable local validation scripts: typecheck, test, lint, build:web, smoke:web-export, smoke:a11y-static, brain:index, brain:health, and related helpers.",
       "authority": "Primary source for runnable validation scripts.",
       "confidence": "High",
       "freshness": "Current",
@@ -210,6 +210,23 @@
       "limitations": [
         "Must be paired with manual smoke or browser E2E before route-flow readiness claims."
       ]
+    },
+    {
+      "id": "TEST-SRC-013",
+      "path": "scripts/smoke-accessibility-static.mjs",
+      "source_class": "script",
+      "source_subtype": "static accessibility smoke",
+      "usage": "Dependency-free static validation for accessibility labels, roles, states, live-region hooks, route titles, 48px touch-target height signals, recovery-state copy, and selected contrast pairs.",
+      "authority": "Primary source for static accessibility source and contrast smoke behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "risks": [
+        "Static source checks do not execute keyboard traversal, focus behavior, screen-reader announcements, native assistive technology, or rendered UI behavior."
+      ],
+      "limitations": [
+        "Must not be used as accessibility compliance, keyboard, focus, screen-reader, or native accessibility readiness evidence."
+      ]
     }
   ],
   "missing_sources": [
@@ -397,6 +414,7 @@
     "Use docs/testing/MANUAL_SMOKE_CHECKLIST.md for manual smoke requirements.",
     "Use docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md for clean-pass remediation command evidence only.",
     "Use scripts/smoke-web-export.mjs for static web export shell and route-entrypoint checks, not interactive browser E2E.",
+    "Use scripts/smoke-accessibility-static.mjs for static accessibility source and contrast checks, not accessibility compliance or assistive-technology evidence.",
     "Use validation-profiles.md for profile selection and evidence format.",
     "Use acceptance_criteria_quality_report.md/json to identify criteria quality gaps before converting Product acceptance criteria into tests."
   ]

@@ -15,6 +15,7 @@
     "build": "expo export --platform web",
     "build:web": "expo export --platform web",
     "smoke:web-export": "node scripts/smoke-web-export.mjs",
+    "smoke:a11y-static": "node scripts/smoke-accessibility-static.mjs",
     "brain:context": "node .ai/brain/scripts/create-context-pack.mjs",
     "brain:index": "node .ai/brain/scripts/create-repo-index.mjs",
     "brain:search": "node .ai/brain/scripts/search-brain.mjs",

@@ -49,6 +49,7 @@ Metadata:
 | Clean-pass remediation `npm run brain:health` | yes | `PASS` | Passed on 2026-07-02 with 0 errors and 0 warnings. Evidence recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. |
 | Clean-pass remediation `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-07-02 after `npm run smoke:web-export` was added to the gate; diff hygiene, staged diff hygiene, untracked hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, `npm run build:web`, and `npm run smoke:web-export` passed. |
 | `npm run smoke:web-export` | yes | `PASS` | Passed on 2026-07-02 after a fresh `npm run build:web`; verified exported web shell, referenced JS bundle, favicon, Metro metadata, and root/preferences/results/details/profile route entrypoint source files. |
+| `npm run smoke:a11y-static` | yes | `PASS` | Passed on 2026-07-02; verified source-level accessibility labels, roles, checkbox states, polite budget-error live region, route titles, Button/input 48px minimum heights, recovery-state copy, and selected contrast pairs. |
 
 ## Automated Test Evidence
 
@@ -65,7 +66,7 @@ Metadata:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `TEST-VAL-GAP-001` | No interactive route/browser/native E2E tests. Static web export smoke exists. | Blocks route-flow readiness without manual smoke or browser E2E evidence. | Quality lead; Engineering lead | Broader user testing or release readiness. | manual smoke checklist; repo inspection; `scripts/smoke-web-export.mjs` | High | Current |
 | `TEST-VAL-GAP-002` | No component/widget rendered tests. | Blocks component-library readiness and weakens UI regression coverage. | Quality lead; Design system owner | Broad UI/component changes. | Design component map | High | Current |
-| `TEST-VAL-GAP-003` | Accessibility evidence is requirements-only, not completed validation. | Blocks accessibility readiness claims. | Quality lead; UX researcher | Accessibility readiness or release claims. | UX accessibility audit | High | Current |
+| `TEST-VAL-GAP-003` | Static accessibility source and contrast smoke exists; interactive keyboard/focus/screen-reader/native evidence is missing. | Blocks accessibility readiness claims. | Quality lead; UX researcher | Accessibility readiness or release claims. | UX accessibility audit; `scripts/smoke-accessibility-static.mjs` | High | Current |
 | `TEST-VAL-GAP-004` | No visual regression, screenshot baseline, or contrast report. | Blocks visual readiness claims. | Quality lead; Design system owner | Visual regression-sensitive work. | Design domain; manual smoke checklist | High | Current |
 | `TEST-VAL-GAP-005` | No backend/API contract or persistence integration tests. | Future blocker for backend/API/database features. | Architecture; Development; Testing | Backend/API/persistence implementation. | Development and Architecture maps | High | Current |
 | `TEST-VAL-GAP-006` | Native iOS/Android production build validation path is missing. | Blocks native release readiness. | Operations owner; Quality lead | Mobile release readiness. | workflows; manual smoke checklist | High | Current |

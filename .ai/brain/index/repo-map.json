@@ -47,6 +47,7 @@
     "build": "expo export --platform web",
     "build:web": "expo export --platform web",
     "smoke:web-export": "node scripts/smoke-web-export.mjs",
+    "smoke:a11y-static": "node scripts/smoke-accessibility-static.mjs",
     "brain:context": "node .ai/brain/scripts/create-context-pack.mjs",
     "brain:index": "node .ai/brain/scripts/create-repo-index.mjs",
     "brain:search": "node .ai/brain/scripts/search-brain.mjs",
@@ -800,7 +801,7 @@
     },
     {
       "path": ".ai/brain/domains/clean_pass_remediation_report.json",
-      "sizeBytes": 4186,
+      "sizeBytes": 4582,
       "categories": [
         "important"
       ],
@@ -808,7 +809,7 @@
     },
     {
       "path": ".ai/brain/domains/clean_pass_remediation_report.md",
-      "sizeBytes": 7688,
+      "sizeBytes": 8064,
       "categories": [
         "important",
         "doc"
@@ -1233,7 +1234,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_quality_report.json",
-      "sizeBytes": 13312,
+      "sizeBytes": 13480,
       "categories": [
         "important"
       ],
@@ -1818,7 +1819,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/coverage_map.json",
-      "sizeBytes": 47103,
+      "sizeBytes": 47695,
       "categories": [
         "important"
       ],
@@ -1826,7 +1827,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/coverage_map.md",
-      "sizeBytes": 31120,
+      "sizeBytes": 31696,
       "categories": [
         "important",
         "doc"
@@ -1935,7 +1936,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/source_map.json",
-      "sizeBytes": 17945,
+      "sizeBytes": 19070,
       "categories": [
         "important"
       ],
@@ -1943,7 +1944,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/source-map.md",
-      "sizeBytes": 5072,
+      "sizeBytes": 5493,
       "categories": [
         "important",
         "doc"
@@ -1969,7 +1970,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/validation_report.md",
-      "sizeBytes": 11210,
+      "sizeBytes": 11576,
       "categories": [
         "important",
         "doc"
@@ -3857,7 +3858,7 @@
     },
     {
       "path": "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
-      "sizeBytes": 4810,
+      "sizeBytes": 5398,
       "categories": [
         "important",
         "doc"
@@ -3959,7 +3960,7 @@
     },
     {
       "path": "package.json",
-      "sizeBytes": 1832,
+      "sizeBytes": 1904,
       "categories": [
         "important",
         "config"
@@ -4086,7 +4087,7 @@
     },
     {
       "path": "scripts/diff-gate.sh",
-      "sizeBytes": 4802,
+      "sizeBytes": 4820,
       "categories": [
         "other"
       ],
@@ -4111,6 +4112,14 @@
     {
       "path": "scripts/lint-workflows.mjs",
       "sizeBytes": 1444,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
+    },
+    {
+      "path": "scripts/smoke-accessibility-static.mjs",
+      "sizeBytes": 5054,
       "categories": [
         "source"
       ],
@@ -5858,12 +5867,14 @@
         "scripts/hooks/pre-push",
         "scripts/install-hooks.sh",
         "scripts/lint-workflows.mjs",
+        "scripts/smoke-accessibility-static.mjs",
         "scripts/smoke-web-export.mjs",
         "scripts/start-epic.sh",
         "scripts/verify-local.sh"
       ],
       "sourceFiles": [
         "scripts/lint-workflows.mjs",
+        "scripts/smoke-accessibility-static.mjs",
         "scripts/smoke-web-export.mjs"
       ],
       "testFiles": [],

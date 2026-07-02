@@ -27,6 +27,7 @@ Machine-readable source map: `source_map.json`.
 | `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | canonical | Manual smoke requirements, not completed smoke evidence. | High | Current |
 | `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md` | canonical | Local command validation evidence for clean-pass remediation; does not prove browser/manual/native/accessibility or production readiness. | High | Current |
 | `scripts/smoke-web-export.mjs` | script | Dependency-free web export smoke for exported shell, referenced assets, favicon, Metro metadata, and route entrypoint source files. | High | Current |
+| `scripts/smoke-accessibility-static.mjs` | script | Dependency-free static accessibility smoke for source-level labels, roles, states, live-region hooks, route titles, touch-target height signals, and selected contrast pairs. | High | Current |
 | `project-context/TEST_STRATEGY.md`, `docs/VERIFY_MATRIX.md` | canonical supporting | Broad test levels and verification matrix. | Medium | Current |
 | Other domain artifacts | generated | Cross-domain routing and gap discovery only. | Medium | Current |
 
@@ -51,5 +52,6 @@ Machine-readable source map: `source_map.json`.
 - Use tests, package scripts, gate scripts, and workflows for current executable coverage/gate claims.
 - Use `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md` as local command evidence for clean-pass remediation only.
 - Use `npm run smoke:web-export` for static web export shell and route-entrypoint evidence; do not treat it as interactive browser E2E.
+- Use `npm run smoke:a11y-static` for static source and contrast assertions; do not treat it as keyboard, focus, screen-reader, native, or accessibility compliance evidence.
 - Use manual smoke and strategy docs for required or missing coverage, not completed evidence unless a run is recorded.
 - Use generated domain artifacts only to route gaps back to original sources.

@@ -72,6 +72,16 @@
         "scripts/diff-gate.sh",
         "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md"
       ]
+    },
+    {
+      "area": "Static accessibility source evidence",
+      "previous_blocker": "Accessibility evidence was requirements-only and not checked by a repeatable local command.",
+      "evidence": [
+        "scripts/smoke-accessibility-static.mjs",
+        "package.json",
+        "scripts/diff-gate.sh",
+        "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md"
+      ]
     }
   ],
   "still_blocking_clean_pass": [
@@ -83,7 +93,7 @@
     "Runtime observability, alerting, health checks, incident ownership",
     "Secrets/access, backup/restore, compliance/support readiness",
     "Native production release path",
-    "Accessibility and visual execution evidence",
+    "Interactive accessibility and visual execution evidence",
     "Interactive browser route/component/E2E evidence"
   ],
   "owner_questions": [
