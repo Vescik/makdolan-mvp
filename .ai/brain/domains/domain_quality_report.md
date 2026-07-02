@@ -43,7 +43,7 @@ As of 2026-07-02, local remediation work has updated Product, Architecture, and 
 - Architecture documentation now separates the current shipped local Expo MVP from future backend/API/database/provider/auth/queue/event targets.
 - Design has a current minimal MVP authority source while preserving the absence of a full formal token system, visual regression evidence, or accessibility compliance evidence.
 
-The quality verdict remains `PASS_WITH_DOWNSTREAM_BLOCKERS` rather than unconditional pass. Owner decisions and external evidence are still required for public/production readiness scope, numeric Product success thresholds, Business KPI measurement evidence, and strict owner confirmation of safe reason chips if that confirmation is required. See `.ai/brain/domains/clean_pass_remediation_report.md`.
+The quality verdict remains `PASS_WITH_DOWNSTREAM_BLOCKERS` rather than unconditional pass. Owner decisions and external evidence are still required for public/production readiness scope, numeric Product success thresholds, and Business KPI measurement evidence. See `.ai/brain/domains/clean_pass_remediation_report.md`.
 
 Additional local validation evidence is recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. Static web export smoke is provided by `scripts/smoke-web-export.mjs` and wired into `scripts/diff-gate.sh`. This strengthens command-level evidence for the domain artifact layer and exported web shell but does not prove native smoke, production deployment, observability, or Business KPI readiness.
 
@@ -66,7 +66,7 @@ Unresolved contradictions and high-severity knowledge gaps reduce readiness scor
 
 | Domain | Pass/fail | Score | Epic 3 readiness | Required-file status | Source metadata | Owner role | Strict finding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Product | PASS | 88 | Conditional | Complete | 11 sources plus 2 missing-source rows; confidence/freshness present | Product owner | Strong product map; fixed/default Rzeszow is owner-approved for MVP, while Product success-threshold gaps remain blockers for measurement/readiness claims. |
+| Product | PASS | 88 | Conditional | Complete | 11 sources plus 2 missing-source rows; confidence/freshness present | Product owner | Strong product map; fixed/default Rzeszow is owner-approved for MVP, and safe reason chips are approved by Product Decisions v2. Product success-threshold gaps remain blockers for measurement/readiness claims. |
 | UX | PASS | 84 | Conditional | Complete | 16 sources plus 0 missing-source rows; confidence/freshness present | UX researcher | Flows and states are mapped; controlled user-test evidence is deferred for MVP, while accessibility/native evidence remains future validation work. |
 | Design | PASS | 79 | Conditional | Complete | 12 sources plus 0 missing-source rows; confidence/freshness present | Design system owner | Current implementation evidence is mapped; formal Design authority, visual QA, and accessibility evidence remain blockers. |
 | Architecture | PASS | 78 | Conditional | Complete | 12 sources plus 6 missing-source rows; confidence/freshness present | Architecture review board | Current and future architecture are mapped; current-vs-future service separation and future contract gaps remain blockers. |
@@ -81,7 +81,6 @@ No blocker prevents accepting the Epic 2 domain artifact layer for source-aware 
 
 | Blocker | Affected domains | Evidence |
 | --- | --- | --- |
-| Safe reason-chip scope remains source-backed by Product docs unless strict owner confirmation is required. | Product; UX; Design; Development; Testing; Business | `KC-002`; `KG-SOT-002`; `KG-REQ-003` |
 | Product thresholds and success evidence are missing. Controlled user-test results are deferred for current MVP clean-pass scope. | Product; UX; Testing; Business | `KG-REQ-001`; `KG-BIZ-001` |
 | Formal Design authority and visual/accessibility evidence are missing. | Design; UX; Testing; Development | `KC-004`; `KC-005`; `KG-SOT-003`; `KG-DES-001`; `KG-DES-002`; `KG-DES-003` |
 | Current architecture and future backend/API/database/provider/auth scope need stronger separation. | Architecture; Development; Testing; Operations; Product | `KC-006`; `KC-010`; `KG-SOT-004`; `KG-IMP-001`; `KG-IMP-002` |
@@ -103,7 +102,6 @@ No blocker prevents accepting the Epic 2 domain artifact layer for source-aware 
 
 | Priority | Fix | Owner role | Expected artifact |
 | --- | --- | --- | --- |
-| P1 | Confirm whether safe reason chips require explicit owner approval beyond the current Product docs. | Product owner | Updated `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md` and affected Product/UX/Testing domain files if strict approval is required. |
 | P1 | Decide whether numeric Product thresholds and Business KPI measurement evidence are future scope for MVP clean pass. | Product owner; Business owner; Quality lead | Product success-threshold update, KPI update, or documented deferral decision. |
 | P1 | Add Design authority and accessibility/visual evidence. | Design system owner; Quality lead | Minimal design-system source, contrast/focus/touch-target/native evidence, screenshot or visual QA baseline. |
 | P1 | Split current architecture from future service architecture. | Architecture review board; Engineering lead; Operations owner | Updated architecture source, service-contract stop conditions, future backend/API/database/persistence checklist. |

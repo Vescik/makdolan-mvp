@@ -801,7 +801,7 @@
     },
     {
       "path": ".ai/brain/domains/clean_pass_remediation_report.json",
-      "sizeBytes": 5566,
+      "sizeBytes": 5938,
       "categories": [
         "important"
       ],
@@ -809,7 +809,7 @@
     },
     {
       "path": ".ai/brain/domains/clean_pass_remediation_report.md",
-      "sizeBytes": 7803,
+      "sizeBytes": 7849,
       "categories": [
         "important",
         "doc"
@@ -818,7 +818,7 @@
     },
     {
       "path": ".ai/brain/domains/contradiction_report.md",
-      "sizeBytes": 20553,
+      "sizeBytes": 20558,
       "categories": [
         "important",
         "doc"
@@ -827,7 +827,7 @@
     },
     {
       "path": ".ai/brain/domains/CONTRADICTIONS_AND_GAPS.md",
-      "sizeBytes": 6107,
+      "sizeBytes": 6536,
       "categories": [
         "important",
         "doc"
@@ -1234,7 +1234,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_quality_report.json",
-      "sizeBytes": 13959,
+      "sizeBytes": 13662,
       "categories": [
         "important"
       ],
@@ -1242,7 +1242,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_quality_report.md",
-      "sizeBytes": 14317,
+      "sizeBytes": 13831,
       "categories": [
         "important",
         "doc"
@@ -1358,7 +1358,7 @@
     },
     {
       "path": ".ai/brain/domains/knowledge_gap_report.md",
-      "sizeBytes": 34408,
+      "sizeBytes": 35777,
       "categories": [
         "important",
         "doc"
@@ -1571,7 +1571,7 @@
     },
     {
       "path": ".ai/brain/domains/product/decisions.md",
-      "sizeBytes": 22703,
+      "sizeBytes": 22594,
       "categories": [
         "important",
         "doc"
@@ -1642,7 +1642,7 @@
     },
     {
       "path": ".ai/brain/domains/product/open_questions.md",
-      "sizeBytes": 4400,
+      "sizeBytes": 4435,
       "categories": [
         "important",
         "doc"
@@ -1802,7 +1802,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/acceptance_criteria_quality_report.json",
-      "sizeBytes": 54532,
+      "sizeBytes": 54397,
       "categories": [
         "important"
       ],
@@ -1810,7 +1810,7 @@
     },
     {
       "path": ".ai/brain/domains/testing/acceptance_criteria_quality_report.md",
-      "sizeBytes": 24890,
+      "sizeBytes": 24897,
       "categories": [
         "important",
         "doc"
@@ -3650,7 +3650,7 @@
     },
     {
       "path": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md",
-      "sizeBytes": 3331,
+      "sizeBytes": 3786,
       "categories": [
         "important",
         "doc"

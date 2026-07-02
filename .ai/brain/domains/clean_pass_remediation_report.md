@@ -29,6 +29,12 @@ Epic 2 Phase 01 remains locally certified for publication, but the domain qualit
 
 Decision record: `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`.
 
+## Source-Resolved Decisions
+
+| Area | Resolution | Evidence |
+| --- | --- | --- |
+| Safe reason chips | Approved Product Decisions v2 explicitly permits up to 3 simple reason chips when they do not expose internal scoring or source metadata. Future explanation expansion remains blocked until Product approves new scope. | `docs/product/PRODUCT_DECISIONS.md`; `docs/product/USER_STORIES.md`; `src/domain/recommendations/reasonChips.ts`; `src/domain/recommendations/reasonChips.test.ts`; `src/domain/recommendations/scoring.test.ts` |
+
 ## Locally Remediated
 
 | Area | Previous blocker | Remediation | Evidence |
@@ -48,13 +54,11 @@ Decision record: `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`.
 | Public/production readiness scope | The owner asked for clarification, but has not yet decided whether clean pass must prove launch readiness. This affects hosting, deployment, rollback, observability, incident response, secrets/access, backup/restore, support/compliance, and native release evidence. | Approve public/production readiness as future scope for MVP clean pass, or provide the missing launch-readiness evidence. |
 | Numeric Product success thresholds | PRD metric signals exist, user testing is deferred for MVP, but no pass/fail thresholds or public-readiness thresholds are approved. | Provide thresholds for success, public readiness, and release-readiness claims, or approve deferral from clean-pass scope. |
 | Business KPI formulas, targets, data sources, and baselines | Business artifacts intentionally mark formulas, targets, baselines, and data sources as `TBD`; role-only owners are now accepted. | Provide KPI formulas, target values, data sources, and baselines, or approve measurement evidence as future scope for MVP clean pass. |
-| Safe reason-chip owner confirmation | Product docs now permit up to 3 safe result-card reason chips, but the latest owner input explicitly confirmed only Rzeszow scope. | Confirm the safe reason-chip rule explicitly if strict owner approval is required, or keep the rule source-backed by Product docs. |
 
 ## Owner Questions
 
 1. Should public/production readiness be future scope for Epic 2 MVP clean pass? Recommended answer: yes, because Epic 2 is a knowledge-domain/artifact epic, not a launch-readiness certification.
 2. Should numeric Product success thresholds and Business KPI formulas, target values, data sources, and baselines be future scope for MVP clean pass? Recommended answer: yes, unless measurement readiness is required now.
-3. Do you explicitly approve the already documented rule allowing up to 3 safe result-card reason chips, or should it remain source-backed by Product docs rather than owner-confirmed?
 
 ## Next Action
 

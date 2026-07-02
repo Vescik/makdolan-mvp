@@ -611,12 +611,12 @@
     {
       "issue_id": "AC-ISSUE-002",
       "item_id": "product-feature-006",
-      "issue_type": "acceptance_detail_gap",
+      "issue_type": "coverage_gap",
       "severity": "Medium",
-      "missing_detail": "Result-card criteria mix original 1 to 3 matching tags with current safe reason chips; exact required visible fields and chip limits should be reconciled.",
+      "missing_detail": "Result-card tag and safe reason-chip scope is approved, but rendered card evidence is still incomplete.",
       "affected_domains": ["Product", "UX", "Design", "Development", "Testing"],
-      "recommended_rewrite": "Proposed rewrite: Each result card shows restaurant or brand, menu item name, estimated PLN price, approved tags or safe reasons, and no internal fields; the Product owner must specify whether 1 to 3 tags, reason chips, or both are required.",
-      "testing_implication": "Add adapter/rendered card tests after Product reconciles tag-versus-reason requirements.",
+      "recommended_rewrite": "Proposed rewrite: Each result card shows restaurant or brand, menu item name, estimated PLN price, 1 to 3 matching tags, up to 3 safe reason chips, and no internal fields.",
+      "testing_implication": "Add card adapter/rendered tests only when future UI validation tooling is approved.",
       "source": ["docs/product/USER_STORIES.md", ".ai/brain/domains/product/feature_inventory.json", ".ai/brain/domains/testing/coverage_map.json"],
       "confidence": "High",
       "freshness": "Current"

@@ -38,7 +38,8 @@
       "Local command validation evidence is recorded in docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md.",
       "Static web export smoke evidence is provided by scripts/smoke-web-export.mjs and wired into scripts/diff-gate.sh.",
       "Static accessibility source and contrast smoke evidence is provided by scripts/smoke-accessibility-static.mjs and wired into scripts/diff-gate.sh.",
-      "Owner input accepts fixed/default Rzeszow as current MVP scope, defers controlled user-test results, accepts role-only owners, and defers new browser/component/accessibility tooling."
+      "Owner input accepts fixed/default Rzeszow as current MVP scope, defers controlled user-test results, accepts role-only owners, and defers new browser/component/accessibility tooling.",
+      "Product Decisions v2 resolves safe reason chips for current MVP by allowing up to 3 simple chips without exposing internal scoring or source metadata."
     ],
     "local_validation_evidence": "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
     "owner_decision_evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md",
@@ -46,8 +47,7 @@
     "remaining_clean_pass_blockers": [
       "public_production_readiness_scope_decision",
       "numeric_product_success_thresholds",
-      "business_kpi_formulas_targets_data_sources_and_baselines",
-      "safe_reason_chip_owner_confirmation_if_strict_owner_approval_required"
+      "business_kpi_formulas_targets_data_sources_and_baselines"
     ],
     "verdict_after_remediation": "PASS_WITH_DOWNSTREAM_BLOCKERS"
   },
@@ -63,17 +63,15 @@
       "freshness": "present for source and missing-source records",
       "owner_role": "Product owner",
       "blocking_issues": [
-        "KC-002",
         "KC-003",
         "KG-REQ-001"
       ],
       "non_blocking_warnings": [
         "Fixed/default Rzeszow is owner-approved for current MVP scope.",
-        "Reason-chip Product approval remains source-backed by Product docs unless strict owner confirmation is required.",
+        "Safe reason-chip Product approval is source-backed by Product Decisions v2.",
         "Success metrics are named but thresholds and measured results remain missing."
       ],
       "recommended_fixes": [
-        "Confirm whether safe reason chips require explicit owner approval beyond current Product docs.",
         "Define measurable release-readiness and success thresholds.",
         "Promote accepted criteria from proposal-only status before future implementation."
       ],
@@ -279,7 +277,6 @@
   "blocking_issue_summary": {
     "artifact_acceptance_blockers": [],
     "downstream_epic_3_blockers": [
-      "Safe reason-chip scope remains source-backed by Product docs unless explicit owner confirmation is required.",
       "No formal Design authority or completed visual/accessibility execution evidence for future public/readiness claims.",
       "Current/future architecture separation is incomplete for backend/API/database/provider/auth claims.",
       "Route E2E, rendered component, accessibility execution, native, contract, security, and performance test evidence remains missing for future expanded validation claims.",
@@ -290,7 +287,6 @@
   "recommended_resolution_order": [
     "Resolve the remaining public/production readiness scope decision.",
     "Resolve whether numeric Product thresholds and Business KPI measurement evidence are future scope for MVP clean pass.",
-    "Confirm whether safe reason chips need explicit owner approval beyond current Product docs.",
     "Create expanded Design authority and accessibility/visual evidence before future public/readiness claims.",
     "Separate current and future architecture and define service/persistence stop conditions.",
     "Add route-flow, component, accessibility, native, and performance validation evidence when future validation tooling is approved.",
