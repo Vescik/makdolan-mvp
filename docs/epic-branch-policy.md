@@ -277,7 +277,7 @@ The `final_epic_certification_gate` fails unless the final certificate verdict i
 
 This workflow intentionally does not create a GitHub Release, push commits, merge PRs, tag the repository, deploy, or bypass branch protection. A maintainer may create the GitHub Release only after the final certification artifact returns `PASS`.
 
-Because the workflow does not push, the final certificate artifact must be added to the target branch through the normal protected-branch process before running `create-github-release`. The release workflow intentionally refuses to publish unless `docs/epics/<epic-id>/certificates/final-release-certificate.json` is present on `main` and matches the release inputs and target SHA.
+Because the workflow does not push, the final certificate artifact must be added to the target branch through the normal protected-branch process before running `create-github-release`. The release workflow intentionally refuses to publish unless `docs/epics/<epic-id>/certificates/final-release-certificate.json` is present on `main`, matches the release inputs, and either targets the checked-out `main` HEAD or targets an ancestor of `main` where the only later delta is the final certificate file itself. In the certificate-only case, the release tag points to the certified target SHA, not to the certificate-storage commit.
 
 ### 8. Create GitHub Release
 
@@ -308,7 +308,7 @@ The workflow:
 - Checks out the requested target branch.
 - Refuses to continue unless `target_branch` is `main`.
 - Locates `docs/epics/<epic-id>/certificates/final-release-certificate.json`.
-- Verifies the final certificate is `PASS`, `release_allowed` is `true`, the version and target branch match the workflow inputs, `blocking_findings` is empty, and `target_sha` matches the checked-out `main` HEAD.
+- Verifies the final certificate is `PASS`, `release_allowed` is `true`, the version and target branch match the workflow inputs, `blocking_findings` is empty, and `target_sha` matches either the checked-out `main` HEAD or an ancestor where the only later delta is `docs/epics/<epic-id>/certificates/final-release-certificate.json`.
 - Verifies the Git tag does not already exist.
 - Creates tag `<version>`.
 - Creates GitHub Release `Release <version> - <epic-id>`.

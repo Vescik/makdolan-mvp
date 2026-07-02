@@ -129,8 +129,26 @@ jobs:
           }
 
           const currentSha = cp.execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+          try {
+            cp.execFileSync("git", ["cat-file", "-e", `${cert.target_sha}^{commit}`], { stdio: "ignore" });
+          } catch {
+            fail(`Final certificate target_sha ${cert.target_sha} is not present in checked-out repository history.`);
+          }
+
           if (cert.target_sha !== currentSha) {
-            fail(`Final certificate target_sha ${cert.target_sha} does not match checked-out ${targetBranch} HEAD ${currentSha}.`);
+            const changedFiles = cp.execFileSync(
+              "git",
+              ["diff", "--name-only", `${cert.target_sha}..${currentSha}`],
+              { encoding: "utf8" },
+            ).trim().split("\n").filter(Boolean);
+
+            const allowedCertificateOnlyDelta = changedFiles.length === 1 && changedFiles[0] === certPath;
+            if (!allowedCertificateOnlyDelta) {
+              fail(
+                `Final certificate target_sha ${cert.target_sha} does not match checked-out ${targetBranch} HEAD ${currentSha}, ` +
+                `and the only allowed delta is ${certPath}. Changed files: ${changedFiles.join(", ") || "none"}.`,
+              );
+            }
           }
 
           const releaseBody = [
@@ -147,7 +165,7 @@ jobs:
           ].join("\n");
 
           fs.writeFileSync(".github-release-body.md", releaseBody);
-          fs.appendFileSync(githubOutput, `target_sha=${currentSha}\n`);
+          fs.appendFileSync(githubOutput, `target_sha=${cert.target_sha}\n`);
           fs.appendFileSync(githubOutput, `certificate_path=${certPath}\n`);
           fs.appendFileSync(githubOutput, `release_notes_path=${releaseNotesPath}\n`);
           fs.appendFileSync(githubOutput, `rollback_path=${rollbackPath}\n`);
