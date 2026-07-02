@@ -2453,7 +2453,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 170871,
+      "sizeBytes": 173319,
       "categories": [
         "important",
         "doc"
@@ -3596,7 +3596,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 20491,
+      "sizeBytes": 21255,
       "categories": [
         "important",
         "doc"
@@ -3613,7 +3613,7 @@
     },
     {
       "path": "docs/epics/epic-2/EPIC.md",
-      "sizeBytes": 2608,
+      "sizeBytes": 2673,
       "categories": [
         "important",
         "doc"
@@ -3622,7 +3622,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 42401,
+      "sizeBytes": 42553,
       "categories": [
         "important",
         "doc"
@@ -3631,7 +3631,7 @@
     },
     {
       "path": "docs/epics/epic-2/RELEASE_NOTES.md",
-      "sizeBytes": 1632,
+      "sizeBytes": 1771,
       "categories": [
         "important",
         "doc"
@@ -3640,7 +3640,7 @@
     },
     {
       "path": "docs/epics/epic-2/RISK_REGISTER.md",
-      "sizeBytes": 4443,
+      "sizeBytes": 4465,
       "categories": [
         "important",
         "doc"
@@ -3649,7 +3649,7 @@
     },
     {
       "path": "docs/epics/epic-2/ROLLBACK.md",
-      "sizeBytes": 5505,
+      "sizeBytes": 5621,
       "categories": [
         "important",
         "doc"

@@ -1948,3 +1948,24 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 prompt `MIP-E2-VAL-001`.
+
+## 2026-07-02: Epic 2 Phase 01 Certification Readiness
+
+- Memory ID: `memory-implementation-2026-07-02-epic-2-phase-01-certification-readiness`.
+- Status: `active`.
+- Created: 2026-07-02.
+- Last reviewed: 2026-07-02.
+- Review after: 2026-08-02.
+- Changed: Audited Epic 2 Phase 01 local certification readiness after `MIP-E2-VAL-001`.
+- Changed: Updated `docs/epics/epic-2/PHASES.md` Phase 01 acceptance checkboxes from pending to complete where existing structural and domain-quality evidence supports completion.
+- Changed: Updated `docs/epics/epic-2/EPIC.md`, `ACCEPTANCE.md`, `RELEASE_NOTES.md`, `ROLLBACK.md`, and `RISK_REGISTER.md` with local Phase 01 certification-readiness status, local validation evidence, security preflight evidence, release-note readiness, rollback review, and risk-review timing.
+- Certification scope: Phase 01 local publication readiness only. Final epic release certification remains blocked until a local phase certificate exists, GitHub PR checks pass, remote Codex review passes, required human review is complete if applicable, the epic PR is merged to `main`, and final release certification passes.
+- Source evidence: `docs/local-phase-certification.md`, `docs/epic-branch-policy.md`, `docs/epics/epic-2/EPIC.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `docs/epics/epic-2/RELEASE_NOTES.md`, `docs/epics/epic-2/ROLLBACK.md`, and `docs/epics/epic-2/RISK_REGISTER.md`.
+- Validation: certification readiness structural check: PASS, verified eight domains, required files, source confidence/freshness, Phase 01 acceptance checklist completion, domain quality score 81, and Epic 3 readiness score 78.
+- Validation: npm run brain:index: PASS, indexed 466 files across 86 directories and refreshed `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: bash scripts/diff-gate.sh: PASS, diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, and web export passed.
+- Review: Certification audit separated local Phase 01 publication readiness from final epic release readiness; final epic certification is not yet allowed.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 phase certification readiness.

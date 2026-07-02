@@ -19,10 +19,10 @@ Epic 2 is done only when every applicable item below is complete and supported b
 
 | Check | Required? | Evidence |
 | --- | --- | --- |
-| `npm run typecheck` | yes | `pending` |
-| `npm run lint` | yes | `pending` |
-| `npm run test` | yes | `pending` |
-| `npm run build:web` | yes for web/app changes | `pending` |
+| `npm run typecheck` | yes | `PASS via bash scripts/diff-gate.sh on 2026-07-02` |
+| `npm run lint` | yes | `PASS via bash scripts/diff-gate.sh on 2026-07-02` |
+| `npm run test` | yes | `PASS via bash scripts/diff-gate.sh on 2026-07-02; 28 tests passed` |
+| `npm run build:web` | yes for web/app changes | `PASS via bash scripts/diff-gate.sh on 2026-07-02` |
 | GitHub Actions required checks | yes before merge | `pending` |
 | Remote Codex review | when configured | `pending` |
 
@@ -30,18 +30,18 @@ Epic 2 is done only when every applicable item below is complete and supported b
 
 | Check | Required? | Evidence |
 | --- | --- | --- |
-| Security preflight reviewed | yes for large, ambiguous, security-sensitive, automation, governance, or multi-file work | `pending` |
-| No secrets committed | yes | `pending` |
-| Generated text secret scan | when AI Brain, docs, or generated artifacts changed | `pending` |
-| Auth/payment/database/release risk reviewed | when applicable | `pending` |
-| Rollback/recovery reviewed | yes | `pending` |
+| Security preflight reviewed | yes for large, ambiguous, security-sensitive, automation, governance, or multi-file work | `reviewed on 2026-07-02 before local phase certification audit` |
+| No secrets committed | yes | `PASS via npm run brain:health generated text secret scan on 2026-07-02; .env.local values were not read or persisted` |
+| Generated text secret scan | when AI Brain, docs, or generated artifacts changed | `PASS via npm run brain:health on 2026-07-02; 350 generated text files scanned` |
+| Auth/payment/database/release risk reviewed | when applicable | `not applicable to Phase 01 docs/AI Brain domain artifacts; no app auth, payment, database, deployment, or release behavior changed` |
+| Rollback/recovery reviewed | yes | `reviewed on 2026-07-02 in ROLLBACK.md; docs/AI Brain artifact rollback is revert/amend before publication` |
 
 ## Required Documentation
 
 | Document | Required? | Status | Notes |
 | --- | --- | --- | --- |
 | `EPIC.md` | yes | `started` | Epic identity and startup scope recorded. |
-| `PHASES.md` | yes | `in-progress` | Phase 01 Knowledge Domains scope recorded. |
+| `PHASES.md` | yes | `implemented-pending-local-certificate` | Phase 01 Knowledge Domains scope, acceptance evidence, validation evidence, and certificate requirement recorded. |
 | `ACCEPTANCE.md` | yes | `updated` | Epic-level and Phase 01 definition of done recorded. |
 | `RELEASE_NOTES.md` | yes | `updated` | Developer-facing domain-layer note recorded. |
 | `ROLLBACK.md` | yes | `updated` | Phase 01 rollback considerations recorded. |
@@ -105,19 +105,19 @@ Epic 2 is done only when every applicable item below is complete and supported b
 
 ## Required Release Notes
 
-- [ ] User-facing changes are documented.
-- [ ] Developer-facing changes are documented.
-- [ ] Breaking changes are documented or explicitly marked none.
-- [ ] Migration notes are documented or explicitly marked none.
-- [ ] Known limitations are documented.
+- [x] User-facing changes are documented as none for Phase 01 local work.
+- [x] Developer-facing changes are documented.
+- [x] Breaking changes are documented or explicitly marked none.
+- [x] Migration notes are documented or explicitly marked none.
+- [x] Known limitations are documented.
 
 ## Required Rollback Notes
 
-- [ ] Rollback strategy is documented.
-- [ ] Database rollback notes are documented or explicitly marked not applicable.
-- [ ] Feature flag rollback notes are documented or explicitly marked not applicable.
-- [ ] Deployment rollback notes are documented or explicitly marked not applicable.
-- [ ] Manual recovery notes are documented.
+- [x] Rollback strategy is documented.
+- [x] Database rollback notes are documented or explicitly marked not applicable.
+- [x] Feature flag rollback notes are documented or explicitly marked not applicable.
+- [x] Deployment rollback notes are documented or explicitly marked not applicable.
+- [x] Manual recovery notes are documented.
 
 ## Final Acceptance Decision
 

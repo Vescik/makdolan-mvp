@@ -53,6 +53,6 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 
 | Check | Required? | Evidence |
 | --- | --- | --- |
-| Rollback path reviewed | yes | `pending phase certification` |
+| Rollback path reviewed | yes | `reviewed for phase-01 local certification on 2026-07-02` |
 | Data safety reviewed | when applicable | `not applicable during startup` |
-| Release notes align with rollback notes | yes | `pending final certification` |
+| Release notes align with rollback notes | yes | `aligned for phase-01 local certification on 2026-07-02; final release alignment remains pending final certification` |

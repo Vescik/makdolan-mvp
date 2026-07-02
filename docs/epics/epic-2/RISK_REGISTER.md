@@ -31,8 +31,8 @@ Track active Epic 2 risks here. Keep resolved risks for traceability.
 | Field | Value |
 | --- | --- |
 | Review cadence | `Every phase certification` |
-| Last reviewed | `2026-07-01` |
-| Next review | `Before phase-01 certification` |
+| Last reviewed | `2026-07-02` |
+| Next review | `Before push or PR update after phase-01 certificate` |
 | Owner | `Makdolan maintainers` |
 
 ## Notes

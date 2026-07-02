@@ -4,13 +4,13 @@ Use this file as the draft source for the final GitHub Release notes after Epic 
 
 ## Summary
 
-Pending. Add a short summary after approved phase scope is implemented.
+Phase 01 adds the Epic 2 Knowledge Domains artifact layer for future agent planning and Epic 3 retrieval/impact-analysis work. No app runtime behavior changes are included.
 
 ## User-Facing Changes
 
 | Change | Impact | Notes |
 | --- | --- | --- |
-| `Pending` | `Pending` | Add user-facing changes during implementation phases. |
+| `None` | `No user-facing app behavior changed.` | Phase 01 is documentation and AI Brain domain artifact work only. |
 
 ## Developer-Facing Changes
 
