@@ -2300,7 +2300,7 @@
     },
     {
       "path": ".ai/brain/intelligence/context/context_packet.schema.json",
-      "sizeBytes": 4572,
+      "sizeBytes": 8962,
       "categories": [
         "important"
       ],
@@ -2308,7 +2308,7 @@
     },
     {
       "path": ".ai/brain/intelligence/context/packet_examples.md",
-      "sizeBytes": 5865,
+      "sizeBytes": 9667,
       "categories": [
         "important",
         "doc"
@@ -2335,7 +2335,7 @@
     },
     {
       "path": ".ai/brain/intelligence/impact/impact_examples.md",
-      "sizeBytes": 4718,
+      "sizeBytes": 7151,
       "categories": [
         "important",
         "doc"
@@ -2344,7 +2344,7 @@
     },
     {
       "path": ".ai/brain/intelligence/impact/impact_report.schema.json",
-      "sizeBytes": 5999,
+      "sizeBytes": 9481,
       "categories": [
         "important"
       ],
@@ -2406,7 +2406,7 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/validation_checklist.md",
-      "sizeBytes": 4011,
+      "sizeBytes": 4657,
       "categories": [
         "important",
         "doc"
@@ -2596,7 +2596,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 179741,
+      "sizeBytes": 182276,
       "categories": [
         "important",
         "doc"
@@ -3843,7 +3843,7 @@
     },
     {
       "path": "docs/epics/epic-3/ACCEPTANCE.md",
-      "sizeBytes": 3421,
+      "sizeBytes": 3560,
       "categories": [
         "important",
         "doc"
@@ -3860,7 +3860,7 @@
     },
     {
       "path": "docs/epics/epic-3/certificates/phase-01-certificate.json",
-      "sizeBytes": 3180,
+      "sizeBytes": 3304,
       "categories": [
         "important"
       ],
@@ -3877,7 +3877,7 @@
     },
     {
       "path": "docs/epics/epic-3/PHASES.md",
-      "sizeBytes": 3882,
+      "sizeBytes": 4450,
       "categories": [
         "important",
         "doc"

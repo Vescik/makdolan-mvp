@@ -20,6 +20,7 @@ The epic is done only when every applicable item below is complete and supported
 | Check | Required? | Evidence |
 | --- | --- | --- |
 | `jq empty` for Intelligence Layer JSON schemas | yes | Required before Phase 01 certificate. |
+| Schema field coverage check | yes | Required before Phase 01 certificate; must cover checker-required retrieval/context/impact fields. |
 | `npm run brain:health` | yes | Required before Phase 01 certificate. |
 | `npm run brain:index` | yes | Required before Phase 01 certificate. |
 | `git diff --check` | yes | Required before Phase 01 certificate. |

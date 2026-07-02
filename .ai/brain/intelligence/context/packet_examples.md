@@ -26,6 +26,8 @@ These examples show the expected shape of future Phase 04 context packet generat
   "packet_type": "maker",
   "packet_id": "context-maker-epic3-phase02-retrieval",
   "task": "Implement source-aware retrieval and JSON search output.",
+  "objective": "Plan Phase 02 retrieval work from canonical retrieval contracts and Epic 2 source artifacts.",
+  "intent": "Give the Maker the minimum source-aware context needed to plan retrieval implementation without expanding scope.",
   "phase": "DISCOVER",
   "audience": "Maker agent",
   "generated_at": "2026-07-02T00:00:00Z",
@@ -51,6 +53,45 @@ These examples show the expected shape of future Phase 04 context packet generat
       "lifecycle_status": "active"
     }
   ],
+  "source_evidence": [
+    {
+      "source_path": ".ai/brain/governance/retrieval-contracts.md",
+      "source_id": "ai-brain-retrieval-contracts",
+      "claim": "Future JSON search output must preserve source metadata and remain local-first.",
+      "evidence_type": "governance",
+      "confidence": "High",
+      "validation_status": "validated"
+    }
+  ],
+  "relevant_domains": [
+    {
+      "domain": "Development",
+      "owner_role": "Engineering lead",
+      "reason": "Phase 02 would change local AI Brain retrieval scripts if approved.",
+      "confidence": "High"
+    },
+    {
+      "domain": "Testing",
+      "owner_role": "Quality lead",
+      "reason": "JSON output and schema conformance need validation evidence.",
+      "confidence": "High"
+    }
+  ],
+  "ranked_results": {
+    "ranking_status": "policy-placeholder",
+    "policy": "Phase 01 and Phase 02 do not implement authority-aware ranking; Phase 03 owns ranking.",
+    "results": []
+  },
+  "dependencies": [
+    {
+      "dependency_id": "XD-018",
+      "source_domain": "Development",
+      "target_domain": "Testing",
+      "dependency_type": "testing",
+      "source_path": ".ai/brain/domains/cross_domain_dependency_map.json",
+      "confidence": "High"
+    }
+  ],
   "required_reads": [
     ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
     ".ai/brain/governance/retrieval-contracts.md",
@@ -71,6 +112,15 @@ These examples show the expected shape of future Phase 04 context packet generat
       "id": "KG-E3-001",
       "summary": "Epic 3 retrieval output has no authority-aware JSON implementation, ranking contract, or validation harness yet.",
       "severity": "Medium",
+      "source_path": ".ai/brain/domains/knowledge_gap_report.md"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "KG-E3-001",
+      "question": "What exact validation harness should prove future JSON retrieval output conforms to the schema?",
+      "owner_role": "Quality lead",
+      "blocking_status": "blocking",
       "source_path": ".ai/brain/domains/knowledge_gap_report.md"
     }
   ],
@@ -98,6 +148,8 @@ These examples show the expected shape of future Phase 04 context packet generat
   "packet_type": "checker",
   "packet_id": "context-checker-epic3-phase02-retrieval",
   "task": "Review source-aware retrieval and JSON search output.",
+  "objective": "Check whether future Phase 02 retrieval output preserves required source-aware metadata.",
+  "intent": "Give the Checker acceptance criteria and source evidence for reviewing retrieval implementation.",
   "phase": "REVIEW",
   "audience": "Checker agent",
   "generated_at": "2026-07-02T00:00:00Z",
@@ -123,6 +175,47 @@ These examples show the expected shape of future Phase 04 context packet generat
       "lifecycle_status": "draft"
     }
   ],
+  "source_evidence": [
+    {
+      "source_path": ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
+      "source_id": null,
+      "claim": "Retrieval records must include source path, source class, authority, confidence, freshness, contradictions, gaps, and validation status.",
+      "evidence_type": "source",
+      "confidence": "High",
+      "validation_status": "validated"
+    }
+  ],
+  "relevant_domains": [
+    {
+      "domain": "AI Brain retrieval",
+      "owner_role": "AI Brain maintainers",
+      "reason": "The review target is retrieval output shape.",
+      "confidence": "High"
+    }
+  ],
+  "ranked_results": {
+    "ranking_status": "policy-placeholder",
+    "policy": "Checker should verify ranking placeholders remain explicit until Phase 03 implements ranking.",
+    "results": [
+      {
+        "rank": 1,
+        "source_path": ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
+        "source_id": null,
+        "source_class": "canonical",
+        "authority": "Defines the required JSON shape for one retrieval record.",
+        "confidence": "High",
+        "freshness": {
+          "last_reviewed": "2026-07-02",
+          "review_after": "2026-08-02",
+          "freshness_label": "Current",
+          "stale": false,
+          "source_last_updated": "2026-07-02"
+        },
+        "rank_explanation": "Canonical Phase 01 schema is the primary review source for retrieval record shape."
+      }
+    ]
+  },
+  "dependencies": [],
   "required_reads": [
     ".ai/brain/intelligence/validation/validation_checklist.md",
     ".ai/brain/governance/source-of-truth-map.md",
@@ -142,6 +235,15 @@ These examples show the expected shape of future Phase 04 context packet generat
       "id": "KG-E3-001",
       "summary": "Retrieval implementation and validation harness are not yet present before Phase 02.",
       "severity": "Medium",
+      "source_path": ".ai/brain/domains/knowledge_gap_report.md"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "KG-E3-001",
+      "question": "Has the future retrieval implementation added schema conformance checks?",
+      "owner_role": "Quality lead",
+      "blocking_status": "blocking",
       "source_path": ".ai/brain/domains/knowledge_gap_report.md"
     }
   ],

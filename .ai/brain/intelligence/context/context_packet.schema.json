@@ -10,17 +10,24 @@
     "packet_type",
     "packet_id",
     "task",
+    "objective",
+    "intent",
     "phase",
     "audience",
     "generated_at",
     "generated_by",
     "lifecycle_status",
     "source_records",
+    "source_evidence",
+    "relevant_domains",
+    "ranked_results",
+    "dependencies",
     "required_reads",
     "context_summary",
     "constraints",
     "contradictions",
     "gaps",
+    "open_questions",
     "validation_requirements",
     "stop_conditions",
     "handoff_notes"
@@ -30,6 +37,16 @@
     "packet_type": { "enum": ["maker", "checker", "handoff", "review"] },
     "packet_id": { "type": "string", "minLength": 1 },
     "task": { "type": "string", "minLength": 1 },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Specific work objective the packet is meant to support."
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Why the packet exists and how the receiver should use it."
+    },
     "phase": { "enum": ["DISCOVER", "PLAN", "EXECUTE", "VERIFY", "ITERATE", "REVIEW", "HANDOFF"] },
     "audience": { "type": "string" },
     "generated_at": { "type": ["string", "null"], "format": "date-time" },
@@ -39,6 +56,37 @@
       "type": "array",
       "items": { "$ref": "#/$defs/source_record" },
       "minItems": 1
+    },
+    "source_evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source_evidence" },
+      "minItems": 1,
+      "description": "Source-backed evidence records supporting the packet summary, constraints, and stop conditions."
+    },
+    "relevant_domains": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/domain_record" },
+      "minItems": 1
+    },
+    "ranked_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ranking_status", "policy", "results"],
+      "properties": {
+        "ranking_status": {
+          "enum": ["not-implemented", "policy-placeholder", "generated", "TBD"]
+        },
+        "policy": { "type": "string" },
+        "results": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ranked_result" }
+        }
+      },
+      "description": "Future ranking output or an explicit Phase 01 placeholder. Phase 01 must use a non-implemented placeholder."
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/dependency_reference" }
     },
     "required_reads": {
       "type": "array",
@@ -59,6 +107,10 @@
     "gaps": {
       "type": "array",
       "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/open_question" }
     },
     "validation_requirements": {
       "type": "array",
@@ -107,6 +159,58 @@
         "lifecycle_status": { "$ref": "#/$defs/lifecycle_status" }
       }
     },
+    "source_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_path", "source_id", "claim", "evidence_type", "confidence", "validation_status"],
+      "properties": {
+        "source_path": { "type": "string" },
+        "source_id": { "type": ["string", "null"] },
+        "claim": { "type": "string" },
+        "evidence_type": { "enum": ["source", "test", "governance", "memory", "generated", "TBD"] },
+        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+        "validation_status": { "$ref": "#/$defs/validation_status" }
+      }
+    },
+    "domain_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "owner_role", "reason", "confidence"],
+      "properties": {
+        "domain": { "type": "string" },
+        "owner_role": { "type": "string" },
+        "reason": { "type": "string" },
+        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] }
+      }
+    },
+    "ranked_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rank", "source_path", "source_id", "source_class", "authority", "confidence", "freshness", "rank_explanation"],
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1 },
+        "source_path": { "type": "string" },
+        "source_id": { "type": ["string", "null"] },
+        "source_class": { "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"] },
+        "authority": { "type": "string" },
+        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+        "freshness": { "$ref": "#/$defs/freshness" },
+        "rank_explanation": { "type": "string" }
+      }
+    },
+    "dependency_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dependency_id", "source_domain", "target_domain", "dependency_type", "source_path", "confidence"],
+      "properties": {
+        "dependency_id": { "type": "string" },
+        "source_domain": { "type": "string" },
+        "target_domain": { "type": "string" },
+        "dependency_type": { "type": "string" },
+        "source_path": { "type": "string" },
+        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] }
+      }
+    },
     "freshness": {
       "type": "object",
       "additionalProperties": false,
@@ -132,6 +236,18 @@
         "id": { "type": "string" },
         "summary": { "type": "string" },
         "severity": { "type": ["string", "null"] },
+        "source_path": { "type": ["string", "null"] }
+      }
+    },
+    "open_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "question", "owner_role", "blocking_status"],
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "type": "string" },
+        "owner_role": { "type": "string" },
+        "blocking_status": { "enum": ["blocking", "non-blocking", "deferred", "TBD"] },
         "source_path": { "type": ["string", "null"] }
       }
     },

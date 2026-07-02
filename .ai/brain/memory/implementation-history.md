@@ -2037,3 +2037,35 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: captured with `npm run brain:memory:update`.
+
+## 2026-07-02: Epic 3 Phase 01 Checker Schema Alignment
+
+- Memory ID: `memory-implementation-2026-07-02-epic-3-phase-01-checker-schema-alignment`.
+- Status: `active`.
+- Created: 2026-07-02.
+- Last reviewed: 2026-07-02.
+- Review after: 2026-08-01.
+- Changed: Addressed the Epic 3 Phase 01 checker finding that context and impact schemas did not expose every required field by exact checker-facing name.
+- Changed: Added required context packet fields for objective, intent, relevant domains, source evidence, ranked results, dependencies, and open questions while preserving docs-only Phase 01 scope.
+- Changed: Added required impact report fields for change target, affected domains, direct impacts, indirect impacts, dependency paths, risks, blockers, and validation requirements while preserving docs-only Phase 01 scope.
+- Changed: Updated Intelligence examples, validation checklist, and Epic 3 workspace acceptance/status docs so future checks include JSON/YAML parsing and exact field coverage.
+- Source evidence: `.ai/brain/intelligence/context/context_packet.schema.json`.
+- Source evidence: `.ai/brain/intelligence/impact/impact_report.schema.json`.
+- Source evidence: `.ai/brain/intelligence/context/packet_examples.md`.
+- Source evidence: `.ai/brain/intelligence/impact/impact_examples.md`.
+- Source evidence: `.ai/brain/intelligence/validation/validation_checklist.md`.
+- Source evidence: `docs/epics/epic-3/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/intelligence/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: Node schema field coverage check: PASS for retrieval, context, and impact exact required fields.
+- Validation: `jq empty` for retrieval, context, and impact JSON schemas: PASS.
+- Validation: Markdown JSON example block parse checks for retrieval, context, and impact examples: PASS.
+- Validation: Ruby YAML parse for `.ai/brain/intelligence/INTELLIGENCE_SCHEMA.yaml`: PASS.
+- Validation: `npm run brain:index`: PASS.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS.
+- Review: Local checker review found blocking schema naming gaps, fixed them, and revalidated before recertification.
+- Supersedes: the Phase 01 implementation memory note that said no separate checker review was run.
+- Superseded by: none.
+- Memory note: manual durable memory update for checker-driven schema alignment.

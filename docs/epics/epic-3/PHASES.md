@@ -6,7 +6,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Phase number | Phase name | Goal | Expected files/components | Acceptance criteria | Required tests | Local certificate status | GitHub PR status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `phase-01` | `intelligence-layer-contracts` | Create local source-aware Intelligence Layer contracts without runtime implementation. | `.ai/brain/intelligence/`, AI Brain index, memory, epic workspace | Required contract files exist; schemas preserve source-aware metadata; no runtime code is added. | `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `not-certified` | `not-opened` |
+| `phase-01` | `intelligence-layer-contracts` | Create local source-aware Intelligence Layer contracts without runtime implementation. | `.ai/brain/intelligence/`, AI Brain index, memory, epic workspace | Required contract files exist; schemas preserve source-aware metadata and checker-required context/impact fields; no runtime code is added. | `jq empty`, schema field coverage check, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
 
 ## Phase Template
 
@@ -36,6 +36,8 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [x] `.ai/brain/intelligence/README.md` exists.
 - [x] `INTELLIGENCE_SCHEMA.md` and `INTELLIGENCE_SCHEMA.yaml` exist.
 - [x] Retrieval, context, and impact schemas live under their capability folders.
+- [x] Context schema includes objective, intent, relevant domains, source evidence, ranking placeholder, dependencies, contradictions, gaps, open questions, validation requirements, and stop conditions.
+- [x] Impact schema includes change target, affected domains, direct and indirect impacts, dependency paths, risks, blockers, gaps, contradictions, validation requirements, and confidence.
 - [x] Ranking and dependency reasoning are documented as future policy only.
 - [x] Search, packet, and impact examples preserve metadata shape.
 - [x] Validation checklist and Epic 4 handoff placeholder exist.
@@ -47,6 +49,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Command or check | Required? | Expected result | Evidence |
 | --- | --- | --- | --- |
 | `jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json .ai/brain/intelligence/context/context_packet.schema.json .ai/brain/intelligence/impact/impact_report.schema.json` | yes | `PASS` | Required before certificate. |
+| Schema field coverage check | yes | `PASS` | Verifies checker-required retrieval/context/impact fields. |
 | `npm run brain:health` | yes | `PASS` | Required before certificate. |
 | `npm run brain:index` | yes | `PASS` | Required before certificate. |
 | `git diff --check` | yes | `PASS` | Required before certificate. |

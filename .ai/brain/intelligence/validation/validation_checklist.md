@@ -49,6 +49,11 @@ Phase 01 schemas must preserve:
 - Generated timestamp.
 - Generated-by metadata.
 
+Phase 01 capability schemas must also expose the checker-required contract fields:
+
+- `context/context_packet.schema.json`: `objective`, `intent`, `relevant_domains`, `source_evidence`, `ranked_results`, `dependencies`, `contradictions`, `gaps`, `open_questions`, `validation_requirements`, and `stop_conditions`.
+- `impact/impact_report.schema.json`: `change_target`, `affected_domains`, `direct_impacts`, `indirect_impacts`, `dependency_paths`, `risks`, `blockers`, `gaps`, `contradictions`, `validation_requirements`, and `confidence`.
+
 Phase 01 must not add:
 
 - Retrieval engine implementation.
@@ -73,6 +78,8 @@ npm run brain:index
 git diff --check
 bash scripts/diff-gate.sh
 ```
+
+Also run JSON parse and field coverage checks for the capability schemas when Phase 01 contracts change.
 
 Skip app-specific validation only when no app source, tests, routes, package scripts, app config, build config, or runtime behavior changed.
 

@@ -26,6 +26,11 @@ These examples show expected future Phase 05 impact report shape. They are examp
   "report_type": "impact_report",
   "report_id": "impact-preference-tag-change",
   "change_description": "Add a new preference tag to recommendation filtering.",
+  "change_target": {
+    "target_type": "domain",
+    "target_path": "src/domain/recommendations/",
+    "summary": "Potential future change to preference vocabulary and scoring inputs."
+  },
   "generated_at": "2026-07-02T00:00:00Z",
   "generated_by": "future npm run brain:impact -- --json",
   "lifecycle_status": "draft",
@@ -47,6 +52,51 @@ These examples show expected future Phase 05 impact report shape. They are examp
       "owner_role": "AI Brain maintainers",
       "validation_status": "validated",
       "lifecycle_status": "active"
+    }
+  ],
+  "affected_domains": [
+    {
+      "domain": "Product",
+      "owner_role": "Product owner",
+      "impact_type": "direct",
+      "confidence": "High"
+    },
+    {
+      "domain": "Development",
+      "owner_role": "Engineering lead",
+      "impact_type": "direct",
+      "confidence": "High"
+    },
+    {
+      "domain": "Testing",
+      "owner_role": "Quality lead",
+      "impact_type": "validation",
+      "confidence": "High"
+    }
+  ],
+  "direct_impacts": [
+    {
+      "target": "src/domain/recommendations/",
+      "impact": "Preference vocabulary can affect deterministic scoring and filters.",
+      "source_path": ".ai/brain/domains/epic_3_impact_analysis_seed_map.json",
+      "confidence": "High"
+    }
+  ],
+  "indirect_impacts": [
+    {
+      "target": "src/screens/PreferencesScreen.tsx",
+      "impact": "Preference labels or selected states may need UI and accessibility review if implementation scope is approved.",
+      "source_path": ".ai/brain/domains/cross_domain_dependency_map.json",
+      "confidence": "High"
+    }
+  ],
+  "dependency_paths": [
+    {
+      "path_id": "path-preference-product-development-testing",
+      "dependency_ids": ["XD-004", "XD-018"],
+      "domains": ["Product", "Development", "Testing"],
+      "summary": "Product preference scope affects implementation; implementation changes require testing evidence.",
+      "confidence": "High"
     }
   ],
   "matched_domains": [
@@ -107,6 +157,27 @@ These examples show expected future Phase 05 impact report shape. They are examp
     "Use Domain Logic profile if scoring/filtering changes.",
     "Escalate to UI/Screens profile if preference UI changes.",
     "Run npm run typecheck, npm test, npm run lint, npm run build:web, and git diff --check when UI and domain logic both change."
+  ],
+  "risks": [
+    {
+      "id": "risk-preference-scope-expansion",
+      "summary": "A new preference tag could expand Product scope without an accepted decision.",
+      "severity": "medium",
+      "mitigation": "Require Product source evidence before implementation."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "blocker-product-approval",
+      "summary": "Implementation is blocked if the preference tag is not approved by Product source-of-truth.",
+      "blocking_status": "blocking",
+      "required_resolution": "Add or cite an accepted Product decision before implementation."
+    }
+  ],
+  "validation_requirements": [
+    "Use Domain Logic profile if recommendation scoring or filtering changes.",
+    "Use UI/Screens profile if visible preference UI changes.",
+    "Run AI Brain impact validation again after source changes."
   ],
   "contradictions": [],
   "gaps": [],
