@@ -1,0 +1,501 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "ux",
+  "artifact_id": "domain-ux-flow-inventory",
+  "owner_role": "UX researcher",
+  "status": "active",
+  "last_updated": "2026-06-29",
+  "review_after": "2026-07-29",
+  "source_authority_legend": [
+    {
+      "source_class": "Shipped implementation",
+      "meaning": "Current app route, screen, domain, or test code.",
+      "ux_flow_usage": "Highest-confidence evidence for behavior that currently exists."
+    },
+    {
+      "source_class": "Approved product or UX requirement",
+      "meaning": "Product scope, user story, acceptance, or UX plan accepted as current project guidance.",
+      "ux_flow_usage": "Authority for intended flow scope when it does not conflict with shipped behavior."
+    },
+    {
+      "source_class": "Validation evidence or plan",
+      "meaning": "Manual smoke checklist, user-testing plan, feedback template, or executable test.",
+      "ux_flow_usage": "Evidence for expected validation coverage; plans/templates are not completed user-test results."
+    },
+    {
+      "source_class": "Advisory backlog or checkpoint",
+      "meaning": "Candidate backlog, checkpoint, roadmap, or future-scope note.",
+      "ux_flow_usage": "May identify incomplete or proposed flows, but must not be treated as approved implementation scope."
+    },
+    {
+      "source_class": "Generated AI Brain artifact",
+      "meaning": "Domain summaries, generated maps, memories, and inventories.",
+      "ux_flow_usage": "Retrieval and routing aid only; never source-of-truth without linked primary evidence."
+    }
+  ],
+  "flows": [
+    {
+      "flow_id": "UX-FLOW-001",
+      "flow_name": "Budget-first recommendation flow",
+      "user_goal": "Get food suggestions that fit a budget.",
+      "persona": "Budget-constrained undecided eater; student or young working person.",
+      "entry_point": "/",
+      "steps": [
+        "Enter valid budget",
+        "Continue to preferences",
+        "Optionally select preferences",
+        "Show results",
+        "Open recommendation details"
+      ],
+      "exit_condition": "Recommendation details screen opens for selected item.",
+      "success_state": "User sees item, restaurant, estimated price, reason chips, and tags.",
+      "failure_state": "Invalid budget or no results routes into recovery flows.",
+      "empty_state": "Handled by UX-FLOW-004 when no recommendations match.",
+      "error_state": "Handled by UX-FLOW-003 for invalid budgets and UX-FLOW-005 for missing details item.",
+      "permissions_involved": "None in current local MVP.",
+      "related_product_feature": "Budget-first search; simple recommendations; recommendation details.",
+      "related_screens": ["HomeBudgetScreen", "PreferencesScreen", "RecommendationResultsScreen", "RecommendationDetailsScreen"],
+      "dependencies": ["Product scope", "recommendation scoring", "route params", "Testing smoke flow"],
+      "source": ["docs/product/MVP_SCOPE.md", "docs/product/USER_STORIES.md", "app/", "src/screens/", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "open_questions": ["Are controlled users able to complete the flow without facilitator help?"]
+    },
+    {
+      "flow_id": "UX-FLOW-002",
+      "flow_name": "Preference selection flow",
+      "user_goal": "Narrow recommendations with simple optional preferences.",
+      "persona": "User who wants relevance without complex filters.",
+      "entry_point": "/preferences",
+      "steps": ["Read prompt", "Toggle zero or more chips", "Submit to results"],
+      "exit_condition": "Results screen receives budget and selected preference CSV.",
+      "success_state": "Results prioritize matching tags and show readable Polish labels.",
+      "failure_state": "Malformed budget forwarded from params fails later on results.",
+      "empty_state": "No empty state required because preference list is static.",
+      "error_state": "No inline error state on preferences; invalid budget is handled on results.",
+      "permissions_involved": "None.",
+      "related_product_feature": "Simple preference selection.",
+      "related_screens": ["PreferencesScreen", "RecommendationResultsScreen"],
+      "dependencies": ["Product tag vocabulary", "tag-label mapping", "Testing label checks"],
+      "source": ["docs/product/USER_STORIES.md", "src/screens/PreferencesScreen.tsx", "src/domain/recommendations/tagLabels.ts", "src/domain/recommendations/tagLabels.test.ts"],
+      "confidence": "High",
+      "freshness": "Current",
+      "open_questions": ["Do users understand Sycące, Mały posiłek, and Szybka opcja without explanation?"]
+    },
+    {
+      "flow_id": "UX-FLOW-003",
+      "flow_name": "Invalid budget recovery flow",
+      "user_goal": "Recover after missing or invalid budget input.",
+      "persona": "Budget-constrained undecided eater.",
+      "entry_point": "/ or /results with invalid budget param",
+      "steps": ["Enter empty, non-numeric, zero, or negative budget", "See Polish validation copy", "Return/change budget"],
+      "exit_condition": "User provides valid positive budget.",
+      "success_state": "Valid budget continues to preferences and results.",
+      "failure_state": "User remains blocked until valid budget exists.",
+      "empty_state": "Not applicable.",
+      "error_state": "Inline error on Home; results-level error with Wpisz budzet action when invalid params reach results.",
+      "permissions_involved": "None.",
+      "related_product_feature": "Budget validation.",
+      "related_screens": ["HomeBudgetScreen", "RecommendationResultsScreen"],
+      "dependencies": ["Budget validation helper", "budget validation tests"],
+      "source": ["src/screens/HomeBudgetScreen.tsx", "src/screens/RecommendationResultsScreen.tsx", "src/screens/budgetValidation.ts", "src/screens/budgetValidation.test.ts"],
+      "confidence": "High",
+      "freshness": "Current",
+      "open_questions": ["Do users understand and recover from every invalid-budget message?"]
+    },
+    {
+      "flow_id": "UX-FLOW-004",
+      "flow_name": "No-results recovery flow",
+      "user_goal": "Recover when current budget/preferences produce no recommendations.",
+      "persona": "User exploring constrained budget or preferences.",
+      "entry_point": "/results after valid search",
+      "steps": ["Results return empty", "Read explanation", "Change budget or change preferences"],
+      "exit_condition": "User navigates to budget or preferences and reruns search.",
+      "success_state": "User can adjust inputs to find results.",
+      "failure_state": "If unchanged inputs still match nothing, empty state repeats.",
+      "empty_state": "Empty state is explicit with recovery guidance and actions.",
+      "error_state": "No technical error state because current data is local and synchronous.",
+      "permissions_involved": "None.",
+      "related_product_feature": "Empty result handling; budget-first search.",
+      "related_screens": ["RecommendationResultsScreen", "HomeBudgetScreen", "PreferencesScreen"],
+      "dependencies": ["Product no-results criterion", "manual smoke checklist"],
+      "source": ["docs/product/MVP_SCOPE.md", "src/screens/RecommendationResultsScreen.tsx", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "open_questions": ["Can users recover from empty results without facilitator help?"]
+    },
+    {
+      "flow_id": "UX-FLOW-005",
+      "flow_name": "Recommendation details flow",
+      "user_goal": "Inspect one recommendation enough to decide.",
+      "persona": "User choosing among recommendations.",
+      "entry_point": "/results recommendation card link",
+      "steps": ["Select card", "Open /recommendations/[id]", "Review item, price note, reason chips, tags"],
+      "exit_condition": "Details render for selected local candidate.",
+      "success_state": "User sees safe decision context without internal fields.",
+      "failure_state": "Missing ID or stale ID shows not-found copy.",
+      "empty_state": "Not applicable when candidate exists.",
+      "error_state": "Unknown ID shows not-found message; no explicit in-screen recovery action.",
+      "permissions_involved": "None.",
+      "related_product_feature": "Recommendation details.",
+      "related_screens": ["RecommendationResultsScreen", "RecommendationDetailsScreen"],
+      "dependencies": ["Recommendation card/details mapping", "hidden-field tests"],
+      "source": ["docs/product/USER_STORIES.md", "src/screens/RecommendationResultsScreen.tsx", "src/screens/RecommendationDetailsScreen.tsx", "src/domain/recommendations/scoring.test.ts"],
+      "confidence": "High",
+      "freshness": "Current",
+      "open_questions": ["Do details add enough decision value beyond result cards?"]
+    },
+    {
+      "flow_id": "UX-FLOW-006",
+      "flow_name": "Rzeszow test-market orientation flow",
+      "user_goal": "Understand that recommendations are Rzeszow-only and estimated.",
+      "persona": "Controlled web tester; budget-constrained undecided eater.",
+      "entry_point": "Home and repeated screen copy",
+      "steps": ["Read Rzeszow test-market copy", "Proceed through flow", "See estimated price copy"],
+      "exit_condition": "User understands current market/data limitations.",
+      "success_state": "User does not expect live prices, delivery, maps, or non-Rzeszow coverage.",
+      "failure_state": "User may misread mock data as live data.",
+      "empty_state": "Not applicable.",
+      "error_state": "No error state; misunderstanding must be caught through testing.",
+      "permissions_involved": "None.",
+      "related_product_feature": "Rzeszow MVP market; estimated price copy.",
+      "related_screens": ["HomeBudgetScreen", "PreferencesScreen", "RecommendationResultsScreen", "RecommendationDetailsScreen"],
+      "dependencies": ["Product scope", "user testing briefing", "manual smoke"],
+      "source": ["docs/product/MVP_SCOPE.md", "docs/product/PRODUCT_CHECKPOINT_3.md", "docs/testing/USER_TESTING_PLAN.md", "src/screens/"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "open_questions": ["Do users notice and understand Rzeszow-only mock/seed data limitations?"]
+    },
+    {
+      "flow_id": "UX-FLOW-007",
+      "flow_name": "Local profile preferences placeholder flow",
+      "user_goal": "Inspect possible future local preference settings.",
+      "persona": "Returning user or tester exploring secondary navigation.",
+      "entry_point": "/profile/preferences",
+      "steps": ["Open placeholder", "Read possible later settings"],
+      "exit_condition": "User sees no active persistence behavior.",
+      "success_state": "Placeholder does not block MVP flow.",
+      "failure_state": "User may expect settings to save now.",
+      "empty_state": "Not applicable.",
+      "error_state": "No save/error states because persistence is intentionally not implemented.",
+      "permissions_involved": "None.",
+      "related_product_feature": "Local persistence candidate.",
+      "related_screens": ["ProfilePreferencesScreen"],
+      "dependencies": ["Product checkpoint", "Sprint 3 candidate backlog"],
+      "source": ["src/screens/ProfilePreferencesScreen.tsx", "docs/product/PRODUCT_CHECKPOINT_3.md", "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "open_questions": ["Should local preference persistence become UX scope after controlled testing?"]
+    },
+    {
+      "flow_id": "UX-FLOW-008",
+      "flow_name": "Controlled user-testing flow",
+      "user_goal": "Validate whether users understand and trust the MVP UX.",
+      "persona": "Tester: student, young working person, or budget-constrained food decision maker.",
+      "entry_point": "Web test build and facilitator script",
+      "steps": ["Brief tester", "Run tasks", "Observe budget/preferences/results/details", "Record notes", "Summarize findings"],
+      "exit_condition": "Manual feedback summary exists.",
+      "success_state": "UX findings can feed Sprint 3 candidates.",
+      "failure_state": "No feedback summary means UX claims remain unvalidated.",
+      "empty_state": "Not applicable.",
+      "error_state": "Test facilitation issues are handled manually, not in app.",
+      "permissions_involved": "No app permissions; manual notes must avoid sensitive personal data.",
+      "related_product_feature": "Controlled user testing; Sprint 3 backlog intake.",
+      "related_screens": ["Web app flow", "feedback template"],
+      "dependencies": ["Testing plan", "Product checkpoint", "feedback template", "Sprint 3 candidate backlog"],
+      "source": ["docs/testing/USER_TESTING_PLAN.md", "docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md", "docs/product/PRODUCT_CHECKPOINT_3.md", "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "open_questions": ["What did controlled testing find, and which issues become committed backlog?"]
+    },
+    {
+      "flow_id": "UX-FLOW-009",
+      "flow_name": "Basic recommendation feedback flow",
+      "user_goal": "Let users mark whether a recommendation was useful.",
+      "persona": "User evaluating a recommendation.",
+      "entry_point": "TBD: no current UI entry point.",
+      "steps": ["TBD: story says feedback can be marked when feedback UI exists."],
+      "exit_condition": "TBD: no current implementation.",
+      "success_state": "TBD: no shipped success state.",
+      "failure_state": "No in-app feedback exists.",
+      "empty_state": "Not applicable.",
+      "error_state": "Missing.",
+      "permissions_involved": "None currently; future privacy/storage implications likely.",
+      "related_product_feature": "Recommendation feedback.",
+      "related_screens": ["TBD: no current screen."],
+      "dependencies": ["Product approval", "privacy/security", "storage", "Testing"],
+      "source": ["docs/product/USER_STORIES.md", "docs/product/PRODUCT_CHECKPOINT_3.md", ".ai/brain/domains/product/decisions.md"],
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "open_questions": ["Should feedback remain manual, become in-app, or stay deferred?"]
+    },
+    {
+      "flow_id": "UX-FLOW-010",
+      "flow_name": "Dedicated onboarding flow",
+      "user_goal": "Orient a first-time user before the budget-first flow.",
+      "persona": "First-time user.",
+      "entry_point": "TBD: no dedicated route or screen.",
+      "steps": ["TBD: no onboarding implementation found."],
+      "exit_condition": "TBD: no shipped exit condition.",
+      "success_state": "Current orientation is first-screen copy plus user-test briefing.",
+      "failure_state": "Dedicated onboarding is missing if later required.",
+      "empty_state": "Not applicable.",
+      "error_state": "Missing.",
+      "permissions_involved": "None currently.",
+      "related_product_feature": "Onboarding candidate.",
+      "related_screens": ["TBD: no current screen."],
+      "dependencies": ["Product approval", "controlled user-test evidence"],
+      "source": ["src/screens/HomeBudgetScreen.tsx", "docs/testing/USER_TESTING_PLAN.md", ".ai/brain/domains/ux/decisions.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "open_questions": ["Is first-screen copy enough, or do users need onboarding?"]
+    },
+    {
+      "flow_id": "UX-FLOW-011",
+      "flow_name": "Native UX smoke flow",
+      "user_goal": "Verify the budget-to-detail UX on iOS and Android.",
+      "persona": "Tester or maintainer.",
+      "entry_point": "npm run ios; npm run android",
+      "steps": ["Start native target", "Complete budget/preferences/results/details smoke path", "Record outcome"],
+      "exit_condition": "Native smoke notes exist.",
+      "success_state": "Native UX is verified for local smoke scope.",
+      "failure_state": "Native tooling unavailable or flow fails.",
+      "empty_state": "App empty states same as web flow if reached.",
+      "error_state": "Native start/runtime errors are outside current UX docs.",
+      "permissions_involved": "Simulator/emulator/device tooling.",
+      "related_product_feature": "Cross-platform MVP readiness.",
+      "related_screens": ["iOS Expo target", "Android Expo target"],
+      "dependencies": ["Testing", "Operations", "local tooling"],
+      "source": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", "docs/product/PRODUCT_CHECKPOINT_3.md", "package.json"],
+      "confidence": "High",
+      "freshness": "Current",
+      "open_questions": ["Are native smoke outcomes available before mobile testing or release-sensitive claims?"]
+    }
+  ],
+  "incomplete_flow_report": [
+    {
+      "flow_id": "UX-FLOW-006",
+      "incomplete_area": "User comprehension not validated.",
+      "reason": "Rzeszow/mock-data understanding requires controlled user-test evidence.",
+      "required_owner": "UX researcher",
+      "source": ["docs/testing/USER_TESTING_PLAN.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "Medium",
+      "freshness": "Current"
+    },
+    {
+      "flow_id": "UX-FLOW-007",
+      "incomplete_area": "Persistence behavior absent.",
+      "reason": "Local preferences are a placeholder and future candidate only.",
+      "required_owner": "Product owner, UX researcher",
+      "source": ["src/screens/ProfilePreferencesScreen.tsx", "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "flow_id": "UX-FLOW-008",
+      "incomplete_area": "Test results absent.",
+      "reason": "Plan and template exist, but completed feedback artifact was not found.",
+      "required_owner": "UX researcher",
+      "source": ["docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "flow_id": "UX-FLOW-009",
+      "incomplete_area": "No shipped in-app feedback flow.",
+      "reason": "Product Checkpoint 3 recommends manual feedback first.",
+      "required_owner": "Product owner, UX researcher, Security reviewer",
+      "source": ["docs/product/USER_STORIES.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    },
+    {
+      "flow_id": "UX-FLOW-010",
+      "incomplete_area": "No dedicated onboarding flow.",
+      "reason": "No route, screen, or approved requirement found.",
+      "required_owner": "Product owner, UX researcher",
+      "source": ["src/screens/HomeBudgetScreen.tsx", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "flow_id": "UX-FLOW-011",
+      "incomplete_area": "Native smoke evidence absent.",
+      "reason": "Native smoke checklist placeholders exist, but outcomes are not recorded.",
+      "required_owner": "Testing lead, Operations owner",
+      "source": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "incomplete_flows": ["UX-FLOW-006", "UX-FLOW-007", "UX-FLOW-008", "UX-FLOW-009", "UX-FLOW-010", "UX-FLOW-011"],
+  "duplicate_flow_report": {
+    "exact_duplicates_found": false,
+    "related_not_duplicate": [
+      {
+        "duplicate_candidate": "Budget-first recommendation flow vs preference selection flow",
+        "assessment": "Related but not duplicate. Preference selection is a distinct optional subflow with separate state and testing implications.",
+        "handling": "Keep both flows.",
+        "source": ["src/screens/HomeBudgetScreen.tsx", "src/screens/PreferencesScreen.tsx"],
+        "confidence": "High",
+        "freshness": "Current"
+      },
+      {
+        "duplicate_candidate": "Budget-first recommendation flow vs recommendation details flow",
+        "assessment": "Related but not duplicate. Details has separate missing-ID error handling and hidden-field implications.",
+        "handling": "Keep both flows.",
+        "source": ["src/screens/RecommendationResultsScreen.tsx", "src/screens/RecommendationDetailsScreen.tsx"],
+        "confidence": "High",
+        "freshness": "Current"
+      },
+      {
+        "duplicate_candidate": "No-results recovery vs invalid-budget recovery",
+        "assessment": "Related recovery patterns but not duplicate; one handles valid searches with no matches, the other invalid input.",
+        "handling": "Keep both flows.",
+        "source": ["src/screens/RecommendationResultsScreen.tsx", "src/screens/budgetValidation.ts"],
+        "confidence": "High",
+        "freshness": "Current"
+      },
+      {
+        "duplicate_candidate": "Product feedback story vs controlled user-testing flow",
+        "assessment": "Not duplicate. Controlled testing is manual research; in-app feedback is not implemented.",
+        "handling": "Keep controlled test flow; mark in-app feedback incomplete.",
+        "source": ["docs/testing/USER_TESTING_PLAN.md", "docs/product/USER_STORIES.md"],
+        "confidence": "Medium",
+        "freshness": "Current"
+      }
+    ]
+  },
+  "missing_error_handling_report": [
+    {
+      "flow_id": "UX-FLOW-002",
+      "missing_or_weak_error_handling": "Preferences screen has no inline warning for missing or malformed budget param.",
+      "impact": "Users with malformed deep links discover the issue only on results.",
+      "source": ["src/screens/PreferencesScreen.tsx", "src/screens/RecommendationResultsScreen.tsx"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "recommended_follow_up": "Add only if deep-link recovery becomes Product-approved scope."
+    },
+    {
+      "flow_id": "UX-FLOW-005",
+      "missing_or_weak_error_handling": "Missing recommendation details state has no explicit in-screen recovery action.",
+      "impact": "Users can see not-found copy but must rely on navigation controls.",
+      "source": ["src/screens/RecommendationDetailsScreen.tsx"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "recommended_follow_up": "Consider a return-to-results or budget action if testing shows confusion."
+    },
+    {
+      "flow_id": "UX-FLOW-006",
+      "missing_or_weak_error_handling": "Misunderstanding Rzeszow/mock data has no app-level error or correction beyond copy.",
+      "impact": "Users may expect live or non-Rzeszow data.",
+      "source": ["src/screens/", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "recommended_follow_up": "Validate comprehension in controlled testing before changing UX."
+    },
+    {
+      "flow_id": "UX-FLOW-009",
+      "missing_or_weak_error_handling": "In-app feedback error/success states do not exist.",
+      "impact": "Feedback cannot be captured in app.",
+      "source": ["docs/product/USER_STORIES.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "recommended_follow_up": "Keep manual feedback until Product/privacy approval."
+    },
+    {
+      "flow_id": "UX-FLOW-010",
+      "missing_or_weak_error_handling": "Onboarding error/skip/complete states do not exist.",
+      "impact": "No dedicated onboarding behavior can be tested.",
+      "source": ["src/screens/HomeBudgetScreen.tsx"],
+      "confidence": "High",
+      "freshness": "Current",
+      "recommended_follow_up": "Do not add onboarding unless testing shows need."
+    },
+    {
+      "flow_id": "UX-FLOW-011",
+      "missing_or_weak_error_handling": "Native start/runtime failure handling is not documented as UX evidence.",
+      "impact": "Native UX readiness remains unverified.",
+      "source": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "recommended_follow_up": "Record native smoke outcomes or tooling-unavailable notes."
+    }
+  ],
+  "missing_error_handling_flows": ["UX-FLOW-002", "UX-FLOW-005", "UX-FLOW-006", "UX-FLOW-009", "UX-FLOW-010", "UX-FLOW-011"],
+  "usability_testing_candidate_report": [
+    {
+      "candidate_id": "UX-TEST-001",
+      "flow_ids": ["UX-FLOW-001", "UX-FLOW-002"],
+      "what_to_test": "Can users complete budget -> preferences -> results -> details without help?",
+      "why_it_matters": "Core MVP usefulness depends on flow comprehension.",
+      "source": ["docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "candidate_id": "UX-TEST-002",
+      "flow_ids": ["UX-FLOW-002"],
+      "what_to_test": "Do users understand preference labels and optional selection?",
+      "why_it_matters": "Confusing labels can reduce recommendation trust.",
+      "source": ["docs/product/PRODUCT_CHECKPOINT_3.md", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "candidate_id": "UX-TEST-003",
+      "flow_ids": ["UX-FLOW-003", "UX-FLOW-004"],
+      "what_to_test": "Can users recover from invalid budget and empty results?",
+      "why_it_matters": "Recovery is a first controlled-test success signal.",
+      "source": ["docs/testing/USER_TESTING_PLAN.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "candidate_id": "UX-TEST-004",
+      "flow_ids": ["UX-FLOW-005"],
+      "what_to_test": "Do details add decision value beyond cards?",
+      "why_it_matters": "Details may be too repetitive without user evidence.",
+      "source": ["docs/product/PRODUCT_CHECKPOINT_3.md", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "Medium",
+      "freshness": "Current"
+    },
+    {
+      "candidate_id": "UX-TEST-005",
+      "flow_ids": ["UX-FLOW-006"],
+      "what_to_test": "Do users understand Rzeszow-only mock data and estimated prices?",
+      "why_it_matters": "Misunderstanding data realism can invalidate feedback.",
+      "source": ["docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "candidate_id": "UX-TEST-006",
+      "flow_ids": ["UX-FLOW-001", "UX-FLOW-005"],
+      "what_to_test": "Do reason chips feel useful, trustworthy, and non-technical?",
+      "why_it_matters": "Reason chips are shipped but still need comprehension validation.",
+      "source": ["docs/product/PRODUCT_CHECKPOINT_3.md", ".ai/brain/domains/product/decisions.md"],
+      "confidence": "Medium",
+      "freshness": "Current"
+    },
+    {
+      "candidate_id": "UX-TEST-007",
+      "flow_ids": ["UX-FLOW-007", "UX-FLOW-009", "UX-FLOW-010"],
+      "what_to_test": "Do users ask for remembered preferences, in-app feedback, or onboarding?",
+      "why_it_matters": "These are candidate or missing flows and should not be implemented without evidence.",
+      "source": ["docs/product/SPRINT_3_BACKLOG_CANDIDATES.md", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    },
+    {
+      "candidate_id": "UX-TEST-008",
+      "flow_ids": ["UX-FLOW-011"],
+      "what_to_test": "Does the same flow work on iOS and Android once native tooling is available?",
+      "why_it_matters": "Mobile UX readiness is not proven by web-only testing.",
+      "source": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "usability_testing_candidates": ["UX-TEST-001", "UX-TEST-002", "UX-TEST-003", "UX-TEST-004", "UX-TEST-005", "UX-TEST-006", "UX-TEST-007", "UX-TEST-008"]
+}

@@ -1,0 +1,467 @@
+{
+  "schema_version": "1.1",
+  "registry_id": "ai-brain-domain-registry",
+  "status": "active",
+  "owner_role": "AI Brain maintainers",
+  "last_updated": "2026-07-01",
+  "review_cycle": "monthly",
+  "source_inputs": [
+    ".ai/brain/domains/DOMAIN_SCHEMA.yaml",
+    ".ai/brain/domains/folder_structure.md",
+    ".ai/brain/domains/source_of_truth_resolver.json",
+    ".ai/brain/domains/cross_domain_dependency_map.md",
+    ".ai/brain/domains/cross_domain_dependency_map.json"
+  ],
+  "registry_rules": [
+    "Use this registry to discover domains, owners, artifacts, dependencies, access level, and validation requirements.",
+    "Use source_of_truth entries for routing only; original source docs, source code, tests, governance, and active epic workspaces still win for their own facts.",
+    "Generated summaries, memory, planning reports, and domain synthesis artifacts do not override canonical source-of-truth materials.",
+    "If a required source-of-truth is missing, keep the gap explicit as TBD and do not infer the missing fact."
+  ],
+  "standard_artifacts": [
+    "domain.yaml",
+    "index.md",
+    "source_map.json",
+    "glossary.md",
+    "decisions.md",
+    "rules.md",
+    "dependency_map.md",
+    "open_questions.md",
+    "validation_report.md"
+  ],
+  "domains": [
+    {
+      "id": "product",
+      "name": "Product",
+      "purpose": "Own product scope, user problem framing, MVP boundaries, accepted product decisions, and backlog intake rules.",
+      "owner_role": "Product owner",
+      "status": "active",
+      "folder": ".ai/brain/domains/product/",
+      "key_artifacts": [
+        ".ai/brain/domains/product/domain.yaml",
+        ".ai/brain/domains/product/index.md",
+        ".ai/brain/domains/product/source_map.json",
+        ".ai/brain/domains/product/feature_inventory.md",
+        ".ai/brain/domains/product/feature_inventory.json",
+        ".ai/brain/domains/product/roadmap.md",
+        ".ai/brain/domains/product/roadmap.json",
+        ".ai/brain/domains/product/glossary.md",
+        ".ai/brain/domains/product/decisions.md",
+        ".ai/brain/domains/product/rules.md",
+        ".ai/brain/domains/product/dependency_map.md",
+        ".ai/brain/domains/product/open_questions.md",
+        ".ai/brain/domains/product/validation_report.md"
+      ],
+      "source_of_truth": [
+        "docs/product/PRODUCT_DECISIONS.md",
+        "docs/product/MVP_SCOPE.md",
+        "src/screens/",
+        "src/domain/recommendations/",
+        "app/"
+      ],
+      "update_frequency": "Monthly, and after accepted product scope, shipped UX flow, or recommendation behavior changes.",
+      "dependency_links": ["ux", "design", "architecture", "business", "development", "testing", "operations"],
+      "agent_access_level": "read_write_with_validation",
+      "validation_requirements": [
+        "Verify claims against source_of_truth entries and .ai/brain/domains/product/source_map.json.",
+        "Keep MVP boundaries aligned with docs/product/PRODUCT_DECISIONS.md and docs/product/MVP_SCOPE.md.",
+        "Record unresolved product facts as TBD in open_questions.md.",
+        "Run the docs-only or broader affected validation profile before accepting changes."
+      ],
+      "missing_source_of_truth": []
+    },
+    {
+      "id": "ux",
+      "name": "UX",
+      "purpose": "Own user flows, usability research plans, user-facing workflow risks, and accessibility observations.",
+      "owner_role": "UX researcher",
+      "status": "active",
+      "folder": ".ai/brain/domains/ux/",
+      "key_artifacts": [
+        ".ai/brain/domains/ux/domain.yaml",
+        ".ai/brain/domains/ux/index.md",
+        ".ai/brain/domains/ux/source_map.json",
+        ".ai/brain/domains/ux/flow_inventory.md",
+        ".ai/brain/domains/ux/flow_inventory.json",
+        ".ai/brain/domains/ux/screen_state_map.md",
+        ".ai/brain/domains/ux/screen_state_map.json",
+        ".ai/brain/domains/ux/accessibility_audit.md",
+        ".ai/brain/domains/ux/accessibility_audit.json",
+        ".ai/brain/domains/ux/glossary.md",
+        ".ai/brain/domains/ux/decisions.md",
+        ".ai/brain/domains/ux/rules.md",
+        ".ai/brain/domains/ux/dependency_map.md",
+        ".ai/brain/domains/ux/open_questions.md",
+        ".ai/brain/domains/ux/validation_report.md"
+      ],
+      "source_of_truth": [
+        "app/",
+        "src/screens/",
+        "docs/product/USER_STORIES.md",
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+      ],
+      "update_frequency": "Monthly, and after shipped flow, copy, usability evidence, or accessibility-observation changes.",
+      "dependency_links": ["product", "design", "testing", "development"],
+      "agent_access_level": "read_write_with_validation",
+      "validation_requirements": [
+        "Verify shipped flow claims against app/ and src/screens/.",
+        "Do not treat docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md as result evidence.",
+        "Keep missing controlled usability results marked TBD.",
+        "Run docs-only validation for registry-only changes; escalate when UX behavior or accessibility requirements change."
+      ],
+      "missing_source_of_truth": [
+        "TBD: controlled usability result summary",
+        "TBD: dedicated accessibility observation record"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "purpose": "Own visual principles, shared UI guidance, implemented token candidates, component visual knowledge, release asset evidence, design-code gaps, and design-system governance.",
+      "owner_role": "Design system owner",
+      "status": "active",
+      "folder": ".ai/brain/domains/design/",
+      "key_artifacts": [
+        ".ai/brain/domains/design/domain.yaml",
+        ".ai/brain/domains/design/index.md",
+        ".ai/brain/domains/design/source_map.json",
+        ".ai/brain/domains/design/token_map.md",
+        ".ai/brain/domains/design/token_map.json",
+        ".ai/brain/domains/design/component_map.md",
+        ".ai/brain/domains/design/component_map.json",
+        ".ai/brain/domains/design/design_code_mismatch_report.md",
+        ".ai/brain/domains/design/design_code_mismatch_report.json",
+        ".ai/brain/domains/design/glossary.md",
+        ".ai/brain/domains/design/decisions.md",
+        ".ai/brain/domains/design/rules.md",
+        ".ai/brain/domains/design/dependency_map.md",
+        ".ai/brain/domains/design/open_questions.md",
+        ".ai/brain/domains/design/validation_report.md"
+      ],
+      "source_of_truth": [
+        "src/ui/",
+        "src/screens/",
+        "app/_layout.tsx",
+        "app.json",
+        "assets/",
+        ".ai/brain/domains/ux/screen_state_map.md",
+        ".ai/brain/domains/ux/accessibility_audit.md",
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+      ],
+      "update_frequency": "Monthly, and after UI primitive, screen styling, release asset, accessibility, visual QA, or design-system changes.",
+      "dependency_links": ["ux", "product", "development", "testing", "operations", "architecture"],
+      "agent_access_level": "read_write_with_validation",
+      "validation_requirements": [
+        "Verify implemented design behavior against src/ui/, src/screens/, app/_layout.tsx, app.json, and assets/.",
+        "Treat hardcoded values as implemented token candidates unless a formal token authority exists.",
+        "Do not invent formal design tokens, component variants, mockups, icons, motion policy, or screenshot baselines.",
+        "Do not treat configured release assets as formal brand approval or native/web rendering evidence.",
+        "Keep missing design-system evidence marked TBD.",
+        "Do not claim contrast, visible-focus, touch-target, responsive, screenshot, native, launcher icon, adaptive icon, favicon, or accessibility readiness without Testing evidence.",
+        "Escalate to UI/screens validation when implementation changes accompany domain updates."
+      ],
+      "missing_source_of_truth": [
+        "TBD: formal design system or token source",
+        "TBD: component specification or Storybook-equivalent source",
+        "TBD: screenshot or visual QA baseline",
+        "TBD: design mockups or research artifacts",
+        "TBD: completed contrast/focus/touch-target/native visual validation evidence",
+        "TBD: formal brand approval and native/web rendering evidence for release assets"
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "purpose": "Own ADR-backed architecture, current-vs-future boundaries, system boundaries, data flows, integration points, security/scalability risks, and technical constraints.",
+      "owner_role": "Architecture review board",
+      "status": "active",
+      "folder": ".ai/brain/domains/architecture/",
+      "key_artifacts": [
+        ".ai/brain/domains/architecture/domain.yaml",
+        ".ai/brain/domains/architecture/index.md",
+        ".ai/brain/domains/architecture/source_map.json",
+        ".ai/brain/domains/architecture/decisions.md",
+        ".ai/brain/domains/architecture/system_boundary_map.md",
+        ".ai/brain/domains/architecture/system_boundary_map.json",
+        ".ai/brain/domains/architecture/data_flow_map.md",
+        ".ai/brain/domains/architecture/data_flow_map.json",
+        ".ai/brain/domains/architecture/architecture_risk_report.md",
+        ".ai/brain/domains/architecture/architecture_risk_report.json",
+        ".ai/brain/domains/architecture/glossary.md",
+        ".ai/brain/domains/architecture/rules.md",
+        ".ai/brain/domains/architecture/dependency_map.md",
+        ".ai/brain/domains/architecture/open_questions.md",
+        ".ai/brain/domains/architecture/validation_report.md"
+      ],
+      "source_of_truth": [
+        "docs/architecture/ADR-*.md",
+        "docs/architecture/ARCHITECTURE.md",
+        "docs/data/*.md",
+        "package.json",
+        "app/",
+        "src/"
+      ],
+      "update_frequency": "Monthly, and after ADR, dependency, routing, source architecture, data-flow, system-boundary, security-risk, or future/current architecture boundary changes.",
+      "dependency_links": ["product", "development", "operations", "testing", "ux", "design", "business"],
+      "agent_access_level": "read_write_with_validation",
+      "validation_requirements": [
+        "Prefer ADRs for accepted architecture and source/package files for shipped architecture.",
+        "Use docs/data/*.md for future data-model and data-source constraints without treating them as shipped migrations or services.",
+        "Keep future backend/API/database/provider/auth/monitoring material separate from shipped local MVP behavior.",
+        "Record missing backend/API/database/provider/auth/monitoring implementation contracts as TBD.",
+        "Escalate validation for architecture, dependency, routing, data-flow, persistence, API, provider, CI, monitoring, security, or release-impacting changes."
+      ],
+      "missing_source_of_truth": [
+        "TBD: shipped backend/API/database contracts, because no backend/API/database is currently shipped",
+        "TBD: shipped provider integration contract",
+        "TBD: shipped authentication/authorization model",
+        "TBD: production monitoring/logging configuration",
+        "TBD: native production release or EAS build architecture"
+      ]
+    },
+    {
+      "id": "development",
+      "name": "Development",
+      "purpose": "Own repository structure, implementation patterns, modules, APIs/interfaces, data models, coding standards, workflows, and developer tooling.",
+      "owner_role": "Engineering lead",
+      "status": "active",
+      "folder": ".ai/brain/domains/development/",
+      "key_artifacts": [
+        ".ai/brain/domains/development/domain.yaml",
+        ".ai/brain/domains/development/index.md",
+        ".ai/brain/domains/development/source_map.json",
+        ".ai/brain/domains/development/repository_map.md",
+        ".ai/brain/domains/development/repository_map.json",
+        ".ai/brain/domains/development/api_map.md",
+        ".ai/brain/domains/development/api_map.json",
+        ".ai/brain/domains/development/data_model_map.md",
+        ".ai/brain/domains/development/data_model_map.json",
+        ".ai/brain/domains/development/glossary.md",
+        ".ai/brain/domains/development/decisions.md",
+        ".ai/brain/domains/development/rules.md",
+        ".ai/brain/domains/development/dependency_map.md",
+        ".ai/brain/domains/development/open_questions.md",
+        ".ai/brain/domains/development/validation_report.md"
+      ],
+      "source_of_truth": [
+        "package.json",
+        "package-lock.json",
+        "app.json",
+        "tsconfig.json",
+        "eslint.config.mjs",
+        "vitest.config.ts",
+        "app/",
+        "src/domain/recommendations/",
+        "src/screens/",
+        "src/ui/",
+        "scripts/",
+        ".github/workflows/"
+      ],
+      "update_frequency": "Monthly, and after source, route, package, data-model, API/interface, script, workflow, dependency, validation, or module ownership changes.",
+      "dependency_links": ["architecture", "product", "design", "testing", "operations", "ux"],
+      "agent_access_level": "read_write_with_validation",
+      "validation_requirements": [
+        "Verify implementation claims against source code, package/config files, executable scripts, and workflows.",
+        "Keep REST/GraphQL/RPC/backend/database/auth/provider/event APIs marked TBD until source exists.",
+        "Keep conceptual persistence models separate from shipped TypeScript data models.",
+        "Do not treat generated domain summaries as implementation truth.",
+        "Record unavailable GitHub issue/task details as TBD.",
+        "Run the smallest affected validation profile; use scripts/verify-local.sh or scripts/diff-gate.sh when scope is broad."
+      ],
+      "missing_source_of_truth": [
+        "TBD: shipped backend/API/database/auth/provider/event implementation contracts",
+        "TBD: automated route smoke/e2e evidence",
+        "TBD: native project or EAS release configuration",
+        "TBD: GitHub issue/task details unavailable in the local checkout",
+        "TBD: future backend/API implementation contracts"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Testing",
+      "purpose": "Own test strategy, test levels, coverage mapping, acceptance criteria quality, quality gates, validation rules, release evidence, and explicit test gaps.",
+      "owner_role": "Quality lead",
+      "status": "active",
+      "folder": ".ai/brain/domains/testing/",
+      "key_artifacts": [
+        ".ai/brain/domains/testing/domain.yaml",
+        ".ai/brain/domains/testing/index.md",
+        ".ai/brain/domains/testing/source_map.json",
+        ".ai/brain/domains/testing/test_strategy.md",
+        ".ai/brain/domains/testing/test_strategy.json",
+        ".ai/brain/domains/testing/coverage_map.md",
+        ".ai/brain/domains/testing/coverage_map.json",
+        ".ai/brain/domains/testing/acceptance_criteria_quality_report.md",
+        ".ai/brain/domains/testing/acceptance_criteria_quality_report.json",
+        ".ai/brain/domains/testing/glossary.md",
+        ".ai/brain/domains/testing/decisions.md",
+        ".ai/brain/domains/testing/rules.md",
+        ".ai/brain/domains/testing/dependency_map.md",
+        ".ai/brain/domains/testing/open_questions.md",
+        ".ai/brain/domains/testing/validation_report.md"
+      ],
+      "source_of_truth": [
+        "package.json",
+        "vitest.config.ts",
+        "src/**/*.test.ts",
+        "scripts/diff-gate.sh",
+        "scripts/verify-local.sh",
+        ".github/workflows/*.yml",
+        ".ai/brain/governance/validation-profiles.md",
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+        "docs/product/USER_STORIES.md",
+        ".ai/brain/domains/product/feature_inventory.json"
+      ],
+      "update_frequency": "Monthly, and after validation profile, package script, test config, test strategy, acceptance criteria, Product feature inventory, test suite, CI workflow, gate script, route, UI, API, data-model, service/module, accessibility, release, or certification changes.",
+      "dependency_links": ["product", "ux", "design", "architecture", "development", "operations", "business"],
+      "agent_access_level": "read_write_with_validation",
+      "validation_requirements": [
+        "Use executable tests, package scripts, gate scripts, and workflows as current coverage and gate authority.",
+        "Use test_strategy.md or test_strategy.json for test-level strategy, quality gate, release-blocker, CI, naming, data, mocking, and missing-capability routing.",
+        "Use coverage_map.md or coverage_map.json for item-level coverage status and backlog routing.",
+        "Use acceptance_criteria_quality_report.md or acceptance_criteria_quality_report.json to identify Product criteria gaps, untestable criteria, and proposal-only rewrites before converting acceptance criteria into tests.",
+        "Do not treat manual checklists, user-test plans, templates, workflow YAML, or proposed criteria rewrites as completed evidence or approved Product scope.",
+        "Keep uncovered routes, components, accessibility, visual, native release, backend/API, persistence, performance, security, user-test evidence, and missing Product criteria gaps marked TBD until sourced.",
+        "Run npm run brain:index, npm run brain:health, and scripts/diff-gate.sh for broad Testing-domain changes."
+      ],
+      "missing_source_of_truth": [
+        "TBD: completed manual smoke run evidence",
+        "TBD: automated browser/native E2E harness",
+        "TBD: component/widget rendered test harness",
+        "TBD: accessibility execution evidence",
+        "TBD: visual regression or screenshot baseline",
+        "TBD: backend/API contract tests",
+        "TBD: persistence/migration tests",
+        "TBD: performance thresholds",
+        "TBD: controlled user-test result summary",
+        "TBD: accepted Product decisions for proposed acceptance-criteria rewrites",
+        "TBD: native iOS/Android production build validation path"
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Operations",
+      "purpose": "Own environments, deployment and release process, CI/CD, monitoring/logging evidence, alerting gaps, incident response, rollback, secrets handling, access control, runbooks, health checks, maintenance procedures, and operational risk routing.",
+      "owner_role": "Operations owner",
+      "status": "active",
+      "folder": ".ai/brain/domains/operations/",
+      "key_artifacts": [
+        ".ai/brain/domains/operations/domain.yaml",
+        ".ai/brain/domains/operations/index.md",
+        ".ai/brain/domains/operations/source_map.json",
+        ".ai/brain/domains/operations/environment_map.md",
+        ".ai/brain/domains/operations/environment_map.json",
+        ".ai/brain/domains/operations/deployment_runbook.md",
+        ".ai/brain/domains/operations/observability_map.md",
+        ".ai/brain/domains/operations/observability_map.json",
+        ".ai/brain/domains/operations/operational_risk_report.md",
+        ".ai/brain/domains/operations/operational_risk_report.json",
+        ".ai/brain/domains/operations/glossary.md",
+        ".ai/brain/domains/operations/decisions.md",
+        ".ai/brain/domains/operations/rules.md",
+        ".ai/brain/domains/operations/dependency_map.md",
+        ".ai/brain/domains/operations/open_questions.md",
+        ".ai/brain/domains/operations/validation_report.md"
+      ],
+      "source_of_truth": [
+        "docs/epic-branch-policy.md",
+        "docs/local-phase-certification.md",
+        "AGENTS.md",
+        "README.md",
+        "package.json",
+        "app.json",
+        ".github/workflows/*.yml",
+        "scripts/verify-local.sh",
+        "scripts/diff-gate.sh",
+        "scripts/check-phase-certificate.sh",
+        "scripts/install-hooks.sh",
+        ".ai/brain/governance/security-preflight.md",
+        ".ai/brain/governance/automation-activation-validation.md",
+        ".ai/brain/governance/validation-profiles.md"
+      ],
+      "update_frequency": "Monthly, and after CI, release, automation, security, certificate, deployment/runbook, monitoring, alerting, incident-response, backup, access-control, package-script, app-config, or environment changes.",
+      "dependency_links": ["development", "testing", "architecture", "product", "business", "ux", "design"],
+      "agent_access_level": "read_write_with_validation",
+      "validation_requirements": [
+        "Verify operational claims against source_map.json plus executable/config/canonical sources including package.json, app.json, workflows, scripts, README, and governance docs.",
+        "Use environment_map and deployment_runbook for run/release routing; use observability_map and operational_risk_report for monitoring, alerting, incident, rollback, and readiness gaps.",
+        "Do not infer remote branch protection, production hosting, production monitoring, alerting, backup/restore, access-control, or native release readiness from local files.",
+        "Do not read, print, summarize, or persist .env.local or secret values.",
+        "Escalate validation for CI, release, automation, credentials, security, publication-gate, deployment, monitoring, access-control, or production-readiness changes."
+      ],
+      "missing_source_of_truth": [
+        "TBD: remote branch protection state",
+        "TBD: production deployment or hosting configuration",
+        "TBD: production monitoring, alerting, health-check, and incident-response configuration",
+        "TBD: production access-control and secrets-management configuration",
+        "TBD: backup/restore policy for future persistent backend data",
+        "TBD: native production release path"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "purpose": "Own business goals, target markets, customers, stakeholders, KPIs, monetization and revenue hypotheses, cost gaps, go-to-market assumptions, compliance needs, support gaps, risks, business decisions, and Product/Operations dependencies.",
+      "owner_role": "Business owner",
+      "status": "active",
+      "folder": ".ai/brain/domains/business/",
+      "key_artifacts": [
+        ".ai/brain/domains/business/domain.yaml",
+        ".ai/brain/domains/business/index.md",
+        ".ai/brain/domains/business/source_map.json",
+        ".ai/brain/domains/business/kpi_map.md",
+        ".ai/brain/domains/business/kpi_map.json",
+        ".ai/brain/domains/business/stakeholder_map.md",
+        ".ai/brain/domains/business/stakeholder_map.json",
+        ".ai/brain/domains/business/business_risk_report.md",
+        ".ai/brain/domains/business/business_risk_report.json",
+        ".ai/brain/domains/business/product_alignment_report.md",
+        ".ai/brain/domains/business/product_alignment_report.json",
+        ".ai/brain/domains/business/glossary.md",
+        ".ai/brain/domains/business/decisions.md",
+        ".ai/brain/domains/business/rules.md",
+        ".ai/brain/domains/business/dependency_map.md",
+        ".ai/brain/domains/business/open_questions.md",
+        ".ai/brain/domains/business/validation_report.md"
+      ],
+      "source_of_truth": [
+        "docs/product/PRODUCT_DECISIONS.md",
+        "docs/product/MVP_SCOPE.md",
+        "docs/product/MONETIZATION_PLAN.md",
+        "docs/product/PRD.md",
+        "docs/product/PRODUCT_CHECKPOINT_3.md",
+        "docs/testing/USER_TESTING_PLAN.md",
+        "docs/data/DATA_STRATEGY.md",
+        "docs/data/SCRAPING_POLICY.md",
+        "docs/data/PRICE_VERIFICATION_PROCESS.md"
+      ],
+      "update_frequency": "Monthly, and after monetization, success-metric, user-test, analytics, or product-scope changes.",
+      "dependency_links": ["product", "operations", "testing", "ux", "architecture"],
+      "agent_access_level": "read_write_with_validation",
+      "validation_requirements": [
+        "Treat monetization plan and roadmap content as hypotheses unless validated by metrics or explicit product decisions.",
+        "Do not let business hypotheses expand MVP scope without Product domain approval.",
+        "Keep missing KPI thresholds, stakeholder names, cost model, go-to-market plan, compliance approvals, support model, monetization validation, and user-test results marked TBD.",
+        "Escalate validation when business decisions affect product scope, release, privacy, payment, or analytics behavior."
+      ],
+      "missing_source_of_truth": [
+        "TBD: completed controlled user-test result summary",
+        "TBD: numeric KPI thresholds and measurement plan",
+        "TBD: named business stakeholders or owner roster",
+        "TBD: revenue model approval and pricing decision",
+        "TBD: cost model or operating budget",
+        "TBD: go-to-market plan for public MVP",
+        "TBD: compliance/legal review for public data, location privacy, analytics, partnerships, or scraping research",
+        "TBD: support model and incident/customer-contact process",
+        "TBD: partnership approval or partner pipeline"
+      ]
+    }
+  ],
+  "missing_owner_notes": [
+    "No real individual owner names are known; registry assigns owner roles only."
+  ],
+  "missing_source_of_truth_notes": [
+    "UX, Design, Architecture, Development, Testing, Operations, and Business keep explicit TBD gaps where authoritative evidence is unavailable.",
+    "Design and Business have active source-aware artifacts, but formal design-system evidence and validated Business KPI/user-test/monetization evidence remain TBD."
+  ]
+}

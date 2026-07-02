@@ -1,0 +1,472 @@
+schema_version: "1.1"
+id: product
+name: Product
+description: "Product intent, MVP scope, target users, feature map, acceptance criteria, roadmap status, and product decision rules for Makdolan."
+owner_role: "Product owner"
+status: active
+lifecycle:
+  created_at: "2026-06-29"
+  last_updated: "2026-06-29"
+  last_reviewed: "2026-06-29"
+  review_after: "2026-07-29"
+  supersedes: null
+  superseded_by: null
+  change_summary: "Expanded Product domain from structural skeleton into sourced product knowledge for MIP-E2-PRODUCT-001."
+source_of_truth:
+  - id: product-source-01
+    path: "docs/product/PRODUCT_DECISIONS.md"
+    source_class: canonical
+    authority: "Approved MVP product decisions, target users, positioning, exclusions, monetization stance, and future direction."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: product-source-02
+    path: "docs/product/MVP_SCOPE.md"
+    source_class: canonical
+    authority: "MVP in-scope behavior, seed coverage, result-card surface, release criteria, rollback criteria, and out-of-scope boundaries."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: product-source-03
+    path: "src/screens/"
+    source_class: source_code
+    authority: "Shipped product behavior for budget input, preferences, results, details, validation states, and empty states."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: product-source-04
+    path: "src/domain/recommendations/"
+    source_class: source_code
+    authority: "Shipped controlled seed data, deterministic ranking, visible tag mapping, reason chips, hidden internal metadata, and result/detail view mapping."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+  - id: product-source-05
+    path: "app/"
+    source_class: source_code
+    authority: "Shipped Expo Router route surface for the MVP flow."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+accepted_sources:
+  - source: "docs/product/PRD.md"
+    usage: "Product requirements, success-metric hypotheses, functional requirements, and acceptance criteria; product decisions and MVP scope win on conflict."
+    confidence_floor: Medium
+  - source: "docs/product/USER_STORIES.md"
+    usage: "User stories and testable acceptance criteria for current and planned product behavior."
+    confidence_floor: High
+  - source: "docs/data/SCORING_MODEL.md"
+    usage: "Product-facing ranking requirements, hidden-field policy, fallback behavior, and deterministic scoring constraints."
+    confidence_floor: High
+  - source: "docs/product/PRODUCT_CHECKPOINT_3.md"
+    usage: "Readiness assessment for controlled user testing; not public-launch approval."
+    confidence_floor: Medium
+  - source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    usage: "Manual product acceptance evidence for budget-to-detail flow and hidden-field checks."
+    confidence_floor: Medium
+rejected_sources:
+  - source: "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"
+    rejection_reason: "Candidate backlog after controlled testing, not committed scope."
+    allowed_use: "Backlog intake and open-question source only."
+  - source: "project-context/PRODUCT_BRIEF.md where it exceeds approved MVP scope"
+    rejection_reason: "Broader location/provider/user-observation scope conflicts with current approved MVP and shipped local-only behavior."
+    allowed_use: "Historical product intent only after checking PRODUCT_DECISIONS.md and MVP_SCOPE.md."
+  - source: "Generated summaries, memory, planning reports, or domain synthesis without source checks"
+    rejection_reason: "Not source of truth for product facts."
+    allowed_use: "Navigation aid only."
+entities:
+  - id: product-vision
+    name: "Budget-first food decision helper"
+    entity_type: vision
+    description: "Makdolan helps users decide what to eat when they have a specific budget and want a quick suggestion."
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRD.md"
+    confidence: High
+    freshness: Current
+  - id: target-users
+    name: "Students and young working people"
+    entity_type: target_users
+    description: "Primary MVP users are students, young working people, and people who want a quick nearby food decision."
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRD.md"
+    confidence: High
+    freshness: Current
+  - id: primary-persona
+    name: "Budget-constrained undecided eater"
+    entity_type: persona
+    description: "A user thinking: I do not know what to eat, I have a specific budget, and I want a quick suggestion."
+    source: "docs/product/PRODUCT_DECISIONS.md"
+    confidence: High
+    freshness: Current
+  - id: rzeszow-market
+    name: "Rzeszow test market"
+    entity_type: market
+    description: "The MVP focuses on Rzeszow and local controlled seed/mock data."
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md; src/domain/recommendations/mockRecommendations.ts"
+    confidence: High
+    freshness: Current
+  - id: budget-first-search
+    name: "Budget-first search"
+    entity_type: feature
+    description: "User enters a PLN budget first; recommendations are filtered and ranked around that budget."
+    source: "docs/product/MVP_SCOPE.md; docs/product/USER_STORIES.md; src/screens/HomeBudgetScreen.tsx; src/domain/recommendations/scoring.ts"
+    confidence: High
+    freshness: Current
+  - id: simple-preferences
+    name: "Simple preference selection"
+    entity_type: feature
+    description: "User may choose chicken, burger, pizza, kebab, vegetarian, small meal, filling meal, or something quick."
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md; src/screens/PreferencesScreen.tsx; src/domain/recommendations/tagLabels.ts"
+    confidence: High
+    freshness: Current
+  - id: ranked-recommendations
+    name: "Ranked local recommendations"
+    entity_type: feature
+    description: "The app returns deterministic recommendations from controlled Rzeszow seed/mock data."
+    source: "docs/product/PRD.md; docs/data/SCORING_MODEL.md; src/domain/recommendations/scoring.ts"
+    confidence: High
+    freshness: Current
+  - id: simple-result-cards
+    name: "Simple result cards"
+    entity_type: feature
+    description: "Cards show restaurant/brand, item, estimated price, simple tags, and safe UX reason chips while hiding internal metadata."
+    source: "docs/product/MVP_SCOPE.md; docs/product/PRODUCT_CHECKPOINT_3.md; src/screens/RecommendationResultsScreen.tsx"
+    confidence: High
+    freshness: Current
+  - id: recommendation-details
+    name: "Recommendation details"
+    entity_type: feature
+    description: "Details show enough product information and safe reasons to decide without exposing scoring internals."
+    source: "docs/product/USER_STORIES.md; docs/product/PRODUCT_CHECKPOINT_3.md; src/screens/RecommendationDetailsScreen.tsx"
+    confidence: High
+    freshness: Current
+  - id: controlled-seed-data
+    name: "Controlled Rzeszow seed data"
+    entity_type: data_scope
+    description: "Current seed data includes 8 brands, 8 outlets, and 27 menu items covering chain and local-style food categories."
+    source: "docs/product/PRODUCT_CHECKPOINT_3.md; src/domain/recommendations/mockRecommendations.ts"
+    confidence: High
+    freshness: Current
+relationships:
+  - from_entity: budget-first-search
+    to_entity: ranked-recommendations
+    relationship_type: drives
+    description: "Budget is both a hard filter and the largest ranking component."
+    source: "docs/data/SCORING_MODEL.md; src/domain/recommendations/scoring.ts"
+    confidence: High
+    freshness: Current
+  - from_entity: simple-preferences
+    to_entity: ranked-recommendations
+    relationship_type: tunes
+    description: "Selected tags influence preference match and visible reason chips."
+    source: "docs/product/USER_STORIES.md; src/domain/recommendations/scoring.ts; src/domain/recommendations/reasonChips.ts"
+    confidence: High
+    freshness: Current
+  - from_entity: rzeszow-market
+    to_entity: controlled-seed-data
+    relationship_type: constrains
+    description: "MVP product behavior is constrained to Rzeszow controlled seed/mock data until later approval."
+    source: "docs/product/MVP_SCOPE.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    confidence: High
+    freshness: Current
+  - from_entity: simple-result-cards
+    to_entity: recommendation-details
+    relationship_type: extends
+    description: "Details may add safe decision context but must preserve hidden-field restrictions."
+    source: "docs/product/USER_STORIES.md; src/domain/recommendations/scoring.ts"
+    confidence: High
+    freshness: Current
+decisions:
+  - id: product-decision-001
+    decision: "MVP is budget-first and Rzeszow-scoped."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-002
+    decision: "MVP recommends product-level food options for dine-in or pickup-style usage; prices refer to food item only."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-003
+    decision: "MVP must not expose confidence, source, sourceUrl, lastVerifiedAt, distance, scoring breakdown, or price-observation details in result cards."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-004
+    decision: "No premium, subscription, paywall, or recommendation/search limits in MVP."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-005
+    decision: "Controlled user testing can proceed only as a small web-first controlled test; public testing is not approved."
+    status: accepted
+    notes: "Acceptance is limited to controlled web-first testing; it does not approve public testing or release expansion."
+    source: "docs/product/PRODUCT_CHECKPOINT_3.md; docs/testing/USER_TESTING_PLAN.md"
+    confidence: Medium
+    freshness: Current
+    review_required: true
+  - id: product-decision-006
+    decision: "Sprint 3 backlog candidates are not committed scope until promoted after controlled user-test evidence."
+    status: deferred
+    source: "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"
+    confidence: Medium
+    freshness: Review soon
+    review_required: true
+  - id: product-decision-007
+    decision: "Target users are students, young working people, and quick nearby food decision users."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRD.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-008
+    decision: "Product positioning is budget-first food decision help, not a randomizer."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRD.md; src/domain/recommendations/scoring.ts"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-009
+    decision: "The first screen starts with budget input, followed by simple preference selection."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md; src/screens/HomeBudgetScreen.tsx; src/screens/PreferencesScreen.tsx"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-010
+    decision: "Reliability metadata may exist internally but is not primary MVP UI."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md; docs/data/SCORING_MODEL.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-011
+    decision: "Deterministic local scoring is the MVP ranking baseline."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/data/SCORING_MODEL.md; docs/architecture/ADR-0003-recommendation-engine.md; src/domain/recommendations/scoring.ts"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-012
+    decision: "Future upgrade directions are exploratory, not committed MVP scope."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/roadmap/ROADMAP.md; .ai/brain/domains/product/roadmap.md"
+    confidence: Medium
+    freshness: Review soon
+    review_required: true
+  - id: product-decision-013
+    decision: "Ordering, payments, production scraping, full auth, owner tools, and other expansion items are out of MVP scope."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: product-decision-014
+    decision: "Manual location behavior is unresolved against shipped fixed Rzeszow behavior."
+    status: TBD
+    notes: "Decision log Product status is disputed. Do not claim manual location as shipped or approved until Product reconciles PRD/MVP/user-story language with fixed Rzeszow implementation."
+    source: "docs/product/MVP_SCOPE.md; docs/product/PRD.md; docs/product/USER_STORIES.md; src/screens/HomeBudgetScreen.tsx; .ai/brain/domains/product/feature_inventory.md"
+    confidence: Medium
+    freshness: Review soon
+    review_required: true
+  - id: product-decision-015
+    decision: "Safe UX reason chips need Product Decision Board reconciliation."
+    status: TBD
+    notes: "Decision log Product status is disputed. Reason chips are shipped, but Product Decision Board v1 did not explicitly include them in the approved result-card surface."
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRODUCT_CHECKPOINT_2.md; docs/product/PRODUCT_CHECKPOINT_3.md; src/screens/RecommendationResultsScreen.tsx; .ai/brain/domains/product/feature_inventory.md"
+    confidence: Medium
+    freshness: Current
+    review_required: true
+  - id: product-decision-016
+    decision: "In-app recommendation feedback is future scope pending approval."
+    status: TBD
+    source: "docs/product/USER_STORIES.md; docs/product/PRODUCT_CHECKPOINT_3.md; docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"
+    confidence: Medium
+    freshness: Review soon
+    review_required: true
+  - id: product-decision-017
+    decision: "Numeric Product success thresholds are not yet defined."
+    status: TBD
+    source: "docs/product/PRD.md; docs/product/PRODUCT_CHECKPOINT_3.md; .ai/brain/domains/product/index.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: product-decision-018
+    decision: "Product Decision Board v1 is the MVP Product source of truth."
+    status: accepted
+    source: "docs/product/PRODUCT_DECISIONS.md"
+    confidence: High
+    freshness: Current
+    review_required: false
+constraints:
+  - id: product-constraint-001
+    constraint: "Do not add ordering, checkout, payments, delivery tracking/pricing, full authentication, restaurant owner tools, nutrition/macros, social features, production scraping, or AI chat as the main interface without a new approved product decision."
+    severity: blocker
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/MVP_SCOPE.md"
+    validation: "Reject as out-of-scope unless a later approved decision supersedes Product Decision Board v1."
+  - id: product-constraint-002
+    constraint: "Product claims about controlled user-test outcomes, business metrics, or public readiness are TBD until result artifacts exist."
+    severity: blocker
+    source: "docs/product/PRODUCT_CHECKPOINT_3.md; docs/testing/USER_TESTING_PLAN.md; .ai/brain/domains/knowledge_gap_report.md"
+    validation: "Require test-result or metrics source before promoting claims."
+  - id: product-constraint-003
+    constraint: "Candidate backlog items must not be treated as committed scope."
+    severity: high
+    source: "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"
+    validation: "Require Product owner approval and source update before implementation."
+rules:
+  - id: product-rule-001
+    rule: "Use PRODUCT_DECISIONS.md and MVP_SCOPE.md before PRD, roadmap, checkpoint, or backlog files for current product scope."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/source_of_truth_resolver.md"
+    enforcement: required
+  - id: product-rule-002
+    rule: "Verify shipped behavior in src/screens/, src/domain/recommendations/, and app/ when docs describe implemented behavior."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: ".ai/brain/domains/source_of_truth_resolver.md"
+    enforcement: required
+  - id: product-rule-003
+    rule: "Every product feature claim must include source, confidence, and freshness."
+    applies_to: ["Maker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/DOMAIN_SCHEMA.yaml"
+    enforcement: required
+freshness_policy:
+  review_cycle: monthly
+  stale_after_days: 30
+  refresh_triggers:
+    - Accepted product decision changes
+    - MVP scope changes
+    - User-test result artifacts added
+    - Product-facing implementation behavior changes
+    - Roadmap item promotion
+  stale_action: "Review PRODUCT_DECISIONS.md, MVP_SCOPE.md, USER_STORIES.md, source-of-truth resolver, and shipped source before using Product claims."
+validation_policy:
+  required_checks:
+    - "Product domain structural check"
+    - "npm run brain:index"
+    - "npm run brain:health"
+    - "git diff --check"
+  escalation_triggers:
+    - Product scope changes
+    - User-facing behavior changes
+    - Acceptance criteria changes
+    - Roadmap promotion
+    - Cross-domain dependency changes
+  evidence_required:
+    - Source path
+    - Confidence
+    - Freshness
+    - Validation command and result
+  skip_policy: "Docs-only Product-domain changes may skip app runtime checks only when no app behavior changes; broad changes still run the full local diff gate."
+agent_usage_policy:
+  allowed_uses:
+    - Product scope routing
+    - Feature and acceptance planning
+    - Roadmap/backlog triage
+    - Epic 3 retrieval context
+  prohibited_uses:
+    - Promoting backlog candidates to committed scope
+    - Inferring user-test results
+    - Expanding MVP exclusions without approval
+    - Treating generated summaries as source-of-truth
+  must_read_before_use:
+    - ".ai/brain/domains/product/index.md"
+    - ".ai/brain/domains/product/source_map.json"
+    - ".ai/brain/domains/product/decisions.md"
+    - ".ai/brain/domains/product/open_questions.md"
+    - ".ai/brain/domains/source_of_truth_resolver.md"
+  conflict_resolution: "PRODUCT_DECISIONS.md and MVP_SCOPE.md win for current scope; source code wins for shipped behavior; unresolved conflicts become open questions."
+quality_gates:
+  - id: product-quality-gate-001
+    gate: "Major features listed"
+    pass_condition: "Feature map includes current MVP features with source, confidence, freshness, status, and acceptance criteria."
+    evidence: ".ai/brain/domains/product/index.md"
+  - id: product-quality-gate-002
+    gate: "Source-of-truth identified"
+    pass_condition: "Primary product source-of-truth files and implementation evidence are listed."
+    evidence: ".ai/brain/domains/product/source_map.json"
+  - id: product-quality-gate-003
+    gate: "Unsupported claims marked TBD"
+    pass_condition: "Missing user-test results, public readiness, business metrics, and promoted Sprint 3 scope remain TBD."
+    evidence: ".ai/brain/domains/product/open_questions.md"
+open_questions:
+  - id: product-open-question-001
+    question: "What were the controlled user-test results?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/testing/USER_TESTING_PLAN.md"
+    review_after: "2026-07-29"
+  - id: product-open-question-002
+    question: "Which Sprint 3 backlog candidates become committed scope after controlled testing?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md"
+    review_after: "2026-07-29"
+  - id: product-open-question-003
+    question: "What numeric product success threshold gates public MVP expansion?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/product/PRD.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    review_after: "2026-07-29"
+  - id: product-open-question-004
+    question: "Should in-app recommendation feedback be implemented, and which feedback labels are approved?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/product/USER_STORIES.md; docs/product/PRODUCT_CHECKPOINT_3.md"
+    review_after: "2026-07-29"
+  - id: product-open-question-005
+    question: "Should manual location be removed, disabled, copy-only, or implemented with explicit Rzeszow constraints?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/product/MVP_SCOPE.md; docs/product/PRD.md; docs/product/USER_STORIES.md; src/screens/HomeBudgetScreen.tsx"
+    review_after: "2026-07-29"
+  - id: product-open-question-006
+    question: "Should safe reason chips be added to Product Decision Board v1's approved result-card surface?"
+    owner_role: "Product owner"
+    status: TBD
+    source: "docs/product/PRODUCT_DECISIONS.md; docs/product/PRODUCT_CHECKPOINT_2.md; docs/product/PRODUCT_CHECKPOINT_3.md; src/screens/RecommendationResultsScreen.tsx"
+    review_after: "2026-07-29"
+dependencies:
+  - domain: UX
+    direction: downstream
+    dependency: "UX flows and copy must preserve budget-first decision-helper positioning, Rzeszow-only clarity, preference labels, validation recovery, and hidden-field restrictions."
+    impact: "Product scope changes can change user flow, copy, labels, result cards, and details."
+    validation: "Inspect UX domain and run UI/screens validation when behavior changes."
+  - domain: Design
+    direction: downstream
+    dependency: "Design must support simple readable result cards, tags, and reason chips without expanding product scope."
+    impact: "Product card-surface changes affect design primitives and visual QA needs."
+    validation: "Inspect Design domain and keep design-system gaps marked TBD."
+  - domain: Architecture
+    direction: downstream
+    dependency: "Architecture must preserve deterministic local MVP behavior unless a later product/architecture decision approves backend/API/provider expansion."
+    impact: "Provider, database, AI, or scraping changes can expand product scope."
+    validation: "Inspect ADRs and Architecture domain before implementation."
+  - domain: Development
+    direction: downstream
+    dependency: "Development implements product-approved features in app/, src/screens/, and src/domain/recommendations/."
+    impact: "Product acceptance criteria must map to testable implementation behavior."
+    validation: "Run affected code/test profile when product behavior changes."
+  - domain: Testing
+    direction: downstream
+    dependency: "Testing verifies budget-first flow, result-card restrictions, hidden fields, smoke checks, and user-test readiness."
+    impact: "Product acceptance criteria gaps become Testing domain requirements."
+    validation: "Update tests/manual checks for changed product behavior."
+  - domain: Operations
+    direction: downstream
+    dependency: "Operations gates controlled testing, public testing, release readiness, and epic publication."
+    impact: "Product readiness claims affect release/certification gates."
+    validation: "Do not publish without phase certificate and applicable operational gates."
+  - domain: Business
+    direction: upstream
+    dependency: "Business metrics and monetization hypotheses inform but do not override MVP product scope."
+    impact: "Business validation gaps keep monetization and success-threshold claims at TBD."
+    validation: "Require sourced metrics or product decision before scope expansion."
+last_updated: "2026-06-29"
+review_cycle: monthly

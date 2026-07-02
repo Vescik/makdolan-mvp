@@ -125,7 +125,7 @@ if [ -f "package.json" ]; then
     mark_failed "Node package manager unavailable for package.json project"
   else
     printf '[diff-gate] Package manager: %s\n' "$PM"
-    for script in typecheck lint test build:web build; do
+    for script in typecheck lint test build:web smoke:web-export smoke:a11y-static build; do
       if script_exists "$script"; then
         if [ "$script" = "build" ] && script_exists "build:web"; then
           continue

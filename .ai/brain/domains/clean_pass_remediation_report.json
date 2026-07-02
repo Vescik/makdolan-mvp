@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "report_id": "epic2-clean-pass-remediation-report",
+  "status": "active",
+  "created": "2026-07-02",
+  "last_reviewed": "2026-07-02",
+  "current_verdict": "PASS",
+  "owner_decisions_received": [
+    {
+      "topic": "MVP location scope",
+      "owner_input": "Only rzeszow is now fine for mvp.",
+      "clean_pass_impact": "Fixed/default Rzeszow is accepted as current MVP scope. Manual location input, multi-city behavior, distance, and provider discovery remain future scope unless separately approved.",
+      "status": "resolved_current_mvp_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Controlled user-test results",
+      "owner_input": "on mvp stage user-test is not needed.",
+      "clean_pass_impact": "Completed controlled user-test results are not required for current MVP clean-pass scope. User-testing plans and result templates remain future validation inputs.",
+      "status": "resolved_current_mvp_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Ownership model",
+      "owner_input": "role owners are fine.",
+      "clean_pass_impact": "Role-only owners are accepted for current Epic 2 domain artifacts. Named owners remain recommended before public launch, incident operations, KPI accountability, or formal release readiness claims.",
+      "status": "resolved_current_epic_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Browser/component/accessibility tooling",
+      "owner_input": "not needed for now but you can mark it as something for later.",
+      "clean_pass_impact": "New browser, rendered-component, visual regression, or accessibility execution tooling is not required now. Static dependency-free smoke checks remain current local evidence; richer tooling is future scope.",
+      "status": "resolved_current_mvp_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Public/production readiness",
+      "owner_input": "yes add for future.",
+      "clean_pass_impact": "Hosted environments, deployment and rollback, monitoring and alerts, incident ownership, secrets and access, backup and restore, support and compliance, and native app release paths are future scope for Epic 2 clean pass.",
+      "status": "resolved_current_mvp_scope_future_launch_guardrail",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Product success thresholds and Business KPI evidence",
+      "owner_input": "for future.",
+      "clean_pass_impact": "Numeric Product thresholds, Business KPI formulas, target values, data sources, and baselines are future scope for Epic 2 clean pass.",
+      "status": "resolved_current_mvp_scope_future_measurement_guardrail",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Safe reason chips owner approval",
+      "owner_input": "no needed owner approval.",
+      "clean_pass_impact": "Product Decisions v2 is sufficient authority for current safe reason chips; no separate owner approval is required.",
+      "status": "resolved_current_mvp_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    }
+  ],
+  "source_resolved_decisions": [
+    {
+      "topic": "Safe reason chips",
+      "resolution": "Product Decisions v2 explicitly permits up to 3 simple reason chips when they do not expose internal scoring or source metadata. Future explanation expansion remains blocked until Product approves new scope.",
+      "status": "resolved_current_mvp_scope",
+      "evidence": [
+        "docs/product/PRODUCT_DECISIONS.md",
+        "docs/product/USER_STORIES.md",
+        "src/domain/recommendations/reasonChips.ts",
+        "src/domain/recommendations/reasonChips.test.ts",
+        "src/domain/recommendations/scoring.test.ts"
+      ]
+    }
+  ],
+  "locally_remediated": [
+    {
+      "area": "Product location scope",
+      "previous_blocker": "Manual/default location conflicted with shipped fixed Rzeszow behavior.",
+      "evidence": [
+        "docs/product/PRODUCT_DECISIONS.md",
+        "docs/product/MVP_SCOPE.md",
+        "docs/product/USER_STORIES.md",
+        "src/screens/HomeBudgetScreen.tsx",
+        "src/screens/RecommendationResultsScreen.tsx"
+      ]
+    },
+    {
+      "area": "Product reason chips",
+      "previous_blocker": "Product decision authority omitted reason chips while shipped implementation included safe reason chips.",
+      "evidence": [
+        "docs/product/PRODUCT_DECISIONS.md",
+        "docs/product/USER_STORIES.md",
+        "src/domain/recommendations/reasonChips.ts",
+        "src/domain/recommendations/reasonChips.test.ts",
+        "src/screens/RecommendationResultsScreen.tsx"
+      ]
+    },
+    {
+      "area": "Architecture current/future separation",
+      "previous_blocker": "Future backend/API/database/provider/auth architecture could be mistaken for shipped capability.",
+      "evidence": [
+        "docs/architecture/ARCHITECTURE.md",
+        "package.json",
+        "app/",
+        "src/domain/recommendations/",
+        "src/screens/",
+        "src/ui/"
+      ]
+    },
+    {
+      "area": "Current MVP design authority",
+      "previous_blocker": "No current Design authority source distinguished implemented values from formal design-system claims.",
+      "evidence": [
+        "docs/design/MINIMAL_DESIGN_AUTHORITY.md",
+        "src/ui/",
+        "src/screens/",
+        "app/_layout.tsx",
+        "app.json",
+        "assets/"
+      ]
+    },
+    {
+      "area": "Local command validation evidence",
+      "previous_blocker": "Clean-pass remediation lacked a durable local command evidence artifact.",
+      "evidence": [
+        "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
+        "npm run brain:smoke",
+        "npm run brain:index",
+        "npm run brain:health",
+        "bash scripts/diff-gate.sh"
+      ]
+    },
+    {
+      "area": "Web export smoke evidence",
+      "previous_blocker": "Web export shell and route entrypoints were not checked by a repeatable local command.",
+      "evidence": [
+        "scripts/smoke-web-export.mjs",
+        "package.json",
+        "scripts/diff-gate.sh",
+        "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md"
+      ]
+    },
+    {
+      "area": "Static accessibility source evidence",
+      "previous_blocker": "Accessibility evidence was requirements-only and not checked by a repeatable local command.",
+      "evidence": [
+        "scripts/smoke-accessibility-static.mjs",
+        "package.json",
+        "scripts/diff-gate.sh",
+        "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md"
+      ]
+    }
+  ],
+  "still_blocking_clean_pass": [],
+  "owner_questions": [],
+  "future_scope_guardrails": [
+    "Public/production readiness requires hosted environment, deployment, rollback, observability, incident, secrets/access, backup/restore, support/compliance, and native release evidence before launch-readiness claims.",
+    "Product/Business measurement readiness requires numeric thresholds, KPI formulas, target values, data sources, baselines, review cadence, and applicable accountability evidence before measured success claims.",
+    "Accessibility compliance, visual regression readiness, and interactive route/component coverage require future approved tooling or manual evidence before those claims."
+  ]
+}

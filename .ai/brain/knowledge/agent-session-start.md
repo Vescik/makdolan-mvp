@@ -47,6 +47,7 @@ AI Brain Pro is an SDLC support layer. It helps with planning, memory, validatio
    - Code map: `knowledge/module-catalog.md`
    - Validation: `knowledge/testing-map.md`
    - Risks: `knowledge/known-risks.md`
+   - Domain routing: `domains/README.md` and the relevant domain directory under `domains/`
 8. Read the source docs linked from the relevant knowledge file.
 9. Inspect the affected code before planning edits.
 

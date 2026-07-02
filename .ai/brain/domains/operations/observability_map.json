@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.1",
+  "domain_id": "operations",
+  "artifact_id": "operations-observability-map",
+  "last_updated": "2026-07-01",
+  "owner_role": "Operations owner",
+  "status": "active",
+  "observability_items": [
+    {
+      "item_id": "OPS-OBS-001",
+      "type": "logs",
+      "status": "present",
+      "service_or_feature_monitored": "GitHub Actions mobile/web verification",
+      "signal_captured": "Job logs for dependency install, typecheck, tests, lint, and web export.",
+      "threshold_if_known": "Workflow step failure exits non-zero.",
+      "owner": "Repository owner, Operations owner",
+      "alert_destination": "GitHub Actions UI; no separate alert destination found.",
+      "related_incident_process": "Failed CI blocks PR/main validation through workflow status.",
+      "source": [".github/workflows/verify-mobile-web.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-002",
+      "type": "logs",
+      "status": "present",
+      "service_or_feature_monitored": "Epic PR Codex gate",
+      "signal_captured": "CI job logs, Codex review JSON artifact, gate job result, and concise PR comment.",
+      "threshold_if_known": "CI result must be success; Codex verdict must be PASS; merge_allowed must be true; blocking count must be 0.",
+      "owner": "Repository owner, Operations owner",
+      "alert_destination": "GitHub Actions UI and PR comment; no separate alert destination found.",
+      "related_incident_process": "Epic PR gate failure blocks merge readiness for epic/* PRs.",
+      "source": [".github/workflows/epic-pr-review.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-003",
+      "type": "logs",
+      "status": "present",
+      "service_or_feature_monitored": "General Codex PR review",
+      "signal_captured": "Workflow job logs and Codex review execution when OPENAI_API_KEY exists; notice when secret is absent.",
+      "threshold_if_known": "No release or merge threshold defined by this workflow.",
+      "owner": "Repository owner",
+      "alert_destination": "GitHub Actions UI; no separate alert destination found.",
+      "related_incident_process": "No sourced incident process; review findings are PR feedback.",
+      "source": [".github/workflows/codex-pr-review.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-004",
+      "type": "logs",
+      "status": "present",
+      "service_or_feature_monitored": "Codex nightly discovery",
+      "signal_captured": "Scheduled/manual workflow job logs and read-only drift report output when OPENAI_API_KEY exists.",
+      "threshold_if_known": "No production threshold defined.",
+      "owner": "Operations owner, Architecture owner",
+      "alert_destination": "GitHub Actions UI; no separate alert destination found.",
+      "related_incident_process": "No sourced incident process; output is advisory discovery.",
+      "source": [".github/workflows/codex-nightly-discovery.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-005",
+      "type": "logs",
+      "status": "present",
+      "service_or_feature_monitored": "Final epic certification",
+      "signal_captured": "Workflow logs, final certificate JSON artifact, final verdict, release allowed flag, and blocking finding count.",
+      "threshold_if_known": "Final certificate must be PASS, release_allowed true, and blocking count 0.",
+      "owner": "Operations owner, Release owner",
+      "alert_destination": "GitHub Actions UI; no separate alert destination found.",
+      "related_incident_process": "Failed certification blocks GitHub Release eligibility.",
+      "source": [".github/workflows/final-epic-certification.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-006",
+      "type": "logs",
+      "status": "present",
+      "service_or_feature_monitored": "GitHub Release workflow",
+      "signal_captured": "Workflow logs, release validation result, release creation result, and release asset upload result.",
+      "threshold_if_known": "Final certificate must be PASS; target branch must be main; target SHA must match checked-out HEAD; tag must not already exist.",
+      "owner": "Release owner, Repository owner",
+      "alert_destination": "GitHub Actions UI; no separate alert destination found.",
+      "related_incident_process": "Failed release workflow blocks GitHub Release creation.",
+      "source": [".github/workflows/create-github-release.yml"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-007",
+      "type": "logs",
+      "status": "present",
+      "service_or_feature_monitored": "Local validation and web export",
+      "signal_captured": "Terminal output from typecheck, tests, lint, web export, AI Brain index, AI Brain health, and diff gate.",
+      "threshold_if_known": "Command failure exits non-zero where configured.",
+      "owner": "Local developer, Quality lead",
+      "alert_destination": "Local terminal only.",
+      "related_incident_process": "Local validation failure stops completion until fixed or documented.",
+      "source": ["package.json", "scripts/diff-gate.sh", "scripts/verify-local.sh"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-008",
+      "type": "health_check",
+      "status": "present",
+      "service_or_feature_monitored": "AI Brain generated artifacts",
+      "signal_captured": "Metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan.",
+      "threshold_if_known": "npm run brain:health must report RESULT: PASS for generated AI Brain changes.",
+      "owner": "AI Brain maintainers",
+      "alert_destination": "Local terminal only; no remote alert destination found.",
+      "related_incident_process": "Health failure blocks AI Brain artifact completion until fixed or documented.",
+      "source": ["package.json", ".ai/brain/governance/health-checks.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-009",
+      "type": "logs",
+      "status": "missing",
+      "service_or_feature_monitored": "Application runtime",
+      "signal_captured": "Runtime application logs, log levels, retention, redaction, and aggregation.",
+      "threshold_if_known": "TBD",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "related_incident_process": "Missing.",
+      "source": ["Repository inspection", "src/", "app/", "package.json"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-010",
+      "type": "metrics",
+      "status": "missing",
+      "service_or_feature_monitored": "Application runtime and production web",
+      "signal_captured": "Request, screen, recommendation, latency, error-rate, availability, or business reliability metrics.",
+      "threshold_if_known": "TBD",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "related_incident_process": "Missing.",
+      "source": ["Repository inspection", "package.json", ".github/workflows/", "app/", "src/"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-011",
+      "type": "traces",
+      "status": "missing",
+      "service_or_feature_monitored": "Application runtime",
+      "signal_captured": "Distributed traces or span telemetry for frontend/backend flows.",
+      "threshold_if_known": "TBD",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "related_incident_process": "Missing.",
+      "source": ["Repository inspection", "package.json", "app/", "src/"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-012",
+      "type": "dashboards",
+      "status": "missing",
+      "service_or_feature_monitored": "Production operations and release readiness",
+      "signal_captured": "Dashboards for CI, production uptime, errors, performance, usage, or release health.",
+      "threshold_if_known": "TBD",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "related_incident_process": "Missing.",
+      "source": ["Repository inspection", ".github/workflows/", "docs inspection"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-013",
+      "type": "alerts",
+      "status": "missing",
+      "service_or_feature_monitored": "Production operations",
+      "signal_captured": "Alert rules, thresholds, destinations, escalation path, and owner.",
+      "threshold_if_known": "TBD",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "related_incident_process": "Missing.",
+      "source": ["Repository inspection", ".ai/brain/domains/operations/open_questions.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-014",
+      "type": "health_check",
+      "status": "missing",
+      "service_or_feature_monitored": "Production web/app runtime",
+      "signal_captured": "Application health endpoint, provider health check, readiness check, or liveness check.",
+      "threshold_if_known": "TBD",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "related_incident_process": "Missing.",
+      "source": ["Repository inspection", "app/", "src/", ".github/workflows/"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-015",
+      "type": "uptime_check",
+      "status": "missing",
+      "service_or_feature_monitored": "Production web hosting",
+      "signal_captured": "External uptime probe, synthetic check, or hosted smoke check.",
+      "threshold_if_known": "TBD",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "related_incident_process": "Missing.",
+      "source": ["Repository inspection", ".ai/brain/domains/operations/deployment_runbook.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-016",
+      "type": "error_tracking",
+      "status": "missing",
+      "service_or_feature_monitored": "Application runtime",
+      "signal_captured": "Error capture, crash reporting, source-map upload, issue grouping, and release association.",
+      "threshold_if_known": "TBD",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "related_incident_process": "Missing.",
+      "source": ["Repository inspection", "package.json", "app/", "src/"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "item_id": "OPS-OBS-017",
+      "type": "performance_monitoring",
+      "status": "missing",
+      "service_or_feature_monitored": "Web, iOS, and Android runtime",
+      "signal_captured": "Real-user monitoring, web vitals, native performance telemetry, or performance budget alerts.",
+      "threshold_if_known": "TBD",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "related_incident_process": "Missing.",
+      "source": ["Repository inspection", "package.json", "app.json", "app/", "src/"],
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "critical_monitoring_gap_report": [
+    {
+      "gap_id": "OPS-OBS-GAP-001",
+      "affected_service_or_feature": "Production web/app runtime",
+      "severity": "High",
+      "evidence": "No production hosting, health endpoint, metrics, uptime check, alerting, error tracking, or performance monitoring config found.",
+      "impact": "Production readiness and runtime incident detection cannot be claimed.",
+      "required_follow_up": "Choose deployment provider and observability stack before production release readiness.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "gap_id": "OPS-OBS-GAP-002",
+      "affected_service_or_feature": "Application runtime diagnostics",
+      "severity": "High",
+      "evidence": "No runtime logging policy, log aggregation, redaction policy, or retention policy found.",
+      "impact": "Future production issues may lack diagnosable evidence.",
+      "required_follow_up": "Define logging rules, sinks, retention, redaction, ownership, and validation method.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "gap_id": "OPS-OBS-GAP-003",
+      "affected_service_or_feature": "Native production release path",
+      "severity": "High",
+      "evidence": "Disabled iOS placeholder and no native release config; no native crash/performance monitoring found.",
+      "impact": "iOS/Android release readiness cannot include operational telemetry.",
+      "required_follow_up": "Define Expo/EAS or native release path with crash/error/performance monitoring.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "gap_id": "OPS-OBS-GAP-004",
+      "affected_service_or_feature": "Workflow failure response",
+      "severity": "Medium",
+      "evidence": "GitHub workflows expose logs/status but no alert owner or escalation destination is documented.",
+      "impact": "Failed CI, certification, release, or scheduled discovery may depend on manual observation.",
+      "required_follow_up": "Assign owners and decide whether workflow failure notifications or escalation are required.",
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "alert_ownership_report": [
+    {
+      "alert_area": "Production runtime alerts",
+      "current_status": "Missing",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "evidence": "No monitoring or alert config found.",
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Define alert owner, destination, thresholds, severity policy, and escalation path."
+    },
+    {
+      "alert_area": "Health/uptime alerts",
+      "current_status": "Missing",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "evidence": "No health endpoint or uptime check found.",
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Define health endpoint, uptime probe, alert threshold, and responder."
+    },
+    {
+      "alert_area": "Error tracking alerts",
+      "current_status": "Missing",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "evidence": "No error tracking provider or dependency found.",
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Select provider or document why not required for MVP production."
+    },
+    {
+      "alert_area": "Performance alerts",
+      "current_status": "Missing",
+      "owner": "TBD",
+      "alert_destination": "TBD",
+      "evidence": "No performance monitoring provider or budget found.",
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Define web/native performance thresholds if public launch requires them."
+    },
+    {
+      "alert_area": "GitHub Actions workflow failures",
+      "current_status": "Partially visible, no alert owner",
+      "owner": "Repository owner TBD",
+      "alert_destination": "GitHub Actions UI only",
+      "evidence": "Workflow logs/status exist, but no separate alert route or owner is sourced.",
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Decide whether repository notifications are sufficient or add explicit owner/escalation."
+    }
+  ],
+  "dashboard_gap_report": [
+    {
+      "dashboard_area": "Production uptime dashboard",
+      "status": "Missing/TBD",
+      "evidence": "No uptime provider or production URL found.",
+      "impact": "Production availability cannot be observed centrally.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "dashboard_area": "Error dashboard",
+      "status": "Missing/TBD",
+      "evidence": "No error tracking provider found.",
+      "impact": "Runtime defects may not be grouped or triaged.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "dashboard_area": "Performance dashboard",
+      "status": "Missing/TBD",
+      "evidence": "No RUM, web vitals, native performance, or provider config found.",
+      "impact": "Performance regressions cannot be monitored after release.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "dashboard_area": "Release health dashboard",
+      "status": "Missing/TBD",
+      "evidence": "GitHub Release workflow exists, but no dashboard beyond workflow logs/release page is documented.",
+      "impact": "Release readiness relies on workflow status and manual document review.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "dashboard_area": "Business/reliability dashboard",
+      "status": "Missing/TBD",
+      "evidence": "No analytics or business telemetry provider found.",
+      "impact": "Business reliability goals cannot be tied to production observability yet.",
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "health_check_gap_report": [
+    {
+      "health_check_area": "Local validation health",
+      "status": "Present",
+      "evidence": "bash scripts/diff-gate.sh and npm run brain:health.",
+      "impact": "Validates source/diff/AI Brain health locally.",
+      "required_follow_up": "Keep current with package scripts and AI Brain policies.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "health_check_area": "CI health",
+      "status": "Present for build/test checks",
+      "evidence": ".github/workflows/verify-mobile-web.yml.",
+      "impact": "Verifies build/test/lint/export in GitHub Actions.",
+      "required_follow_up": "Does not replace runtime health checks.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "health_check_area": "AI Brain artifact health",
+      "status": "Present",
+      "evidence": ".ai/brain/governance/health-checks.md and npm run brain:health.",
+      "impact": "Catches metadata, stale generated artifact, local reference, and generated text secret issues.",
+      "required_follow_up": "Run after generated AI Brain artifact changes.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "health_check_area": "Application runtime health endpoint",
+      "status": "Missing/TBD",
+      "evidence": "No route, endpoint, provider check, or hosted app config found.",
+      "impact": "Production health cannot be checked by machines.",
+      "required_follow_up": "Define health endpoint/check after deployment architecture exists.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "health_check_area": "Hosted smoke or uptime check",
+      "status": "Missing/TBD",
+      "evidence": "No production URL, preview URL, staging URL, or uptime provider found.",
+      "impact": "Hosted release verification cannot be automated.",
+      "required_follow_up": "Add hosted smoke tests after preview/staging/production environment exists.",
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "incident_linkage_report": [
+    {
+      "signal": "Local validation failure",
+      "incident_linkage": "Developer fixes or documents failure before completion.",
+      "evidence": "AGENTS.md, scripts/diff-gate.sh.",
+      "gap": "No separate incident process required for local docs/app validation.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "signal": "GitHub Actions CI failure",
+      "incident_linkage": "Workflow status blocks PR/main validation; no separate incident owner is sourced.",
+      "evidence": ".github/workflows/verify-mobile-web.yml.",
+      "gap": "Owner/escalation for repeated CI failures is TBD.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "signal": "Epic PR Codex gate failure",
+      "incident_linkage": "Gate blocks merge readiness for epic PRs.",
+      "evidence": ".github/workflows/epic-pr-review.yml.",
+      "gap": "Human responder/owner for gate failures is TBD.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "signal": "Final certification failure",
+      "incident_linkage": "Blocks release eligibility.",
+      "evidence": ".github/workflows/final-epic-certification.yml, docs/epic-branch-policy.md.",
+      "gap": "Release incident escalation owner is TBD.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "signal": "GitHub Release workflow failure",
+      "incident_linkage": "Blocks release creation.",
+      "evidence": ".github/workflows/create-github-release.yml.",
+      "gap": "Release failure response owner is TBD.",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "signal": "Production runtime alert",
+      "incident_linkage": "Missing.",
+      "evidence": "No monitoring/alerting configuration found.",
+      "gap": "No production incident detection or escalation can be claimed.",
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "architecture",
+  "artifact_id": "domain-architecture-risk-report",
+  "status": "active",
+  "last_updated": "2026-06-30",
+  "risks": [
+    {"id": "ARCH-RISK-001", "risk": "ADR statuses remain Proposed while some decisions are implemented in source.", "type": "architecture/code drift", "severity": "Medium", "source": ["docs/architecture/ADR-0001-cross-platform-stack.md", "docs/architecture/ADR-0003-recommendation-engine.md", "package.json", "src/domain/recommendations/scoring.ts"], "confidence": "High", "freshness": "Current"},
+    {"id": "ARCH-RISK-002", "risk": "Future architecture docs can be mistaken for shipped services.", "type": "architecture/code drift", "severity": "High", "source": ["docs/architecture/ARCHITECTURE.md", "repo inspection"], "confidence": "High", "freshness": "Current"},
+    {"id": "ARCH-RISK-003", "risk": "Backend/API/database/auth contracts are missing.", "type": "hidden dependency", "severity": "High", "source": ["docs/data/DATABASE_MODEL.md", "repo inspection"], "confidence": "High", "freshness": "Current"},
+    {"id": "ARCH-RISK-004", "risk": "Client route params are the current handoff between screens.", "type": "security/privacy", "severity": "Medium", "source": ["app/", "src/screens/", "src/domain/recommendations/scoring.ts"], "confidence": "High", "freshness": "Current"},
+    {"id": "ARCH-RISK-005", "risk": "Local seed data has no automated freshness or provider sync.", "type": "data quality/scalability", "severity": "Medium", "source": ["src/domain/recommendations/mockRecommendations.ts", "docs/data/PRICE_VERIFICATION_PROCESS.md"], "confidence": "High", "freshness": "Current"},
+    {"id": "ARCH-RISK-006", "risk": "Future user observations are untrusted input.", "type": "security/privacy", "severity": "High", "source": ["docs/data/PRICE_VERIFICATION_PROCESS.md", "project-context/SECURITY_PRIVACY.md"], "confidence": "High", "freshness": "Current"},
+    {"id": "ARCH-RISK-007", "risk": "Future provider integration introduces API key, cost, and privacy risks.", "type": "security/operations", "severity": "High", "source": ["docs/architecture/ADR-0002-data-sources.md", "docs/data/SCRAPING_POLICY.md"], "confidence": "High", "freshness": "Current"},
+    {"id": "ARCH-RISK-008", "risk": "Native production release architecture is not proven.", "type": "release/scalability", "severity": "Medium", "source": ["package.json", "app.json", "repo inspection"], "confidence": "High", "freshness": "Current"},
+    {"id": "ARCH-RISK-009", "risk": "Runtime monitoring/observability is missing.", "type": "operations/scalability", "severity": "Medium", "source": ["repo inspection", ".github/workflows/"], "confidence": "High", "freshness": "Current"}
+  ],
+  "architecture_code_drift_report": [
+    {"id": "ARCH-DRIFT-001", "drift": "ADR-0001/ADR-0003 statuses are Proposed while source implements the stack and deterministic scorer.", "handling": "Source code is current behavior; ADRs are rationale/status needing review."},
+    {"id": "ARCH-DRIFT-002", "drift": "High-level architecture services are future target architecture, not source implementation.", "handling": "Keep services marked planned or TBD until source/config exists."},
+    {"id": "ARCH-DRIFT-003", "drift": "Conceptual database model is implementation-ready planning, not a migration/schema.", "handling": "Keep database persistence marked TBD until migration/source exists."}
+  ],
+  "hidden_dependency_report": [
+    {"dependency": "Backend/API service for provider/user-observation flows", "status": "TBD", "risk": "Future flows depend on a service boundary that is not defined.", "required_owner_review": ["Architecture", "Product", "Operations", "Testing"]},
+    {"dependency": "Database/persistence for RecommendationRequest/Result and feedback", "status": "TBD", "risk": "Persistence affects privacy, rollback, migrations, and monitoring.", "required_owner_review": ["Architecture", "Operations", "Testing"]},
+    {"dependency": "Provider secrets and API terms", "status": "TBD", "risk": "Requires secret storage and terms/cost monitoring.", "required_owner_review": ["Operations", "Architecture", "Security"]},
+    {"dependency": "Authentication/authorization", "status": "TBD", "risk": "Needed before saved preferences, feedback ownership, admin, or self-service.", "required_owner_review": ["Architecture", "Security", "Product"]}
+  ]
+}

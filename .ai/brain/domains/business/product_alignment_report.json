@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "business",
+  "artifact_id": "business-product-alignment-report",
+  "last_updated": "2026-07-01",
+  "owner_role": "Business owner",
+  "status": "active",
+  "alignments": [
+    {
+      "alignment_id": "BIZ-ALIGN-001",
+      "business_item": "Validate budget-first food decision demand.",
+      "product_link": "Product positioning and MVP goals match this business objective.",
+      "product_operations_constraint": "Product positioning and MVP goals match this business objective.",
+      "alignment_status": "Aligned",
+      "source": ["docs/product/PRD.md", "docs/product/PRODUCT_DECISIONS.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "action": "Proceed through controlled testing only."
+    },
+    {
+      "alignment_id": "BIZ-ALIGN-002",
+      "business_item": "Rzeszow first market.",
+      "product_link": "Product decisions and MVP scope define Rzeszow as first test market.",
+      "product_operations_constraint": "Product decisions and MVP scope define Rzeszow as first test market.",
+      "alignment_status": "Aligned with rationale gap",
+      "source": ["docs/product/PRODUCT_DECISIONS.md", "docs/product/MVP_SCOPE.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "action": "Keep Rzeszow selection rationale as TBD."
+    },
+    {
+      "alignment_id": "BIZ-ALIGN-003",
+      "business_item": "No MVP monetization.",
+      "product_link": "Product decisions reject premium, subscription, paywall, payment, ordering, and recommendation/search limits in MVP.",
+      "product_operations_constraint": "Product decisions reject premium, subscription, paywall, payment, ordering, and recommendation/search limits in MVP.",
+      "alignment_status": "Aligned",
+      "source": ["docs/product/PRODUCT_DECISIONS.md", "docs/product/MVP_SCOPE.md", "docs/product/MONETIZATION_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "action": "Block monetization implementation until later approval."
+    },
+    {
+      "alignment_id": "BIZ-ALIGN-004",
+      "business_item": "Controlled 3-5 user test.",
+      "product_link": "Product Checkpoint 3 approves controlled testing, not public testing.",
+      "product_operations_constraint": "Product Checkpoint 3 approves controlled testing, not public testing.",
+      "alignment_status": "Aligned",
+      "source": ["docs/product/PRODUCT_CHECKPOINT_3.md", "docs/testing/USER_TESTING_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "action": "Use manual feedback template; do not claim public readiness."
+    },
+    {
+      "alignment_id": "BIZ-ALIGN-005",
+      "business_item": "Public MVP launch.",
+      "product_link": "Product and Operations gaps block public launch claims.",
+      "product_operations_constraint": "Product and Operations gaps block public launch claims.",
+      "alignment_status": "Blocked/TBD",
+      "source": ["docs/product/PRODUCT_CHECKPOINT_3.md", ".ai/brain/domains/operations/"],
+      "confidence": "High",
+      "freshness": "Current",
+      "action": "Resolve native smoke, feedback handling, data reliability, compliance, deployment, observability, and support gaps."
+    },
+    {
+      "alignment_id": "BIZ-ALIGN-006",
+      "business_item": "Featured budget deals or paid placements.",
+      "product_link": "Product and monetization docs require trust measurement before paid placements.",
+      "product_operations_constraint": "Product and monetization docs require trust measurement before paid placements.",
+      "alignment_status": "Future hypothesis",
+      "source": ["docs/product/MONETIZATION_PLAN.md", "docs/roadmap/ROADMAP.md"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "action": "Keep post-MVP; require trust metrics and Product approval."
+    },
+    {
+      "alignment_id": "BIZ-ALIGN-007",
+      "business_item": "Restaurant self-service subscription or owner tools.",
+      "product_link": "Restaurant owner panel and self-service tools are out of MVP scope.",
+      "product_operations_constraint": "Restaurant owner panel and self-service tools are out of MVP scope.",
+      "alignment_status": "Future hypothesis, MVP-blocked",
+      "source": ["docs/product/MVP_SCOPE.md", "docs/product/PRODUCT_DECISIONS.md", "docs/product/MONETIZATION_PLAN.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "action": "Do not implement in MVP."
+    },
+    {
+      "alignment_id": "BIZ-ALIGN-008",
+      "business_item": "Affiliate/referral links and partnerships.",
+      "product_link": "Partnerships are future direction; provider/data/legal readiness is TBD.",
+      "product_operations_constraint": "Partnerships are future direction; provider/data/legal readiness is TBD.",
+      "alignment_status": "Future hypothesis",
+      "source": ["docs/product/MONETIZATION_PLAN.md", "docs/data/DATA_STRATEGY.md", "docs/data/SCRAPING_POLICY.md"],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "action": "Require partnership approval, data rights, Operations support, and Product decision."
+    },
+    {
+      "alignment_id": "BIZ-ALIGN-009",
+      "business_item": "Analytics for demand/repeat usage.",
+      "product_link": "Product Checkpoint 3 states analytics are missing and not implemented; privacy review is required before collection.",
+      "product_operations_constraint": "Product Checkpoint 3 states analytics are missing and not implemented; privacy review is required before collection.",
+      "alignment_status": "Blocked/TBD",
+      "source": ["docs/product/PRODUCT_CHECKPOINT_3.md", "docs/data/DATA_STRATEGY.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "action": "Define privacy-safe measurement plan before analytics implementation."
+    },
+    {
+      "alignment_id": "BIZ-ALIGN-010",
+      "business_item": "Data quality as trust foundation.",
+      "product_link": "Product permits internal reliability metadata, and data docs require confidence/freshness/verification.",
+      "product_operations_constraint": "Product permits internal reliability metadata, and data docs require confidence/freshness/verification.",
+      "alignment_status": "Aligned with implementation gap",
+      "source": ["docs/product/MVP_SCOPE.md", "docs/data/DATA_STRATEGY.md", "docs/data/PRICE_VERIFICATION_PROCESS.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "action": "Keep production reliability claims limited until verification workflow exists."
+    }
+  ],
+  "unsupported_assumption_report": [
+    {
+      "unsupported_assumption": "Users will repeatedly use Makdolan.",
+      "why_unsupported": "Repeat usage is only a PRD success signal; no results or analytics exist.",
+      "required_evidence": "Controlled test summary, analytics plan, or longitudinal test."
+    },
+    {
+      "unsupported_assumption": "Users will pay for premium features.",
+      "why_unsupported": "Monetization plan says consumer premium is weak unless repeat usage is strong.",
+      "required_evidence": "Demand validation, willingness-to-pay test, Product approval."
+    },
+    {
+      "unsupported_assumption": "Restaurants will pay for self-service tools.",
+      "why_unsupported": "Self-service is post-validation and requires sales/support and claim verification.",
+      "required_evidence": "Partner discovery, support model, Product/Architecture approval."
+    },
+    {
+      "unsupported_assumption": "Rzeszow is the best first market.",
+      "why_unsupported": "It is the approved first market, but rationale is not documented.",
+      "required_evidence": "Product/Business rationale or market selection note."
+    },
+    {
+      "unsupported_assumption": "Public launch is ready after controlled testing.",
+      "why_unsupported": "Product and Operations list public-readiness blockers.",
+      "required_evidence": "Native smoke, feedback handling, data reliability, compliance, deployment, observability, support, and KPI evidence."
+    }
+  ]
+}

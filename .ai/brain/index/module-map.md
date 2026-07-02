@@ -94,6 +94,28 @@ Key files:
 Key files:
 - `.ai/brain/context-packs/README.md`
 
+### `.ai/brain/domains`
+
+- Files: 201
+- Source: 0
+- Tests: 0
+- Docs: 153
+- Configs: 19
+
+Key files:
+- `.ai/brain/domains/architecture/architecture_risk_report.json`
+- `.ai/brain/domains/architecture/architecture_risk_report.md`
+- `.ai/brain/domains/architecture/data_flow_map.json`
+- `.ai/brain/domains/architecture/data_flow_map.md`
+- `.ai/brain/domains/architecture/decision-log.md`
+- `.ai/brain/domains/architecture/decisions.md`
+- `.ai/brain/domains/architecture/dependencies.md`
+- `.ai/brain/domains/architecture/dependency_map.md`
+- `.ai/brain/domains/architecture/domain.yaml`
+- `.ai/brain/domains/architecture/glossary.md`
+- `.ai/brain/domains/architecture/index.md`
+- `.ai/brain/domains/architecture/open_questions.md`
+
 ### `.ai/brain/governance`
 
 - Files: 10
@@ -613,6 +635,17 @@ Key files:
 - `docs/data/SCORING_MODEL.md`
 - `docs/data/SCRAPING_POLICY.md`
 
+### `docs/design`
+
+- Files: 1
+- Source: 0
+- Tests: 0
+- Docs: 1
+- Configs: 0
+
+Key files:
+- `docs/design/MINIMAL_DESIGN_AUTHORITY.md`
+
 ### `docs/epic-branch-policy.md`
 
 - Files: 1
@@ -626,10 +659,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 8
+- Files: 17
 - Source: 0
 - Tests: 0
-- Docs: 7
+- Docs: 14
 - Configs: 1
 
 Key files:
@@ -640,7 +673,11 @@ Key files:
 - `docs/epics/_template/RELEASE_NOTES.md`
 - `docs/epics/_template/RISK_REGISTER.md`
 - `docs/epics/_template/ROLLBACK.md`
-- `docs/epics/README.md`
+- `docs/epics/epic-2/ACCEPTANCE.md`
+- `docs/epics/epic-2/certificates/.gitkeep`
+- `docs/epics/epic-2/certificates/phase-01-certificate.json`
+- `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`
+- `docs/epics/epic-2/EPIC.md`
 
 ### `docs/FEATURE_PLAN_TEMPLATE.md`
 
@@ -741,13 +778,14 @@ Key files:
 
 ### `docs/testing`
 
-- Files: 3
+- Files: 4
 - Source: 0
 - Tests: 0
-- Docs: 3
+- Docs: 4
 - Configs: 0
 
 Key files:
+- `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`
 - `docs/testing/MANUAL_SMOKE_CHECKLIST.md`
 - `docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md`
 - `docs/testing/USER_TESTING_PLAN.md`
@@ -853,8 +891,8 @@ Key files:
 
 ### `scripts`
 
-- Files: 9
-- Source: 1
+- Files: 11
+- Source: 3
 - Tests: 0
 - Docs: 0
 - Configs: 0
@@ -867,6 +905,8 @@ Key files:
 - `scripts/hooks/pre-push`
 - `scripts/install-hooks.sh`
 - `scripts/lint-workflows.mjs`
+- `scripts/smoke-accessibility-static.mjs`
+- `scripts/smoke-web-export.mjs`
 - `scripts/start-epic.sh`
 - `scripts/verify-local.sh`
 

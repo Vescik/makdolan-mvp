@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.1",
+  "domain_id": "product",
+  "domain_name": "Product",
+  "owner_role": "Product owner",
+  "status": "active",
+  "last_updated": "2026-07-02",
+  "review_cycle": "monthly",
+  "source_of_truth_order": [
+    "docs/product/PRODUCT_DECISIONS.md",
+    "docs/product/MVP_SCOPE.md",
+    "src/screens/",
+    "src/domain/recommendations/",
+    "app/",
+    "docs/product/PRD.md",
+    "docs/product/USER_STORIES.md"
+  ],
+  "sources": [
+    {
+      "id": "product-source-01",
+      "name": "Product decisions",
+      "path": "docs/product/PRODUCT_DECISIONS.md",
+      "source_class": "canonical",
+      "source_subtype": "approved product decision source",
+      "usage": "Approved target users, positioning, fixed/default Rzeszow test market, fulfillment, first screen, result UX including safe reason chips, hidden system data, monetization exclusion, MVP exclusions, and future direction.",
+      "authority": "Primary source-of-truth for current MVP product decisions.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "related_artifacts": [
+        "domain.yaml",
+        "index.md",
+        "decisions.md",
+        "rules.md"
+      ]
+    },
+    {
+      "id": "product-source-02",
+      "name": "MVP scope",
+      "path": "docs/product/MVP_SCOPE.md",
+      "source_class": "canonical",
+      "source_subtype": "approved MVP scope",
+      "usage": "In-scope features, fixed/default Rzeszow test-market boundary, seed coverage, result card limits, out-of-scope list, release criteria, and rollback criteria.",
+      "authority": "Primary source-of-truth for MVP scope boundaries and release criteria.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "related_artifacts": [
+        "index.md",
+        "rules.md",
+        "validation_report.md"
+      ]
+    },
+    {
+      "id": "product-source-03",
+      "name": "Screen implementation",
+      "path": "src/screens/",
+      "source_class": "source_code",
+      "source_subtype": "shipped UI behavior",
+      "usage": "Verifies shipped budget input, preferences, result list, details, validation, empty states, and Rzeszow copy.",
+      "authority": "Primary evidence for shipped product behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "related_artifacts": [
+        "index.md",
+        "validation_report.md"
+      ]
+    },
+    {
+      "id": "product-source-04",
+      "name": "Recommendation domain implementation",
+      "path": "src/domain/recommendations/",
+      "source_class": "source_code",
+      "source_subtype": "shipped recommendation behavior",
+      "usage": "Verifies controlled seed data, deterministic scoring, preference vocabulary, hidden-field mapping, reason chips, and result/detail view models.",
+      "authority": "Primary evidence for shipped recommendation behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "related_artifacts": [
+        "index.md",
+        "decisions.md",
+        "validation_report.md"
+      ]
+    },
+    {
+      "id": "product-source-05",
+      "name": "Expo Router routes",
+      "path": "app/",
+      "source_class": "source_code",
+      "source_subtype": "route surface",
+      "usage": "Verifies route availability for home, preferences, results, details, and profile preferences.",
+      "authority": "Primary evidence for route surface, secondary evidence for product behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "related_artifacts": [
+        "index.md"
+      ]
+    },
+    {
+      "id": "product-source-06",
+      "name": "Product requirements document",
+      "path": "docs/product/PRD.md",
+      "source_class": "canonical",
+      "source_subtype": "requirements and metrics",
+      "usage": "Product summary, MVP goals, functional requirements, non-functional requirements, acceptance criteria, and success-metric hypotheses.",
+      "authority": "Secondary source for product requirements; PRODUCT_DECISIONS.md and MVP_SCOPE.md win on conflict.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "related_artifacts": [
+        "index.md",
+        "validation_report.md"
+      ]
+    },
+    {
+      "id": "product-source-07",
+      "name": "User stories",
+      "path": "docs/product/USER_STORIES.md",
+      "source_class": "canonical",
+      "source_subtype": "user stories and acceptance criteria",
+      "usage": "Budget, preferences, recommendations, details, feedback, price-copy, seed data, fixed/default Rzeszow acceptance criteria, and data-quality user stories.",
+      "authority": "Secondary source for testable product acceptance criteria.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "related_artifacts": [
+        "index.md",
+        "validation_report.md"
+      ]
+    },
+    {
+      "id": "product-source-08",
+      "name": "Scoring model",
+      "path": "docs/data/SCORING_MODEL.md",
+      "source_class": "canonical",
+      "source_subtype": "product-facing ranking and hidden-field policy",
+      "usage": "Budget ranking, deterministic scoring, approved tags, hidden fields, fallback behavior, and safe explanation examples.",
+      "authority": "Secondary source for ranking behavior and product safety constraints.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "related_artifacts": [
+        "index.md",
+        "rules.md"
+      ]
+    },
+    {
+      "id": "product-source-09",
+      "name": "Product Checkpoint 3",
+      "path": "docs/product/PRODUCT_CHECKPOINT_3.md",
+      "source_class": "advisory",
+      "source_subtype": "readiness assessment",
+      "usage": "Controlled user-testing readiness, known not-ready items, seed coverage summary, and Sprint 3 recommendations.",
+      "authority": "Advisory readiness source; not public-launch approval.",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-06-29",
+      "related_artifacts": [
+        "open_questions.md",
+        "validation_report.md"
+      ]
+    },
+    {
+      "id": "product-source-10",
+      "name": "Sprint 3 backlog candidates",
+      "path": "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md",
+      "source_class": "advisory",
+      "source_subtype": "candidate backlog",
+      "usage": "Candidate work after controlled user testing only.",
+      "authority": "Not committed scope; Product owner must promote with evidence before implementation.",
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "last_verified": "2026-06-29",
+      "related_artifacts": [
+        "open_questions.md",
+        "rules.md"
+      ]
+    },
+    {
+      "id": "product-source-11",
+      "name": "Product brief",
+      "path": "project-context/PRODUCT_BRIEF.md",
+      "source_class": "advisory",
+      "source_subtype": "historical/supporting product intent",
+      "usage": "Original intent and context only; broader scope is not current MVP truth.",
+      "authority": "Informal/supporting source; current approved product docs and source code win.",
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "last_verified": "2026-06-29",
+      "related_artifacts": [
+        "open_questions.md"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "product-conflict-01",
+      "issue": "Product brief includes broader location/provider/user-observation scope while approved MVP and shipped behavior are local controlled seed/mock data.",
+      "handling": "Use PRODUCT_DECISIONS.md, MVP_SCOPE.md, README, and current source code for current MVP scope.",
+      "sources": [
+        "project-context/PRODUCT_BRIEF.md",
+        "docs/product/MVP_SCOPE.md",
+        "docs/product/PRODUCT_DECISIONS.md",
+        "src/domain/recommendations/"
+      ]
+    },
+    {
+      "id": "product-conflict-02",
+      "issue": "Roadmap and backlog contain future provider, feedback, persistence, analytics, and public-testing items that are not committed scope.",
+      "handling": "Keep as advisory until promoted by product decision and evidence.",
+      "sources": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md",
+        "docs/product/PRODUCT_CHECKPOINT_3.md"
+      ]
+    }
+  ],
+  "missing_sources": [
+    {
+      "id": "product-missing-01",
+      "missing_source": "Controlled user-test result summary",
+      "impact": "Recommendation usefulness, reason-chip comprehension, public-readiness, and Sprint 3 backlog promotion remain TBD.",
+      "source": "Controlled user-test result summary",
+      "related_domains": [
+        "product"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "product-missing-02",
+      "missing_source": "Numeric product success thresholds for public MVP expansion",
+      "impact": "PRD metrics exist as target signals but do not define pass/fail thresholds.",
+      "source": "Numeric product success thresholds for public MVP expansion",
+      "related_domains": [
+        "product"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "source_map_markdown": ".ai/brain/domains/product/source-map.md"
+}

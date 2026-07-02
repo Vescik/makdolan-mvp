@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0",
+  "domain_id": "ux",
+  "artifact_id": "domain-ux-screen-state-map",
+  "owner_role": "UX researcher",
+  "status": "active",
+  "last_updated": "2026-06-29",
+  "review_after": "2026-07-29",
+  "source_authority_legend": [
+    {
+      "source_class": "Shipped implementation",
+      "meaning": "Current route, screen, UI primitive, domain helper, or test code.",
+      "screen_state_usage": "Highest-confidence evidence for behavior that currently exists."
+    },
+    {
+      "source_class": "Approved product requirement",
+      "meaning": "Product scope, user story, MVP criterion, or accepted Product decision.",
+      "screen_state_usage": "Authority for intended behavior when it does not conflict with shipped implementation."
+    },
+    {
+      "source_class": "Validation source",
+      "meaning": "Manual smoke checklist or unit test that verifies visible behavior.",
+      "screen_state_usage": "Evidence for existing or required Testing coverage; checklist items are not completed smoke results."
+    },
+    {
+      "source_class": "Advisory source",
+      "meaning": "Checkpoint, candidate backlog, or future-scope note.",
+      "screen_state_usage": "May identify ambiguity or gaps, but must not be treated as approved implementation scope."
+    },
+    {
+      "source_class": "Generated AI Brain artifact",
+      "meaning": "Domain summaries, maps, memories, or indexes.",
+      "screen_state_usage": "Retrieval/routing aid only; never source-of-truth without linked primary evidence."
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "UX-SCREEN-001",
+      "screen_name": "Home budget screen",
+      "purpose": "Start the budget-first search and frame Rzeszow test-market/estimated-price scope.",
+      "user_role": "Budget-constrained undecided eater; controlled web tester.",
+      "entry_points": ["/", "app/index.tsx", "results invalid-budget recovery action"],
+      "primary_actions": ["Enter budget", "continue to preferences"],
+      "secondary_actions": ["Read Rzeszow market and estimated-price copy"],
+      "default_state": "Budget input defaults to 25; Rzeszow panel and continue button are visible.",
+      "loading_state": "Not applicable; no async load in current implementation.",
+      "empty_state": "Not applicable.",
+      "error_state": "Inline error for empty, non-numeric, zero, or negative budget.",
+      "success_state": "Valid budget navigates to /preferences with normalized budget and Rzeszow location.",
+      "disabled_state": "Missing; continue button is never disabled.",
+      "validation_behavior": "validateBudgetInput blocks invalid input and clears the error on edit.",
+      "accessibility_notes": "Text input has accessibilityLabel; error copy uses accessibilityLiveRegion=polite; screen-reader validation not recorded.",
+      "related_design_components": ["AppShell", "Title", "Subtitle", "Label", "BodyText", "Button", "TextInput", "market panel"],
+      "related_product_requirements": ["Budget-first search", "Rzeszow MVP", "price-may-vary copy"],
+      "related_tests": ["src/screens/budgetValidation.test.ts", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "source": ["src/screens/HomeBudgetScreen.tsx", "src/screens/budgetValidation.ts", "src/screens/budgetValidation.test.ts", "docs/product/MVP_SCOPE.md", "docs/product/USER_STORIES.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "screen_id": "UX-SCREEN-002",
+      "screen_name": "Preference selection screen",
+      "purpose": "Let users optionally narrow recommendations with simple preference chips.",
+      "user_role": "User who wants low-effort relevance.",
+      "entry_points": ["/preferences", "valid budget navigation from home", "no-results recovery action"],
+      "primary_actions": ["Toggle chips", "show proposals"],
+      "secondary_actions": ["Continue with no chips"],
+      "default_state": "Static chip grid with eight approved tags and Rzeszow copy.",
+      "loading_state": "Not applicable; static local options.",
+      "empty_state": "Not applicable because chip options are static.",
+      "error_state": "Missing inline error; absent budget falls back to default, malformed budget is handled later on results.",
+      "success_state": "Pressing Pokaż propozycje navigates to /results with budget, location, and selected CSV tags.",
+      "disabled_state": "Selected/unselected chip state exists; no disabled state is implemented.",
+      "validation_behavior": "No screen-level budget validation before routing to results.",
+      "accessibility_notes": "Chips use checkbox role and checked state; label comprehension and screen-reader toggle behavior are unrecorded.",
+      "related_design_components": ["AppShell", "Title", "Subtitle", "BodyText", "Button", "Pressable chips", "tag label mapping"],
+      "related_product_requirements": ["Simple preference selection", "empty states explain no matches"],
+      "related_tests": ["src/domain/recommendations/tagLabels.test.ts", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "source": ["src/screens/PreferencesScreen.tsx", "src/domain/recommendations/tagLabels.ts", "src/domain/recommendations/tagLabels.test.ts", "docs/product/USER_STORIES.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "screen_id": "UX-SCREEN-003",
+      "screen_name": "Recommendation results screen",
+      "purpose": "Show ranked in-budget recommendation cards or recovery states.",
+      "user_role": "User making a quick food decision.",
+      "entry_points": ["/results", "preference submit", "direct route with params"],
+      "primary_actions": ["Open recommendation detail card"],
+      "secondary_actions": ["Change budget", "change preferences when empty", "return to budget when invalid"],
+      "default_state": "Ranked list of result cards with restaurant, item, estimated price, reason chips, and tags.",
+      "loading_state": "Not applicable; current data is local and synchronous.",
+      "empty_state": "Explicit empty state for no matching options with budget/preference recovery actions.",
+      "error_state": "Invalid budget param shows error copy and Wpisz budżet recovery action.",
+      "success_state": "Results list exists and each card links to details.",
+      "disabled_state": "Missing; card links and recovery buttons are never disabled.",
+      "validation_behavior": "Budget params are validated before scoring; preference params are parsed before scoring.",
+      "accessibility_notes": "Cards have accessible open-detail labels; web/native focus order and screen-reader card structure are unrecorded.",
+      "related_design_components": ["AppShell", "Title", "Subtitle", "Button", "result card link", "reason chips", "tag chips", "empty-state panel"],
+      "related_product_requirements": ["Simple recommendation list", "no-results state", "hidden internal fields", "estimated price copy"],
+      "related_tests": ["src/domain/recommendations/scoring.test.ts", "src/domain/recommendations/reasonChips.test.ts", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "source": ["src/screens/RecommendationResultsScreen.tsx", "src/domain/recommendations/scoring.ts", "src/domain/recommendations/reasonChips.test.ts", "src/domain/recommendations/scoring.test.ts", "docs/product/MVP_SCOPE.md", "docs/product/USER_STORIES.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "screen_id": "UX-SCREEN-004",
+      "screen_name": "Recommendation details screen",
+      "purpose": "Show safe detail context for one selected recommendation.",
+      "user_role": "User evaluating a specific recommendation.",
+      "entry_points": ["/recommendations/[id]", "result card link", "direct route with params"],
+      "primary_actions": ["Review restaurant, estimated price, reason chips, and tags"],
+      "secondary_actions": ["Use platform/back navigation"],
+      "default_state": "Candidate details render when ID matches local data.",
+      "loading_state": "Not applicable; local lookup/scoring is synchronous.",
+      "empty_state": "Not applicable for existing candidate.",
+      "error_state": "Unknown or missing ID shows not-found copy for local Rzeszow test data.",
+      "success_state": "Details render without exposing internal scoring/source metadata.",
+      "disabled_state": "Missing; no disabled controls.",
+      "validation_behavior": "Missing or invalid budget falls back to default or candidate minimum for scoring details.",
+      "accessibility_notes": "No explicit recovery action in not-found state; screen-reader structure for panels/chips is unrecorded.",
+      "related_design_components": ["AppShell", "Title", "BodyText", "Label", "detail panels", "reason chips", "tag chips"],
+      "related_product_requirements": ["Recommendation details", "hidden internal fields", "estimated-price copy"],
+      "related_tests": ["src/domain/recommendations/scoring.test.ts", "src/domain/recommendations/reasonChips.test.ts", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "source": ["src/screens/RecommendationDetailsScreen.tsx", "src/domain/recommendations/scoring.ts", "src/domain/recommendations/scoring.test.ts", "docs/product/USER_STORIES.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "screen_id": "UX-SCREEN-005",
+      "screen_name": "Local profile preferences placeholder",
+      "purpose": "Expose future local-preference ideas without making them part of the main MVP flow.",
+      "user_role": "Returning user or tester exploring secondary route.",
+      "entry_points": ["/profile/preferences", "route exists but is de-emphasized from main flow"],
+      "primary_actions": ["None; read placeholder copy"],
+      "secondary_actions": ["None"],
+      "default_state": "Static panel lists possible future settings.",
+      "loading_state": "Not applicable.",
+      "empty_state": "Not applicable.",
+      "error_state": "Not applicable because no save/persistence behavior exists.",
+      "success_state": "User sees that the section is hidden from the main flow until useful.",
+      "disabled_state": "Not applicable; no inputs or actions.",
+      "validation_behavior": "No validation because no editable settings exist.",
+      "accessibility_notes": "Text-only placeholder; no recorded screen-reader/native smoke evidence.",
+      "related_design_components": ["AppShell", "Title", "Subtitle", "Label", "BodyText", "placeholder panel"],
+      "related_product_requirements": ["Local persistence candidate remains deferred", "main flow must not depend on profile settings"],
+      "related_tests": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "source": ["src/screens/ProfilePreferencesScreen.tsx", "app/profile/preferences.tsx", "docs/product/PRODUCT_CHECKPOINT_3.md", "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "screen_id": "UX-SCREEN-006",
+      "screen_name": "App shell and route stack view",
+      "purpose": "Provide shared scroll layout, max width, route titles, and route-level background/header styling.",
+      "user_role": "All app users and testers.",
+      "entry_points": ["Root layout via app/_layout.tsx", "every screen via AppShell"],
+      "primary_actions": ["Navigate through route stack"],
+      "secondary_actions": ["Scroll content when needed"],
+      "default_state": "Stack routes have Polish titles; content is centered with max width and scroll padding.",
+      "loading_state": "Missing global loading state.",
+      "empty_state": "Not applicable.",
+      "error_state": "Missing global error boundary state in inspected route shell.",
+      "success_state": "Screen content is visible inside shared shell.",
+      "disabled_state": "Not applicable.",
+      "validation_behavior": "No global validation behavior.",
+      "accessibility_notes": "Shared button role exists; route/shell focus management and native status-bar accessibility are unrecorded.",
+      "related_design_components": ["Stack", "StatusBar", "AppShell", "shared text and button primitives"],
+      "related_product_requirements": ["Cross-platform iOS/Android/Web MVP", "readable responsive flow"],
+      "related_tests": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "source": ["app/_layout.tsx", "src/ui/AppShell.tsx", "src/ui/Button.tsx", "src/ui/ScreenText.tsx", "docs/product/MVP_SCOPE.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "missing_state_report": [
+    {
+      "gap_id": "UX-STATE-GAP-001",
+      "screen_id": "UX-SCREEN-001",
+      "missing_or_weak_state": "Disabled/submitting state for continue button is missing.",
+      "impact": "Current local flow is synchronous, but future async validation would need a loading/disabled contract.",
+      "source": ["src/screens/HomeBudgetScreen.tsx"],
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Add only if async validation or remote lookup is introduced."
+    },
+    {
+      "gap_id": "UX-STATE-GAP-002",
+      "screen_id": "UX-SCREEN-002",
+      "missing_or_weak_state": "Inline missing/malformed budget state is missing on preferences.",
+      "impact": "Deep-linked malformed budgets are only surfaced later on results.",
+      "source": ["src/screens/PreferencesScreen.tsx", "src/screens/RecommendationResultsScreen.tsx"],
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Product/UX should decide whether deep-link recovery belongs on preferences."
+    },
+    {
+      "gap_id": "UX-STATE-GAP-003",
+      "screen_id": "UX-SCREEN-003",
+      "missing_or_weak_state": "Remote/data-load failure and loading states are missing.",
+      "impact": "Acceptable for local MVP, but future provider/API work needs explicit states.",
+      "source": ["src/screens/RecommendationResultsScreen.tsx", "docs/product/MVP_SCOPE.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Revisit before provider/API or live data work."
+    },
+    {
+      "gap_id": "UX-STATE-GAP-004",
+      "screen_id": "UX-SCREEN-004",
+      "missing_or_weak_state": "Not-found state lacks an in-screen recovery action.",
+      "impact": "Users with stale/direct links rely on platform or browser navigation.",
+      "source": ["src/screens/RecommendationDetailsScreen.tsx"],
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Add a return action if user testing shows confusion."
+    },
+    {
+      "gap_id": "UX-STATE-GAP-005",
+      "screen_id": "UX-SCREEN-005",
+      "missing_or_weak_state": "Save, success, error, disabled, and validation states are missing by design.",
+      "impact": "Prevents accidental persistence claims, but this route should remain de-emphasized until Product approval.",
+      "source": ["src/screens/ProfilePreferencesScreen.tsx", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "High",
+      "freshness": "Current",
+      "required_follow_up": "Do not add persistence states without Product/privacy approval."
+    },
+    {
+      "gap_id": "UX-STATE-GAP-006",
+      "screen_id": "UX-SCREEN-006",
+      "missing_or_weak_state": "Global loading/error boundary behavior is not documented in code.",
+      "impact": "Future route-level failures or async bootstrap would need UX and Testing coverage.",
+      "source": ["app/_layout.tsx"],
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "required_follow_up": "Revisit when app shell gains async work or route-level error handling."
+    }
+  ],
+  "ambiguous_interaction_report": [
+    {
+      "ambiguity_id": "UX-AMB-001",
+      "affected_screen": "UX-SCREEN-002",
+      "ambiguous_behavior": "Missing budget param silently defaults to the default search budget.",
+      "why_it_matters": "Users who deep-link to preferences may not know which budget is used.",
+      "source": ["src/screens/PreferencesScreen.tsx", "src/domain/recommendations/scoring.ts"],
+      "confidence": "High",
+      "freshness": "Current",
+      "recommended_owner": ["Product owner", "UX researcher"]
+    },
+    {
+      "ambiguity_id": "UX-AMB-002",
+      "affected_screen": "UX-SCREEN-004",
+      "ambiguous_behavior": "Invalid budget param on details falls back to default or candidate minimum instead of showing an error.",
+      "why_it_matters": "Details can render from stale/direct URLs without telling users the budget context changed.",
+      "source": ["src/screens/RecommendationDetailsScreen.tsx", "src/screens/budgetValidation.ts"],
+      "confidence": "High",
+      "freshness": "Current",
+      "recommended_owner": ["Product owner", "UX researcher"]
+    },
+    {
+      "ambiguity_id": "UX-AMB-003",
+      "affected_screen": "UX-SCREEN-003; UX-SCREEN-004",
+      "ambiguous_behavior": "Result cards/details show reason chips beyond the original tag-only card wording.",
+      "why_it_matters": "Product docs allow simple reasons/details, but the result-card scope wording emphasizes tags; Product/UX should keep this reconciled.",
+      "source": ["docs/product/MVP_SCOPE.md", "docs/product/USER_STORIES.md", "src/screens/RecommendationResultsScreen.tsx", "src/domain/recommendations/reasonChips.test.ts"],
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "recommended_owner": ["Product owner"]
+    },
+    {
+      "ambiguity_id": "UX-AMB-004",
+      "affected_screen": "UX-SCREEN-005",
+      "ambiguous_behavior": "Local preferences route exists but is hidden/de-emphasized from main flow.",
+      "why_it_matters": "Testers may discover it and expect persistence.",
+      "source": ["src/screens/ProfilePreferencesScreen.tsx", "docs/product/PRODUCT_CHECKPOINT_3.md", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "recommended_owner": ["Product owner", "UX researcher"]
+    }
+  ],
+  "accessibility_notes": [
+    {
+      "note_id": "UX-A11Y-NOTE-001",
+      "affected_screen_or_view": "UX-SCREEN-001",
+      "known_behavior": "Budget input has an accessibility label; validation error uses polite live region.",
+      "gap_or_caution": "Screen-reader behavior has not been manually recorded.",
+      "source": ["src/screens/HomeBudgetScreen.tsx"],
+      "confidence": "High",
+      "freshness": "Current",
+      "testing_implication": "Add screen-reader smoke notes before broader testing."
+    },
+    {
+      "note_id": "UX-A11Y-NOTE-002",
+      "affected_screen_or_view": "UX-SCREEN-002",
+      "known_behavior": "Preference chips expose checkbox role and checked state.",
+      "gap_or_caution": "Keyboard/focus and screen-reader chip toggling are unrecorded.",
+      "source": ["src/screens/PreferencesScreen.tsx"],
+      "confidence": "High",
+      "freshness": "Current",
+      "testing_implication": "Include chip toggle behavior in accessibility smoke."
+    },
+    {
+      "note_id": "UX-A11Y-NOTE-003",
+      "affected_screen_or_view": "UX-SCREEN-003",
+      "known_behavior": "Recommendation links use accessible open-detail labels.",
+      "gap_or_caution": "Card semantic structure, focus order, and native reader behavior are unrecorded.",
+      "source": ["src/screens/RecommendationResultsScreen.tsx"],
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "testing_implication": "Add card navigation/focus checks."
+    },
+    {
+      "note_id": "UX-A11Y-NOTE-004",
+      "affected_screen_or_view": "UX-SCREEN-004",
+      "known_behavior": "Details content uses text, labels, panels, reason chips, and tags.",
+      "gap_or_caution": "Not-found recovery lacks explicit in-screen action; screen-reader grouping is unrecorded.",
+      "source": ["src/screens/RecommendationDetailsScreen.tsx"],
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "testing_implication": "Include existing and missing-ID details states in smoke."
+    },
+    {
+      "note_id": "UX-A11Y-NOTE-005",
+      "affected_screen_or_view": "UX-SCREEN-006",
+      "known_behavior": "Shared Button sets button role and accessible label.",
+      "gap_or_caution": "Web keyboard traversal, visible focus, native touch target observation, and status-bar behavior are unrecorded.",
+      "source": ["src/ui/Button.tsx", "app/_layout.tsx", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "Medium",
+      "freshness": "Review soon",
+      "testing_implication": "Add keyboard/focus and native smoke notes."
+    }
+  ],
+  "testing_implications": [
+    {
+      "test_id": "UX-SCREEN-TEST-001",
+      "requirement": "Budget validation must cover empty, non-numeric, zero, negative, and comma-decimal input.",
+      "related_screens": ["UX-SCREEN-001", "UX-SCREEN-003"],
+      "current_evidence": "Unit test exists for validation helper.",
+      "gap": "UI-level validation smoke still manual.",
+      "source": ["src/screens/budgetValidation.test.ts", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_id": "UX-SCREEN-TEST-002",
+      "requirement": "Preference labels and chip selection must stay user-facing and optional.",
+      "related_screens": ["UX-SCREEN-002"],
+      "current_evidence": "Tag label unit test exists; manual smoke checklist covers chips.",
+      "gap": "No automated UI interaction test.",
+      "source": ["src/domain/recommendations/tagLabels.test.ts", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_id": "UX-SCREEN-TEST-003",
+      "requirement": "Results cards must hide internal scoring/source fields and expose safe price/tag/reason labels.",
+      "related_screens": ["UX-SCREEN-003"],
+      "current_evidence": "Scoring/reason-chip tests cover hidden fields and safe chips.",
+      "gap": "No browser E2E card inspection.",
+      "source": ["src/domain/recommendations/scoring.test.ts", "src/domain/recommendations/reasonChips.test.ts", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_id": "UX-SCREEN-TEST-004",
+      "requirement": "Empty results must show recovery guidance and stay within MVP scope.",
+      "related_screens": ["UX-SCREEN-003"],
+      "current_evidence": "Domain fallback test exists; manual smoke checklist covers empty state.",
+      "gap": "No automated UI route test.",
+      "source": ["src/domain/recommendations/scoring.test.ts", "src/screens/RecommendationResultsScreen.tsx", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_id": "UX-SCREEN-TEST-005",
+      "requirement": "Details must show safe information and hide internal metadata.",
+      "related_screens": ["UX-SCREEN-004"],
+      "current_evidence": "Details view model tests cover hidden fields.",
+      "gap": "Missing-ID state has no automated UI test.",
+      "source": ["src/domain/recommendations/scoring.test.ts", "src/screens/RecommendationDetailsScreen.tsx"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_id": "UX-SCREEN-TEST-006",
+      "requirement": "Responsive and native screen states need recorded smoke evidence before readiness claims.",
+      "related_screens": ["UX-SCREEN-001", "UX-SCREEN-002", "UX-SCREEN-003", "UX-SCREEN-004", "UX-SCREEN-005", "UX-SCREEN-006"],
+      "current_evidence": "Manual checklist defines desktop/tablet/mobile and native placeholders.",
+      "gap": "No recorded responsive screenshots or native smoke outcomes found.",
+      "source": ["docs/testing/MANUAL_SMOKE_CHECKLIST.md", "docs/product/PRODUCT_CHECKPOINT_3.md"],
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "test_id": "UX-SCREEN-TEST-007",
+      "requirement": "Accessibility checks must cover labels, roles, checked state, live regions, links/cards, keyboard/focus, and native reader behavior.",
+      "related_screens": ["UX-SCREEN-001", "UX-SCREEN-002", "UX-SCREEN-003", "UX-SCREEN-004", "UX-SCREEN-005", "UX-SCREEN-006"],
+      "current_evidence": "Implementation has some labels/roles/states.",
+      "gap": "No completed accessibility smoke evidence found.",
+      "source": ["src/screens/", "src/ui/", "docs/testing/MANUAL_SMOKE_CHECKLIST.md"],
+      "confidence": "Medium",
+      "freshness": "Review soon"
+    }
+  ]
+}

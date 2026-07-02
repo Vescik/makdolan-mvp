@@ -1,0 +1,472 @@
+schema_version: "1.0"
+id: testing
+name: Testing
+description: "Testing Knowledge Domain for Makdolan Epic 2. Owns test strategy, coverage mapping, quality gates, validation rules, release-readiness evidence, and explicit test gaps."
+owner_role: "Quality lead"
+status: active
+lifecycle:
+  created_at: "2026-06-29"
+  last_updated: "2026-07-01"
+  last_reviewed: "2026-07-01"
+  review_after: "2026-08-01"
+  supersedes: null
+  superseded_by: null
+  change_summary: "Built sourced Testing domain artifacts for MIP-E2-TEST-001, added the MIP-E2-TEST-002 coverage map, added the MIP-E2-TEST-003 test strategy, and added the MIP-E2-TEST-004 acceptance criteria quality report for Product feature and user-story testability."
+source_of_truth:
+  - id: TEST-SRC-001
+    path: "package.json"
+    source_class: config
+    authority: "Primary source for runnable validation scripts."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: TEST-SRC-002
+    path: "vitest.config.ts"
+    source_class: config
+    authority: "Primary source for automated unit-test discovery."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: TEST-SRC-003
+    path: "src/**/*.test.ts"
+    source_class: test
+    authority: "Primary source for current automated test coverage."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: TEST-SRC-004
+    path: "scripts/diff-gate.sh, scripts/verify-local.sh"
+    source_class: config
+    authority: "Primary source for local gate orchestration."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: TEST-SRC-005
+    path: ".github/workflows/*.yml"
+    source_class: config
+    authority: "Primary source for checked-in remote CI, Codex review, epic PR, final certification, release, and discovery workflow gates."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: TEST-SRC-006
+    path: ".ai/brain/governance/validation-profiles.md"
+    source_class: canonical
+    authority: "Primary source for validation profile selection, escalation, and evidence format."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: TEST-SRC-007
+    path: "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    source_class: canonical
+    authority: "Manual smoke requirement source for budget-to-details flow, responsive web, native placeholders, and release assets."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: TEST-SRC-008
+    path: "project-context/TEST_STRATEGY.md, docs/VERIFY_MATRIX.md"
+    source_class: canonical
+    authority: "Broad test-level intent and verification matrix; executable gates still win."
+    confidence: Medium
+    freshness: Current
+    last_verified: "2026-06-30"
+  - id: TEST-SRC-009
+    path: ".ai/brain/domains/product/, .ai/brain/domains/ux/, .ai/brain/domains/design/, .ai/brain/domains/architecture/, .ai/brain/domains/development/, .ai/brain/domains/operations/, .ai/brain/domains/business/"
+    source_class: generated
+    authority: "Cross-domain routing and gap context only; original cited sources win."
+    confidence: Medium
+    freshness: Current
+    last_verified: "2026-06-30"
+accepted_sources:
+  - source: "package.json, vitest.config.ts, src/**/*.test.ts"
+    usage: "Executable local script and current automated coverage claims."
+    confidence_floor: High
+  - source: "scripts/diff-gate.sh, scripts/verify-local.sh, .github/workflows/*.yml"
+    usage: "Local and remote gate behavior, with remote pass evidence marked TBD unless a run is available."
+    confidence_floor: High
+  - source: ".ai/brain/governance/validation-profiles.md"
+    usage: "Validation profile routing and evidence requirements."
+    confidence_floor: High
+  - source: "docs/testing/*.md, docs/VERIFY_MATRIX.md, project-context/TEST_STRATEGY.md"
+    usage: "Manual smoke expectations, broad test-level strategy, and future test gaps."
+    confidence_floor: Medium
+  - source: "Other domain artifacts"
+    usage: "Coverage gap routing only; original source files and tests remain authoritative."
+    confidence_floor: Medium
+rejected_sources:
+  - source: "Unsourced generated summaries or raw chat transcripts"
+    rejection_reason: "Not source of truth and unsafe for durable test-coverage claims."
+    allowed_use: "Navigation aid only after checking canonical sources."
+  - source: "User-test templates without completed result records"
+    rejection_reason: "Templates define intended evidence, not completed test results."
+    allowed_use: "Plan future usability evidence only."
+  - source: "Workflow YAML alone as proof of remote success"
+    rejection_reason: "Checked-in workflows define jobs but do not prove remote execution passed."
+    allowed_use: "Describe configured gates; keep run evidence as TBD."
+entities:
+  - id: TEST-LEVEL-UNIT
+    name: "Unit tests"
+    entity_type: "test_level"
+    description: "Current automated Vitest tests for recommendation scoring, reason chips, tag labels, and budget validation."
+    source: "src/**/*.test.ts; vitest.config.ts"
+    confidence: High
+    freshness: Current
+  - id: TEST-LEVEL-INTEGRATION
+    name: "Integration tests"
+    entity_type: "test_level_gap"
+    description: "No backend, API, persistence, or cross-module integration test suite is currently configured."
+    source: "repo inspection; development/api_map.md; development/data_model_map.md"
+    confidence: High
+    freshness: Current
+  - id: TEST-LEVEL-E2E
+    name: "End-to-end tests"
+    entity_type: "test_level_gap"
+    description: "No Playwright, Cypress, Detox, or equivalent automated E2E suite is present; manual smoke checklist is the current fallback."
+    source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md; repo inspection"
+    confidence: High
+    freshness: Current
+  - id: TEST-GATE-LOCAL-FULL
+    name: "Full local confidence gate"
+    entity_type: "quality_gate"
+    description: "diff-gate runs diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, and web export."
+    source: "scripts/diff-gate.sh; validation_report.md"
+    confidence: High
+    freshness: Current
+  - id: TEST-GATE-CI
+    name: "Verify mobile and web workflow"
+    entity_type: "quality_gate"
+    description: "GitHub workflow installs dependencies and runs typecheck, tests, lint, and web build; iOS build job is disabled placeholder."
+    source: ".github/workflows/verify-mobile-web.yml"
+    confidence: High
+    freshness: Current
+  - id: TEST-GAP-NATIVE
+    name: "Native release validation gap"
+    entity_type: "release_gap"
+    description: "No native iOS/Android production build path or release asset rendering evidence is configured in the repo."
+    source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md; .github/workflows/verify-mobile-web.yml; repo inspection"
+    confidence: High
+    freshness: Current
+  - id: TEST-COVERAGE-MAP
+    name: "Coverage map"
+    entity_type: "coverage_artifact"
+    description: "Maps features, APIs, components, flows, models, and services to current tests, coverage status, criticality, source evidence, and recommended backlog."
+    source: ".ai/brain/domains/testing/coverage_map.md; .ai/brain/domains/testing/coverage_map.json"
+    confidence: High
+    freshness: Current
+  - id: TEST-STRATEGY
+    name: "Testing strategy"
+    entity_type: "strategy_artifact"
+    description: "Defines test levels, quality gates, release-blocking criteria, naming conventions, test data rules, mocking rules, CI requirements, and missing testing capabilities."
+    source: ".ai/brain/domains/testing/test_strategy.md; .ai/brain/domains/testing/test_strategy.json"
+    confidence: High
+    freshness: Current
+  - id: TEST-ACCEPTANCE-CRITERIA-REPORT
+    name: "Acceptance criteria quality report"
+    entity_type: "acceptance_criteria_artifact"
+    description: "Reviews Product feature and user-story acceptance criteria for specificity, testability, user-centeredness, completeness, cross-domain links, missing criteria, untestable criteria, proposed rewrites, and testing implications."
+    source: ".ai/brain/domains/testing/acceptance_criteria_quality_report.md; .ai/brain/domains/testing/acceptance_criteria_quality_report.json"
+    confidence: High
+    freshness: Current
+relationships:
+  - from_entity: TEST-LEVEL-UNIT
+    to_entity: TEST-GATE-LOCAL-FULL
+    relationship_type: "covered_by"
+    description: "Vitest unit tests are included in the full local confidence gate."
+    source: "scripts/diff-gate.sh; package.json"
+    confidence: High
+    freshness: Current
+  - from_entity: TEST-GATE-CI
+    to_entity: TEST-GAP-NATIVE
+    relationship_type: "does_not_close"
+    description: "The checked-in CI workflow has a disabled iOS placeholder and no Android native production build job."
+    source: ".github/workflows/verify-mobile-web.yml"
+    confidence: High
+    freshness: Current
+  - from_entity: TEST-LEVEL-E2E
+    to_entity: TEST-GATE-LOCAL-FULL
+    relationship_type: "not_covered_by"
+    description: "The current full local gate does not run browser/native E2E tests because no E2E harness is configured."
+    source: "scripts/diff-gate.sh; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    confidence: High
+    freshness: Current
+  - from_entity: TEST-COVERAGE-MAP
+    to_entity: TEST-LEVEL-UNIT
+    relationship_type: "maps_to"
+    description: "Coverage map links current Vitest unit tests to features, APIs, flows, models, components, and services."
+    source: ".ai/brain/domains/testing/coverage_map.md; src/**/*.test.ts"
+    confidence: High
+    freshness: Current
+  - from_entity: TEST-STRATEGY
+    to_entity: TEST-GATE-LOCAL-FULL
+    relationship_type: "defines_usage_of"
+    description: "Testing strategy defines when the full local confidence gate is required and when missing test levels block readiness claims."
+    source: ".ai/brain/domains/testing/test_strategy.md; scripts/diff-gate.sh"
+    confidence: High
+    freshness: Current
+  - from_entity: TEST-ACCEPTANCE-CRITERIA-REPORT
+    to_entity: TEST-COVERAGE-MAP
+    relationship_type: "uses"
+    description: "Acceptance criteria quality report uses the coverage map to separate criteria quality from current test coverage evidence."
+    source: ".ai/brain/domains/testing/acceptance_criteria_quality_report.md; .ai/brain/domains/testing/coverage_map.md"
+    confidence: High
+    freshness: Current
+decisions:
+  - id: TEST-DEC-001
+    decision: "Use validation profiles to select the smallest sufficient check set and escalate when triggers apply."
+    status: accepted
+    source: ".ai/brain/governance/validation-profiles.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: TEST-DEC-002
+    decision: "Use Vitest for current automated unit tests under src/**/*.test.ts."
+    status: accepted
+    source: "vitest.config.ts; package.json; src/**/*.test.ts"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: TEST-DEC-003
+    decision: "Use bash scripts/diff-gate.sh as the full local confidence gate."
+    status: accepted
+    source: "scripts/diff-gate.sh; .ai/brain/governance/validation-profiles.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: TEST-DEC-004
+    decision: "Use manual smoke checklist requirements until browser/native E2E automation exists."
+    status: accepted
+    source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: TEST-DEC-005
+    decision: "Native production validation path remains TBD."
+    status: deferred
+    source: ".github/workflows/verify-mobile-web.yml; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: TEST-DEC-006
+    decision: "Backend/API, persistence, and provider tests are future contract/integration work."
+    status: deferred
+    source: ".ai/brain/domains/development/api_map.md; .ai/brain/domains/architecture/system_boundary_map.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+constraints:
+  - id: TEST-CONSTRAINT-001
+    constraint: "Do not claim coverage unless an automated test, manual evidence record, or documented validation artifact exists."
+    severity: blocker
+    source: "AGENTS.md; .ai/brain/governance/validation-profiles.md"
+    validation: "Coverage matrix must state covered, manual-required, missing, or TBD."
+  - id: TEST-CONSTRAINT-002
+    constraint: "Do not treat workflow YAML as remote pass evidence."
+    severity: high
+    source: ".github/workflows/*.yml"
+    validation: "Remote run evidence remains TBD unless a workflow run result is available."
+  - id: TEST-CONSTRAINT-003
+    constraint: "Do not mark release readiness while route, accessibility, visual, native, release asset, backend/API, persistence, or security gaps are relevant and unclosed."
+    severity: high
+    source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md; validation_report.md"
+    validation: "Check test gap report and release-blocking criteria before release claims."
+rules:
+  - id: TEST-RULE-001
+    rule: "Every important Testing claim must include source, confidence, and freshness."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/DOMAIN_SCHEMA.yaml"
+    enforcement: required
+  - id: TEST-RULE-002
+    rule: "Use executable tests and gate scripts as coverage evidence; use docs and domain maps only for expected or missing coverage."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: "package.json; vitest.config.ts; scripts/diff-gate.sh; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    enforcement: required
+  - id: TEST-RULE-003
+    rule: "Mark Product features, UX flows, Design components, APIs, and data models without tests as uncovered, manual-required, or TBD."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: "index.md; dependency_map.md; validation_report.md"
+    enforcement: required
+  - id: TEST-RULE-004
+    rule: "Use the full local confidence gate for broad AI Brain domain changes, certification, release-sensitive work, or uncertain validation scope."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: ".ai/brain/governance/validation-profiles.md; scripts/diff-gate.sh"
+    enforcement: required
+  - id: TEST-RULE-005
+    rule: "Do not claim accessibility, visual, or native readiness without explicit smoke, audit, or automated evidence."
+    applies_to: ["Maker agents", "Checker agents"]
+    source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md; .ai/brain/domains/ux/accessibility_audit.md; .ai/brain/domains/design/component_map.md"
+    enforcement: required
+freshness_policy:
+  review_cycle: monthly
+  stale_after_days: 30
+  refresh_triggers:
+    - package.json script changes
+    - vitest.config.ts changes
+    - src/**/*.test.ts changes
+    - scripts/diff-gate.sh or scripts/verify-local.sh changes
+    - .github/workflows validation gate changes
+    - Product, UX, Design, Architecture, Development, Operations, or Business domain changes that alter test obligations
+    - test_strategy.md or test_strategy.json changes
+    - acceptance_criteria_quality_report.md or acceptance_criteria_quality_report.json changes
+    - Product feature inventory or user-story acceptance criteria changes
+    - Release-readiness or certification boundary
+  stale_action: "Refresh source_map.json, index coverage matrix, coverage_map, test_strategy, acceptance criteria quality report, rules, dependency map, open questions, validation report, registry, Epic tracking, and memory before major use."
+validation_policy:
+  required_checks:
+    - "Focused MIP-E2-TEST-001 structural check"
+    - "Focused MIP-E2-TEST-002 coverage-map structural check"
+    - "Focused MIP-E2-TEST-003 test-strategy structural check"
+    - "Focused MIP-E2-TEST-004 acceptance-criteria structural check"
+    - "npm run brain:index"
+    - "npm run brain:health"
+    - "bash scripts/diff-gate.sh"
+    - "Local review or documented unavailability"
+  escalation_triggers:
+    - Test scripts or CI workflows change
+    - Source tests change
+    - Release-readiness evidence changes
+    - Security/privacy, native, API, persistence, accessibility, or visual testing claims change
+  evidence_required:
+    - Command
+    - Result
+    - Key output
+    - Scope reason
+    - Remaining gaps
+  skip_policy: "App behavior checks may be skipped only when no app source, tests, routes, package scripts, app config, build config, or runtime behavior changed; Testing-domain knowledge changes still require AI Brain validation and the full local gate when broad."
+agent_usage_policy:
+  allowed_uses:
+    - Test planning
+    - Coverage mapping
+    - Quality gate selection
+    - Release-readiness risk review
+    - Cross-domain impact analysis
+    - Epic 3 retrieval preparation
+  prohibited_uses:
+    - Claiming coverage without evidence
+    - Treating planned tests as completed tests
+    - Treating manual checklist requirements as completed smoke evidence
+    - Treating workflow definitions as successful remote runs
+    - Inventing native, accessibility, visual, performance, security, API, or persistence evidence
+  must_read_before_use:
+    - .ai/brain/domains/testing/index.md
+    - .ai/brain/domains/testing/coverage_map.md
+    - .ai/brain/domains/testing/test_strategy.md
+    - .ai/brain/domains/testing/acceptance_criteria_quality_report.md
+    - .ai/brain/domains/testing/source_map.json
+    - .ai/brain/domains/testing/validation_report.md
+    - .ai/brain/governance/validation-profiles.md
+  conflict_resolution: "Executable tests, package scripts, gate scripts, and workflow files define current validation behavior; docs and generated domains describe expected coverage and gaps."
+quality_gates:
+  - id: TEST-QG-001
+    gate: "Coverage claims are evidence-backed"
+    pass_condition: "Coverage matrix lists source, confidence, freshness, and uncovered areas."
+    evidence: ".ai/brain/domains/testing/index.md"
+  - id: TEST-QG-002
+    gate: "Quality gates documented"
+    pass_condition: "Local, CI, phase certificate, release, and manual smoke gates are represented."
+    evidence: ".ai/brain/domains/testing/validation_report.md"
+  - id: TEST-QG-003
+    gate: "Critical gaps visible"
+    pass_condition: "Uncovered routes, components, accessibility, visual, native, backend/API, persistence, security, performance, and user-test gaps are explicit."
+    evidence: ".ai/brain/domains/testing/open_questions.md; .ai/brain/domains/testing/validation_report.md"
+  - id: TEST-QG-004
+    gate: "Cross-domain dependencies mapped"
+    pass_condition: "Testing dependencies include Product, UX, Design, Architecture, Development, Operations, and Business where relevant."
+    evidence: ".ai/brain/domains/testing/dependency_map.md"
+  - id: TEST-QG-005
+    gate: "Coverage map is source-backed"
+    pass_condition: "Every mapped item has item type, related tests, coverage status, criticality, owner, source, confidence, and freshness."
+    evidence: ".ai/brain/domains/testing/coverage_map.md; .ai/brain/domains/testing/coverage_map.json"
+  - id: TEST-QG-006
+    gate: "Testing strategy is source-backed"
+    pass_condition: "Every required test level has purpose, scope, tools, ownership, run timing, required coverage, quality gate, failure handling, related domains, source, confidence, and freshness; quality gates, release blockers, CI rules, and missing capabilities are explicit."
+    evidence: ".ai/brain/domains/testing/test_strategy.md; .ai/brain/domains/testing/test_strategy.json"
+  - id: TEST-QG-007
+    gate: "Acceptance criteria quality is source-backed"
+    pass_condition: "Every reviewed Product feature or user story has a quality status, missing criteria and untestable criteria are explicit, proposed rewrites are proposal-only, and testing implications are recorded."
+    evidence: ".ai/brain/domains/testing/acceptance_criteria_quality_report.md; .ai/brain/domains/testing/acceptance_criteria_quality_report.json"
+open_questions:
+  - id: TEST-Q001
+    question: "What is the release-grade iOS/Android validation path?"
+    owner_role: "Quality lead; Operations owner"
+    status: Open
+    source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md; .github/workflows/verify-mobile-web.yml"
+    review_after: "2026-07-30"
+  - id: TEST-Q002
+    question: "Should browser E2E, screenshot, or component tests be added before broader testing?"
+    owner_role: "Quality lead; Design system owner; Engineering lead"
+    status: Open
+    source: "docs/testing/MANUAL_SMOKE_CHECKLIST.md; .ai/brain/domains/design/component_map.md"
+    review_after: "2026-07-30"
+  - id: TEST-Q003
+    question: "What accessibility evidence is required before claiming readiness for web, iOS, and Android?"
+    owner_role: "Quality lead; UX researcher"
+    status: Open
+    source: ".ai/brain/domains/ux/accessibility_audit.md"
+    review_after: "2026-07-30"
+  - id: TEST-Q004
+    question: "What performance thresholds matter for the local recommendation flow and web build?"
+    owner_role: "Quality lead; Architecture review board"
+    status: Open
+    source: "docs/VERIFY_MATRIX.md; repo inspection"
+    review_after: "2026-07-30"
+  - id: TEST-Q005
+    question: "What backend/API contract test strategy will be used if provider, persistence, feedback, or auth work begins?"
+    owner_role: "Quality lead; Architecture review board; Engineering lead"
+    status: Deferred
+    source: ".ai/brain/domains/architecture/; .ai/brain/domains/development/"
+    review_after: "2026-07-30"
+  - id: TEST-Q006
+    question: "Where will completed controlled user-test results be stored and linked to coverage/readiness claims?"
+    owner_role: "Quality lead; UX researcher; Business owner"
+    status: Open
+    source: "docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md; .ai/brain/domains/business/"
+    review_after: "2026-07-30"
+  - id: TEST-Q007
+    question: "What source-level secret scan should be used for app/source changes beyond AI Brain generated-text scanning?"
+    owner_role: "Quality lead; Security owner; Engineering lead"
+    status: Open
+    source: ".ai/brain/domains/development/rules.md; project-context/SECURITY_PRIVACY.md"
+    review_after: "2026-07-30"
+  - id: TEST-Q008
+    question: "Which proposed acceptance-criteria rewrites should Product accept, reject, or supersede?"
+    owner_role: "Product owner; Quality lead"
+    status: Open
+    source: ".ai/brain/domains/testing/acceptance_criteria_quality_report.md; .ai/brain/domains/product/feature_inventory.json; docs/product/USER_STORIES.md"
+    review_after: "2026-08-01"
+dependencies:
+  - domain: Product
+    direction: upstream
+    dependency: "Product acceptance criteria define which features and recovery paths need tests."
+    impact: "Unclear, untestable, or unmeasured Product criteria become Testing gaps or proposal-only rewrites, not inferred pass/fail coverage."
+    validation: "Inspect Product feature inventory, user-story acceptance criteria, and the acceptance criteria quality report before mapping or certifying coverage."
+  - domain: UX
+    direction: upstream
+    dependency: "UX flows and screen states define flow, state, and accessibility test obligations."
+    impact: "Missing loading, empty, error, focus, or screen-reader states block readiness claims."
+    validation: "Inspect UX flow, screen-state, and accessibility artifacts."
+  - domain: Design
+    direction: upstream
+    dependency: "Design component, token, contrast, focus, and visual-state gaps define visual and accessibility test obligations."
+    impact: "Components without state or visual QA evidence remain uncovered or manual-required."
+    validation: "Inspect Design component map and mismatch report."
+  - domain: Architecture
+    direction: upstream
+    dependency: "Architecture boundaries, data flows, security risks, and planned APIs define future contract/integration/security tests."
+    impact: "Backend/API/database/provider/auth flows remain untestable until implementation contracts exist."
+    validation: "Inspect Architecture system boundary, data-flow, risk, and decision artifacts."
+  - domain: Development
+    direction: upstream
+    dependency: "Development source, tests, APIs, data models, scripts, and package config define current executable coverage."
+    impact: "Source changes require matching unit, typecheck, lint, build, smoke, or gap updates."
+    validation: "Inspect Development API map, data model map, rules, and validation report."
+  - domain: Operations
+    direction: upstream
+    dependency: "Operations owns CI, publication gates, phase certificates, release workflows, and remote evidence boundaries."
+    impact: "Publication and release readiness cannot be claimed without Operations gate evidence."
+    validation: "Inspect Operations domain, epic policy, local certificate policy, and workflows."
+  - domain: Business
+    direction: downstream
+    dependency: "Business metrics and user-test outcomes depend on reliable testing and measurement evidence."
+    impact: "Business claims remain TBD until user-test and metric evidence exists."
+    validation: "Inspect Business domain before using testing output for commercial readiness."
+last_updated: "2026-07-01"
+review_cycle: monthly

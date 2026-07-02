@@ -47,6 +47,7 @@ For small one-file fixes, use judgment. You still need validation evidence, but 
 | `certification/` | Independent readiness certificates, certification reports, and certification backlog. |
 | `governance/` | Source-of-truth map, artifact lifecycle policy, review finding registry, and security preflight. |
 | `knowledge/` | Stable project operating context for new agent sessions. |
+| `domains/` | Layer 2 source-aware Knowledge Domains for Product, UX, Design, Architecture, Development, Testing, Operations, and Business. |
 | `loop-harness/` | Rules and templates for goal contracts, validation, permissions, automation, and stop conditions. |
 | `context-packs/` | Focused bundles of links and summaries for a task area. |
 | `templates/` | Reusable Markdown templates for planning and review artifacts. |
@@ -71,6 +72,7 @@ For small one-file fixes, use judgment. You still need validation evidence, but 
 - `.ai/brain/governance/retrieval-contracts.md` defines structured retrieval contracts for index/search/impact/context workflows.
 - `.ai/brain/governance/memory-integrity-model.md` defines memory statuses, provenance, and lifecycle expectations.
 - `.ai/brain/governance/developer-onboarding.md` defines first-hour onboarding, command cheat sheet, and task-size workflow modes.
+- `.ai/brain/domains/` defines source-aware Layer 2 Knowledge Domains. Domain files route agents to canonical sources and do not replace product docs, architecture docs, source code, tests, governance, or active epic workspaces.
 - `docs/epic-branch-policy.md` defines epic branch delivery, local phase certificate, PR gate, final release certificate, and GitHub Release policy.
 - `docs/local-phase-certification.md` defines local phase certificate schema and checker behavior.
 - Active epic directories under `docs/epics/` are durable workspaces for epic state; `docs/epics/_template/` is only a scaffold.

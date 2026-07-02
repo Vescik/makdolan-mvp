@@ -1,0 +1,444 @@
+{
+  "schema_version": "1.1",
+  "domain_id": "design",
+  "domain_name": "Design",
+  "owner_role": "Design system owner",
+  "status": "active",
+  "last_updated": "2026-07-02",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "design-source-13",
+      "source_name": "Minimal Design Authority",
+      "source_type": "design documentation",
+      "source_class": "canonical",
+      "path": "docs/design/MINIMAL_DESIGN_AUTHORITY.md",
+      "usage": "Current minimal Design authority for implemented MVP visual behavior, source hierarchy, token policy, component policy, and accessibility/visual evidence boundaries.",
+      "authority": "Approved current MVP Design baseline; not a full design system or compliance claim.",
+      "related_domains": [
+        "Design",
+        "UX",
+        "Development",
+        "Testing",
+        "Operations"
+      ],
+      "key_knowledge": [
+        "current source authority",
+        "implementation values as token candidates",
+        "shared primitives",
+        "screen-local patterns",
+        "accessibility evidence boundaries"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current MVP design authority",
+      "risks": [
+        "Does not prove full design-system maturity, visual regression coverage, or WCAG compliance."
+      ],
+      "limitations": [
+        "Formal token taxonomy, Storybook-style component library, screenshot baseline, and native visual evidence remain future work."
+      ],
+      "source_of_truth_recommendation": "Primary Design documentation for current MVP visual authority until a formal design system exists.",
+      "last_verified": "2026-07-02"
+    },
+    {
+      "id": "design-source-01",
+      "source_name": "AppShell shared UI primitive",
+      "source_type": "source code",
+      "source_class": "source_code",
+      "path": "src/ui/AppShell.tsx",
+      "usage": "Current shared layout shell, scroll padding, content max width, and responsive content constraint.",
+      "authority": "Current shared scroll shell and responsive content constraint.",
+      "related_domains": [
+        "Design",
+        "UX",
+        "Development",
+        "Testing"
+      ],
+      "key_knowledge": [
+        "paddingHorizontal 20",
+        "paddingVertical 24",
+        "inner gap 16",
+        "maxWidth 720",
+        "width 100%"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current implementation",
+      "risks": [
+        "No formal layout token source found."
+      ],
+      "limitations": [
+        "Implementation evidence only; not an approved design-system spec."
+      ],
+      "source_of_truth_recommendation": "Primary source for current shared layout shell.",
+      "last_verified": "2026-06-29"
+    },
+    {
+      "id": "design-source-02",
+      "source_name": "Button shared UI primitive",
+      "source_type": "source code",
+      "source_class": "source_code",
+      "path": "src/ui/Button.tsx",
+      "usage": "Current shared button visual variants, sizing, radius, pressed state, colors, text style, and accessibility role defaults.",
+      "authority": "Current shared button visual variants and pressed state.",
+      "related_domains": [
+        "Design",
+        "UX",
+        "Development",
+        "Testing"
+      ],
+      "key_knowledge": [
+        "primary variant",
+        "secondary variant",
+        "borderRadius 8",
+        "minHeight 48",
+        "pressed opacity 0.78",
+        "button role"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current implementation",
+      "risks": [
+        "No hover, visible focus, disabled, loading, error, or success variant spec found."
+      ],
+      "limitations": [
+        "Props expose only label, onPress, variant, and accessibilityLabel."
+      ],
+      "source_of_truth_recommendation": "Primary source for current shared button styles.",
+      "last_verified": "2026-06-29"
+    },
+    {
+      "id": "design-source-03",
+      "source_name": "ScreenText shared UI primitives",
+      "source_type": "source code",
+      "source_class": "source_code",
+      "path": "src/ui/ScreenText.tsx",
+      "usage": "Current shared typography and text color styles for Title, Subtitle, BodyText, and Label.",
+      "authority": "Current shared text styles for Title, Subtitle, BodyText, and Label.",
+      "related_domains": [
+        "Design",
+        "UX",
+        "Development"
+      ],
+      "key_knowledge": [
+        "Title 32/38 weight 800",
+        "Subtitle 16/23",
+        "BodyText 15/22",
+        "Label 14 weight 700"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current implementation",
+      "risks": [
+        "No formal typography scale source found."
+      ],
+      "limitations": [
+        "No semantic heading abstraction beyond React Native Text wrappers."
+      ],
+      "source_of_truth_recommendation": "Primary source for current shared text primitive styles.",
+      "last_verified": "2026-06-29"
+    },
+    {
+      "id": "design-source-04",
+      "source_name": "Screen-level StyleSheet values",
+      "source_type": "source code",
+      "source_class": "source_code",
+      "path": "src/screens/",
+      "usage": "Current screen-level card, panel, chip, input, empty-state, error-state, reason-chip, and tag visual patterns.",
+      "authority": "Current card, panel, chip, input, empty-state, error-state, reason-chip, and tag styles.",
+      "related_domains": [
+        "Design",
+        "UX",
+        "Development",
+        "Testing",
+        "Product"
+      ],
+      "key_knowledge": [
+        "white panels",
+        "green selected chips",
+        "red invalid budget border",
+        "result cards",
+        "detail panels",
+        "reason and tag chips"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current implementation",
+      "risks": [
+        "Styles are duplicated or screen-local; no reusable component spec found for many patterns."
+      ],
+      "limitations": [
+        "Screen-local values are not formal tokens or variants."
+      ],
+      "source_of_truth_recommendation": "Primary source for current screen-level visual implementation.",
+      "last_verified": "2026-06-29"
+    },
+    {
+      "id": "design-source-05",
+      "source_name": "Expo Router stack layout",
+      "source_type": "source code",
+      "source_class": "source_code",
+      "path": "app/_layout.tsx",
+      "usage": "Current route-stack header, app background, route title, and status-bar visual styling.",
+      "authority": "Current route stack title styling, header colors, app background, and status-bar style.",
+      "related_domains": [
+        "Design",
+        "UX",
+        "Development"
+      ],
+      "key_knowledge": [
+        "header background #f7faf8",
+        "header tint #17352b",
+        "title weight 700",
+        "content background #f7faf8",
+        "dark status bar"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current implementation",
+      "risks": [
+        "No global loading/error visual state found."
+      ],
+      "limitations": [
+        "Route shell evidence only; not a full app-shell spec."
+      ],
+      "source_of_truth_recommendation": "Primary source for current route-shell styling.",
+      "last_verified": "2026-06-29"
+    },
+    {
+      "id": "design-source-06",
+      "source_name": "UX screen-state map",
+      "source_type": "AI Brain canonical artifact",
+      "source_class": "canonical",
+      "path": ".ai/brain/domains/ux/screen_state_map.md",
+      "usage": "UX-owned behavior/state context for Design component mapping; does not approve visual tokens.",
+      "authority": "UX-owned screen behavior and Design component references.",
+      "related_domains": [
+        "UX",
+        "Design",
+        "Product",
+        "Testing",
+        "Development"
+      ],
+      "key_knowledge": [
+        "screens",
+        "states",
+        "related Design components",
+        "Testing implications"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "domain artifact backed by source code and docs",
+      "risks": [
+        "Generated domain artifact must not override primary source code."
+      ],
+      "limitations": [
+        "Behavior map, not visual spec."
+      ],
+      "source_of_truth_recommendation": "Use as cross-domain UX context after primary source inspection.",
+      "last_verified": "2026-06-29"
+    },
+    {
+      "id": "design-source-07",
+      "source_name": "UX accessibility audit",
+      "source_type": "AI Brain canonical artifact",
+      "source_class": "canonical",
+      "path": ".ai/brain/domains/ux/accessibility_audit.md",
+      "usage": "Accessibility visual-gap routing for contrast, visible focus, touch targets, typography, spacing, and readiness claims.",
+      "authority": "Accessibility gap routing for contrast, focus visibility, touch targets, typography, spacing, and visual readiness claims.",
+      "related_domains": [
+        "UX",
+        "Design",
+        "Testing",
+        "Development",
+        "Operations"
+      ],
+      "key_knowledge": [
+        "contrast gap",
+        "visible focus gap",
+        "touch target evidence gap",
+        "no compliance claim"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "domain artifact backed by source code and testing docs",
+      "risks": [
+        "Does not prove accessibility compliance."
+      ],
+      "limitations": [
+        "Requires Testing evidence to close gaps."
+      ],
+      "source_of_truth_recommendation": "Use for Design accessibility follow-up and Testing requirements.",
+      "last_verified": "2026-06-29"
+    },
+    {
+      "id": "design-source-08",
+      "source_name": "Manual smoke checklist",
+      "source_type": "testing documentation",
+      "source_class": "canonical",
+      "path": "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+      "usage": "Validation expectations for responsive, visual, flow, accessibility, and native smoke evidence.",
+      "authority": "Manual visual, responsive, flow, and accessibility smoke expectations.",
+      "related_domains": [
+        "Testing",
+        "Design",
+        "UX",
+        "Operations"
+      ],
+      "key_knowledge": [
+        "responsive checks",
+        "manual smoke expectations",
+        "visual QA evidence needs"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "validation guidance",
+      "risks": [
+        "Checklist is not completed smoke evidence."
+      ],
+      "limitations": [
+        "Requires execution records to support readiness claims."
+      ],
+      "source_of_truth_recommendation": "Use as required validation input for Design changes.",
+      "last_verified": "2026-06-29"
+    },
+    {
+      "id": "design-source-09",
+      "source_name": "MVP scope",
+      "source_type": "product documentation",
+      "source_class": "canonical",
+      "path": "docs/product/MVP_SCOPE.md",
+      "usage": "Product scope constraints for visible recommendation card/detail presentation and hidden internal fields.",
+      "authority": "Product-approved MVP boundaries and result-card content constraints.",
+      "related_domains": [
+        "Product",
+        "Design",
+        "UX",
+        "Development",
+        "Testing"
+      ],
+      "key_knowledge": [
+        "budget-first flow",
+        "Rzeszow MVP",
+        "estimated prices",
+        "hidden internal fields"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "product source of truth",
+      "risks": [
+        "Design changes could accidentally expand visible product scope."
+      ],
+      "limitations": [
+        "Product scope, not visual specification."
+      ],
+      "source_of_truth_recommendation": "Use to constrain card/detail visual presentation.",
+      "last_verified": "2026-06-29"
+    },
+    {
+      "id": "design-source-11",
+      "source_name": "Expo app configuration",
+      "source_type": "configuration",
+      "source_class": "source_code",
+      "path": "app.json",
+      "usage": "Current app identity, launcher icon, Android adaptive icon configuration, adaptive icon background color, and web favicon paths.",
+      "authority": "Current release/brand asset configuration for Expo app identity.",
+      "related_domains": [
+        "Design",
+        "Operations",
+        "Development",
+        "Testing"
+      ],
+      "key_knowledge": [
+        "expo.icon",
+        "expo.android.adaptiveIcon.backgroundColor",
+        "foregroundImage",
+        "backgroundImage",
+        "monochromeImage",
+        "expo.web.favicon"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current implementation",
+      "risks": [
+        "Configured asset paths do not prove native launcher, adaptive icon, or web favicon rendering."
+      ],
+      "limitations": [
+        "Implementation configuration only; not formal brand approval."
+      ],
+      "source_of_truth_recommendation": "Primary source for current app icon and favicon configuration.",
+      "last_verified": "2026-06-30"
+    },
+    {
+      "id": "design-source-12",
+      "source_name": "App icon and favicon assets",
+      "source_type": "asset files",
+      "source_class": "source_code",
+      "path": "assets/",
+      "usage": "Current app launcher, Android adaptive icon foreground/background/monochrome, and web favicon asset files referenced by app configuration.",
+      "authority": "Current checked-in release/brand asset files.",
+      "related_domains": [
+        "Design",
+        "Operations",
+        "Testing"
+      ],
+      "key_knowledge": [
+        "assets/icon.png",
+        "assets/android-icon-foreground.png",
+        "assets/android-icon-background.png",
+        "assets/android-icon-monochrome.png",
+        "assets/favicon.png"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "authority_level": "current implementation",
+      "risks": [
+        "Asset files require visual/native smoke evidence before release-readiness claims."
+      ],
+      "limitations": [
+        "Does not define an in-app iconography system or formal brand standard."
+      ],
+      "source_of_truth_recommendation": "Use with app.json to validate current release/brand asset implementation.",
+      "last_verified": "2026-06-30"
+    },
+    {
+      "id": "design-source-10",
+      "source_name": "Full formal design system or token taxonomy",
+      "source_type": "missing source",
+      "source_class": "TBD",
+      "path": "TBD",
+      "usage": "Missing full Design system; use only as an explicit future-work gap marker after minimal current authority is checked.",
+      "authority": "Not found.",
+      "related_domains": [
+        "Design",
+        "Development",
+        "Testing"
+      ],
+      "key_knowledge": [],
+      "confidence": "TBD",
+      "freshness": "TBD",
+      "authority_level": "missing",
+      "risks": [
+        "Agents may overstate current implementation values as a complete tokenized design system."
+      ],
+      "limitations": [
+        "Unavailable in local checkout."
+      ],
+      "source_of_truth_recommendation": "Use docs/design/MINIMAL_DESIGN_AUTHORITY.md for current MVP authority; create a full design-system source before broad token/component promotion.",
+      "last_verified": "2026-07-02"
+    }
+  ],
+  "known_gaps": [
+    "Storybook-equivalent component documentation is missing.",
+    "Full formal design-token taxonomy is missing.",
+    "Approved design-token source is missing.",
+    "Component specification or Storybook-equivalent source is missing.",
+    "Mockups or design references are missing.",
+    "Screenshot or visual regression baseline is missing.",
+    "Completed contrast audit is missing.",
+    "Completed responsive visual smoke evidence is missing.",
+    "Completed native visual smoke evidence is missing.",
+    "Formal brand approval for launcher and favicon assets is missing."
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "schema_version": "1.1",
+  "domain_id": "operations",
+  "domain_name": "Operations",
+  "owner_role": "Operations owner",
+  "status": "active",
+  "last_updated": "2026-07-01",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "OPS-SRC-001",
+      "path": "package.json",
+      "source_class": "config",
+      "source_type": "package manifest",
+      "usage": "Local npm operational commands for development, validation, web export, and AI Brain checks.",
+      "authority": "Executable local command definitions.",
+      "related_domains": [
+        "operations",
+        "development",
+        "testing"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not prove remote hosting, runtime monitoring, or native release readiness."
+    },
+    {
+      "id": "OPS-SRC-002",
+      "path": "README.md",
+      "source_class": "canonical",
+      "source_type": "project overview",
+      "usage": "Current MVP run, verification, target platform, and local-first operational instructions.",
+      "authority": "Human-facing repository entrypoint.",
+      "related_domains": [
+        "operations",
+        "product",
+        "development"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "CI wording says what CI should run; workflow files remain authority for actual configured CI."
+    },
+    {
+      "id": "OPS-SRC-003",
+      "path": "app.json",
+      "source_class": "config",
+      "source_type": "Expo app config",
+      "usage": "Expo app identity, scheme, version, iOS bundle identifier, Android package, web bundler, and assets.",
+      "authority": "App platform configuration.",
+      "related_domains": [
+        "operations",
+        "design",
+        "development"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not define production deployment or store release process."
+    },
+    {
+      "id": "OPS-SRC-004",
+      "path": ".github/workflows/verify-mobile-web.yml",
+      "source_class": "config",
+      "source_type": "GitHub Actions workflow",
+      "usage": "Pull request and main-branch CI for npm ci, typecheck, tests, lint, and web export.",
+      "authority": "Actual remote CI workflow definition.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "development"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "iOS build job is disabled with if: false and is not production release evidence."
+    },
+    {
+      "id": "OPS-SRC-005",
+      "path": ".github/workflows/epic-pr-review.yml",
+      "source_class": "config",
+      "source_type": "GitHub Actions workflow",
+      "usage": "Epic PR CI and remote Codex review gate for epic branches targeting main.",
+      "authority": "Remote epic PR gate definition.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "development"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Requires repository secret OPENAI_API_KEY for Codex review execution."
+    },
+    {
+      "id": "OPS-SRC-006",
+      "path": ".github/workflows/final-epic-certification.yml",
+      "source_class": "config",
+      "source_type": "GitHub Actions workflow",
+      "usage": "Manual final epic certification gate after phase certificates and epic docs exist.",
+      "authority": "Final certification workflow definition.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "business"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not itself publish a GitHub Release."
+    },
+    {
+      "id": "OPS-SRC-007",
+      "path": ".github/workflows/create-github-release.yml",
+      "source_class": "config",
+      "source_type": "GitHub Actions workflow",
+      "usage": "Manual GitHub Release creation after final certificate validation from main.",
+      "authority": "Release workflow definition.",
+      "related_domains": [
+        "operations",
+        "business"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Creates GitHub Release only; does not deploy a hosted web app or app-store build."
+    },
+    {
+      "id": "OPS-SRC-008",
+      "path": ".github/workflows/codex-pr-review.yml",
+      "source_class": "config",
+      "source_type": "GitHub Actions workflow",
+      "usage": "General PR Codex review when OPENAI_API_KEY is configured.",
+      "authority": "Remote PR review workflow definition.",
+      "related_domains": [
+        "operations",
+        "testing"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Skips when OPENAI_API_KEY is not configured."
+    },
+    {
+      "id": "OPS-SRC-009",
+      "path": ".github/workflows/codex-nightly-discovery.yml",
+      "source_class": "config",
+      "source_type": "GitHub Actions workflow",
+      "usage": "Scheduled and manual read-only architecture drift discovery when OPENAI_API_KEY is configured.",
+      "authority": "Remote scheduled discovery workflow definition.",
+      "related_domains": [
+        "operations",
+        "architecture"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not edit files and is gated by the secret being configured."
+    },
+    {
+      "id": "OPS-SRC-010",
+      "path": "scripts/verify-local.sh",
+      "source_class": "config",
+      "source_type": "shell script",
+      "usage": "Local verification helper for detected project stacks.",
+      "authority": "Executable local helper.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "development"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not configure native project-specific build commands."
+    },
+    {
+      "id": "OPS-SRC-011",
+      "path": "scripts/diff-gate.sh",
+      "source_class": "config",
+      "source_type": "shell script",
+      "usage": "Full local validation gate for diff hygiene and package-script checks.",
+      "authority": "Executable local confidence gate.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "development"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Runs configured local checks only; external hosting/native release checks require future setup."
+    },
+    {
+      "id": "OPS-SRC-012",
+      "path": "scripts/check-phase-certificate.sh",
+      "source_class": "config",
+      "source_type": "shell script",
+      "usage": "Local epic phase certificate publication gate.",
+      "authority": "Executable pre-publication checker.",
+      "related_domains": [
+        "operations"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not run tests, create certificates, push, create PRs, merge, or release."
+    },
+    {
+      "id": "OPS-SRC-013",
+      "path": "scripts/install-hooks.sh, scripts/hooks/pre-push",
+      "source_class": "config",
+      "source_type": "shell script",
+      "usage": "Optional local pre-push hook installer and epic certificate gate behavior.",
+      "authority": "Executable local hook installer and hook source.",
+      "related_domains": [
+        "operations"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Hook is optional and does not replace remote GitHub gates."
+    },
+    {
+      "id": "OPS-SRC-014",
+      "path": "docs/epic-branch-policy.md",
+      "source_class": "canonical",
+      "source_type": "governance policy",
+      "usage": "Epic branch lifecycle, local/remote gates, merge rules, final certification, and release rules.",
+      "authority": "Canonical epic delivery policy.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "business"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Policy does not prove a specific branch protection setting is currently enabled in GitHub."
+    },
+    {
+      "id": "OPS-SRC-015",
+      "path": "docs/local-phase-certification.md",
+      "source_class": "canonical",
+      "source_type": "governance policy",
+      "usage": "Local phase certificate schema, PASS/FAIL rules, checker behavior, and optional pre-push hook rules.",
+      "authority": "Canonical local phase certification policy.",
+      "related_domains": [
+        "operations",
+        "testing"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Local certificates are advisory publication gates, not authoritative merge gates."
+    },
+    {
+      "id": "OPS-SRC-016",
+      "path": ".ai/brain/governance/security-preflight.md",
+      "source_class": "canonical",
+      "source_type": "security governance",
+      "usage": "Security/session preflight, secret hygiene, shell guardrails, recovery triggers, and automation activation checklist.",
+      "authority": "Canonical AI Brain security and automation preflight.",
+      "related_domains": [
+        "operations",
+        "development",
+        "testing"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not configure a production secret manager."
+    },
+    {
+      "id": "OPS-SRC-017",
+      "path": ".ai/brain/governance/automation-activation-validation.md",
+      "source_class": "canonical",
+      "source_type": "automation governance",
+      "usage": "Report-only gate for activating automations.",
+      "authority": "Canonical automation activation validation policy.",
+      "related_domains": [
+        "operations"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Validation record does not itself enable automation."
+    },
+    {
+      "id": "OPS-SRC-018",
+      "path": ".ai/brain/governance/validation-profiles.md",
+      "source_class": "canonical",
+      "source_type": "validation governance",
+      "usage": "Validation profile selection and evidence format.",
+      "authority": "Canonical validation profile routing.",
+      "related_domains": [
+        "operations",
+        "testing"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Profiles route checks; they do not create missing operational capabilities."
+    },
+    {
+      "id": "OPS-SRC-019",
+      "path": "AGENTS.md",
+      "source_class": "canonical",
+      "source_type": "Codex operating rules",
+      "usage": "Codex-facing commands, validation expectations, epic delivery policy, AI Brain usage, and native release caveats.",
+      "authority": "Repository-local agent instructions for Codex operations.",
+      "related_domains": [
+        "operations",
+        "development",
+        "testing"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Adapts governance for Codex; canonical policy/source files still win for their own detailed facts."
+    },
+    {
+      "id": "OPS-SRC-020",
+      "path": "docs/GITHUB_SETUP.md",
+      "source_class": "canonical",
+      "source_type": "remote repository setup guidance",
+      "usage": "GitHub repository setup, branch protection recommendation, and OPENAI_API_KEY secret setup guidance.",
+      "authority": "Remote setup guidance; local files do not prove remote settings are enabled.",
+      "related_domains": [
+        "operations",
+        "testing"
+      ],
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Contains setup instructions and recommendations, not live GitHub branch-protection evidence."
+    },
+    {
+      "id": "OPS-SRC-021",
+      "path": ".codex/automations/README.md",
+      "source_class": "adapter",
+      "source_type": "Codex automation guidance",
+      "usage": "Disabled automation template policy, activation checklist, and ownership expectations.",
+      "authority": "Codex automation adapter guidance; automation activation still requires governance validation and human sign-off.",
+      "related_domains": [
+        "operations"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Templates are disabled and do not prove active production automation readiness."
+    },
+    {
+      "id": "OPS-SRC-022",
+      "path": ".ai/brain/governance/health-checks.md",
+      "source_class": "canonical",
+      "source_type": "AI Brain validation governance",
+      "usage": "AI Brain health-check scope, generated text secret scan, and .env.local exclusion rules.",
+      "authority": "Canonical AI Brain health-check documentation.",
+      "related_domains": [
+        "operations",
+        "testing"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not replace app validation, release readiness checks, or production monitoring."
+    },
+    {
+      "id": "OPS-SRC-023",
+      "path": ".gitignore",
+      "source_class": "config",
+      "source_type": "repository ignore policy",
+      "usage": "Documents local environment and secret file ignore patterns, including .env and .env.* while allowing .env.example.",
+      "authority": "Repository ignore policy for local secret files.",
+      "related_domains": [
+        "operations",
+        "security"
+      ],
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "limitations": "Does not prove any ignored local file exists and does not define required runtime environment variables."
+    }
+  ],
+  "missing_sources": [
+    {
+      "id": "OPS-MISSING-001",
+      "source": "Production hosting/deployment configuration",
+      "impact": "Production deployment process, rollback, environment variables, and health checks cannot be considered ready.",
+      "related_domains": [
+        "operations",
+        "architecture",
+        "business"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-002",
+      "source": "Monitoring, alerting, and incident owner configuration",
+      "impact": "Production observability and incident response cannot be claimed.",
+      "related_domains": [
+        "operations",
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-003",
+      "source": "Native iOS/Android production release configuration",
+      "impact": "Mobile store release readiness cannot be claimed.",
+      "related_domains": [
+        "operations",
+        "development",
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-004",
+      "source": "Backup/restore policy",
+      "impact": "Backup readiness is not applicable to current local-only MVP data, but must be defined before backend/persistent production data exists.",
+      "related_domains": [
+        "operations",
+        "architecture"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-005",
+      "source": "Production access-control and secrets-management configuration",
+      "impact": "Production access and credential handling cannot be considered ready.",
+      "related_domains": [
+        "operations",
+        "architecture",
+        "development"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-006",
+      "source": "Remote development deployment configuration",
+      "impact": "A shared remote development environment cannot be assumed.",
+      "related_domains": [
+        "operations",
+        "development",
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-007",
+      "source": "Hosted preview deployment configuration",
+      "impact": "Pull request preview URLs and hosted preview validation cannot be assumed.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "ux",
+        "design"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-008",
+      "source": "Staging environment configuration",
+      "impact": "Release rehearsal, staging access, staging secrets, and staging monitoring cannot be claimed.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "business"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-009",
+      "source": "Environment-specific URL/access inventory",
+      "impact": "Agents cannot route debugging or release checks to shared URLs beyond local commands and GitHub workflow pages.",
+      "related_domains": [
+        "operations",
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-010",
+      "source": "Hosted deployment runbook and provider configuration",
+      "impact": "Preview, staging, and production deployment steps cannot be treated as executable.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "business"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-011",
+      "source": "Migration safety process",
+      "impact": "Future persistent data changes cannot be released safely without migration, backup, rollback, and validation rules.",
+      "related_domains": [
+        "operations",
+        "architecture",
+        "development",
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-012",
+      "source": "Hosted smoke-test checklist or automation",
+      "impact": "Hosted preview, staging, and production releases cannot claim smoke-test readiness.",
+      "related_domains": [
+        "operations",
+        "testing",
+        "ux",
+        "product"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-013",
+      "source": "Production deployment access and incident escalation policy",
+      "impact": "Production deploy, rollback, and incident authority cannot be claimed.",
+      "related_domains": [
+        "operations",
+        "business"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-014",
+      "source": "Runtime logging and log aggregation policy",
+      "impact": "Application runtime diagnostics, redaction, retention, and log sink readiness cannot be claimed.",
+      "related_domains": [
+        "operations",
+        "development",
+        "security"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-015",
+      "source": "Metrics, tracing, and dashboard configuration",
+      "impact": "Production observability thresholds, SLOs, traces, and dashboards cannot be claimed.",
+      "related_domains": [
+        "operations",
+        "architecture",
+        "testing",
+        "business"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "OPS-MISSING-016",
+      "source": "Error tracking and performance monitoring configuration",
+      "impact": "Runtime error, crash, source-map, web vitals, and native performance monitoring cannot be claimed.",
+      "related_domains": [
+        "operations",
+        "development",
+        "testing",
+        "ux"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "conflicts": [],
+  "source_map_markdown": ".ai/brain/domains/operations/source-map.md"
+}

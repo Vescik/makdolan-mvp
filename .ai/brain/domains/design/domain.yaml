@@ -1,0 +1,438 @@
+schema_version: "1.1"
+id: design
+name: Design
+description: "Design Knowledge Domain for Makdolan Epic 2. Owns visual rules, design-system knowledge, component definitions, implemented token candidates, layout rules, responsive behavior, and design governance."
+owner_role: "Design system owner"
+status: active
+lifecycle:
+  created_at: "2026-06-29"
+  last_updated: "2026-06-30"
+  last_reviewed: "2026-06-30"
+  review_after: "2026-07-30"
+  supersedes: null
+  superseded_by: null
+  change_summary: "Built and refreshed the Epic 2 Design domain with sourced design principles, token map, component map, release asset evidence, design-code mismatch report, rules, dependencies, open questions, and validation requirements."
+source_of_truth:
+  - id: design-source-01
+    path: "src/ui/AppShell.tsx"
+    source_class: source_code
+    authority: "Current shared scroll shell, content max width, spacing, and responsive content constraint."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+    notes: "Shipped implementation evidence; not a formal design-system spec."
+  - id: design-source-02
+    path: "src/ui/Button.tsx"
+    source_class: source_code
+    authority: "Current shared button variants, dimensions, radius, pressed state, colors, text style, and accessibility role defaults."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+    notes: "Defines primary and secondary variants in code only."
+  - id: design-source-03
+    path: "src/ui/ScreenText.tsx"
+    source_class: source_code
+    authority: "Current shared Title, Subtitle, BodyText, and Label typography/color styles."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+    notes: "Shared text primitive evidence; no formal typography scale file found."
+  - id: design-source-04
+    path: "src/screens/"
+    source_class: source_code
+    authority: "Current screen-level card, panel, chip, text input, empty-state, error-state, and tag/reason-chip styles."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+    notes: "Screen-local StyleSheet values are active implementation, not approved reusable design tokens."
+  - id: design-source-05
+    path: "app/_layout.tsx"
+    source_class: source_code
+    authority: "Current route-stack title, header background, header tint, title weight, app background, and status-bar style."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+    notes: "Route-shell visual evidence."
+  - id: design-source-06
+    path: ".ai/brain/domains/ux/screen_state_map.md"
+    source_class: canonical
+    authority: "UX-owned screen behavior and Design component references."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+    notes: "Use for behavior/state context; Design still owns visual specification."
+  - id: design-source-07
+    path: ".ai/brain/domains/ux/accessibility_audit.md"
+    source_class: canonical
+    authority: "UX-owned accessibility gaps routed to Design for contrast, visible focus, touch target, spacing, and typography follow-up."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+    notes: "Does not prove accessibility compliance."
+  - id: design-source-08
+    path: "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    source_class: canonical
+    authority: "Manual responsive, visual, and accessibility smoke guidance."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+    notes: "Checklist requirements are not completed visual evidence."
+  - id: design-source-09
+    path: "docs/product/MVP_SCOPE.md"
+    source_class: canonical
+    authority: "Product-approved MVP result-card content constraints and scope boundaries."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-29"
+    notes: "Product owns content scope; Design owns presentation."
+  - id: design-source-10
+    path: "Dedicated design-system, token, mockup, or screenshot-baseline source"
+    source_class: TBD
+    authority: "Not found in local checkout."
+    confidence: TBD
+    freshness: TBD
+    last_verified: "2026-06-30"
+    notes: "Formal design-system authority remains missing."
+  - id: design-source-11
+    path: "app.json"
+    source_class: source_code
+    authority: "Current release/brand asset configuration for Expo app identity."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+    notes: "Configuration evidence only; does not prove native launcher or favicon rendering."
+  - id: design-source-12
+    path: "assets/"
+    source_class: source_code
+    authority: "Current checked-in app icon and favicon asset files."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+    notes: "Asset evidence only; does not prove formal brand approval."
+accepted_sources:
+  - source: "src/ui/"
+    usage: "Highest-confidence evidence for currently shipped reusable UI primitives."
+    confidence_floor: High
+  - source: "src/screens/"
+    usage: "Highest-confidence evidence for currently shipped screen-level visual patterns."
+    confidence_floor: High
+  - source: "app/_layout.tsx"
+    usage: "Highest-confidence evidence for route-stack and global visual shell styling."
+    confidence_floor: High
+  - source: "app.json"
+    usage: "Highest-confidence evidence for currently configured app icon, adaptive icon, and favicon paths."
+    confidence_floor: High
+  - source: "assets/"
+    usage: "Highest-confidence evidence for checked-in release/brand asset files referenced by app configuration."
+    confidence_floor: High
+  - source: ".ai/brain/domains/ux/screen_state_map.md"
+    usage: "UX behavior/state context for Design component and state mapping."
+    confidence_floor: Medium
+  - source: ".ai/brain/domains/ux/accessibility_audit.md"
+    usage: "Accessibility gap routing for contrast, visible focus, touch targets, typography, and spacing."
+    confidence_floor: Medium
+rejected_sources:
+  - source: "Unsourced generated summaries or raw chat transcripts"
+    rejection_reason: "Not source of truth and unsafe for durable Design claims."
+    allowed_use: "Navigation aid only after checking canonical sources."
+  - source: "Hardcoded values treated as formal tokens"
+    rejection_reason: "Current code values are implementation evidence, not approved design tokens."
+    allowed_use: "May be documented as implemented token candidates with source/confidence/freshness."
+  - source: "Mockups, screenshot baselines, or design-system docs not present in checkout"
+    rejection_reason: "Unavailable evidence cannot support project facts."
+    allowed_use: "Mark as TBD or missing."
+entities:
+  - id: design-entity-01
+    entity_type: visual_language
+    name: "Implemented green and white MVP visual language"
+    description: "The active UI uses white panels, green primary actions, dark green headings, muted green body/subtitle text, light green-gray borders, and red error accents."
+    source: "src/ui/; src/screens/; app/_layout.tsx"
+    confidence: High
+    freshness: Current
+  - id: design-entity-02
+    entity_type: layout
+    name: "Centered scroll shell"
+    description: "App content is wrapped in a scroll shell with horizontal padding 20, vertical padding 24, inner gap 16, maxWidth 720, and full available width."
+    source: "src/ui/AppShell.tsx"
+    confidence: High
+    freshness: Current
+  - id: design-entity-03
+    entity_type: component_family
+    name: "Shared UI primitives"
+    description: "AppShell, Button, Title, Subtitle, BodyText, and Label are the only shared UI primitives found in src/ui."
+    source: "src/ui/"
+    confidence: High
+    freshness: Current
+  - id: design-entity-04
+    entity_type: component_family
+    name: "Screen-level visual patterns"
+    description: "Text inputs, market panels, preference chips, result cards, empty-state panels, detail panels, reason chips, and tag chips are implemented in screen-local StyleSheet objects."
+    source: "src/screens/"
+    confidence: High
+    freshness: Current
+  - id: design-entity-05
+    entity_type: design_system_gap
+    name: "Formal design system"
+    description: "No dedicated token file, component specification, mockup source, icon set, visual regression baseline, or screenshot baseline was found."
+    source: "Repo inspection; .ai/brain/domains/design/source_map.json"
+    confidence: High
+    freshness: Current
+relationships:
+  - id: design-relationship-01
+    from_entity: design-entity-03
+    to_entity: design-entity-04
+    relationship_type: supports
+    description: "Shared UI primitives provide the visual baseline for screen-level patterns, while many patterns remain screen-local."
+    source: "src/ui/; src/screens/"
+    confidence: High
+    freshness: Current
+  - id: design-relationship-02
+    from_entity: design-entity-02
+    to_entity: design-entity-04
+    relationship_type: constrains
+    description: "The centered scroll shell constrains screen-level layout width, padding, and vertical spacing."
+    source: "src/ui/; src/screens/; app/_layout.tsx"
+    confidence: High
+    freshness: Current
+  - id: design-relationship-03
+    from_entity: design-entity-05
+    to_entity: design-entity-01
+    relationship_type: limits_confidence
+    description: "The missing formal design-system source limits how strongly current green and white implementation values can be treated as approved design rules."
+    source: "Repo inspection; .ai/brain/domains/design/source_map.json"
+    confidence: High
+    freshness: Current
+decisions:
+  - id: DESIGN-DEC-001
+    title: "Use existing shared primitives as current Design implementation baseline"
+    status: accepted
+    decision: "For current UI work, agents should inspect and preserve src/ui primitives before introducing new visual abstractions."
+    source: "src/ui/AppShell.tsx; src/ui/Button.tsx; src/ui/ScreenText.tsx"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: DESIGN-DEC-002
+    title: "Treat screen-local styles as active code values, not approved formal tokens"
+    status: accepted
+    decision: "Hardcoded colors, spacing, typography, radius, and panel styles may be mapped as implemented token candidates, but must not be called approved design tokens."
+    source: "src/screens/; src/ui/"
+    confidence: High
+    freshness: Current
+    review_required: false
+  - id: DESIGN-DEC-003
+    title: "Formal design system remains TBD"
+    status: deferred
+    decision: "A design-system source, token authority, mockup source, and screenshot baseline are missing and require owner review."
+    source: "Repo inspection; .ai/brain/domains/design/open_questions.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+constraints:
+  - id: design-constraint-01
+    constraint: "Do not invent design tokens, component variants, mockups, icons, brand rules, or visual QA evidence."
+    severity: blocker
+    source: "MIP-E2-DESIGN-001 operating rules; .ai/brain/domains/design/source_map.json"
+    validation: "Unresolved facts must be marked TBD in open_questions.md and gap reports."
+  - id: design-constraint-02
+    constraint: "UX owns interaction behavior and accessibility expectations; Design owns visual/system specification and visual accessibility follow-up."
+    severity: high
+    source: ".ai/brain/domains/ux/screen_state_map.md; .ai/brain/domains/ux/accessibility_audit.md"
+    validation: "Design component maps must link to UX sources without overriding behavior."
+  - id: design-constraint-03
+    constraint: "Product owns MVP content scope; Design must not expand product surface area."
+    severity: high
+    source: "docs/product/MVP_SCOPE.md; docs/product/PRODUCT_DECISIONS.md"
+    validation: "Result-card presentation must keep internal scoring/source fields hidden unless Product approves a scope change."
+rules:
+  - id: DESIGN-RULE-001
+    rule: "Use source-backed implementation evidence for current visual claims; mark formal design-system facts as TBD unless a design source exists."
+    applies_to:
+      - Maker agents
+      - Checker agents
+      - Epic 3 retrieval systems
+    source: ".ai/brain/domains/design/source_map.json"
+    enforcement: required
+  - id: DESIGN-RULE-002
+    rule: "Before changing UI visuals or release asset evidence, inspect src/ui primitives, affected screen StyleSheet values, route-shell styling, app.json, assets/, UX screen-state map, UX accessibility audit, and the manual smoke checklist."
+    applies_to:
+      - Maker agents
+      - Checker agents
+    source: "src/ui/; src/screens/; app/_layout.tsx; app.json; assets/; .ai/brain/domains/ux/; docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+    enforcement: required
+  - id: DESIGN-RULE-003
+    rule: "Do not claim contrast, focus, touch-target, screenshot, native visual, launcher icon, adaptive icon, or favicon readiness until Testing evidence exists."
+    applies_to:
+      - Maker agents
+      - Checker agents
+      - Release reviewers
+    source: ".ai/brain/domains/ux/accessibility_audit.md; docs/testing/MANUAL_SMOKE_CHECKLIST.md; app.json; assets/"
+    enforcement: required
+freshness_policy:
+  review_cycle: monthly
+  stale_after_days: 30
+  refresh_triggers:
+    - Shared UI primitive changes
+    - Screen StyleSheet changes
+    - Route-shell styling changes
+    - UX accessibility audit changes
+    - Manual smoke checklist changes
+    - App icon, favicon, adaptive icon, or Expo release asset configuration changes
+    - Checked-in release/brand asset file changes
+    - Formal design-system or token source added
+    - Screenshot or visual QA baseline added
+  stale_action: "Reinspect source code and canonical UX/Testing evidence before using stale Design claims for implementation planning."
+validation_policy:
+  required_checks:
+    - "Design domain structural check"
+    - "npm run brain:index"
+    - "npm run brain:health"
+    - "bash scripts/diff-gate.sh"
+  escalation_triggers:
+    - UI primitive implementation changes
+    - Screen styling changes
+    - Accessibility visual changes
+    - Design token or component-source changes
+    - App icon, favicon, adaptive icon, or release asset configuration changes
+    - Checked-in release/brand asset file changes
+    - Visual QA baseline changes
+  evidence_required:
+    - Command
+    - Result
+    - Key output
+    - Scope reason
+  skip_policy: "App checks may be skipped only for docs/artifact-only changes with an explicit reason; implementation visual changes require UI/screens validation and responsive smoke evidence."
+agent_usage_policy:
+  allowed_uses:
+    - Source-aware Design planning
+    - UI component impact analysis
+    - Token-candidate discovery
+    - Visual accessibility gap routing
+    - Epic 3 retrieval preparation
+  prohibited_uses:
+    - Treating implemented code values as approved formal tokens
+    - Inventing component variants or design states
+    - Claiming accessibility compliance without evidence
+    - Expanding Product scope or UX behavior
+    - Overriding source code, product decisions, UX maps, or testing gates
+  must_read_before_use:
+    - .ai/brain/governance/source-of-truth-map.md
+    - .ai/brain/domains/design/index.md
+    - .ai/brain/domains/design/source_map.json
+    - .ai/brain/domains/design/token_map.md
+    - .ai/brain/domains/design/component_map.md
+    - .ai/brain/domains/design/rules.md
+    - .ai/brain/domains/design/dependency_map.md
+    - .ai/brain/domains/design/design_code_mismatch_report.md
+    - .ai/brain/domains/design/validation_report.md
+  conflict_resolution: "Prefer source code for shipped visual implementation, Product docs for product scope, UX artifacts for behavior, and Testing docs for validation evidence; record unresolved conflicts instead of merging them."
+quality_gates:
+  - id: DESIGN-QG-001
+    gate: "Source-aware Design claims"
+    pass_condition: "Important claims include source, confidence, and freshness."
+    evidence: ".ai/brain/domains/design/index.md; .ai/brain/domains/design/source_map.json"
+  - id: DESIGN-QG-002
+    gate: "Token honesty"
+    pass_condition: "Implemented values are labeled as code values or token candidates, not approved formal design tokens."
+    evidence: ".ai/brain/domains/design/token_map.md"
+  - id: DESIGN-QG-003
+    gate: "Component state coverage"
+    pass_condition: "Known and missing states are listed for shared primitives and screen-level patterns."
+    evidence: ".ai/brain/domains/design/component_map.md"
+  - id: DESIGN-QG-004
+    gate: "Mismatch visibility"
+    pass_condition: "Design/code gaps and unresolved visual validation needs are recorded with severity and owner domain."
+    evidence: ".ai/brain/domains/design/design_code_mismatch_report.md"
+open_questions:
+  - id: DESIGN-Q001
+    question: "What source should become the formal design-system and token authority?"
+    owner_role: "Design system owner"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q002
+    question: "Should implemented code values be converted into named tokens, and what naming convention should be used?"
+    owner_role: "Design system owner; Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q003
+    question: "Which screen-level patterns should become shared components?"
+    owner_role: "Design system owner; Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q004
+    question: "Do current colors pass contrast expectations across normal, selected, secondary, chip, panel, and error states?"
+    owner_role: "Design system owner; Testing lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q005
+    question: "What visible focus and hover treatments should web interactions use?"
+    owner_role: "Design system owner; UX researcher; Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q006
+    question: "Are chip, card, and button touch targets visually sufficient across web mobile, iOS, and Android?"
+    owner_role: "Design system owner; Testing lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q007
+    question: "Should Makdolan add screenshot baselines or visual regression checks?"
+    owner_role: "Design system owner; Testing lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q008
+    question: "Should Makdolan define iconography and motion policies now or defer them?"
+    owner_role: "Design system owner; UX researcher"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q009
+    question: "Are route headers, Polish titles, and app background part of a formal layout system or only route-shell implementation?"
+    owner_role: "Design system owner; Engineering lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+  - id: DESIGN-Q010
+    question: "Who approves launcher icon, adaptive icon, monochrome icon, and favicon brand readiness, and where should rendering evidence live?"
+    owner_role: "Design system owner; Operations owner; Testing lead"
+    status: TBD
+    source: ".ai/brain/domains/design/open_questions.md"
+    review_after: "2026-07-30"
+dependencies:
+  - domain: Product
+    direction: upstream
+    dependency: "Product controls MVP content scope, card field visibility, future local preferences approval, and approved visual-scope constraints."
+    impact: "Design cannot add visible product scope or expose hidden internal fields without Product approval."
+    validation: "Inspect Product decisions and MVP scope before card/detail visual changes."
+  - domain: UX
+    direction: upstream
+    dependency: "UX controls flows, screen behavior, accessibility expectations, and missing-state context."
+    impact: "Design component states and visual accessibility gaps must align with UX behavior maps."
+    validation: "Inspect UX screen-state map and accessibility audit before Design changes."
+  - domain: Development
+    direction: downstream
+    dependency: "Development implements current Design evidence through src/ui, src/screens, app/_layout.tsx, app.json, and checked-in release asset files."
+    impact: "Changes to Design primitives, tokens, app configuration, or release asset files affect source code/configuration and require implementation validation."
+    validation: "Run affected TypeScript/lint/test/build checks for app code changes; inspect app.json and assets/ for release asset changes."
+  - domain: Testing
+    direction: downstream
+    dependency: "Testing provides responsive, accessibility, contrast, touch-target, screenshot, native smoke, launcher icon, adaptive icon, and favicon evidence."
+    impact: "Design readiness and release asset readiness claims remain blocked until Testing evidence exists."
+    validation: "Use manual smoke checklist, release asset smoke checks, and AI Brain validation gates."
+  - domain: Operations
+    direction: downstream
+    dependency: "Operations owns publication, phase certification, release gates, app identity configuration, and remote protection policy."
+    impact: "Missing Design or release asset evidence can block publication or release readiness claims."
+    validation: "Include Design validation and release asset evidence in phase certification and release-readiness review before push, PR, or release."
+  - domain: Architecture
+    direction: bidirectional
+    dependency: "Architecture owns route stack, platform, and current/future system boundaries that can affect visual assumptions."
+    impact: "Route-stack, platform, or app-shell architecture changes can alter Design validation needs; Design changes may require architecture review when they affect navigation/platform assumptions."
+    validation: "Inspect Architecture and Development domains before navigation, platform, or app-shell visual changes."
+last_updated: "2026-06-30"
+review_cycle: monthly

@@ -54,6 +54,7 @@ const TEXT_SCAN_ROOTS = [
   ".ai/brain/adapters",
   ".ai/brain/certification",
   ".ai/brain/context-packs",
+  ".ai/brain/domains",
   ".ai/brain/governance",
   ".ai/brain/index",
   ".ai/brain/knowledge",
@@ -70,6 +71,7 @@ const TEXT_EXTENSIONS = new Set([".md", ".mdx", ".json", ".txt", ".yml", ".yaml"
 const REFERENCE_SCAN_ROOTS = [
   ".ai/brain/adapters",
   ".ai/brain/certification",
+  ".ai/brain/domains",
   ".ai/brain/governance",
   ".ai/brain/knowledge",
   ".ai/brain/templates",

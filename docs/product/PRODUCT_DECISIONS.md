@@ -1,7 +1,7 @@
 # Product Decisions
 
-Version: v1
-Date: 2026-06-24
+Version: v2
+Date: 2026-07-02
 Status: Approved
 
 This document is the source of truth for MVP product decisions. If another planning document conflicts with this file, update the other document unless a new decision board supersedes this version.
@@ -35,6 +35,10 @@ The product must not feel like a generic random food picker. Budget must remain 
 ## 3. Test Market And Coverage
 
 The MVP focuses on Rzeszow as the first test market.
+
+Current MVP location behavior is fixed/default Rzeszow test-market behavior. The app may pass `Rzeszow` internally as the search location, but the current MVP does not include manual location input, multi-city selection, distance-aware ranking, or provider-backed nearby discovery.
+
+If older planning notes mention manual location, treat that as a deferred fallback concept rather than approved current MVP behavior.
 
 Seed/mock data should include popular chains such as:
 
@@ -81,7 +85,7 @@ After budget input, the user can select simple preferences:
 
 The MVP shows a simple list of recommendations.
 
-Each result card shows only:
+Each result card shows:
 
 - Restaurant or brand name.
 - Menu item name.
@@ -95,6 +99,11 @@ Each result card shows only:
   - `filling`
   - `vegetarian`
   - `quick`
+- Up to 3 simple reason chips when they explain the recommendation without exposing internal scoring or source metadata. Approved examples include:
+  - `W budżecie`
+  - `Pasuje do: Kurczak`
+  - `Tania opcja`
+  - `Szybka opcja`
 
 Do not show distance in MVP result cards.
 
@@ -108,6 +117,8 @@ Do not expose these technical/internal fields to the user in MVP:
 - Price observation details.
 
 These fields must still exist internally for reliability, tests, and future ranking improvements.
+
+Reason chips must remain simple user-facing explanation labels. They must not expose confidence, source URLs, distance, raw score values, scoring breakdowns, or price-observation metadata.
 
 User-facing copy may only say simple things like:
 

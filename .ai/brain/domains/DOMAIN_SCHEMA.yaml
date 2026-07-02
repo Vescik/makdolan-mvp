@@ -1,0 +1,485 @@
+schema_version: "1.0"
+schema_id: ai-brain-knowledge-domain-schema
+schema_status: active
+schema_owner_role: AI Brain maintainers
+schema_last_updated: "2026-06-29"
+schema_review_cycle: monthly
+schema_description: >
+  Reusable schema for every Epic 2 Knowledge Domain. The schema is designed
+  for source-aware human editing and future Epic 3 retrieval, ranking, impact
+  analysis, dependency reasoning, and structured context packaging.
+
+domain:
+  id:
+    type: string
+    required: true
+    format: kebab-case stable identifier
+    description: Stable unique domain identifier.
+    example: product
+  name:
+    type: string
+    required: true
+    description: Human-readable domain name.
+    example: Product
+  description:
+    type: string
+    required: true
+    description: One or two sentences describing the domain's purpose.
+  owner_role:
+    type: string
+    required: true
+    description: Accountable role for domain accuracy and review.
+    example: Product owner
+  status:
+    type: enum
+    required: true
+    allowed_values:
+      - active
+      - needs-review
+      - draft
+      - superseded
+      - archived
+    description: Current usability state of the domain artifact.
+  lifecycle:
+    type: object
+    required: true
+    description: Lifecycle and provenance metadata for this domain.
+    fields:
+      created_at:
+        type: date
+        required: true
+      last_updated:
+        type: date
+        required: true
+      last_reviewed:
+        type: date
+        required: true
+      review_after:
+        type: date
+        required: true
+      supersedes:
+        type: string_or_null
+        required: true
+      superseded_by:
+        type: string_or_null
+        required: true
+      change_summary:
+        type: string
+        required: true
+
+  source_of_truth:
+    type: array
+    required: true
+    description: Ordered canonical sources that define this domain.
+    item_schema:
+      id:
+        type: string
+        required: true
+      path:
+        type: string
+        required: true
+      source_class:
+        type: enum
+        required: true
+        allowed_values:
+          - canonical
+          - source_code
+          - test
+          - config
+          - adapter
+          - memory
+          - advisory
+          - generated
+          - template
+          - archive
+          - TBD
+      authority:
+        type: string
+        required: true
+      confidence:
+        type: enum
+        required: true
+        allowed_values:
+          - High
+          - Medium
+          - Low
+          - TBD
+      freshness:
+        type: enum
+        required: true
+        allowed_values:
+          - Current
+          - Review soon
+          - Stale
+          - TBD
+      last_verified:
+        type: date_or_TBD
+        required: true
+      notes:
+        type: string
+        required: false
+
+  accepted_sources:
+    type: array
+    required: true
+    description: Source classes or paths that can support domain claims.
+    item_schema:
+      source:
+        type: string
+        required: true
+      usage:
+        type: string
+        required: true
+      confidence_floor:
+        type: enum
+        required: true
+        allowed_values:
+          - High
+          - Medium
+          - Low
+          - TBD
+
+  rejected_sources:
+    type: array
+    required: true
+    description: Sources that must not drive domain decisions without promotion or review.
+    item_schema:
+      source:
+        type: string
+        required: true
+      rejection_reason:
+        type: string
+        required: true
+      allowed_use:
+        type: string
+        required: true
+
+  entities:
+    type: array
+    required: true
+    description: Domain concepts, actors, files, workflows, or artifacts.
+    item_schema:
+      id:
+        type: string
+        required: true
+      name:
+        type: string
+        required: true
+      entity_type:
+        type: string
+        required: true
+      description:
+        type: string
+        required: true
+      source:
+        type: string
+        required: true
+      confidence:
+        type: enum
+        required: true
+        allowed_values: [High, Medium, Low, TBD]
+      freshness:
+        type: enum
+        required: true
+        allowed_values: [Current, Review soon, Stale, TBD]
+
+  relationships:
+    type: array
+    required: true
+    description: Relationships among entities inside the domain.
+    item_schema:
+      from_entity:
+        type: string
+        required: true
+      to_entity:
+        type: string
+        required: true
+      relationship_type:
+        type: string
+        required: true
+      description:
+        type: string
+        required: true
+      source:
+        type: string
+        required: true
+      confidence:
+        type: enum
+        required: true
+        allowed_values: [High, Medium, Low, TBD]
+      freshness:
+        type: enum
+        required: true
+        allowed_values: [Current, Review soon, Stale, TBD]
+
+  decisions:
+    type: array
+    required: true
+    description: Accepted, proposed, deferred, rejected, or unknown domain decisions.
+    item_schema:
+      id:
+        type: string
+        required: true
+      decision:
+        type: string
+        required: true
+      status:
+        type: enum
+        required: true
+        allowed_values:
+          - accepted
+          - proposed
+          - deferred
+          - rejected
+          - superseded
+          - TBD
+      source:
+        type: string
+        required: true
+      confidence:
+        type: enum
+        required: true
+        allowed_values: [High, Medium, Low, TBD]
+      freshness:
+        type: enum
+        required: true
+        allowed_values: [Current, Review soon, Stale, TBD]
+      review_required:
+        type: boolean
+        required: true
+
+  constraints:
+    type: array
+    required: true
+    description: Hard limits, scope boundaries, and stop conditions.
+    item_schema:
+      id:
+        type: string
+        required: true
+      constraint:
+        type: string
+        required: true
+      severity:
+        type: enum
+        required: true
+        allowed_values:
+          - blocker
+          - high
+          - medium
+          - low
+      source:
+        type: string
+        required: true
+      validation:
+        type: string
+        required: true
+
+  rules:
+    type: array
+    required: true
+    description: Operational rules agents must follow when using the domain.
+    item_schema:
+      id:
+        type: string
+        required: true
+      rule:
+        type: string
+        required: true
+      applies_to:
+        type: array
+        required: true
+      source:
+        type: string
+        required: true
+      enforcement:
+        type: enum
+        required: true
+        allowed_values:
+          - required
+          - recommended
+          - advisory
+
+  freshness_policy:
+    type: object
+    required: true
+    fields:
+      review_cycle:
+        type: string
+        required: true
+      stale_after_days:
+        type: integer_or_TBD
+        required: true
+      refresh_triggers:
+        type: array
+        required: true
+      stale_action:
+        type: string
+        required: true
+
+  validation_policy:
+    type: object
+    required: true
+    fields:
+      required_checks:
+        type: array
+        required: true
+      escalation_triggers:
+        type: array
+        required: true
+      evidence_required:
+        type: array
+        required: true
+      skip_policy:
+        type: string
+        required: true
+
+  agent_usage_policy:
+    type: object
+    required: true
+    fields:
+      allowed_uses:
+        type: array
+        required: true
+      prohibited_uses:
+        type: array
+        required: true
+      must_read_before_use:
+        type: array
+        required: true
+      conflict_resolution:
+        type: string
+        required: true
+
+  quality_gates:
+    type: array
+    required: true
+    description: Checks that must pass before the domain is considered usable.
+    item_schema:
+      id:
+        type: string
+        required: true
+      gate:
+        type: string
+        required: true
+      pass_condition:
+        type: string
+        required: true
+      evidence:
+        type: string
+        required: true
+
+  open_questions:
+    type: array
+    required: true
+    description: Unknowns that future agents must not invent answers for.
+    item_schema:
+      id:
+        type: string
+        required: true
+      question:
+        type: string
+        required: true
+      owner_role:
+        type: string
+        required: true
+      status:
+        type: enum
+        required: true
+        allowed_values:
+          - Open
+          - Needs owner
+          - Deferred
+          - Resolved
+          - Superseded
+          - TBD
+      source:
+        type: string
+        required: true
+      review_after:
+        type: date_or_TBD
+        required: true
+
+  dependencies:
+    type: array
+    required: true
+    description: Cross-domain dependencies for impact analysis and retrieval.
+    item_schema:
+      domain:
+        type: enum
+        required: true
+        allowed_values:
+          - Product
+          - UX
+          - Design
+          - Architecture
+          - Development
+          - Testing
+          - Operations
+          - Business
+      direction:
+        type: enum
+        required: true
+        allowed_values:
+          - upstream
+          - downstream
+          - bidirectional
+      dependency:
+        type: string
+        required: true
+      impact:
+        type: string
+        required: true
+      validation:
+        type: string
+        required: true
+
+  last_updated:
+    type: date
+    required: true
+    description: Date this domain instance was last updated.
+
+  review_cycle:
+    type: string
+    required: true
+    description: Human-readable review cadence for this domain instance.
+
+required_top_level_sections:
+  - id
+  - name
+  - description
+  - owner_role
+  - status
+  - lifecycle
+  - source_of_truth
+  - accepted_sources
+  - rejected_sources
+  - entities
+  - relationships
+  - decisions
+  - constraints
+  - rules
+  - freshness_policy
+  - validation_policy
+  - agent_usage_policy
+  - quality_gates
+  - open_questions
+  - dependencies
+  - last_updated
+  - review_cycle
+
+optional_top_level_sections:
+  - examples
+  - retrieval_hints
+  - migration_notes
+  - audit_history
+  - related_files
+
+schema_validation_rules:
+  - Every required top-level section must exist.
+  - Every source-backed item must include source, confidence, and freshness when the item schema requires them.
+  - Unknown factual values must be represented as TBD, not inferred.
+  - Rejected sources may be used only for navigation, history, or advisory context.
+  - Dependencies must use one of the eight registered domain names.
+  - Validation policy must include required checks, escalation triggers, evidence requirements, and skip policy.
+  - Agent usage policy must include allowed uses, prohibited uses, must-read sources, and conflict resolution.
+  - Lifecycle dates must be ISO calendar dates or explicit TBD where the field permits date_or_TBD.

@@ -1,0 +1,398 @@
+{
+  "schema_version": "1.0",
+  "resolver_id": "epic2-source-of-truth-resolver",
+  "status": "active",
+  "owner_role": "AI Brain maintainers",
+  "last_updated": "2026-07-02",
+  "review_cycle": "monthly",
+  "rules": [
+    "Prefer shipped implementation over outdated documentation for actual behavior.",
+    "Prefer approved product specs over informal notes for product scope.",
+    "Prefer ADRs over assumptions for architecture decisions.",
+    "Prefer active source code and UI primitives over missing or one-off design artifacts for implemented design behavior.",
+    "Prefer tests, validation profiles, package scripts, CI workflow files, and local gate scripts over undocumented testing assumptions.",
+    "Prefer deployment and release workflow configuration over old deployment notes.",
+    "Keep contradictory claims visible; do not merge or silently resolve them.",
+    "Generated summaries, planning reports, memory, and domain files are routing or synthesis artifacts. They do not override canonical source docs, source code, tests, governance, or active epic workspaces.",
+    "If no authoritative source exists, mark source-of-truth as missing with TBD."
+  ],
+  "domain_resolutions": [
+    {
+      "domain_id": "product",
+      "domain_name": "Product",
+      "primary_source_of_truth": [
+        "docs/product/PRODUCT_DECISIONS.md",
+        "docs/product/MVP_SCOPE.md",
+        "src/screens/",
+        "src/domain/recommendations/",
+        "app/"
+      ],
+      "secondary_sources": [
+        "docs/product/PRD.md",
+        "docs/product/USER_STORIES.md",
+        "README.md",
+        "docs/data/SCORING_MODEL.md",
+        "src/domain/recommendations/*.test.ts",
+        ".ai/brain/domains/product/source_map.json"
+      ],
+      "informal_sources": [
+        "project-context/PRODUCT_BRIEF.md",
+        "docs/product/PRODUCT_CHECKPOINT_2.md",
+        "docs/product/PRODUCT_CHECKPOINT_3.md",
+        "docs/product/SPRINT_3_BACKLOG_CANDIDATES.md",
+        ".ai/brain/memory/"
+      ],
+      "rejected_or_deprecated_sources": [
+        "Generated summaries without source checks",
+        "Backlog candidates as committed scope",
+        "project-context/PRODUCT_BRIEF.md where it exceeds approved MVP scope"
+      ],
+      "conflicts": [
+        "Broader provider/user-observation scope remains advisory in project-context/PRODUCT_BRIEF.md. Manual location and reason-chip scope were reconciled in docs/product/PRODUCT_DECISIONS.md v2 and docs/product/MVP_SCOPE.md; current shipped MVP uses fixed/default Rzeszow behavior and approved simple reason chips only."
+      ],
+      "unresolved_questions": [
+        "Controlled user-test result summary is missing.",
+        "GitHub issue/task descriptions are not available in the checkout."
+      ],
+      "confidence_label": "High",
+      "confidence_score": 0.9,
+      "cleanup_recommendation": "Keep checkpoint/backlog files clearly labeled advisory until promoted into PRODUCT_DECISIONS.md; add user-test result summary and numeric thresholds after controlled tests."
+    },
+    {
+      "domain_id": "ux",
+      "domain_name": "UX",
+      "primary_source_of_truth": [
+        "app/",
+        "src/screens/",
+        "docs/product/USER_STORIES.md",
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+      ],
+      "secondary_sources": [
+        "docs/testing/USER_TESTING_PLAN.md",
+        "docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md",
+        "docs/product/MVP_SCOPE.md",
+        ".ai/brain/domains/ux/source_map.json"
+      ],
+      "informal_sources": [
+        "project-context/PRODUCT_BRIEF.md",
+        "Product checkpoint notes",
+        ".ai/brain/memory/"
+      ],
+      "rejected_or_deprecated_sources": [
+        "Feedback template as evidence of results",
+        "Generated summaries as evidence of actual UX behavior"
+      ],
+      "conflicts": [
+        "No current UX result evidence exists; source code defines shipped behavior while testing plan only defines intended research."
+      ],
+      "unresolved_questions": [
+        "Controlled usability results are missing.",
+        "Accessibility observations are not captured as a dedicated result artifact."
+      ],
+      "confidence_label": "Medium-high",
+      "confidence_score": 0.82,
+      "cleanup_recommendation": "Add a controlled user-test results summary and accessibility observation record before promoting UX research claims above current implementation."
+    },
+    {
+      "domain_id": "design",
+      "domain_name": "Design",
+      "primary_source_of_truth": [
+        "docs/design/MINIMAL_DESIGN_AUTHORITY.md",
+        "src/ui/",
+        "src/screens/",
+        "app/_layout.tsx",
+        "app.json",
+        "assets/"
+      ],
+      "secondary_sources": [
+        ".ai/brain/domains/ux/screen_state_map.md",
+        ".ai/brain/domains/ux/accessibility_audit.md",
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+        "docs/product/MVP_SCOPE.md",
+        ".ai/brain/domains/design/source_map.json"
+      ],
+      "informal_sources": [
+        "Design-domain summaries, token/component/mismatch maps, and open questions until reviewed",
+        "Product/UX docs that imply visual constraints beyond their owning domain"
+      ],
+      "rejected_or_deprecated_sources": [
+        "Missing design-system assumptions",
+        "One-off generated summaries",
+        "Visual claims not backed by source code or a reviewed design artifact"
+      ],
+      "conflicts": [
+        "Minimal current Design authority now exists, but a full design system, formal token taxonomy, Storybook-equivalent component spec, screenshot baseline, contrast report, focus evidence, touch-target evidence, native visual evidence, formal brand approval, and visual QA source remain missing for broader readiness claims."
+      ],
+      "unresolved_questions": [
+        "Full design-system/tokens/visual QA baseline is missing.",
+        "Design mockups or research artifacts are missing.",
+        "Contrast/focus/touch-target/native visual evidence is missing.",
+        "Formal brand approval and native/web rendering evidence for release assets are missing."
+      ],
+      "confidence_label": "Medium-high",
+      "confidence_score": 0.82,
+      "cleanup_recommendation": "Use docs/design/MINIMAL_DESIGN_AUTHORITY.md as current MVP Design authority; create a full design-system source, token taxonomy, component spec, and visual/accessibility evidence before broader Design readiness claims."
+    },
+    {
+      "domain_id": "architecture",
+      "domain_name": "Architecture",
+      "primary_source_of_truth": [
+        "docs/architecture/ADR-*.md",
+        "docs/architecture/ARCHITECTURE.md",
+        "package.json",
+        "app/",
+        "src/"
+      ],
+      "secondary_sources": [
+        "docs/data/*.md",
+        "knowledge-base/architecture.md",
+        ".ai/brain/domains/architecture/source_map.json"
+      ],
+      "informal_sources": [
+        "project-context/TECH_STACK.md",
+        ".ai/brain/planning/",
+        ".ai/brain/memory/"
+      ],
+      "rejected_or_deprecated_sources": [
+        "Proposed-stack language in project-context/TECH_STACK.md as current truth",
+        "Future backend/API/database sections as shipped architecture"
+      ],
+      "conflicts": [
+        "project-context/TECH_STACK.md still frames Expo as proposed while implementation and ADRs establish Expo React Native as current. Future API/database/provider services remain planning guidance and are explicitly separated from current shipped local deterministic code in docs/architecture/ARCHITECTURE.md."
+      ],
+      "unresolved_questions": [
+        "Backend/API contract and database implementation docs for shipped code are missing because no backend/API/database is currently shipped."
+      ],
+      "confidence_label": "High",
+      "confidence_score": 0.88,
+      "cleanup_recommendation": "Keep current-vs-future architecture separation current when backend/API/database/provider/auth work is approved; update project-context/TECH_STACK.md to historical/supporting status."
+    },
+    {
+      "domain_id": "development",
+      "domain_name": "Development",
+      "primary_source_of_truth": [
+        "package.json",
+        "app/",
+        "src/domain/recommendations/",
+        "src/screens/",
+        "src/ui/",
+        "scripts/"
+      ],
+      "secondary_sources": [
+        "docs/IMPLEMENTATION_BASELINE.md",
+        "docs/CODEX_PIPELINE_SETUP.md",
+        ".agents/skills/",
+        ".codex/",
+        ".ai/brain/domains/development/source_map.json"
+      ],
+      "informal_sources": [
+        ".ai/brain/planning/",
+        ".ai/brain/memory/",
+        "Generated domain summaries"
+      ],
+      "rejected_or_deprecated_sources": [
+        "Setup docs when they conflict with executable scripts or current package scripts",
+        "Generated summaries as implementation truth"
+      ],
+      "conflicts": [
+        "Setup and planning docs can lag installed scripts and source code; source code and executable scripts win for current behavior."
+      ],
+      "unresolved_questions": [
+        "GitHub issue/task details are not available locally.",
+        "Future backend/API implementation contracts are missing."
+      ],
+      "confidence_label": "High",
+      "confidence_score": 0.92,
+      "cleanup_recommendation": "Keep implementation baseline docs synchronized after source or script changes; treat .agents/skills/ as local workflow support, not product implementation authority."
+    },
+    {
+      "domain_id": "testing",
+      "domain_name": "Testing",
+      "primary_source_of_truth": [
+        "package.json",
+        "vitest.config.ts",
+        "src/**/*.test.ts",
+        "scripts/diff-gate.sh",
+        "scripts/verify-local.sh",
+        ".github/workflows/*.yml",
+        ".ai/brain/governance/validation-profiles.md",
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md"
+      ],
+      "secondary_sources": [
+        "docs/VERIFY_MATRIX.md",
+        ".ai/brain/knowledge/testing-map.md",
+        "project-context/TEST_STRATEGY.md",
+        ".ai/brain/domains/testing/source_map.json",
+        "Cross-domain Product, UX, Design, Architecture, Development, Operations, and Business artifacts for gap routing only"
+      ],
+      "informal_sources": [
+        "docs/testing/USER_TESTING_PLAN.md until results exist",
+        "docs/testing/USER_TEST_FEEDBACK_TEMPLATE.md until results exist",
+        ".ai/brain/memory/"
+      ],
+      "rejected_or_deprecated_sources": [
+        "Generic test-strategy assumptions for auth/API paths beyond current MVP",
+        "Template files as completed evidence"
+      ],
+      "conflicts": [
+        "project-context/TEST_STRATEGY.md includes broad/generic paths that exceed current MVP; executable tests, Vitest config, package scripts, local gates, manual smoke requirements, and workflow definitions define current required checks and gaps."
+      ],
+      "unresolved_questions": [
+        "Completed manual smoke evidence is missing.",
+        "Automated browser/native E2E coverage is missing.",
+        "Component/widget rendered test harness is missing.",
+        "Accessibility execution evidence is missing.",
+        "Visual regression or screenshot baseline is missing.",
+        "Backend/API contract tests are TBD until backend/API implementation exists.",
+        "Persistence/migration tests are TBD until persistence implementation exists.",
+        "Performance thresholds are missing.",
+        "Controlled user-test results are missing.",
+        "Native iOS/Android production build validation path is not defined."
+      ],
+      "confidence_label": "High",
+      "confidence_score": 0.9,
+      "cleanup_recommendation": "Keep validation profiles aligned with scripts/diff-gate.sh and package scripts; add native/EAS validation guidance when production mobile release path exists."
+    },
+    {
+      "domain_id": "operations",
+      "domain_name": "Operations",
+      "primary_source_of_truth": [
+        "docs/epic-branch-policy.md",
+        "docs/local-phase-certification.md",
+        "AGENTS.md",
+        "README.md",
+        "package.json",
+        "app.json",
+        ".github/workflows/*.yml",
+        "scripts/verify-local.sh",
+        "scripts/diff-gate.sh",
+        "scripts/check-phase-certificate.sh",
+        "scripts/install-hooks.sh",
+        ".ai/brain/governance/security-preflight.md",
+        ".ai/brain/governance/automation-activation-validation.md",
+        ".ai/brain/governance/validation-profiles.md"
+      ],
+      "secondary_sources": [
+        "docs/GITHUB_SETUP.md",
+        "docs/CODEX_PIPELINE_SETUP.md",
+        ".codex/automations/README.md",
+        ".ai/brain/domains/operations/source_map.json",
+        ".ai/brain/domains/operations/environment_map.md",
+        ".ai/brain/domains/operations/deployment_runbook.md",
+        ".ai/brain/domains/operations/observability_map.md",
+        ".ai/brain/domains/operations/operational_risk_report.md"
+      ],
+      "informal_sources": [
+        "Local Codex config",
+        "Automation templates unless promoted by governance"
+      ],
+      "rejected_or_deprecated_sources": [
+        "Local workflow notes as proof of remote branch protection",
+        "Generated summaries as release authority"
+      ],
+      "conflicts": [
+        "Local workflow files define remote checks, but local files do not prove GitHub branch protection is enabled remotely.",
+        "Production deployment/hosting configuration, monitoring, alerting, health checks, production access-control/secrets handling, backup/restore policy, and native production release configuration are missing beyond local scripts, GitHub workflows, Expo app config, and local web export."
+      ],
+      "unresolved_questions": [
+        "Native production release path is missing.",
+        "Production deployment/hosting configuration is missing.",
+        "Production monitoring, logging, alerting, and health-check provider is missing.",
+        "Production access-control and secrets-management configuration is missing.",
+        "Alert and incident owner is missing.",
+        "Remote branch protection state is not visible locally.",
+        "Backup/restore policy for future persistent data is missing.",
+        "Scheduled automation ownership and activation expectations are TBD."
+      ],
+      "confidence_label": "Medium-high",
+      "confidence_score": 0.86,
+      "cleanup_recommendation": "Record remote branch protection evidence when available; add production hosting/EAS release runbooks, monitoring/alerting/incident ownership, production access-control/secrets handling, and backup/restore policy before final production release readiness claims."
+    },
+    {
+      "domain_id": "business",
+      "domain_name": "Business",
+      "primary_source_of_truth": [
+        "docs/product/MONETIZATION_PLAN.md",
+        "docs/product/PRODUCT_DECISIONS.md",
+        "docs/product/PRD.md"
+      ],
+      "secondary_sources": [
+        "project-context/PRODUCT_BRIEF.md",
+        "docs/testing/USER_TESTING_PLAN.md",
+        ".ai/brain/domains/business/source_map.json"
+      ],
+      "informal_sources": [
+        "docs/roadmap/ROADMAP.md",
+        "Product checkpoint notes",
+        ".ai/brain/memory/"
+      ],
+      "rejected_or_deprecated_sources": [
+        "Monetization hypotheses as validated business facts",
+        "Roadmap items as committed scope",
+        "Generated summaries as evidence of market validation"
+      ],
+      "conflicts": [
+        "Monetization ideas are future hypotheses while MVP scope explicitly excludes subscriptions, premium, paywalls, and recommendation/search limits."
+      ],
+      "unresolved_questions": [
+        "Business metrics are missing.",
+        "Monetization validation is missing.",
+        "Actual user-test results are missing."
+      ],
+      "confidence_label": "Medium",
+      "confidence_score": 0.62,
+      "cleanup_recommendation": "Keep business domain in needs-review until user-test or metrics evidence exists; add validated metrics/result artifacts before promoting hypotheses."
+    }
+  ],
+  "cross_domain_notes": [
+    {
+      "issue": "Proposed stack vs implemented stack",
+      "domains": [
+        "Architecture",
+        "Development",
+        "Operations"
+      ],
+      "resolution": "Source code, package.json, and ADRs win for current implementation; proposed context remains historical/supporting."
+    },
+    {
+      "issue": "Future backend/API/database vs local MVP",
+      "domains": [
+        "Product",
+        "Architecture",
+        "Development",
+        "Testing",
+        "Operations"
+      ],
+      "resolution": "Current source code and tests win for shipped behavior; docs/architecture/ARCHITECTURE.md now labels future docs as target architecture until implemented."
+    },
+    {
+      "issue": "Broader product brief vs MVP scope",
+      "domains": [
+        "Product",
+        "UX",
+        "Business"
+      ],
+      "resolution": "PRODUCT_DECISIONS.md, MVP_SCOPE.md, and current implementation win for current scope."
+    },
+    {
+      "issue": "Missing design system",
+      "domains": [
+        "Design",
+        "UX",
+        "Development",
+        "Testing"
+      ],
+      "resolution": "src/ui/ and src/screens/ define current implemented design behavior; full design system remains TBD."
+    },
+    {
+      "issue": "Missing user-test/business evidence",
+      "domains": [
+        "Product",
+        "UX",
+        "Testing",
+        "Business"
+      ],
+      "resolution": "User-test and metrics claims remain TBD until result artifacts exist."
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.1",
+  "domain_id": "testing",
+  "domain_name": "Testing",
+  "owner_role": "Quality lead",
+  "status": "active",
+  "last_updated": "2026-07-02",
+  "review_cycle": "monthly",
+  "sources": [
+    {
+      "id": "TEST-SRC-001",
+      "path": "package.json",
+      "source_class": "config",
+      "source_subtype": "npm scripts",
+      "usage": "Runnable local validation scripts: typecheck, test, lint, build:web, smoke:web-export, smoke:a11y-static, brain:index, brain:health, and related helpers.",
+      "authority": "Primary source for runnable validation scripts.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "risks": [
+        "Scripts do not prove remote CI pass by themselves."
+      ],
+      "limitations": [
+        "Does not describe coverage contents."
+      ]
+    },
+    {
+      "id": "TEST-SRC-002",
+      "path": "vitest.config.ts",
+      "source_class": "config",
+      "source_subtype": "test runner config",
+      "usage": "Vitest discovery for src/**/*.test.ts and coverage reporter configuration.",
+      "authority": "Primary source for automated unit-test discovery.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": [
+        "Only src/**/*.test.ts is discovered."
+      ],
+      "limitations": [
+        "No browser, native, component, visual, contract, or E2E runner is configured."
+      ]
+    },
+    {
+      "id": "TEST-SRC-003",
+      "path": "src/domain/recommendations/reasonChips.test.ts, src/domain/recommendations/scoring.test.ts, src/domain/recommendations/tagLabels.test.ts, src/screens/budgetValidation.test.ts",
+      "source_class": "test",
+      "source_subtype": "Vitest unit tests",
+      "usage": "Current automated coverage for scoring, seed data quality, hidden-field protection, reason chips, tag labels, and budget validation.",
+      "authority": "Primary source for current automated test coverage.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": [
+        "Tests cover pure logic and helpers, not rendered UI, routes, native behavior, visual states, or remote integrations."
+      ],
+      "limitations": [
+        "Coverage percentage is not recorded in the domain artifact."
+      ]
+    },
+    {
+      "id": "TEST-SRC-004",
+      "path": "scripts/diff-gate.sh, scripts/verify-local.sh",
+      "source_class": "config",
+      "source_subtype": "local validation scripts",
+      "usage": "Local gate orchestration and command discovery.",
+      "authority": "Primary source for local gate behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": [
+        "Scripts validate current local environment, not remote branch protection or native release artifacts."
+      ],
+      "limitations": [
+        "Script-specific unit tests are not present."
+      ]
+    },
+    {
+      "id": "TEST-SRC-005",
+      "path": ".github/workflows/*.yml",
+      "source_class": "config",
+      "source_subtype": "GitHub Actions workflows",
+      "usage": "Checked-in remote CI, Codex review, epic PR, final certification, release, and discovery workflow definitions.",
+      "authority": "Primary source for configured remote validation gates.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": [
+        "Local workflow definitions do not prove successful remote runs, required-check settings, branch protection, or secret availability."
+      ],
+      "limitations": [
+        "iOS build job is disabled placeholder; no Android native production job exists."
+      ]
+    },
+    {
+      "id": "TEST-SRC-006",
+      "path": ".ai/brain/governance/validation-profiles.md",
+      "source_class": "canonical",
+      "source_subtype": "validation governance",
+      "usage": "Validation profile selection, escalation triggers, evidence format, and skip wording.",
+      "authority": "Primary source for validation evidence policy.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": [
+        "Profile selection still requires scope judgment."
+      ],
+      "limitations": [
+        "Does not by itself execute tests."
+      ]
+    },
+    {
+      "id": "TEST-SRC-007",
+      "path": "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+      "source_class": "canonical",
+      "source_subtype": "manual smoke checklist",
+      "usage": "Manual budget-to-details flow, hidden-field, responsive, native placeholder, web favicon, and release asset smoke requirements.",
+      "authority": "Primary source for manual smoke requirements.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": [
+        "Checklist items are requirements, not completed evidence unless a smoke run is recorded."
+      ],
+      "limitations": [
+        "No automated browser/native execution."
+      ]
+    },
+    {
+      "id": "TEST-SRC-008",
+      "path": "project-context/TEST_STRATEGY.md, docs/VERIFY_MATRIX.md",
+      "source_class": "canonical",
+      "source_subtype": "broad testing strategy",
+      "usage": "Test levels and broad verification expectations.",
+      "authority": "Supporting strategy source; executable config and tests win for current coverage.",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": [
+        "Broad/generic test levels exceed current MVP implementation."
+      ],
+      "limitations": [
+        "Does not prove tests exist."
+      ]
+    },
+    {
+      "id": "TEST-SRC-009",
+      "path": ".ai/brain/domains/product/, .ai/brain/domains/ux/, .ai/brain/domains/design/, .ai/brain/domains/architecture/, .ai/brain/domains/development/, .ai/brain/domains/operations/, .ai/brain/domains/business/",
+      "source_class": "generated",
+      "source_subtype": "cross-domain knowledge",
+      "usage": "Coverage gap routing for features, flows, components, APIs, data models, boundaries, and gates.",
+      "authority": "Advisory routing only; original cited source files win.",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "last_verified": "2026-06-30",
+      "risks": [
+        "Generated domain maps can drift from source."
+      ],
+      "limitations": [
+        "Must not override tests, config, scripts, or canonical docs."
+      ]
+    },
+    {
+      "id": "TEST-SRC-010",
+      "path": "docs/product/USER_STORIES.md, .ai/brain/domains/product/feature_inventory.json, .ai/brain/domains/testing/acceptance_criteria_quality_report.md, .ai/brain/domains/testing/acceptance_criteria_quality_report.json",
+      "source_class": "canonical",
+      "source_subtype": "Product acceptance criteria and Testing quality analysis",
+      "usage": "Acceptance criteria validation for Product features and user stories, including missing criteria, untestable criteria, proposal-only rewrites, and testing implications.",
+      "authority": "docs/product/USER_STORIES.md is Product evidence; the Testing acceptance report is Testing-domain quality analysis and does not approve Product scope.",
+      "confidence": "High for shipped criteria; Medium for future/proposed criteria",
+      "freshness": "Current",
+      "last_verified": "2026-07-01",
+      "risks": [
+        "Proposal-only rewrites could be mistaken for accepted Product scope if not checked against Product sources."
+      ],
+      "limitations": [
+        "Does not prove test coverage by itself; coverage_map and completed validation evidence still decide coverage claims."
+      ]
+    },
+    {
+      "id": "TEST-SRC-011",
+      "path": "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
+      "source_class": "canonical",
+      "source_subtype": "local validation result",
+      "usage": "Command-level validation evidence for Epic 2 clean-pass remediation, including JSON/source structure checks, AI Brain smoke checks, index, health, diff gate, and web export smoke evidence.",
+      "authority": "Primary source for the recorded 2026-07-02 local command validation results.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "risks": [
+        "Command-level validation does not prove rendered route behavior, manual UI smoke, native behavior, accessibility execution, production readiness, remote CI, or branch protection."
+      ],
+      "limitations": [
+        "Must not be used as browser E2E, manual smoke, native, accessibility compliance, production, or release readiness evidence."
+      ]
+    },
+    {
+      "id": "TEST-SRC-012",
+      "path": "scripts/smoke-web-export.mjs",
+      "source_class": "script",
+      "source_subtype": "web export smoke",
+      "usage": "Dependency-free validation for dist/index.html, referenced JS and favicon assets, Metro metadata, and Expo Router source entrypoints after web export.",
+      "authority": "Primary source for static web export smoke behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "risks": [
+        "Static export smoke does not execute the app in a browser and does not prove route navigation, rendered UI state, keyboard/focus behavior, or screen-reader behavior."
+      ],
+      "limitations": [
+        "Must be paired with manual smoke or browser E2E before route-flow readiness claims."
+      ]
+    },
+    {
+      "id": "TEST-SRC-013",
+      "path": "scripts/smoke-accessibility-static.mjs",
+      "source_class": "script",
+      "source_subtype": "static accessibility smoke",
+      "usage": "Dependency-free static validation for accessibility labels, roles, states, live-region hooks, route titles, 48px touch-target height signals, recovery-state copy, and selected contrast pairs.",
+      "authority": "Primary source for static accessibility source and contrast smoke behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "risks": [
+        "Static source checks do not execute keyboard traversal, focus behavior, screen-reader announcements, native assistive technology, or rendered UI behavior."
+      ],
+      "limitations": [
+        "Must not be used as accessibility compliance, keyboard, focus, screen-reader, or native accessibility readiness evidence."
+      ]
+    }
+  ],
+  "missing_sources": [
+    {
+      "id": "TEST-MISSING-001",
+      "missing_source": "completed manual smoke run evidence for budget-to-details flow",
+      "source": "completed manual smoke run evidence for budget-to-details flow",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-002",
+      "missing_source": "automated browser E2E harness and route smoke results",
+      "source": "automated browser E2E harness and route smoke results",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-003",
+      "missing_source": "component/widget test runner and rendered component coverage",
+      "source": "component/widget test runner and rendered component coverage",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-004",
+      "missing_source": "accessibility audit execution results for keyboard, focus, screen reader, contrast, and touch targets",
+      "source": "accessibility audit execution results for keyboard, focus, screen reader, contrast, and touch targets",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-005",
+      "missing_source": "visual regression or screenshot baseline",
+      "source": "visual regression or screenshot baseline",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-006",
+      "missing_source": "native iOS/Android production build and release asset validation path",
+      "source": "native iOS/Android production build and release asset validation path",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-007",
+      "missing_source": "backend/API contract tests because backend/API is not shipped",
+      "source": "backend/API contract tests because backend/API is not shipped",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-008",
+      "missing_source": "persistence/migration tests because database persistence is not shipped",
+      "source": "persistence/migration tests because database persistence is not shipped",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-009",
+      "missing_source": "performance benchmark thresholds",
+      "source": "performance benchmark thresholds",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-010",
+      "missing_source": "completed user-test result summary",
+      "source": "completed user-test result summary",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    },
+    {
+      "id": "TEST-MISSING-011",
+      "missing_source": "accepted Product decisions for proposed acceptance-criteria rewrites in the acceptance criteria quality report",
+      "source": "accepted Product decisions for proposed acceptance-criteria rewrites in the acceptance criteria quality report",
+      "impact": "Required evidence is unavailable in the current repository; related claims must remain TBD or inferred until this source exists.",
+      "related_domains": [
+        "testing"
+      ],
+      "status": "TBD",
+      "confidence": "High",
+      "freshness": "Current"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "TEST-CONFLICT-001",
+      "sources": [
+        "project-context/TEST_STRATEGY.md",
+        "package.json",
+        "vitest.config.ts",
+        "repo inspection"
+      ],
+      "issue": "Broad test strategy lists integration, component, E2E, and CI checks, while current executable test config only proves Vitest unit tests and local/CI build commands.",
+      "handling": "Use executable config/tests for current coverage; keep missing test levels explicit."
+    },
+    {
+      "id": "TEST-CONFLICT-002",
+      "sources": [
+        "docs/testing/MANUAL_SMOKE_CHECKLIST.md",
+        "validation_report.md"
+      ],
+      "issue": "Manual checklist defines expected smoke coverage, but no completed smoke evidence is recorded in the Testing domain.",
+      "handling": "Treat checklist as requirement, not pass evidence."
+    },
+    {
+      "id": "TEST-CONFLICT-003",
+      "sources": [
+        "docs/product/USER_STORIES.md",
+        "src/screens/HomeBudgetScreen.tsx",
+        ".ai/brain/domains/product/feature_inventory.json"
+      ],
+      "issue": "User-story acceptance criteria allow mocked/default or manual location, while current shipped UI uses fixed Rzeszow test-market context and no manual-location input.",
+      "handling": "Treat manual-location criteria as untestable until Product resolves scope; test fixed Rzeszow copy for current MVP."
+    },
+    {
+      "id": "TEST-CONFLICT-004",
+      "sources": [
+        "docs/product/USER_STORIES.md",
+        "src/domain/recommendations/mockRecommendations.ts",
+        ".ai/brain/domains/product/feature_inventory.json"
+      ],
+      "issue": "User-story acceptance criteria say seed data can be reviewed and replaced without code changes, while current controlled seed data is source-controlled code.",
+      "handling": "Treat no-code seed replacement as future data-pipeline scope; validate current source-controlled seed data through source review and scoring tests."
+    }
+  ],
+  "recommended_source_of_truth": [
+    "Use package.json for runnable validation scripts.",
+    "Use vitest.config.ts for automated test discovery.",
+    "Use src/**/*.test.ts for current automated test coverage.",
+    "Use scripts/diff-gate.sh for full local confidence gate behavior.",
+    "Use .github/workflows/*.yml for configured remote gate definitions, not remote pass evidence.",
+    "Use docs/testing/MANUAL_SMOKE_CHECKLIST.md for manual smoke requirements.",
+    "Use docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md for clean-pass remediation command evidence only.",
+    "Use scripts/smoke-web-export.mjs for static web export shell and route-entrypoint checks, not interactive browser E2E.",
+    "Use scripts/smoke-accessibility-static.mjs for static accessibility source and contrast checks, not accessibility compliance or assistive-technology evidence.",
+    "Use validation-profiles.md for profile selection and evidence format.",
+    "Use acceptance_criteria_quality_report.md/json to identify criteria quality gaps before converting Product acceptance criteria into tests."
+  ]
+}

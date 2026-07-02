@@ -1,0 +1,393 @@
+schema_version: "1.1"
+id: business
+name: Business
+description: "Business Knowledge Domain for Makdolan Epic 2. Owns business goals, market assumptions, stakeholders, KPIs, monetization hypotheses, cost/revenue gaps, go-to-market assumptions, compliance risks, support model gaps, business decisions, and Product/Operations dependencies."
+owner_role: "Business owner"
+status: active
+lifecycle:
+  created_at: "2026-06-29"
+  last_updated: "2026-07-01"
+  last_reviewed: "2026-07-01"
+  review_after: "2026-08-01"
+  supersedes: null
+  superseded_by: null
+  change_summary: "Implemented MIP-E2-BIZ-004 Business risk knowledge map with 15 sourced or explicitly inferred risks, required risk groups, probability, impact, owner status, mitigation routing, owner-gap report, mitigation-gap report, and cross-domain risk impact report."
+source_of_truth:
+  - id: BIZ-SRC-001
+    path: "docs/product/PRODUCT_DECISIONS.md"
+    source_class: canonical
+    authority: "Approved MVP target users, positioning, Rzeszow market, monetization exclusion, MVP exclusions, and upgrade direction."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: BIZ-SRC-002
+    path: "docs/product/MVP_SCOPE.md"
+    source_class: canonical
+    authority: "Current MVP scope, release criteria, exclusions, and rollback criteria."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: BIZ-SRC-003
+    path: "docs/product/PRD.md"
+    source_class: canonical
+    authority: "Product rationale, target users, MVP goals, and success metric signals."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: BIZ-SRC-004
+    path: "docs/product/MONETIZATION_PLAN.md"
+    source_class: advisory
+    authority: "MVP no-monetization stance plus future monetization hypotheses."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: BIZ-SRC-005
+    path: "docs/product/PRODUCT_CHECKPOINT_3.md"
+    source_class: canonical
+    authority: "Controlled testing readiness and public-testing blockers."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: BIZ-SRC-006
+    path: "docs/testing/USER_TESTING_PLAN.md"
+    source_class: canonical
+    authority: "Controlled testing process, target tester profile, success signals, and failure signals."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: BIZ-SRC-009
+    path: "docs/data/DATA_STRATEGY.md"
+    source_class: canonical
+    authority: "Data source priority, partnership options, data quality, and legal/compliance risks."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: BIZ-SRC-010
+    path: "docs/data/SCRAPING_POLICY.md"
+    source_class: canonical
+    authority: "Scraping/compliance boundary and approval checklist."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-07-01"
+  - id: BIZ-SRC-013
+    path: ".ai/brain/domains/operations/environment_map.md, .ai/brain/domains/operations/deployment_runbook.md, .ai/brain/domains/operations/observability_map.md"
+    source_class: generated
+    authority: "Operations readiness constraints for launch, deployment, observability, and support readiness; verify underlying sources before final claims."
+    confidence: Medium
+    freshness: Current
+    last_verified: "2026-07-01"
+accepted_sources:
+  - source: "Product decision and MVP scope documents"
+    usage: "Current business-scope constraints and accepted MVP boundaries."
+    confidence_floor: High
+  - source: "PRD, Product Checkpoint 3, and user-testing plan"
+    usage: "Business goals, KPI signals, target users, and controlled-testing readiness."
+    confidence_floor: Medium
+  - source: "Monetization, roadmap, data strategy, scraping policy, and price verification process"
+    usage: "Future hypotheses, compliance constraints, and business risk routing."
+    confidence_floor: Medium
+  - source: "Operations domain artifacts"
+    usage: "Launch, deployment, observability, and support readiness constraints after checking underlying workflow/policy sources."
+    confidence_floor: Medium
+rejected_sources:
+  - source: "Unsourced generated summaries or raw chat transcripts"
+    rejection_reason: "Not source of truth and unsafe for durable business claims."
+    allowed_use: "Navigation aid only after checking canonical sources."
+  - source: "Empty templates or planned research artifacts"
+    rejection_reason: "Templates and plans do not prove completed demand validation."
+    allowed_use: "Use as process guidance only."
+  - source: "Roadmap or monetization hypotheses without Product approval"
+    rejection_reason: "Future ideas do not expand MVP scope."
+    allowed_use: "Track as post-MVP hypothesis with TBD validation."
+entities:
+  - id: BIZ-GOAL-001
+    entity_type: business_goal
+    name: "Validate budget-first food decision demand"
+    description: "Current business goal is to validate whether users want budget-first food decision help before monetization or public launch."
+    source: "docs/product/PRD.md, docs/product/MONETIZATION_PLAN.md, docs/product/PRODUCT_CHECKPOINT_3.md"
+    confidence: High
+    freshness: Current
+  - id: BIZ-MARKET-001
+    entity_type: target_market
+    name: "Rzeszow first test market"
+    description: "MVP focuses on Rzeszow as the first controlled test market; broader market expansion is future scope."
+    source: "docs/product/PRODUCT_DECISIONS.md, docs/product/MVP_SCOPE.md"
+    confidence: High
+    freshness: Current
+  - id: BIZ-CUSTOMER-001
+    entity_type: target_customer_segment
+    name: "Students and young working people"
+    description: "MVP targets students, young working people, and users who want a quick nearby food decision."
+    source: "docs/product/PRODUCT_DECISIONS.md, docs/product/PRD.md"
+    confidence: High
+    freshness: Current
+  - id: BIZ-KPI-001
+    entity_type: kpi_signal
+    name: "Budget search completion rate"
+    description: "Named success metric signal; target value, approved instrumentation, and data source remain missing."
+    source: "docs/product/PRD.md, .ai/brain/domains/business/kpi_map.md"
+    confidence: High
+    freshness: Current
+  - id: BIZ-STAKEHOLDER-001
+    entity_type: stakeholder_role
+    name: "Business owner"
+    description: "Role accountable for business goals, KPI thresholds, monetization decisions, go-to-market assumptions, stakeholder mapping, and business risk review; named person remains TBD."
+    source: ".ai/brain/domains/business/stakeholder_map.md, docs/product/MONETIZATION_PLAN.md"
+    confidence: Medium
+    freshness: Current
+  - id: BIZ-MONETIZATION-001
+    entity_type: monetization_constraint
+    name: "No MVP monetization"
+    description: "MVP must not include premium, subscriptions, paywalls, paid recommendation/search limits, ordering, or payment flow."
+    source: "docs/product/PRODUCT_DECISIONS.md, docs/product/MVP_SCOPE.md, docs/product/MONETIZATION_PLAN.md"
+    confidence: High
+    freshness: Current
+  - id: BIZ-RISK-001
+    entity_type: business_risk
+    name: "Demand validation is not complete"
+    description: "BIZ-004 records this as one of 15 Business risks spanning market, customer, delivery, operational, compliance, financial, and adoption categories with source evidence, probability, impact, mitigation, owner status, confidence, and freshness."
+    source: ".ai/brain/domains/business/business_risk_report.md, docs/product/PRODUCT_CHECKPOINT_3.md, docs/testing/USER_TESTING_PLAN.md"
+    confidence: High
+    freshness: Current
+relationships:
+  - id: BIZ-REL-001
+    from_entity: BIZ-GOAL-001
+    to_entity: BIZ-KPI-001
+    relationship_type: measured_by
+    description: "Demand validation must be measured by KPI signals, starting with budget search completion and other PRD metric signals."
+    source: "docs/product/PRD.md"
+    confidence: High
+    freshness: Current
+  - id: BIZ-REL-002
+    from_entity: BIZ-MARKET-001
+    to_entity: BIZ-GOAL-001
+    relationship_type: constrains
+    description: "The Rzeszow test-market boundary constrains current demand and market validation claims."
+    source: "docs/product/PRODUCT_DECISIONS.md, docs/product/MVP_SCOPE.md"
+    confidence: High
+    freshness: Current
+  - id: BIZ-REL-003
+    from_entity: BIZ-MONETIZATION-001
+    to_entity: BIZ-GOAL-001
+    relationship_type: protects
+    description: "The no-monetization MVP constraint protects demand validation from premature pricing or revenue optimization."
+    source: "docs/product/MONETIZATION_PLAN.md, docs/product/PRODUCT_DECISIONS.md"
+    confidence: High
+    freshness: Current
+decisions:
+  - id: BIZ-DEC-001
+    decision: "Do not monetize during initial MVP validation."
+    status: accepted
+    source: "docs/product/MONETIZATION_PLAN.md, docs/product/PRODUCT_DECISIONS.md, docs/product/MVP_SCOPE.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: BIZ-DEC-002
+    decision: "Proceed only with controlled 3-5 user testing; public testing is not approved."
+    status: accepted
+    source: "docs/product/PRODUCT_CHECKPOINT_3.md, docs/testing/USER_TESTING_PLAN.md"
+    confidence: High
+    freshness: Current
+    review_required: true
+  - id: BIZ-DEC-003
+    decision: "Future monetization paths are hypotheses until demand and trust are validated."
+    status: proposed
+    source: "docs/product/MONETIZATION_PLAN.md, docs/roadmap/ROADMAP.md"
+    confidence: Medium
+    freshness: Current
+    review_required: true
+  - id: BIZ-DEC-004
+    decision: "Partnerships, affiliate links, restaurant self-service, and official data integrations are future/post-MVP options."
+    status: proposed
+    source: "docs/product/MONETIZATION_PLAN.md, docs/data/DATA_STRATEGY.md, docs/roadmap/ROADMAP.md"
+    confidence: Medium
+    freshness: Current
+    review_required: true
+constraints:
+  - id: BIZ-CON-001
+    constraint: "Business hypotheses must not expand MVP product scope without Product approval."
+    severity: blocker
+    source: "docs/product/PRODUCT_DECISIONS.md, docs/product/MVP_SCOPE.md"
+    validation: "Check Product decisions before implementing business-driven scope changes."
+  - id: BIZ-CON-002
+    constraint: "Do not claim validated demand, public readiness, revenue potential, or KPI success without completed measurement evidence."
+    severity: high
+    source: "docs/product/PRD.md, docs/product/PRODUCT_CHECKPOINT_3.md, docs/testing/USER_TESTING_PLAN.md"
+    validation: "Require completed user-test summary, KPI thresholds, and measurement evidence."
+  - id: BIZ-CON-003
+    constraint: "Do not implement payments, subscriptions, paywalls, ordering, delivery integrations, restaurant owner tools, production scraping, or analytics from Business hypotheses alone."
+    severity: blocker
+    source: "docs/product/PRODUCT_DECISIONS.md, docs/product/MVP_SCOPE.md, docs/product/MONETIZATION_PLAN.md, docs/data/SCRAPING_POLICY.md"
+    validation: "Require Product, Architecture, Operations, Testing, and compliance review before implementation."
+rules:
+  - id: BIZ-RULE-001
+    rule: "Business goals must include source, confidence, freshness, and explicit TBD status for unsupported facts."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/DOMAIN_SCHEMA.yaml"
+    enforcement: required
+  - id: BIZ-RULE-002
+    rule: "No premium, subscription, paywall, recommendation limit, ordering, payment, or paid-placement work belongs in MVP without a new approved Product decision."
+    applies_to: ["Maker agents", "Product owner", "Business owner"]
+    source: "docs/product/PRODUCT_DECISIONS.md, docs/product/MVP_SCOPE.md, docs/product/MONETIZATION_PLAN.md"
+    enforcement: required
+  - id: BIZ-RULE-003
+    rule: "Treat roadmap monetization and partnership ideas as hypotheses, not approved backlog."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: "docs/roadmap/ROADMAP.md, docs/product/MONETIZATION_PLAN.md"
+    enforcement: required
+  - id: BIZ-RULE-004
+    rule: "Business claims about public launch must depend on Operations release/deployment/observability readiness and Testing evidence."
+    applies_to: ["Business owner", "Operations owner", "Quality lead"]
+    source: "docs/product/PRODUCT_CHECKPOINT_3.md, .ai/brain/domains/operations/"
+    enforcement: required
+freshness_policy:
+  review_cycle: monthly
+  stale_after_days: 30
+  refresh_triggers:
+    - Product decision or MVP scope changes
+    - Controlled user-test result summary added
+    - KPI threshold or analytics measurement plan added
+    - Monetization, pricing, payment, partnership, or go-to-market decision added
+    - Data strategy, scraping policy, or compliance review changes
+    - Operations release, deployment, support, or observability readiness changes
+  stale_action: "Review source_map.json, Product decisions, KPI map, stakeholder map, risk report, Product alignment report, and Operations dependencies before business planning or Epic 3 retrieval use."
+validation_policy:
+  required_checks:
+    - npm run brain:index
+    - npm run brain:health
+    - git diff --check
+    - bash scripts/diff-gate.sh
+  escalation_triggers:
+    - Business decision changes Product scope
+    - Monetization, pricing, payments, analytics, partner data, production scraping, or public launch claims are introduced
+    - Operations or compliance readiness claims change
+  evidence_required:
+    - Command
+    - Result
+    - Key output
+    - Scope reason
+  skip_policy: "App checks may be skipped only for narrow docs-only changes; broad domain builds require full local confidence validation."
+agent_usage_policy:
+  allowed_uses:
+    - Business planning
+    - KPI and stakeholder gap detection
+    - Product and Operations impact analysis
+    - Monetization hypothesis routing
+    - Epic 3 retrieval preparation
+  prohibited_uses:
+    - Treating hypotheses as approved scope
+    - Inventing revenue, cost, pricing, KPI thresholds, partnerships, stakeholders, or compliance approvals
+    - Overriding Product decisions or MVP scope
+    - Claiming public launch readiness from controlled-test plans alone
+  must_read_before_use:
+    - .ai/brain/governance/source-of-truth-map.md
+    - .ai/brain/domains/business/index.md
+    - .ai/brain/domains/business/source_map.json
+    - .ai/brain/domains/business/kpi_map.md
+    - .ai/brain/domains/business/stakeholder_map.md
+    - .ai/brain/domains/business/business_risk_report.md
+    - .ai/brain/domains/business/product_alignment_report.md
+    - .ai/brain/domains/business/validation_report.md
+  conflict_resolution: "Product decisions and MVP scope win for current scope. Roadmap and monetization hypotheses remain advisory unless promoted by a later approved decision."
+quality_gates:
+  - id: BIZ-QG-001
+    gate: "Source-aware business claims"
+    pass_condition: "Business goals, markets, customers, stakeholders, KPIs, monetization, costs, risks, compliance, support, partnerships, and decisions include source, confidence, freshness, or TBD."
+    evidence: ".ai/brain/domains/business/index.md, source_map.json, kpi_map.md, stakeholder_map.md, business_risk_report.md"
+  - id: BIZ-QG-002
+    gate: "Unsupported assumptions remain explicit"
+    pass_condition: "Missing KPIs, stakeholders, revenue, cost, go-to-market, compliance, support, and partnership facts are marked TBD and listed in open questions or risk report."
+    evidence: ".ai/brain/domains/business/open_questions.md, business_risk_report.md"
+  - id: BIZ-QG-003
+    gate: "Product and Operations dependencies mapped"
+    pass_condition: "Business artifacts map Product scope constraints and Operations launch/readiness dependencies."
+    evidence: ".ai/brain/domains/business/product_alignment_report.md, dependency_map.md"
+open_questions:
+  - id: BIZ-Q001
+    question: "What numeric KPI thresholds define successful controlled testing and public-readiness progression?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+  - id: BIZ-Q002
+    question: "Who are the named business stakeholders and decision owners?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+  - id: BIZ-Q003
+    question: "Which monetization hypothesis, if any, should be explored after demand validation?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+  - id: BIZ-Q004
+    question: "What cost model or operating budget applies to hosting, data verification, support, providers, and acquisition?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+  - id: BIZ-Q005
+    question: "What compliance/legal review is required before public data, analytics, partnerships, or scraping research?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+  - id: BIZ-Q006
+    question: "What support model is required for public testing or launch?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+  - id: BIZ-Q007
+    question: "What go-to-market plan and launch channels are approved for public MVP?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+  - id: BIZ-Q008
+    question: "Which partnership path, if any, is approved after MVP validation?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+  - id: BIZ-Q009
+    question: "What evidence or rationale confirms Rzeszow remains the right first test market after controlled testing?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+  - id: BIZ-Q010
+    question: "What privacy-safe measurement plan is approved for KPI tracking and business validation?"
+    owner_role: "Business owner"
+    status: TBD
+    source: ".ai/brain/domains/business/open_questions.md"
+    review_after: TBD
+dependencies:
+  - domain: Product
+    direction: upstream
+    dependency: "Product decisions and MVP scope constrain business goals, monetization, target users, market scope, and future expansion."
+    impact: "Business cannot approve scope expansion without Product decision updates."
+    validation: "Inspect Product decisions, MVP scope, and product_alignment_report.md before business-driven implementation."
+  - domain: Operations
+    direction: upstream
+    dependency: "Operations readiness constrains public testing, launch, support, observability, release, and deployment claims."
+    impact: "Missing deployment, observability, support, production access, and incident readiness block public launch claims."
+    validation: "Inspect Operations environment, deployment, observability, and risk artifacts before launch or support claims."
+  - domain: Testing
+    direction: upstream
+    dependency: "Testing provides controlled user-test plans, validation gates, coverage, and future result evidence."
+    impact: "Business demand claims remain TBD until test results and KPI thresholds exist."
+    validation: "Inspect Testing plans/results and kpi_map.md before success claims."
+  - domain: UX
+    direction: upstream
+    dependency: "UX research and controlled testing inform demand, comprehension, trust, and support expectations."
+    impact: "Business backlog and go-to-market assumptions should reflect observed UX/user-test findings when available."
+    validation: "Inspect UX flows, accessibility, and test result evidence."
+  - domain: Architecture
+    direction: downstream
+    dependency: "Monetization, analytics, partnerships, payments, data providers, or support needs can require backend, privacy, provider, and release architecture."
+    impact: "Business decisions can trigger architecture review, security review, and Operations planning."
+    validation: "Require impact analysis before business-driven architecture changes."
+last_updated: "2026-07-01"
+review_cycle: monthly

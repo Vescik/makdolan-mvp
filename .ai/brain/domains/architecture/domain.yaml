@@ -1,0 +1,322 @@
+schema_version: "1.1"
+id: architecture
+name: Architecture
+description: "Architecture Knowledge Domain for Makdolan Epic 2. Owns system structure, boundaries, ADRs, data flows, integration points, constraints, and current-vs-future architecture separation."
+owner_role: "Architecture review board"
+status: active
+lifecycle:
+  created_at: "2026-06-29"
+  last_updated: "2026-06-30"
+  last_reviewed: "2026-06-30"
+  review_after: "2026-07-30"
+  supersedes: null
+  superseded_by: null
+  change_summary: "Built sourced Architecture domain artifacts for MIP-E2-ARCH-001 through MIP-E2-ARCH-004, including ADR, boundary, data-flow, and risk outputs."
+source_of_truth:
+  - id: ARCH-SRC-001
+    path: "docs/architecture/ADR-0001-cross-platform-stack.md"
+    source_class: canonical
+    authority: "Cross-platform stack decision and tradeoffs."
+    confidence: High
+    freshness: "Review soon"
+    last_verified: "2026-06-30"
+    notes: "ADR status is Proposed, but source/config now implement Expo React Native."
+  - id: ARCH-SRC-002
+    path: "docs/architecture/ADR-0002-data-sources.md"
+    source_class: canonical
+    authority: "MVP data-source strategy and scraping boundary."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+    notes: "Provider and user-observation services remain future architecture."
+  - id: ARCH-SRC-003
+    path: "docs/architecture/ADR-0003-recommendation-engine.md"
+    source_class: canonical
+    authority: "Deterministic recommendation-engine decision."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+    notes: "Source code implements deterministic scoring."
+  - id: ARCH-SRC-004
+    path: "docs/architecture/ARCHITECTURE.md"
+    source_class: canonical
+    authority: "Future architecture direction."
+    confidence: Medium
+    freshness: "Review soon"
+    last_verified: "2026-06-30"
+    notes: "Do not treat future API/service sections as shipped implementation."
+  - id: ARCH-SRC-005
+    path: "docs/data/*.md"
+    source_class: canonical
+    authority: "Future data model and data-source constraints."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+    notes: "Conceptual model only until migrations/source exist."
+  - id: ARCH-SRC-006
+    path: "package.json, app.json, app/, src/"
+    source_class: source_code
+    authority: "Current shipped architecture."
+    confidence: High
+    freshness: Current
+    last_verified: "2026-06-30"
+    notes: "Source/config win for current behavior."
+accepted_sources:
+  - source: "ADRs in docs/architecture/ADR-*.md"
+    usage: "Architecture decision rationale and status."
+    confidence_floor: Medium
+  - source: "package.json, app.json, app/, src/"
+    usage: "Current shipped architecture and module boundaries."
+    confidence_floor: High
+  - source: "docs/data/*.md"
+    usage: "Future data model, scoring, seed, price verification, and scraping constraints."
+    confidence_floor: Medium
+rejected_sources:
+  - source: "Future service diagrams or prose without source/config evidence"
+    rejection_reason: "Can describe target architecture but cannot prove implementation."
+    allowed_use: "Planning context only when marked planned or TBD."
+  - source: "Generated summaries or AI Brain memory without source evidence"
+    rejection_reason: "Not source of truth for architecture facts."
+    allowed_use: "Navigation aid only after checking cited sources."
+entities:
+  - id: ARCH-ENTITY-001
+    name: "Expo app runtime"
+    type: "application"
+    status: current
+    source: ".ai/brain/domains/architecture/system_boundary_map.md"
+    confidence: High
+    freshness: Current
+  - id: ARCH-ENTITY-002
+    name: "Recommendation domain logic"
+    type: "module"
+    status: current
+    source: ".ai/brain/domains/architecture/system_boundary_map.md"
+    confidence: High
+    freshness: Current
+  - id: ARCH-ENTITY-003
+    name: "Local seed recommendation dataset"
+    type: "data boundary"
+    status: current
+    source: ".ai/brain/domains/architecture/system_boundary_map.md"
+    confidence: High
+    freshness: Current
+  - id: ARCH-ENTITY-004
+    name: "Backend/API service"
+    type: "planned service"
+    status: TBD
+    source: ".ai/brain/domains/architecture/system_boundary_map.md"
+    confidence: Medium
+    freshness: "Review soon"
+  - id: ARCH-ENTITY-005
+    name: "Database/persistence"
+    type: "planned database"
+    status: TBD
+    source: ".ai/brain/domains/architecture/system_boundary_map.md"
+    confidence: Medium
+    freshness: "Review soon"
+relationships:
+  - id: ARCH-REL-001
+    from: "Expo Router route shell"
+    to: "Screen layer"
+    relationship: "Routes render screen components and pass client route params."
+    source: ".ai/brain/domains/architecture/system_boundary_map.md"
+    confidence: High
+    freshness: Current
+  - id: ARCH-REL-002
+    from: "Screen layer"
+    to: "Recommendation domain logic"
+    relationship: "Screens call local recommendation functions and render adapted view models."
+    source: ".ai/brain/domains/architecture/data_flow_map.md"
+    confidence: High
+    freshness: Current
+  - id: ARCH-REL-003
+    from: "Recommendation domain logic"
+    to: "Local seed recommendation dataset"
+    relationship: "Scoring consumes local candidate arrays."
+    source: ".ai/brain/domains/architecture/data_flow_map.md"
+    confidence: High
+    freshness: Current
+  - id: ARCH-REL-004
+    from: "Backend/API service"
+    to: "Database/persistence"
+    relationship: "Planned future persistence dependency, not shipped."
+    source: ".ai/brain/domains/architecture/system_boundary_map.md"
+    confidence: Medium
+    freshness: "Review soon"
+decisions:
+  - id: ADR-0001
+    title: "Cross-Platform Stack for MVP"
+    status: proposed
+    implementation_status: implemented_by_code
+    source: ".ai/brain/domains/architecture/decisions.md"
+    confidence: High
+    freshness: "Review soon"
+  - id: ADR-0002
+    title: "MVP Data Sources"
+    status: proposed
+    implementation_status: partially_implemented
+    source: ".ai/brain/domains/architecture/decisions.md"
+    confidence: High
+    freshness: Current
+  - id: ADR-0003
+    title: "MVP Recommendation Engine"
+    status: proposed
+    implementation_status: implemented_by_code
+    source: ".ai/brain/domains/architecture/decisions.md"
+    confidence: High
+    freshness: Current
+constraints:
+  - id: ARCH-CONSTRAINT-001
+    constraint: "Do not treat future backend/API/database/provider documentation as shipped architecture."
+    severity: blocker
+    source: ".ai/brain/domains/architecture/architecture_risk_report.md"
+    validation: "Check package/source/config evidence before using service claims."
+  - id: ARCH-CONSTRAINT-002
+    constraint: "Backend, database, auth, provider, monitoring, or production release work requires explicit follow-up scope and security/privacy review."
+    severity: blocker
+    source: "AGENTS.md; project-context/SECURITY_PRIVACY.md; .ai/brain/domains/architecture/architecture_risk_report.md"
+    validation: "Stop and require approval before implementation."
+  - id: ARCH-CONSTRAINT-003
+    constraint: "Route params and future API inputs must be treated as untrusted."
+    severity: required
+    source: ".ai/brain/domains/architecture/data_flow_map.md"
+    validation: "Keep validation/failure handling in flow maps and tests."
+rules:
+  - id: ARCH-RULE-001
+    rule: "Prefer ADRs for architecture decisions and source/config for current implementation."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/architecture/source_map.json"
+    enforcement: required
+  - id: ARCH-RULE-002
+    rule: "Keep current local MVP architecture separate from planned backend/API/database/provider architecture."
+    applies_to: ["Maker agents", "Checker agents", "Epic 3 retrieval systems"]
+    source: ".ai/brain/domains/architecture/index.md"
+    enforcement: required
+  - id: ARCH-RULE-003
+    rule: "Do not add AI/ML ranking, remote provider calls, persistence, queues, auth, or monitoring without an approved architecture prompt and validation plan."
+    applies_to: ["Maker agents"]
+    source: ".ai/brain/domains/architecture/rules.md"
+    enforcement: required
+freshness_policy:
+  review_cycle: monthly
+  stale_after_days: 30
+  refresh_triggers:
+    - ADR status or content changes
+    - package/app/source architecture changes
+    - route or domain module changes
+    - backend/API/database/provider/auth work starts
+    - CI/release workflow changes
+  stale_action: "Refresh source map, boundary map, data-flow map, risk report, and validation report before using stale Architecture claims."
+validation_policy:
+  required_checks:
+    - Architecture structural check
+    - npm run brain:index
+    - npm run brain:health
+    - bash scripts/diff-gate.sh
+    - Local codex review for broad domain changes when available
+  escalation_triggers:
+    - source architecture changes
+    - dependency changes
+    - API/persistence/provider/auth work
+    - CI/release workflow changes
+    - security/privacy-sensitive data flow changes
+  evidence_required:
+    - command
+    - result
+    - key output
+    - skipped reason where applicable
+agent_usage_policy:
+  allowed_uses:
+    - current architecture orientation
+    - impact analysis
+    - source-aware planning
+    - Epic 3 retrieval preparation
+  prohibited_uses:
+    - treating planned services as shipped
+    - inventing backend/API/database/auth/provider contracts
+    - overriding ADRs, source code, tests, or operations policy
+    - bypassing security/privacy review for sensitive flows
+  must_read_before_use:
+    - .ai/brain/domains/architecture/index.md
+    - .ai/brain/domains/architecture/source_map.json
+    - .ai/brain/domains/architecture/decisions.md
+    - .ai/brain/domains/architecture/system_boundary_map.md
+    - .ai/brain/domains/architecture/data_flow_map.md
+    - .ai/brain/domains/architecture/architecture_risk_report.md
+    - .ai/brain/domains/architecture/validation_report.md
+  conflict_resolution: "Use source code/config for current behavior, ADRs for decisions, and record unresolved drift in open_questions.md."
+quality_gates:
+  - id: ARCH-QG-001
+    gate: "Source-aware architecture claims"
+    pass_condition: "Important architecture claims include source, confidence, and freshness."
+    evidence: ".ai/brain/domains/architecture/index.md; .ai/brain/domains/architecture/source_map.json"
+  - id: ARCH-QG-002
+    gate: "Current-vs-future separation"
+    pass_condition: "Backend/API/database/provider/auth content is marked planned or TBD unless source/config exists."
+    evidence: ".ai/brain/domains/architecture/system_boundary_map.md; .ai/brain/domains/architecture/data_flow_map.md"
+  - id: ARCH-QG-003
+    gate: "ADR and drift visibility"
+    pass_condition: "ADR statuses, inferred decisions, missing rationale, and code drift are explicit."
+    evidence: ".ai/brain/domains/architecture/decisions.md"
+  - id: ARCH-QG-004
+    gate: "Security and scalability risks visible"
+    pass_condition: "Security, privacy, hidden dependency, scalability, and monitoring risks are recorded."
+    evidence: ".ai/brain/domains/architecture/architecture_risk_report.md"
+open_questions:
+  - id: ARCH-Q001
+    question: "Should ADR-0001 and ADR-0003 be updated from Proposed to Accepted or Implemented?"
+    owner_role: "Architecture review board"
+    status: TBD
+    source: ".ai/brain/domains/architecture/open_questions.md"
+    review_after: "2026-07-30"
+  - id: ARCH-Q002
+    question: "What milestone approves backend/API/database implementation?"
+    owner_role: "Architecture review board; Product owner; Operations owner"
+    status: TBD
+    source: ".ai/brain/domains/architecture/open_questions.md"
+    review_after: "2026-07-30"
+  - id: ARCH-Q003
+    question: "Where should remote branch protection and production release architecture evidence be recorded?"
+    owner_role: "Operations owner; Architecture review board"
+    status: TBD
+    source: ".ai/brain/domains/architecture/open_questions.md"
+    review_after: "2026-07-30"
+  - id: ARCH-Q004
+    question: "What authentication/authorization model will govern saved preferences, feedback, admin/review tools, and restaurant self-service?"
+    owner_role: "Architecture review board; Security owner; Product owner"
+    status: TBD
+    source: ".ai/brain/domains/architecture/open_questions.md"
+    review_after: "2026-07-30"
+dependencies:
+  - domain: Product
+    direction: upstream
+    dependency: "Product controls MVP scope, hidden field visibility, and approval for future provider/feedback/persistence work."
+    impact: "Architecture must not introduce backend/provider/auth/data features outside approved Product scope."
+    validation: "Check Product decisions and MVP scope before architecture expansion."
+  - domain: Development
+    direction: downstream
+    dependency: "Development implements app routes, screens, recommendation modules, source architecture, and future service boundaries."
+    impact: "Architecture maps drive implementation planning and validation scope."
+    validation: "Inspect app/, src/, package/config, and run affected validation."
+  - domain: Testing
+    direction: downstream
+    dependency: "Testing owns automated, smoke, provider, persistence, security, and release validation evidence."
+    impact: "Missing tests or smoke evidence limit readiness claims."
+    validation: "Use validation profiles, diff gate, and manual smoke where applicable."
+  - domain: Operations
+    direction: downstream
+    dependency: "Operations owns CI, publication gates, secrets, release workflows, monitoring, and production deployment evidence."
+    impact: "Architecture changes touching provider keys, release, CI, monitoring, or production require Operations review."
+    validation: "Security preflight and release-sensitive validation before risky operations."
+  - domain: UX
+    direction: downstream
+    dependency: "UX owns user-facing flow and accessibility expectations affected by route/data-flow changes."
+    impact: "Route and screen-flow architecture changes can alter user journeys and accessibility requirements."
+    validation: "Inspect UX flow and screen-state maps."
+  - domain: Design
+    direction: downstream
+    dependency: "Design owns UI primitive and visual-system constraints used by app shell and screens."
+    impact: "Route shell or screen component architecture can affect design-system decisions."
+    validation: "Inspect Design component and mismatch maps."
+last_updated: "2026-06-30"
+review_cycle: monthly

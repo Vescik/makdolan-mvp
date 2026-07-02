@@ -1,0 +1,72 @@
+{
+  "certificate_type": "local_phase_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-2",
+  "phase": "phase-01",
+  "branch": "epic/epic-2",
+  "head_sha": "108d42639b41ee00f5ebc3a0565976c7b5a92c76",
+  "base_branch": "main",
+  "base_sha": "2b3931bd1610847eda4ea4be1e5a02bd4314915d",
+  "created_at": "2026-07-02T20:42:00Z",
+  "summary": "Phase 01 completed Epic 2 Knowledge Domains for the Makdolan MVP, added validation smoke coverage, corrected final release workflow audit text for certificate-only storage commits, addressed remote Codex P1 findings, and refreshed AI Brain index and memory metadata.",
+  "tests_run": [
+    {
+      "command": "npm run brain:index",
+      "result": "PASS",
+      "notes": "Indexed 474 files across 87 directories after remote review P1 fixes."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS",
+      "notes": "No whitespace errors before committing remote review fixes."
+    },
+    {
+      "command": "bash scripts/diff-gate.sh",
+      "result": "PASS",
+      "notes": "Diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 tests, web build, web export smoke, and static accessibility smoke passed."
+    },
+    {
+      "command": "npm run brain:health",
+      "result": "PASS",
+      "notes": "0 errors, 0 warnings; generated text secret scan covered 356 files."
+    },
+    {
+      "command": "npm run brain:smoke",
+      "result": "PASS",
+      "notes": "7 smoke groups passed."
+    }
+  ],
+  "files_reviewed": [
+    "AGENTS.md",
+    "docs/epic-branch-policy.md",
+    "docs/local-phase-certification.md",
+    "docs/epics/epic-2/EPIC.md",
+    "docs/epics/epic-2/PHASES.md",
+    "docs/epics/epic-2/ACCEPTANCE.md",
+    "docs/epics/epic-2/RELEASE_NOTES.md",
+    "docs/epics/epic-2/ROLLBACK.md",
+    "docs/epics/epic-2/RISK_REGISTER.md",
+    "docs/epics/epic-2/certificates/phase-01-certificate.json",
+    ".ai/brain/domains/",
+    ".ai/brain/index/repo-map.json",
+    ".ai/brain/memory/implementation-history.md",
+    "package.json",
+    "scripts/diff-gate.sh",
+    "scripts/smoke-web-export.mjs",
+    "scripts/smoke-accessibility-static.mjs",
+    ".github/workflows/create-github-release.yml",
+    ".github/workflows/final-epic-certification.yml",
+    ".github/workflows/epic-pr-review.yml"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Public and production readiness evidence is explicitly future scope for the MVP knowledge-domain epic.",
+    "Numeric Product success thresholds and Business KPI formulas, targets, data sources, and baselines are explicitly future scope.",
+    "Role-only owners are accepted for MVP knowledge-domain artifacts.",
+    "Browser, component, and accessibility automation beyond existing static smoke coverage is deferred for later tooling.",
+    "Final epic release certification and GitHub Release creation remain separate post-merge gates and must run from main.",
+    "Remote Codex review initially returned P1 findings for stale phase status, incomplete release/rollback coverage for tooling changes, and release-body SHA labeling; this certificate covers the local fixes for those findings.",
+    "The PR branch was merged with current origin/main before this certificate so GitHub merge gates do not require a stale branch update."
+  ],
+  "push_allowed": true
+}
