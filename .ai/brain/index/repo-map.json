@@ -801,7 +801,7 @@
     },
     {
       "path": ".ai/brain/domains/clean_pass_remediation_report.json",
-      "sizeBytes": 4582,
+      "sizeBytes": 5566,
       "categories": [
         "important"
       ],
@@ -809,7 +809,7 @@
     },
     {
       "path": ".ai/brain/domains/clean_pass_remediation_report.md",
-      "sizeBytes": 8064,
+      "sizeBytes": 7803,
       "categories": [
         "important",
         "doc"
@@ -1234,7 +1234,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_quality_report.json",
-      "sizeBytes": 13480,
+      "sizeBytes": 13959,
       "categories": [
         "important"
       ],
@@ -1242,7 +1242,7 @@
     },
     {
       "path": ".ai/brain/domains/domain_quality_report.md",
-      "sizeBytes": 13647,
+      "sizeBytes": 14317,
       "categories": [
         "important",
         "doc"
@@ -3649,6 +3649,15 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md",
+      "sizeBytes": 3331,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/epic-2/EPIC.md",
       "sizeBytes": 2673,
       "categories": [
@@ -5571,6 +5580,7 @@
         "docs/epics/epic-2/ACCEPTANCE.md",
         "docs/epics/epic-2/certificates/.gitkeep",
         "docs/epics/epic-2/certificates/phase-01-certificate.json",
+        "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md",
         "docs/epics/epic-2/EPIC.md",
         "docs/epics/epic-2/PHASES.md",
         "docs/epics/epic-2/RELEASE_NOTES.md",
@@ -5588,6 +5598,7 @@
         "docs/epics/_template/RISK_REGISTER.md",
         "docs/epics/_template/ROLLBACK.md",
         "docs/epics/epic-2/ACCEPTANCE.md",
+        "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md",
         "docs/epics/epic-2/EPIC.md",
         "docs/epics/epic-2/PHASES.md",
         "docs/epics/epic-2/RELEASE_NOTES.md",

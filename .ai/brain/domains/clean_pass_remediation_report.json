@@ -5,6 +5,36 @@
   "created": "2026-07-02",
   "last_reviewed": "2026-07-02",
   "current_verdict": "conditional_remediation_in_progress",
+  "owner_decisions_received": [
+    {
+      "topic": "MVP location scope",
+      "owner_input": "Only rzeszow is now fine for mvp.",
+      "clean_pass_impact": "Fixed/default Rzeszow is accepted as current MVP scope. Manual location input, multi-city behavior, distance, and provider discovery remain future scope unless separately approved.",
+      "status": "resolved_current_mvp_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Controlled user-test results",
+      "owner_input": "on mvp stage user-test is not needed.",
+      "clean_pass_impact": "Completed controlled user-test results are not required for current MVP clean-pass scope. User-testing plans and result templates remain future validation inputs.",
+      "status": "resolved_current_mvp_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Ownership model",
+      "owner_input": "role owners are fine.",
+      "clean_pass_impact": "Role-only owners are accepted for current Epic 2 domain artifacts. Named owners remain recommended before public launch, incident operations, KPI accountability, or formal release readiness claims.",
+      "status": "resolved_current_epic_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    },
+    {
+      "topic": "Browser/component/accessibility tooling",
+      "owner_input": "not needed for now but you can mark it as something for later.",
+      "clean_pass_impact": "New browser, rendered-component, visual regression, or accessibility execution tooling is not required now. Static dependency-free smoke checks remain current local evidence; richer tooling is future scope.",
+      "status": "resolved_current_mvp_scope",
+      "evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md"
+    }
+  ],
   "locally_remediated": [
     {
       "area": "Product location scope",
@@ -85,22 +115,14 @@
     }
   ],
   "still_blocking_clean_pass": [
-    "Controlled user-test results",
+    "Public/production readiness scope decision",
     "Numeric Product success thresholds",
-    "Business KPI formulas, targets, data sources, baselines, and owners",
-    "Named or approved role-only owners",
-    "Production/preview/staging hosting and deployment evidence",
-    "Runtime observability, alerting, health checks, incident ownership",
-    "Secrets/access, backup/restore, compliance/support readiness",
-    "Native production release path",
-    "Interactive accessibility and visual execution evidence",
-    "Interactive browser route/component/E2E evidence"
+    "Business KPI formulas, targets, data sources, and baselines",
+    "Safe reason-chip owner confirmation if strict owner approval is required"
   ],
   "owner_questions": [
-    "Should clean pass require public/production readiness, or should production hosting, observability, incident response, secrets/access, backup/restore, support, compliance, and native release remain explicit future-scope non-blockers?",
-    "Do you approve the current MVP Product decisions: fixed/default Rzeszow only, no manual location input, and up to 3 safe reason chips on result cards?",
-    "Can you provide controlled user-test results and Product success thresholds, or should clean pass explicitly defer these until after controlled testing?",
-    "Are role-only owners sufficient for clean pass, or should the domain artifacts require named owners for Product, Business, Operations, Design, Testing, support, incidents, and KPIs?",
-    "Should local browser/component/accessibility tooling be added to create stronger evidence, or should dependency/tooling changes be avoided and documented manual smoke evidence used only?"
+    "Should public/production readiness be future scope for Epic 2 MVP clean pass?",
+    "Should numeric Product success thresholds and Business KPI formulas, target values, data sources, and baselines be future scope for MVP clean pass?",
+    "Do you explicitly approve the already documented rule allowing up to 3 safe result-card reason chips, or should it remain source-backed by Product docs rather than owner-confirmed?"
   ]
 }

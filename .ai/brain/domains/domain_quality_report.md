@@ -43,9 +43,11 @@ As of 2026-07-02, local remediation work has updated Product, Architecture, and 
 - Architecture documentation now separates the current shipped local Expo MVP from future backend/API/database/provider/auth/queue/event targets.
 - Design has a current minimal MVP authority source while preserving the absence of a full formal token system, visual regression evidence, or accessibility compliance evidence.
 
-The quality verdict remains `PASS_WITH_DOWNSTREAM_BLOCKERS` rather than unconditional pass. Owner decisions and external evidence are still required for user-test results, numeric success thresholds, Business KPI evidence, production/preview/native readiness, observability, secrets/access, support/compliance, accessibility execution evidence, and browser/component/E2E evidence. See `.ai/brain/domains/clean_pass_remediation_report.md`.
+The quality verdict remains `PASS_WITH_DOWNSTREAM_BLOCKERS` rather than unconditional pass. Owner decisions and external evidence are still required for public/production readiness scope, numeric Product success thresholds, Business KPI measurement evidence, and strict owner confirmation of safe reason chips if that confirmation is required. See `.ai/brain/domains/clean_pass_remediation_report.md`.
 
-Additional local validation evidence is recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. Static web export smoke is provided by `scripts/smoke-web-export.mjs` and wired into `scripts/diff-gate.sh`. This strengthens command-level evidence for the domain artifact layer and exported web shell but does not prove interactive manual route smoke, browser E2E, native smoke, accessibility execution, production deployment, observability, user-test results, or Business KPI readiness.
+Additional local validation evidence is recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. Static web export smoke is provided by `scripts/smoke-web-export.mjs` and wired into `scripts/diff-gate.sh`. This strengthens command-level evidence for the domain artifact layer and exported web shell but does not prove native smoke, production deployment, observability, or Business KPI readiness.
+
+Owner decisions received on 2026-07-02 are recorded in `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md` and `.ai/brain/domains/clean_pass_remediation_report.md`. Current MVP clean-pass scope now accepts fixed/default Rzeszow, defers controlled user-test results, accepts role-only owners, and defers new browser/component/accessibility tooling. Public/production readiness scope and numeric Product/Business measurement thresholds remain pending owner decisions, so the verdict stays `PASS_WITH_DOWNSTREAM_BLOCKERS`.
 
 ## Scoring Policy
 
@@ -64,8 +66,8 @@ Unresolved contradictions and high-severity knowledge gaps reduce readiness scor
 
 | Domain | Pass/fail | Score | Epic 3 readiness | Required-file status | Source metadata | Owner role | Strict finding |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Product | PASS | 88 | Conditional | Complete | 11 sources plus 2 missing-source rows; confidence/freshness present | Product owner | Strong product map; Product scope contradictions and success-threshold gaps remain blockers for downstream claims. |
-| UX | PASS | 84 | Conditional | Complete | 16 sources plus 0 missing-source rows; confidence/freshness present | UX researcher | Flows and states are mapped; user-test, accessibility, native evidence, and location/reason-chip dependencies remain blockers. |
+| Product | PASS | 88 | Conditional | Complete | 11 sources plus 2 missing-source rows; confidence/freshness present | Product owner | Strong product map; fixed/default Rzeszow is owner-approved for MVP, while Product success-threshold gaps remain blockers for measurement/readiness claims. |
+| UX | PASS | 84 | Conditional | Complete | 16 sources plus 0 missing-source rows; confidence/freshness present | UX researcher | Flows and states are mapped; controlled user-test evidence is deferred for MVP, while accessibility/native evidence remains future validation work. |
 | Design | PASS | 79 | Conditional | Complete | 12 sources plus 0 missing-source rows; confidence/freshness present | Design system owner | Current implementation evidence is mapped; formal Design authority, visual QA, and accessibility evidence remain blockers. |
 | Architecture | PASS | 78 | Conditional | Complete | 12 sources plus 6 missing-source rows; confidence/freshness present | Architecture review board | Current and future architecture are mapped; current-vs-future service separation and future contract gaps remain blockers. |
 | Development | PASS | 83 | Conditional | Complete | 12 sources plus 6 missing-source rows; confidence/freshness present | Engineering lead | Current repository/API/model/rules knowledge is usable; future backend, persistence, native release, and runtime coverage gaps remain blockers. |
@@ -79,13 +81,13 @@ No blocker prevents accepting the Epic 2 domain artifact layer for source-aware 
 
 | Blocker | Affected domains | Evidence |
 | --- | --- | --- |
-| Product location and reason-chip scope contradictions remain unresolved. | Product; UX; Design; Development; Testing; Business | `KC-001`; `KC-002`; `KG-SOT-001`; `KG-SOT-002`; `KG-REQ-003` |
-| Controlled user-test results, Product thresholds, and success evidence are missing. | Product; UX; Testing; Business | `KG-REQ-001`; `KG-REQ-002`; `KG-BIZ-001` |
+| Safe reason-chip scope remains source-backed by Product docs unless strict owner confirmation is required. | Product; UX; Design; Development; Testing; Business | `KC-002`; `KG-SOT-002`; `KG-REQ-003` |
+| Product thresholds and success evidence are missing. Controlled user-test results are deferred for current MVP clean-pass scope. | Product; UX; Testing; Business | `KG-REQ-001`; `KG-BIZ-001` |
 | Formal Design authority and visual/accessibility evidence are missing. | Design; UX; Testing; Development | `KC-004`; `KC-005`; `KG-SOT-003`; `KG-DES-001`; `KG-DES-002`; `KG-DES-003` |
 | Current architecture and future backend/API/database/provider/auth scope need stronger separation. | Architecture; Development; Testing; Operations; Product | `KC-006`; `KC-010`; `KG-SOT-004`; `KG-IMP-001`; `KG-IMP-002` |
 | Runtime and UI validation evidence is incomplete. | Testing; Development; UX; Design; Operations | `KC-007`; `KC-008`; `KG-TEST-001`; `KG-TEST-002`; `KG-TEST-003`; `KG-TEST-004` |
 | Production operations readiness is missing. | Operations; Architecture; Testing; Business; Product | `KC-008`; `KC-009`; `KC-010`; `KG-OPS-001`; `KG-OPS-002`; `KG-OPS-003`; `KG-IMP-003` |
-| Business measurement and public-readiness evidence is missing. | Business; Product; Operations; Testing | `KC-003`; `KC-009`; `KG-OWN-001`; `KG-BIZ-001`; `KG-BIZ-002`; `KG-BIZ-003` |
+| Business measurement and public-readiness evidence is missing. | Business; Product; Operations; Testing | `KC-003`; `KC-009`; `KG-BIZ-001`; `KG-BIZ-002`; `KG-BIZ-003` |
 
 ## Non-Blocking Warnings
 
@@ -94,20 +96,20 @@ No blocker prevents accepting the Epic 2 domain artifact layer for source-aware 
 | Testing open questions use `Open`/`Deferred` rather than literal `TBD`. | This is acceptable because the uncertainty is explicit, but future validators should treat open/deferred as unresolved. | Preserve open/deferred statuses in Epic 3 structured context. |
 | Several domain validation reports record past prompt-level PASS results. | These prove artifact structure, not runtime/public/release readiness. | Epic 3 should retrieve validation scope before ranking a PASS as evidence. |
 | Generated domain maps include source-backed summaries. | They route retrieval but do not supersede primary docs, source code, tests, or operations workflows. | Rank generated maps below primary source evidence. |
-| Many owners are roles rather than named people. | Role ownership is acceptable for Epic 2, but public/release readiness needs accountable owners. | Keep named-owner gaps visible for Business and Operations readiness. |
+| Many owners are roles rather than named people. | Owner input on 2026-07-02 accepts role-only ownership for current Epic 2 domain artifacts, but public/release readiness still needs accountable owner assignment. | Keep named-owner gaps visible for Business, Operations, incident response, and KPI readiness. |
 | Current code evidence can be stronger than stale or proposed docs. | Agents may over-promote either implementation or future docs without checking authority. | Use source-of-truth resolver and contradiction report before implementation planning. |
 
 ## Recommended Fixes
 
 | Priority | Fix | Owner role | Expected artifact |
 | --- | --- | --- | --- |
-| P1 | Reconcile Product decisions for manual/default location and reason-chip card surface. | Product owner | Updated `docs/product/PRODUCT_DECISIONS.md` and affected Product/UX/Testing domain files. |
-| P1 | Complete controlled user testing and record results, thresholds, and KPI implications. | UX researcher; Product owner; Business owner; Quality lead | User-test result summary, Product success-threshold update, KPI update, coverage update. |
+| P1 | Confirm whether safe reason chips require explicit owner approval beyond the current Product docs. | Product owner | Updated `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md` and affected Product/UX/Testing domain files if strict approval is required. |
+| P1 | Decide whether numeric Product thresholds and Business KPI measurement evidence are future scope for MVP clean pass. | Product owner; Business owner; Quality lead | Product success-threshold update, KPI update, or documented deferral decision. |
 | P1 | Add Design authority and accessibility/visual evidence. | Design system owner; Quality lead | Minimal design-system source, contrast/focus/touch-target/native evidence, screenshot or visual QA baseline. |
 | P1 | Split current architecture from future service architecture. | Architecture review board; Engineering lead; Operations owner | Updated architecture source, service-contract stop conditions, future backend/API/database/persistence checklist. |
-| P1 | Add route-flow, rendered component, accessibility, native, and performance validation evidence. | Quality lead | E2E or manual smoke results, component/a11y evidence, native smoke record, performance thresholds. |
+| P1 | Add route-flow, rendered component, accessibility, native, and performance validation evidence when future validation tooling is approved. | Quality lead | E2E or manual smoke results, component/a11y evidence, native smoke record, performance thresholds. |
 | P1 | Add Operations deployment, observability, incident, secrets/access, remote gate, and native release evidence before publication or release claims. | Operations owner; Release manager | Environment/runbook/observability/access/incident/native release artifacts and branch-protection evidence. |
-| P1 | Add Business KPI formulas, data sources, owners, targets, and public-readiness constraints. | Business owner | KPI source update, stakeholder update, compliance/support/go-to-market review. |
+| P1 | Add Business KPI formulas, data sources, targets, baselines, and public-readiness constraints. | Business owner | KPI source update, stakeholder update, compliance/support/go-to-market review. |
 
 ## Epic 3 Readiness
 

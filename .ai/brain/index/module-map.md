@@ -659,10 +659,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 16
+- Files: 17
 - Source: 0
 - Tests: 0
-- Docs: 13
+- Docs: 14
 - Configs: 1
 
 Key files:
@@ -676,8 +676,8 @@ Key files:
 - `docs/epics/epic-2/ACCEPTANCE.md`
 - `docs/epics/epic-2/certificates/.gitkeep`
 - `docs/epics/epic-2/certificates/phase-01-certificate.json`
+- `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`
 - `docs/epics/epic-2/EPIC.md`
-- `docs/epics/epic-2/PHASES.md`
 
 ### `docs/FEATURE_PLAN_TEMPLATE.md`
 

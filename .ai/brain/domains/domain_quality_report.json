@@ -37,21 +37,17 @@
       "Design has a current minimal MVP authority source while preserving full design-system and evidence gaps.",
       "Local command validation evidence is recorded in docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md.",
       "Static web export smoke evidence is provided by scripts/smoke-web-export.mjs and wired into scripts/diff-gate.sh.",
-      "Static accessibility source and contrast smoke evidence is provided by scripts/smoke-accessibility-static.mjs and wired into scripts/diff-gate.sh."
+      "Static accessibility source and contrast smoke evidence is provided by scripts/smoke-accessibility-static.mjs and wired into scripts/diff-gate.sh.",
+      "Owner input accepts fixed/default Rzeszow as current MVP scope, defers controlled user-test results, accepts role-only owners, and defers new browser/component/accessibility tooling."
     ],
     "local_validation_evidence": "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
+    "owner_decision_evidence": "docs/epics/epic-2/CLEAN_PASS_DECISIONS.md",
     "owner_input_required": true,
     "remaining_clean_pass_blockers": [
-      "controlled_user_test_results",
+      "public_production_readiness_scope_decision",
       "numeric_product_success_thresholds",
-      "business_kpi_formulas_targets_data_sources_baselines_and_owners",
-      "named_or_approved_role_only_owners",
-      "production_preview_staging_hosting_and_deployment_evidence",
-      "runtime_observability_alerting_health_checks_and_incident_ownership",
-      "secrets_access_backup_restore_compliance_and_support_readiness",
-      "native_production_release_path",
-      "interactive_accessibility_and_visual_execution_evidence",
-      "interactive_browser_route_component_and_e2e_evidence"
+      "business_kpi_formulas_targets_data_sources_and_baselines",
+      "safe_reason_chip_owner_confirmation_if_strict_owner_approval_required"
     ],
     "verdict_after_remediation": "PASS_WITH_DOWNSTREAM_BLOCKERS"
   },
@@ -67,18 +63,17 @@
       "freshness": "present for source and missing-source records",
       "owner_role": "Product owner",
       "blocking_issues": [
-        "KC-001",
         "KC-002",
         "KC-003",
-        "KG-SOT-001",
         "KG-REQ-001"
       ],
       "non_blocking_warnings": [
-        "Reason-chip Product approval needs reconciliation before explanation-scope expansion.",
+        "Fixed/default Rzeszow is owner-approved for current MVP scope.",
+        "Reason-chip Product approval remains source-backed by Product docs unless strict owner confirmation is required.",
         "Success metrics are named but thresholds and measured results remain missing."
       ],
       "recommended_fixes": [
-        "Reconcile location and reason-chip Product decisions.",
+        "Confirm whether safe reason chips require explicit owner approval beyond current Product docs.",
         "Define measurable release-readiness and success thresholds.",
         "Promote accepted criteria from proposal-only status before future implementation."
       ],
@@ -95,21 +90,19 @@
       "freshness": "present for source and missing-source records",
       "owner_role": "UX researcher",
       "blocking_issues": [
-        "KC-001",
         "KC-002",
         "KC-004",
-        "KG-REQ-002",
         "KG-DES-001"
       ],
       "non_blocking_warnings": [
-        "Controlled user-test results are absent.",
+        "Controlled user-test results are deferred for current MVP clean-pass scope.",
         "Native UX/accessibility behavior is not recorded.",
         "Several flow claims remain source-backed by implementation rather than observed user evidence."
       ],
       "recommended_fixes": [
-        "Add completed user-test result summary.",
+        "Add completed user-test result summary before future UX validation or launch-readiness claims.",
         "Record keyboard, focus, screen-reader, and native accessibility observations.",
-        "Keep manual-location flow work blocked until Product resolves scope."
+        "Keep manual-location flow work blocked until a future Product decision expands beyond fixed/default Rzeszow."
       ],
       "missing_source_count": 0
     },
@@ -266,17 +259,17 @@
       "blocking_issues": [
         "KC-003",
         "KC-009",
-        "KG-OWN-001",
         "KG-BIZ-001",
         "KG-BIZ-002",
         "KG-BIZ-003"
       ],
       "non_blocking_warnings": [
-        "KPIs are mapped as signals but formulas, data sources, targets, baselines, and named owners remain missing.",
+        "KPIs are mapped as signals but formulas, data sources, targets, and baselines remain missing.",
+        "Role-only owners are accepted for current Epic 2 domain artifacts.",
         "Monetization, partnership, public launch, support, and compliance assumptions remain hypotheses."
       ],
       "recommended_fixes": [
-        "Add KPI formulas, data sources, targets, baselines, and owners after approved measurement evidence exists.",
+        "Add KPI formulas, data sources, targets, and baselines after approved measurement evidence exists.",
         "Keep monetization, partnership, pricing, public launch, and support work blocked until Product/Operations/Business evidence exists.",
         "Add compliance/support/provider-terms review before public or provider-backed expansion."
       ],
@@ -286,22 +279,22 @@
   "blocking_issue_summary": {
     "artifact_acceptance_blockers": [],
     "downstream_epic_3_blockers": [
-      "Unresolved Product scope contradictions around location and reason chips.",
-      "No completed controlled user-test result evidence.",
-      "No formal Design authority or completed visual/accessibility evidence.",
+      "Safe reason-chip scope remains source-backed by Product docs unless explicit owner confirmation is required.",
+      "No formal Design authority or completed visual/accessibility execution evidence for future public/readiness claims.",
       "Current/future architecture separation is incomplete for backend/API/database/provider/auth claims.",
-      "Route E2E, rendered component, accessibility execution, native, contract, security, and performance test evidence remains missing.",
-      "Hosted environments, production deployment, runtime observability, incident ownership, secrets/access, and native release path remain missing.",
-      "Business KPIs lack formulas, data sources, targets, baselines, and named owners."
+      "Route E2E, rendered component, accessibility execution, native, contract, security, and performance test evidence remains missing for future expanded validation claims.",
+      "Public/production readiness scope is pending; hosted environments, production deployment, runtime observability, incident ownership, secrets/access, and native release path remain missing if launch readiness is required.",
+      "Business KPIs lack formulas, data sources, targets, and baselines."
     ]
   },
   "recommended_resolution_order": [
-    "Resolve Product source-of-truth contradictions for location and reason chips.",
-    "Complete controlled user testing and update Product, UX, Business, and Testing artifacts.",
-    "Create Design authority and accessibility/visual evidence.",
+    "Resolve the remaining public/production readiness scope decision.",
+    "Resolve whether numeric Product thresholds and Business KPI measurement evidence are future scope for MVP clean pass.",
+    "Confirm whether safe reason chips need explicit owner approval beyond current Product docs.",
+    "Create expanded Design authority and accessibility/visual evidence before future public/readiness claims.",
     "Separate current and future architecture and define service/persistence stop conditions.",
-    "Add route-flow, component, accessibility, native, and performance validation evidence.",
+    "Add route-flow, component, accessibility, native, and performance validation evidence when future validation tooling is approved.",
     "Add Operations hosted deployment, observability, incident, secrets/access, branch-protection, and native release evidence.",
-    "Add Business KPI ownership, formulas, targets, data sources, and compliance/support evidence."
+    "Add Business KPI formulas, targets, data sources, baselines, and compliance/support evidence."
   ]
 }

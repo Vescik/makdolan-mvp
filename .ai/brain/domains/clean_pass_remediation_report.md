@@ -18,6 +18,17 @@ Metadata:
 
 Epic 2 Phase 01 remains locally certified for publication, but the domain quality layer is not yet a clean pass. The current clean-pass work has reduced local documentation contradictions, but external or owner-supplied evidence is still required before `PASS_WITH_DOWNSTREAM_BLOCKERS` can become an unconditional pass.
 
+## Owner Decisions Received
+
+| Topic | Owner input | Clean-pass impact | Status |
+| --- | --- | --- | --- |
+| MVP location scope | "Only rzeszow is now fine for mvp." | Fixed/default Rzeszow is accepted as current MVP scope. Manual location input, multi-city behavior, distance, and provider discovery remain future scope unless separately approved. | Resolved for current MVP clean-pass scope. |
+| Controlled user-test results | "on mvp stage user-test is not needed." | Completed controlled user-test results are not required for current MVP clean-pass scope. User-testing plans and result templates remain future validation inputs. | Resolved for current MVP clean-pass scope. |
+| Ownership model | "role owners are fine." | Role-only owners are accepted for current Epic 2 domain artifacts. Named owners remain recommended before public launch, incident operations, KPI accountability, or formal release readiness claims. | Resolved for current Epic 2 clean-pass scope. |
+| Browser/component/accessibility tooling | "not needed for now but you can mark it as something for later." | New browser, rendered-component, visual regression, or accessibility execution tooling is not required now. Static dependency-free smoke checks remain current local evidence; richer tooling is future scope. | Resolved for current MVP clean-pass scope. |
+
+Decision record: `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`.
+
 ## Locally Remediated
 
 | Area | Previous blocker | Remediation | Evidence |
@@ -34,25 +45,17 @@ Epic 2 Phase 01 remains locally certified for publication, but the domain qualit
 
 | Blocker | Why it cannot be closed from current repo evidence | Needed from owner or external evidence |
 | --- | --- | --- |
-| Controlled user-test results | The repository has a user-testing plan and template, but no completed result summary. | Provide controlled user-test results or approve a documented decision that clean pass does not require user-test evidence yet. |
-| Numeric Product success thresholds | PRD metric signals exist, but no pass/fail thresholds or public-readiness thresholds are approved. | Provide thresholds for success, public readiness, and release-readiness claims, or approve deferral from clean-pass scope. |
-| Business KPI formulas, targets, data sources, baselines, and owners | Business artifacts intentionally mark these as `TBD`; no analytics or owner source exists locally. | Provide KPI formulas, target values, data sources, baselines, and owner roles/names. |
-| Named or approved role-only owners | Business, Operations, Design, and support owners are mostly role-only. | Approve role-only ownership as sufficient for clean pass or provide named owners/decision makers. |
-| Production/preview/staging hosting and deployment evidence | No hosting provider, deployment target, staging/production URLs, or production deployment runbook exists. | Provide deployment/hosting evidence or approve production readiness as out of scope for clean pass. |
-| Runtime observability, alerting, health checks, incident ownership | CI/local validation exists, but no runtime monitoring provider, alert destination, dashboard, health endpoint, uptime check, or incident owner exists. | Provide observability/incident evidence or approve out-of-scope status for clean pass. |
-| Secrets/access, backup/restore, compliance/support readiness | No production secrets/access model, backup/restore process, compliance review, support model, or provider-terms review exists. | Provide policies/reviews or approve these as future work that should not block clean pass. |
-| Native production release path | Expo app config exists, but no EAS/native production build/release path or store evidence exists. | Provide native release plan/config evidence or approve native production readiness as out of scope for clean pass. |
-| Interactive accessibility and visual execution evidence | Static source-level accessibility and contrast smoke exists, but no keyboard/focus/screen-reader/native visual execution evidence exists. | Approve an interactive/manual accessibility evidence scope or provide completed evidence. |
-| Interactive browser route/component/E2E evidence | Unit tests, web export, and static web export smoke pass, but no interactive browser route-flow E2E, rendered component tests, or completed manual smoke artifact exists. | Approve dependency/tooling additions or accept a manual smoke report as sufficient for clean pass. |
+| Public/production readiness scope | The owner asked for clarification, but has not yet decided whether clean pass must prove launch readiness. This affects hosting, deployment, rollback, observability, incident response, secrets/access, backup/restore, support/compliance, and native release evidence. | Approve public/production readiness as future scope for MVP clean pass, or provide the missing launch-readiness evidence. |
+| Numeric Product success thresholds | PRD metric signals exist, user testing is deferred for MVP, but no pass/fail thresholds or public-readiness thresholds are approved. | Provide thresholds for success, public readiness, and release-readiness claims, or approve deferral from clean-pass scope. |
+| Business KPI formulas, targets, data sources, and baselines | Business artifacts intentionally mark formulas, targets, baselines, and data sources as `TBD`; role-only owners are now accepted. | Provide KPI formulas, target values, data sources, and baselines, or approve measurement evidence as future scope for MVP clean pass. |
+| Safe reason-chip owner confirmation | Product docs now permit up to 3 safe result-card reason chips, but the latest owner input explicitly confirmed only Rzeszow scope. | Confirm the safe reason-chip rule explicitly if strict owner approval is required, or keep the rule source-backed by Product docs. |
 
 ## Owner Questions
 
-1. Should clean pass require public/production readiness, or should production hosting, observability, incident response, secrets/access, backup/restore, support, compliance, and native release remain explicit future-scope non-blockers?
-2. Do you approve the current MVP Product decisions: fixed/default Rzeszow only, no manual location input, and up to 3 safe reason chips on result cards?
-3. Can you provide controlled user-test results and Product success thresholds, or should clean pass explicitly defer these until after controlled testing?
-4. Are role-only owners sufficient for clean pass, or should the domain artifacts require named owners for Product, Business, Operations, Design, Testing, support, incidents, and KPIs?
-5. Should I add local browser/component/accessibility tooling to create stronger evidence, or should I avoid dependency/tooling changes and use documented manual smoke evidence only?
+1. Should public/production readiness be future scope for Epic 2 MVP clean pass? Recommended answer: yes, because Epic 2 is a knowledge-domain/artifact epic, not a launch-readiness certification.
+2. Should numeric Product success thresholds and Business KPI formulas, target values, data sources, and baselines be future scope for MVP clean pass? Recommended answer: yes, unless measurement readiness is required now.
+3. Do you explicitly approve the already documented rule allowing up to 3 safe result-card reason chips, or should it remain source-backed by Product docs rather than owner-confirmed?
 
 ## Next Action
 
-Do not change the domain quality verdict to unconditional pass until the owner questions are resolved and the affected domain artifacts, contradiction report, knowledge gap report, quality report, Epic 3 handoff, validation evidence, and phase certificate are refreshed.
+Do not change the domain quality verdict to unconditional pass until the remaining owner questions are resolved and the affected domain artifacts, contradiction report, knowledge gap report, quality report, Epic 3 handoff, validation evidence, and phase certificate are refreshed.
