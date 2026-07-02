@@ -1,0 +1,20 @@
+{
+  "certificate_type": "final_epic_release_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-2",
+  "version": "v0.2.0",
+  "target_branch": "main",
+  "target_sha": "f768aaf2efc79c5ead323788d864e0a442ff953e",
+  "created_at": "2026-07-02T20:54:44Z",
+  "phase_certificates_reviewed": [
+    "docs/epics/epic-2/certificates/phase-01-certificate.json"
+  ],
+  "summary": "Final release readiness review passed for epic-2 v0.2.0. The checked-out target branch is main at f768aaf2efc79c5ead323788d864e0a442ff953e, which is the merge commit for PR #12 from epic/epic-2. The only reviewed phase certificate is present, valid, PASS, push_allowed true, has no blocking findings, and certifies phase work commit 108d42639b41ee00f5ebc3a0565976c7b5a92c76, which is included in the target history. The delta from the certified phase-work commit to the release target is limited to the phase certificate evidence and merge commit.",
+  "test_summary": "Workflow inputs state the phase certificate preflight, npm run typecheck, npm run lint, npm run test, and npm run build:web passed before this certification step. The phase certificate also records PASS for npm run brain:index, git diff --check, bash scripts/diff-gate.sh, npm run brain:health, and npm run brain:smoke; diff-gate covered typecheck, lint, 28 tests, web build, web export smoke, and static accessibility smoke.",
+  "security_summary": "No unresolved release-blocking security risk was found in the reviewed certificate, acceptance notes, release notes, rollback notes, or risk register. Phase evidence records npm run brain:health PASS with generated text secret scanning, and the epic did not add auth, payment, database, credential, secret, production deployment, or private-data behavior. Open Operations and Business risks are explicitly documented as future-scope readiness gaps, not shipped runtime capabilities.",
+  "migration_summary": "No database migration, data repair, backfill, persistent storage change, app data-model migration, or deployment execution is part of this release. Release workflow safety text and certificate-only release handling were changed, but no deployment or GitHub Release is performed by this certification; rollback notes cover reverting or amending the workflow before any release action if needed.",
+  "release_notes_summary": "docs/epics/epic-2/RELEASE_NOTES.md exists and is adequate for v0.2.0. It documents no user-facing app behavior changes, developer-facing Knowledge Domains, validation smoke scripts, release workflow audit text, AI Brain index refresh, no known breaking changes, no known migrations, known limitations, and validation evidence.",
+  "rollback_summary": "docs/epics/epic-2/ROLLBACK.md exists and is adequate for v0.2.0. It documents rollback actions for Knowledge Domain artifacts, validation smoke scripts, release-gate workflow changes, database rollback not applicable, feature flag rollback not applicable, platform deployment rollback not applicable because no deployment is performed, and manual recovery validation steps.",
+  "blocking_findings": [],
+  "release_allowed": true
+}
