@@ -2,7 +2,7 @@
 
 ## Rollback Strategy
 
-Rollback actions will be finalized as phase scope is approved. Until implementation begins, rollback is limited to reverting local documentation commits.
+Rollback actions cover the Epic 2 Knowledge Domain artifacts plus the validation and release-gate tooling included to publish the epic safely. No app runtime behavior, database schema, deployment target, or GitHub Release is changed by Phase 01.
 
 | Scenario | Rollback action | Owner | Expected time |
 | --- | --- | --- | --- |
@@ -14,6 +14,8 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | Operations deployment runbook overstates deployment or rollback readiness | Revert or amend the MIP-E2-OPS-003 commit before phase certification; keep hosted deployment, production rollback, migration safety, smoke tests, production access, monitoring, incident escalation, and native release gaps marked `TBD`. | `Makdolan maintainers` | `Minutes to hours` |
 | Operations observability map overstates runtime observability readiness | Revert or amend the MIP-E2-OPS-004 commit before phase certification; keep runtime logging, metrics, traces, dashboards, alerts, health checks, uptime checks, error tracking, performance monitoring, ownership, alert destination, threshold, and incident linkage gaps marked `TBD`. | `Makdolan maintainers` | `Minutes to hours` |
 | Business domain artifacts overstate demand, revenue, stakeholder, launch, compliance, partnership, or support readiness | Revert or amend the MIP-E2-BIZ-001 commit before phase certification; keep user-test results, KPI thresholds, named stakeholders, monetization approval, cost model, go-to-market plan, compliance review, support model, and partnership readiness marked `TBD`. | `Makdolan maintainers` | `Minutes to hours` |
+| Validation smoke scripts or `diff-gate` behavior regress local validation | Revert or amend the validation-script commit, rerun `bash scripts/diff-gate.sh`, and keep prior validation commands as the fallback until the smoke scripts are fixed. | `Makdolan maintainers` | `Minutes to hours` |
+| `create-github-release` workflow audit text or certificate-only commit handling is incorrect | Revert or amend `.github/workflows/create-github-release.yml`, rerun workflow syntax/local review where available, and do not run release creation until final certification passes on `main`. | `Makdolan maintainers` | `Minutes to hours` |
 
 ## Database Rollback Notes
 
@@ -36,6 +38,7 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | Web | `Not applicable during startup` | No deployment is performed. |
 | iOS | `Not applicable during startup` | No native release is performed. |
 | Android | `Not applicable during startup` | No native release is performed. |
+| GitHub Release | `Do not run create-github-release; revert or amend workflow/docs before final certification` | Phase 01 changes release workflow safety only; release creation remains a separate post-merge, final-certified action from `main`. |
 
 ## Manual Recovery Notes
 
@@ -43,11 +46,12 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | --- | --- | --- |
 | Verify local branch and workspace before phase planning. | `Makdolan maintainers` | `git branch --show-current`; `test -d docs/epics/epic-2` |
 | Verify Knowledge Domains can be removed without app behavior impact. | `Makdolan maintainers` | Domain changes are under `.ai/brain/domains/` plus docs/memory routing only. |
-| Verify Operations domain rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-001 changes are documentation/AI Brain artifacts only; no source code, workflow, deployment, or release files are modified. |
-| Verify Operations environment map rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-002 changes are documentation/AI Brain artifacts only; no source code, workflow, deployment config, `.env.local`, or release file is modified. |
-| Verify Operations deployment runbook rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-003 changes are documentation/AI Brain artifacts only; no source code, workflow, deployment config, migration, secret, `.env.local`, or release file is modified. |
-| Verify Operations observability map rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-004 changes are documentation/AI Brain artifacts only; no source code, workflow, deployment config, monitoring provider, alert config, secret, `.env.local`, or release file is modified. |
-| Verify Business domain rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-BIZ-001 changes are documentation/AI Brain artifacts only; no source code, product behavior, analytics, monetization, payment, support tooling, deployment config, secret, `.env.local`, or release file is modified. |
+| Verify Operations domain rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-001 changes are documentation/AI Brain artifacts only; related release-gate workflow changes are tracked separately in this rollback plan. |
+| Verify Operations environment map rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-002 changes are documentation/AI Brain artifacts only; no deployment config, `.env.local`, or release execution is modified. |
+| Verify Operations deployment runbook rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-003 changes are documentation/AI Brain artifacts only; no migration, secret, `.env.local`, or deployment target is modified. |
+| Verify Operations observability map rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-OPS-004 changes are documentation/AI Brain artifacts only; no monitoring provider, alert config, secret, `.env.local`, or deployment target is modified. |
+| Verify Business domain rollback does not affect app runtime. | `Makdolan maintainers` | MIP-E2-BIZ-001 changes are documentation/AI Brain artifacts only; no product behavior, analytics, monetization, payment, support tooling, deployment target, secret, or `.env.local` is modified. |
+| Verify validation and release-gate tooling rollback. | `Makdolan maintainers` | Re-run `bash scripts/diff-gate.sh`; confirm `.github/workflows/create-github-release.yml` still requires final certification before any release action. |
 
 ## Rollback Validation
 
@@ -55,4 +59,4 @@ Rollback actions will be finalized as phase scope is approved. Until implementat
 | --- | --- | --- |
 | Rollback path reviewed | yes | `reviewed for phase-01 local certification on 2026-07-02` |
 | Data safety reviewed | when applicable | `not applicable during startup` |
-| Release notes align with rollback notes | yes | `aligned for phase-01 local certification on 2026-07-02; final release alignment remains pending final certification` |
+| Release notes align with rollback notes | yes | `aligned for phase-01 recertification on 2026-07-02, including validation smoke scripts and release workflow correction; final release alignment remains pending final certification` |

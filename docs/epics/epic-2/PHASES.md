@@ -6,7 +6,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Phase number | Phase name | Goal | Expected files/components | Acceptance criteria | Required tests | Local certificate status | GitHub PR status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `phase-01` | `phase-01-knowledge-domains` | Create source-aware Knowledge Domains for Epic 2. | `.ai/brain/domains/`, AI Brain routing docs, Epic 2 workspace, AI Brain memory. | All eight domains exist with required files, source maps, rules, dependencies, open questions, validation reports, contradictions/gaps, and Epic 3 handoff. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` | `pending-certificate` | `not-opened` |
+| `phase-01` | `phase-01-knowledge-domains` | Create source-aware Knowledge Domains for Epic 2 and required release-gate updates. | `.ai/brain/domains/`, AI Brain routing docs, Epic 2 workspace, AI Brain memory, validation smoke scripts, release workflow. | All eight domains exist with required files, source maps, rules, dependencies, open questions, validation reports, contradictions/gaps, Epic 3 handoff, current release/rollback notes, and corrected release workflow audit text. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh`; `npm run brain:smoke` | `PASS; certificate evidence in certificates/phase-01-certificate.json` | `open: https://github.com/Vescik/makdolan-mvp/pull/12` |
 
 ## Phase Details
 
@@ -18,9 +18,9 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `phase-01-knowledge-domains` |
 | Goal | Convert scattered project knowledge into structured, source-aware, validated domain knowledge for Product, UX, Design, Architecture, Development, Testing, Operations, and Business. |
 | Owner | `Makdolan maintainers` |
-| Status | `implemented-pending-local-certificate` |
+| Status | `implemented-certified-pr-open` |
 | Local certificate path | `certificates/phase-01-certificate.json` |
-| GitHub PR URL | `not-opened` |
+| GitHub PR URL | `https://github.com/Vescik/makdolan-mvp/pull/12` |
 
 #### Scope
 
@@ -70,7 +70,8 @@ Use this file to track phase planning, local certification status, and GitHub PR
 #### Non-Goals
 
 - Do not implement app feature behavior.
-- Do not add dependencies, remote services, vector search, embeddings, MCP, automation activation, CI changes, deployment, PR, push, or release.
+- Do not add dependencies, remote services, vector search, embeddings, MCP, automation activation, deployment, or GitHub Release.
+- Do not change app runtime behavior; release-gate workflow and validation-script changes are limited to publication safety for this epic.
 - Do not treat generated summaries as source of truth.
 
 #### Acceptance Criteria

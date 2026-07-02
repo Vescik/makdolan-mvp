@@ -23,8 +23,8 @@ Epic 2 is done only when every applicable item below is complete and supported b
 | `npm run lint` | yes | `PASS via bash scripts/diff-gate.sh on 2026-07-02` |
 | `npm run test` | yes | `PASS via bash scripts/diff-gate.sh on 2026-07-02; 28 tests passed` |
 | `npm run build:web` | yes for web/app changes | `PASS via bash scripts/diff-gate.sh on 2026-07-02` |
-| GitHub Actions required checks | yes before merge | `pending` |
-| Remote Codex review | when configured | `pending` |
+| GitHub Actions required checks | yes before merge | `PR #12 open; required checks must pass for the current head before merge` |
+| Remote Codex review | when configured | `Remote Codex review ran on 2026-07-02 and returned P1 fixes; fixes are documented here and require remote rerun before merge` |
 
 ## Required Security Checks
 
@@ -41,12 +41,13 @@ Epic 2 is done only when every applicable item below is complete and supported b
 | Document | Required? | Status | Notes |
 | --- | --- | --- | --- |
 | `EPIC.md` | yes | `started` | Epic identity and startup scope recorded. |
-| `PHASES.md` | yes | `implemented-pending-local-certificate` | Phase 01 Knowledge Domains scope, acceptance evidence, validation evidence, and certificate requirement recorded. |
+| `PHASES.md` | yes | `implemented-certified-pr-open` | Phase 01 Knowledge Domains scope, release-gate updates, acceptance evidence, validation evidence, PR URL, and certificate requirement recorded. |
 | `ACCEPTANCE.md` | yes | `updated` | Epic-level and Phase 01 definition of done recorded. |
 | `RELEASE_NOTES.md` | yes | `updated` | Developer-facing domain-layer note recorded. |
 | `ROLLBACK.md` | yes | `updated` | Phase 01 rollback considerations recorded. |
 | `RISK_REGISTER.md` | yes | `updated` | Phase 01 risks recorded. |
 | AI Brain memory update | when meaningful durable context changed | `updated` | Implementation history entry recorded for Knowledge Domains. |
+| Release-gate workflow notes | yes for PR publication fixes | `updated` | Release notes and rollback notes cover validation smoke scripts, `diff-gate` behavior, and `create-github-release` workflow correction. |
 
 ## Phase 01 Acceptance
 

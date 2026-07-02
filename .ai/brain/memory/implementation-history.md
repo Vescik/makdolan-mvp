@@ -1969,3 +1969,24 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 phase certification readiness.
+
+## 2026-07-02: Epic 2 Remote Review P1 Fixes
+
+- Memory ID: `memory-implementation-2026-07-02-epic-2-remote-review-p1-fixes`.
+- Status: `active`.
+- Created: 2026-07-02.
+- Last reviewed: 2026-07-02.
+- Review after: 2026-08-02.
+- Changed: Addressed remote `epic_pr_codex_review` P1 findings on PR #12 after OpenAI quota was restored and the remote reviewer produced a substantive verdict.
+- Changed: Updated Epic 2 phase status in `EPIC.md`, `PHASES.md`, and `ACCEPTANCE.md` so the workspace records PR #12 as open, Phase 01 as implemented/certified for PR evidence, and required remote checks as merge blockers until they pass for the current head.
+- Changed: Expanded `RELEASE_NOTES.md` and `ROLLBACK.md` to cover validation smoke scripts, `diff-gate` behavior, AI Brain index refresh, and the `create-github-release` workflow correction instead of presenting the PR as documentation-only.
+- Changed: Corrected `.github/workflows/create-github-release.yml` release-body certification text to distinguish `Certified target SHA` from `Certificate storage SHA` when the final certificate is stored in a certificate-only commit.
+- Source evidence: remote Codex review artifact from GitHub Actions run `28616812096`, job `84868298780`.
+- Source evidence: `.github/workflows/create-github-release.yml`.
+- Source evidence: `docs/epics/epic-2/EPIC.md`, `docs/epics/epic-2/PHASES.md`, `docs/epics/epic-2/ACCEPTANCE.md`, `docs/epics/epic-2/RELEASE_NOTES.md`, and `docs/epics/epic-2/ROLLBACK.md`.
+- Files or areas: `.github/workflows/create-github-release.yml`, `docs/epics/epic-2/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: pending in current working set; run `npm run brain:index`, `bash scripts/diff-gate.sh`, `npm run brain:health`, `npm run brain:smoke`, refresh the Phase 01 certificate, then rerun PR #12 remote gates before merge.
+- Review: Remote P1 findings were treated as blocking and no merge/final certification was attempted before local fixes and recertification.
+- Supersedes: stale Phase 01 status fields that still said `pending-certificate` or `not-opened`.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 2 remote PR review fixes.

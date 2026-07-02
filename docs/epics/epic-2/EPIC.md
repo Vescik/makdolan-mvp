@@ -21,7 +21,7 @@ Phase scope is not defined yet. Add approved product, technical, documentation, 
 
 | Item | Description | Owner | Status |
 | --- | --- | --- | --- |
-| `phase-01-knowledge-domains` | Implement Layer 2 Knowledge Domains for Product, UX, Design, Architecture, Development, Testing, Operations, and Business. | `Makdolan maintainers` | `implemented-pending-local-certificate` |
+| `phase-01-knowledge-domains` | Implement Layer 2 Knowledge Domains for Product, UX, Design, Architecture, Development, Testing, Operations, and Business. | `Makdolan maintainers` | `implemented-certified-pr-open` |
 
 ## Non-Goals
 
@@ -53,7 +53,7 @@ Phase scope is not defined yet. Add approved product, technical, documentation, 
 
 | Field | Value |
 | --- | --- |
-| Status | `phase-01-implemented-pending-local-certificate` |
+| Status | `phase-01-implemented-certified-pr-open` |
 | Current phase | `phase-01-knowledge-domains` |
 | Last updated | `2026-07-02` |
 | Last reviewed by | `Codex` |

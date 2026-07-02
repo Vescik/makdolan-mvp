@@ -161,7 +161,8 @@ jobs:
             "## Certification",
             "",
             `Final certificate: ${certPath}`,
-            `Target SHA: ${currentSha}`,
+            `Certified target SHA: ${cert.target_sha}`,
+            `Certificate storage SHA: ${currentSha}`,
           ].join("\n");
 
           fs.writeFileSync(".github-release-body.md", releaseBody);

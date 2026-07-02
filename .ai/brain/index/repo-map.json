@@ -2473,7 +2473,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 173319,
+      "sizeBytes": 175527,
       "categories": [
         "important",
         "doc"
@@ -3273,7 +3273,7 @@
     },
     {
       "path": ".github/workflows/create-github-release.yml",
-      "sizeBytes": 8716,
+      "sizeBytes": 8785,
       "categories": [
         "config"
       ],
@@ -3625,7 +3625,7 @@
     },
     {
       "path": "docs/epics/epic-2/ACCEPTANCE.md",
-      "sizeBytes": 21255,
+      "sizeBytes": 21672,
       "categories": [
         "important",
         "doc"
@@ -3642,7 +3642,7 @@
     },
     {
       "path": "docs/epics/epic-2/certificates/phase-01-certificate.json",
-      "sizeBytes": 2505,
+      "sizeBytes": 2628,
       "categories": [
         "important"
       ],
@@ -3659,7 +3659,7 @@
     },
     {
       "path": "docs/epics/epic-2/EPIC.md",
-      "sizeBytes": 2673,
+      "sizeBytes": 2657,
       "categories": [
         "important",
         "doc"
@@ -3668,7 +3668,7 @@
     },
     {
       "path": "docs/epics/epic-2/PHASES.md",
-      "sizeBytes": 42517,
+      "sizeBytes": 42932,
       "categories": [
         "important",
         "doc"
@@ -3677,7 +3677,7 @@
     },
     {
       "path": "docs/epics/epic-2/RELEASE_NOTES.md",
-      "sizeBytes": 1771,
+      "sizeBytes": 2839,
       "categories": [
         "important",
         "doc"
@@ -3695,7 +3695,7 @@
     },
     {
       "path": "docs/epics/epic-2/ROLLBACK.md",
-      "sizeBytes": 5621,
+      "sizeBytes": 6785,
       "categories": [
         "important",
         "doc"
