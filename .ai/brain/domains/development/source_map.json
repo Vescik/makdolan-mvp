@@ -12,11 +12,11 @@
       "path": "package.json, package-lock.json",
       "source_class": "config",
       "source_subtype": "package manifest and lockfile",
-      "usage": "Current scripts, npm package-manager evidence, runtime dependencies, development dependencies, and Expo entrypoint.",
+      "usage": "Current scripts, including smoke:web-export, npm package-manager evidence, runtime dependencies, development dependencies, and Expo entrypoint.",
       "authority": "Primary source for local commands and dependency declarations.",
       "confidence": "High",
       "freshness": "Current",
-      "last_verified": "2026-06-30",
+      "last_verified": "2026-07-02",
       "risks": [
         "Dependency versions can become stale; package scripts do not prove remote CI success."
       ],
@@ -131,11 +131,11 @@
       "path": "scripts/",
       "source_class": "config",
       "source_subtype": "local shell and Node tooling",
-      "usage": "Local validation, epic startup, phase certificate checks, hooks, workflow linting, and Codex loop helper commands.",
+      "usage": "Local validation, static web export smoke, epic startup, phase certificate checks, hooks, workflow linting, and Codex loop helper commands.",
       "authority": "Primary source for local developer workflow scripts.",
       "confidence": "High",
       "freshness": "Current",
-      "last_verified": "2026-06-30",
+      "last_verified": "2026-07-02",
       "risks": [
         "Scripts may enforce policy locally but do not prove remote branch protection state."
       ],

@@ -62,6 +62,16 @@
         "npm run brain:health",
         "bash scripts/diff-gate.sh"
       ]
+    },
+    {
+      "area": "Web export smoke evidence",
+      "previous_blocker": "Web export shell and route entrypoints were not checked by a repeatable local command.",
+      "evidence": [
+        "scripts/smoke-web-export.mjs",
+        "package.json",
+        "scripts/diff-gate.sh",
+        "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md"
+      ]
     }
   ],
   "still_blocking_clean_pass": [
@@ -74,7 +84,7 @@
     "Secrets/access, backup/restore, compliance/support readiness",
     "Native production release path",
     "Accessibility and visual execution evidence",
-    "Browser route/component/E2E evidence"
+    "Interactive browser route/component/E2E evidence"
   ],
   "owner_questions": [
     "Should clean pass require public/production readiness, or should production hosting, observability, incident response, secrets/access, backup/restore, support, compliance, and native release remain explicit future-scope non-blockers?",

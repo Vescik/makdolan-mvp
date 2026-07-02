@@ -12,11 +12,11 @@
       "path": "package.json",
       "source_class": "config",
       "source_subtype": "npm scripts",
-      "usage": "Runnable local validation scripts: typecheck, test, lint, build:web, brain:index, brain:health, and related helpers.",
+      "usage": "Runnable local validation scripts: typecheck, test, lint, build:web, smoke:web-export, brain:index, brain:health, and related helpers.",
       "authority": "Primary source for runnable validation scripts.",
       "confidence": "High",
       "freshness": "Current",
-      "last_verified": "2026-06-30",
+      "last_verified": "2026-07-02",
       "risks": [
         "Scripts do not prove remote CI pass by themselves."
       ],
@@ -182,7 +182,7 @@
       "path": "docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md",
       "source_class": "canonical",
       "source_subtype": "local validation result",
-      "usage": "Command-level validation evidence for Epic 2 clean-pass remediation, including JSON/source structure checks, AI Brain smoke checks, index, health, and diff gate evidence.",
+      "usage": "Command-level validation evidence for Epic 2 clean-pass remediation, including JSON/source structure checks, AI Brain smoke checks, index, health, diff gate, and web export smoke evidence.",
       "authority": "Primary source for the recorded 2026-07-02 local command validation results.",
       "confidence": "High",
       "freshness": "Current",
@@ -192,6 +192,23 @@
       ],
       "limitations": [
         "Must not be used as browser E2E, manual smoke, native, accessibility compliance, production, or release readiness evidence."
+      ]
+    },
+    {
+      "id": "TEST-SRC-012",
+      "path": "scripts/smoke-web-export.mjs",
+      "source_class": "script",
+      "source_subtype": "web export smoke",
+      "usage": "Dependency-free validation for dist/index.html, referenced JS and favicon assets, Metro metadata, and Expo Router source entrypoints after web export.",
+      "authority": "Primary source for static web export smoke behavior.",
+      "confidence": "High",
+      "freshness": "Current",
+      "last_verified": "2026-07-02",
+      "risks": [
+        "Static export smoke does not execute the app in a browser and does not prove route navigation, rendered UI state, keyboard/focus behavior, or screen-reader behavior."
+      ],
+      "limitations": [
+        "Must be paired with manual smoke or browser E2E before route-flow readiness claims."
       ]
     }
   ],
@@ -379,6 +396,7 @@
     "Use .github/workflows/*.yml for configured remote gate definitions, not remote pass evidence.",
     "Use docs/testing/MANUAL_SMOKE_CHECKLIST.md for manual smoke requirements.",
     "Use docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md for clean-pass remediation command evidence only.",
+    "Use scripts/smoke-web-export.mjs for static web export shell and route-entrypoint checks, not interactive browser E2E.",
     "Use validation-profiles.md for profile selection and evidence format.",
     "Use acceptance_criteria_quality_report.md/json to identify criteria quality gaps before converting Product acceptance criteria into tests."
   ]

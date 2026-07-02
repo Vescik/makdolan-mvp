@@ -26,6 +26,7 @@ Machine-readable source map: `source_map.json`.
 | `.ai/brain/governance/validation-profiles.md` | canonical | Validation profile selection and evidence format. | High | Current |
 | `docs/testing/MANUAL_SMOKE_CHECKLIST.md` | canonical | Manual smoke requirements, not completed smoke evidence. | High | Current |
 | `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md` | canonical | Local command validation evidence for clean-pass remediation; does not prove browser/manual/native/accessibility or production readiness. | High | Current |
+| `scripts/smoke-web-export.mjs` | script | Dependency-free web export smoke for exported shell, referenced assets, favicon, Metro metadata, and route entrypoint source files. | High | Current |
 | `project-context/TEST_STRATEGY.md`, `docs/VERIFY_MATRIX.md` | canonical supporting | Broad test levels and verification matrix. | Medium | Current |
 | Other domain artifacts | generated | Cross-domain routing and gap discovery only. | Medium | Current |
 
@@ -49,5 +50,6 @@ Machine-readable source map: `source_map.json`.
 
 - Use tests, package scripts, gate scripts, and workflows for current executable coverage/gate claims.
 - Use `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md` as local command evidence for clean-pass remediation only.
+- Use `npm run smoke:web-export` for static web export shell and route-entrypoint evidence; do not treat it as interactive browser E2E.
 - Use manual smoke and strategy docs for required or missing coverage, not completed evidence unless a run is recorded.
 - Use generated domain artifacts only to route gaps back to original sources.

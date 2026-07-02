@@ -891,8 +891,8 @@ Key files:
 
 ### `scripts`
 
-- Files: 9
-- Source: 1
+- Files: 10
+- Source: 2
 - Tests: 0
 - Docs: 0
 - Configs: 0
@@ -905,6 +905,7 @@ Key files:
 - `scripts/hooks/pre-push`
 - `scripts/install-hooks.sh`
 - `scripts/lint-workflows.mjs`
+- `scripts/smoke-web-export.mjs`
 - `scripts/start-epic.sh`
 - `scripts/verify-local.sh`
 

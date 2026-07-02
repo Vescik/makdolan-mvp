@@ -16,12 +16,12 @@ Metadata:
 
 | Source | Class | Use | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
-| `package.json` | config | Scripts and dependencies. | High | Current |
+| `package.json` | config | Scripts, including `smoke:web-export`, and dependencies. | High | Current |
 | `app/` | source code | Expo Router routes. | High | Current |
 | `src/domain/recommendations/` | source code/tests | Recommendation logic and tests. | High | Current |
 | `src/screens/` | source code/tests | Screen implementation and budget validation. | High | Current |
 | `src/ui/` | source code | Shared UI primitives. | High | Current |
-| `scripts/verify-local.sh`, `scripts/diff-gate.sh` | tooling | Local validation gates. | High | Current |
+| `scripts/verify-local.sh`, `scripts/diff-gate.sh`, `scripts/smoke-web-export.mjs` | tooling | Local validation gates and static web export smoke. | High | Current |
 | `.agents/skills/` | adapter/tooling | Local Codex workflow skills. | Medium | Current |
 
 ## Missing Sources

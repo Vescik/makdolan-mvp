@@ -45,7 +45,7 @@ As of 2026-07-02, local remediation work has updated Product, Architecture, and 
 
 The quality verdict remains `PASS_WITH_DOWNSTREAM_BLOCKERS` rather than unconditional pass. Owner decisions and external evidence are still required for user-test results, numeric success thresholds, Business KPI evidence, production/preview/native readiness, observability, secrets/access, support/compliance, accessibility execution evidence, and browser/component/E2E evidence. See `.ai/brain/domains/clean_pass_remediation_report.md`.
 
-Additional local validation evidence is recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. This strengthens command-level evidence for the domain artifact layer but does not prove manual route smoke, browser E2E, native smoke, accessibility execution, production deployment, observability, user-test results, or Business KPI readiness.
+Additional local validation evidence is recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. Static web export smoke is provided by `scripts/smoke-web-export.mjs` and wired into `scripts/diff-gate.sh`. This strengthens command-level evidence for the domain artifact layer and exported web shell but does not prove interactive manual route smoke, browser E2E, native smoke, accessibility execution, production deployment, observability, user-test results, or Business KPI readiness.
 
 ## Scoring Policy
 

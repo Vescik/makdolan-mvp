@@ -47,7 +47,8 @@ Metadata:
 | `npm run brain:smoke` | yes | `PASS` | Passed on 2026-07-02 with `RESULT: PASS (7 smoke groups)` for AI Brain helper script smoke fixtures. Evidence recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. |
 | Clean-pass remediation `npm run brain:index` | yes | `PASS` | Passed on 2026-07-02 during clean-pass remediation; refreshed `.ai/brain/index/`. Evidence recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. |
 | Clean-pass remediation `npm run brain:health` | yes | `PASS` | Passed on 2026-07-02 with 0 errors and 0 warnings. Evidence recorded in `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md`. |
-| Clean-pass remediation `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-07-02 after `docs/testing/LOCAL_VALIDATION_RESULTS_2026-07-02.md` was added; diff hygiene, staged diff hygiene, untracked hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. |
+| Clean-pass remediation `bash scripts/diff-gate.sh` | yes | `PASS` | Passed on 2026-07-02 after `npm run smoke:web-export` was added to the gate; diff hygiene, staged diff hygiene, untracked hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, `npm run build:web`, and `npm run smoke:web-export` passed. |
+| `npm run smoke:web-export` | yes | `PASS` | Passed on 2026-07-02 after a fresh `npm run build:web`; verified exported web shell, referenced JS bundle, favicon, Metro metadata, and root/preferences/results/details/profile route entrypoint source files. |
 
 ## Automated Test Evidence
 
@@ -62,7 +63,7 @@ Metadata:
 
 | Gap ID | Gap | Release impact | Owner | Required before | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `TEST-VAL-GAP-001` | No automated route/browser/native E2E tests. | Blocks route-flow readiness without manual smoke evidence. | Quality lead; Engineering lead | Broader user testing or release readiness. | manual smoke checklist; repo inspection | High | Current |
+| `TEST-VAL-GAP-001` | No interactive route/browser/native E2E tests. Static web export smoke exists. | Blocks route-flow readiness without manual smoke or browser E2E evidence. | Quality lead; Engineering lead | Broader user testing or release readiness. | manual smoke checklist; repo inspection; `scripts/smoke-web-export.mjs` | High | Current |
 | `TEST-VAL-GAP-002` | No component/widget rendered tests. | Blocks component-library readiness and weakens UI regression coverage. | Quality lead; Design system owner | Broad UI/component changes. | Design component map | High | Current |
 | `TEST-VAL-GAP-003` | Accessibility evidence is requirements-only, not completed validation. | Blocks accessibility readiness claims. | Quality lead; UX researcher | Accessibility readiness or release claims. | UX accessibility audit | High | Current |
 | `TEST-VAL-GAP-004` | No visual regression, screenshot baseline, or contrast report. | Blocks visual readiness claims. | Quality lead; Design system owner | Visual regression-sensitive work. | Design domain; manual smoke checklist | High | Current |

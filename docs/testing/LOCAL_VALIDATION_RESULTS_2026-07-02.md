@@ -26,15 +26,16 @@ It does not claim browser E2E, completed manual UI smoke, native iOS/Android smo
 | --- | --- | --- | --- |
 | `node` JSON/source structure check | PASS | Parsed `.ai/brain/domains/domain_quality_report.json`, `.ai/brain/domains/clean_pass_remediation_report.json`, Product/Architecture/Design source maps, and source-of-truth resolver JSON; verified required clean-pass report and minimal Design authority files exist. | Touched machine-readable domain artifacts are parseable and required remediation files exist. |
 | `npm run brain:smoke` | PASS | `RESULT: PASS (7 smoke groups)` for create-context-pack, create-repo-index, search-brain, analyze-impact, health-check, validate-automation-activation, and update-memory smoke groups. | AI Brain helper scripts pass isolated smoke fixtures. |
-| `npm run brain:index` | PASS | Indexed 470 files across 87 directories and refreshed `.ai/brain/index/`. | AI Brain index generation works after remediation artifacts were added. |
+| `npm run brain:index` | PASS | Indexed 472 files across 87 directories and refreshed `.ai/brain/index/`. | AI Brain index generation works after remediation artifacts and web export smoke tooling were added. |
 | `npm run brain:health` | PASS | Metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan passed with 0 errors and 0 warnings. | AI Brain governance health checks pass. |
-| `bash scripts/diff-gate.sh` | PASS | Diff hygiene, staged diff hygiene, untracked hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, and `npm run build:web` passed. | Current local TypeScript, lint, unit tests, and web export pass. |
+| `bash scripts/diff-gate.sh` | PASS | Diff hygiene, staged diff hygiene, untracked hygiene, `npm run typecheck`, `npm run lint`, 28 Vitest tests, `npm run build:web`, and `npm run smoke:web-export` passed. | Current local TypeScript, lint, unit tests, web export, and static export smoke pass. |
+| `npm run smoke:web-export` | PASS | After a fresh `npm run build:web`, verified `dist/`, `dist/index.html`, Makdolan title, Expo root element, referenced JS bundle, `favicon.ico`, Metro metadata, and Expo Router source entrypoints for root, preferences, results, recommendation details, and profile preferences. | Exported web shell, favicon asset, metadata, and source route entrypoints are present after web export. |
 
 ## Remaining Unproven Evidence
 
 | Area | Status | Reason |
 | --- | --- | --- |
-| Browser route/manual UI smoke | Not proven | The repository has `docs/testing/MANUAL_SMOKE_CHECKLIST.md`, but no completed browser route run is recorded in this artifact. |
+| Browser route/manual UI smoke | Partially proven | Static web export shell and source route entrypoints are checked by `npm run smoke:web-export`, but no interactive browser route run through budget -> preferences -> results -> details is recorded. |
 | Automated browser E2E | Not present | The repository has no Playwright, Cypress, Testing Library, or equivalent browser test harness. Adding one requires explicit test-infrastructure approval. |
 | Rendered component tests | Not present | Current Vitest tests cover domain logic and helper functions, not rendered React Native Web components. |
 | Accessibility execution evidence | Not proven | Source-level accessibility props exist, but keyboard, focus, screen-reader, contrast, and touch-target checks have not been executed and recorded. |
@@ -46,4 +47,4 @@ It does not claim browser E2E, completed manual UI smoke, native iOS/Android smo
 
 ## Clean-Pass Impact
 
-This evidence strengthens local validation confidence for the domain artifact layer and AI Brain helper scripts. It does not by itself convert Epic 2 from `PASS_WITH_DOWNSTREAM_BLOCKERS` to unconditional clean pass because the remaining blockers require owner decisions, completed user testing, UI/accessibility execution evidence, production/operations evidence, or approved scope deferrals.
+This evidence strengthens local validation confidence for the domain artifact layer, AI Brain helper scripts, and exported web shell. It does not by itself convert Epic 2 from `PASS_WITH_DOWNSTREAM_BLOCKERS` to unconditional clean pass because the remaining blockers require owner decisions, completed user testing, interactive UI/accessibility execution evidence, production/operations evidence, or approved scope deferrals.
