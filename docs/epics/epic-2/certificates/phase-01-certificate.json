@@ -4,56 +4,55 @@
   "epic_id": "epic-2",
   "phase": "phase-01",
   "branch": "epic/epic-2",
-  "head_sha": "83bf2cd908897cd98106921c9dee4a6d4662d82d",
+  "head_sha": "0b9aa1a88d66145677afc9ed3a66701afbd6cbc7",
   "base_branch": "main",
   "base_sha": "ba25891e21eceb52fd1313c99698ffce9edf8560",
-  "created_at": "2026-07-02T17:51:46Z",
-  "summary": "Reviewed Epic 2 Phase 01 Knowledge Domains local branch state. Phase 01 created source-aware Product, UX, Design, Architecture, Development, Testing, Operations, and Business domain artifacts, cross-domain maps, contradiction and gap reports, Epic 3 handoff/impact seeds, quality report, epic workspace updates, AI Brain memory, and certification-readiness evidence. This certificate covers local phase publication readiness only; it is not final epic release certification.",
+  "created_at": "2026-07-02T19:03:56.869Z",
+  "summary": "Phase 01 completed Epic 2 Knowledge Domains for the Makdolan MVP, including domain artifacts for Product, UX, Design, Architecture, Development, Testing, Operations, and Business; cross-domain dependency, contradiction, gap, and Epic 3 seed maps; clean-pass quality updates; and release workflow handling for final certificate storage commits.",
   "tests_run": [
-    "Certification readiness structural check: PASS; verified eight domains, required files, source confidence/freshness, checked Phase 01 acceptance criteria, domain quality score 81, and Epic 3 readiness score 78.",
-    "npm run brain:index: PASS; indexed 466 files across 86 directories.",
-    "npm run brain:health: PASS; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan passed with 0 errors and 0 warnings.",
-    "bash scripts/diff-gate.sh: PASS; git diff --check, staged diff hygiene, untracked hygiene, npm run typecheck, npm run lint, npm run test, and npm run build:web passed.",
-    "npm run test: PASS via diff-gate; 4 test files passed and 28 tests passed.",
-    "npm run build:web: PASS via diff-gate; Expo web export completed."
+    {
+      "command": "npm run brain:index",
+      "result": "PASS",
+      "notes": "Indexed 474 files across 87 directories."
+    },
+    {
+      "command": "npm run brain:health",
+      "result": "PASS",
+      "notes": "0 errors, 0 warnings."
+    },
+    {
+      "command": "bash scripts/diff-gate.sh",
+      "result": "PASS",
+      "notes": "diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed."
+    },
+    {
+      "command": "npm run brain:smoke",
+      "result": "PASS",
+      "notes": "7 smoke groups passed."
+    }
   ],
   "files_reviewed": [
     "AGENTS.md",
     "docs/epic-branch-policy.md",
     "docs/local-phase-certification.md",
-    ".ai/brain/governance/security-preflight.md",
-    ".ai/brain/governance/validation-profiles.md",
-    ".ai/brain/domains/domain_quality_report.md",
-    ".ai/brain/domains/domain_quality_report.json",
-    ".ai/brain/domains/epic_2_acceptance_report.md",
-    ".ai/brain/domains/epic_3_handoff_packet.md",
-    ".ai/brain/domains/epic_3_impact_analysis_seed_map.md",
-    ".ai/brain/domains/contradiction_report.md",
-    ".ai/brain/domains/knowledge_gap_report.md",
-    ".ai/brain/domains/domain_registry.yaml",
-    ".ai/brain/domains/product/domain.yaml",
-    ".ai/brain/domains/ux/domain.yaml",
-    ".ai/brain/domains/design/domain.yaml",
-    ".ai/brain/domains/architecture/domain.yaml",
-    ".ai/brain/domains/development/domain.yaml",
-    ".ai/brain/domains/testing/domain.yaml",
-    ".ai/brain/domains/operations/domain.yaml",
-    ".ai/brain/domains/business/domain.yaml",
-    ".ai/brain/memory/implementation-history.md",
     "docs/epics/epic-2/EPIC.md",
     "docs/epics/epic-2/PHASES.md",
     "docs/epics/epic-2/ACCEPTANCE.md",
     "docs/epics/epic-2/RELEASE_NOTES.md",
     "docs/epics/epic-2/ROLLBACK.md",
-    "docs/epics/epic-2/RISK_REGISTER.md"
+    "docs/epics/epic-2/RISK_REGISTER.md",
+    "docs/epics/epic-2/certificates/phase-01-certificate.json",
+    "docs/knowledge-domains/",
+    ".github/workflows/create-github-release.yml",
+    ".ai/brain/index/repo-map.json"
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
-    "Final epic release certification is not yet allowed because the branch has not been pushed, no GitHub PR exists, required GitHub checks have not run, remote Codex review has not run, required human review has not completed, the epic has not merged to main, and final-release-certificate.json does not exist.",
-    "The domain quality report verdict is PASS_WITH_DOWNSTREAM_BLOCKERS. The blockers affect downstream Epic 3 reasoning, production readiness, public launch, monetization, and final release claims; they do not block local Phase 01 Knowledge Domains publication because the gaps are explicitly recorded with source, confidence, freshness, owner routing, and recommended fixes.",
-    "Local bounded codex review attempts for several prompt slices timed out or returned partial results. Captured actionable findings were fixed and deterministic validation passed after fixes; this certificate is based on Codex's current local certification audit plus passing deterministic gates.",
-    "No app feature code, dependency, CI, deployment, database, auth, payment, push, PR, merge, or release change is included in Phase 01.",
-    "GitHub Actions, branch protection, remote Codex review, and human review remain authoritative merge gates after publication."
+    "Public and production readiness evidence is explicitly future scope for the MVP knowledge-domain epic.",
+    "Numeric Product success thresholds and Business KPI formulas, targets, data sources, and baselines are explicitly future scope.",
+    "Role-only owners are accepted for MVP knowledge-domain artifacts.",
+    "Browser, component, and accessibility automation beyond existing static smoke coverage is deferred for later tooling.",
+    "Final epic release certification and GitHub Release creation remain separate post-merge gates and must run from main."
   ],
   "push_allowed": true
 }
