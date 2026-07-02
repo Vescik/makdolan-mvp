@@ -3273,7 +3273,7 @@
     },
     {
       "path": ".github/workflows/create-github-release.yml",
-      "sizeBytes": 7880,
+      "sizeBytes": 8716,
       "categories": [
         "config"
       ],
@@ -3554,7 +3554,7 @@
     },
     {
       "path": "docs/epic-branch-policy.md",
-      "sizeBytes": 14955,
+      "sizeBytes": 15322,
       "categories": [
         "important",
         "doc"
