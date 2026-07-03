@@ -2283,7 +2283,7 @@ Each entry should include:
 - Validation: `npm run brain:search:validate`: PASS.
 - Validation: `npm run brain:context:validate`: PASS.
 - Validation: `npm run brain:impact:validate`: PASS for 10 deterministic cases.
-- Validation: Final eight-domain JSON search smokes plus `KC-006`, `KG-IMP-001`, and `qzzxxyyzzppqq` no-result smoke: PASS.
+- Validation: Final eight-domain JSON search smokes plus `KC-006`, `KG-IMP-001`, and a dynamic unpersisted no-result token smoke: PASS.
 - Validation: Final Maker context, Checker context, and Operations impact JSON smokes: PASS.
 - Validation: JSONL parse checks for `failed_queries.jsonl` and `search_feedback_log.jsonl`: PASS.
 - Validation: `npm run brain:index`: PASS; indexed 520 files across 95 directories.
@@ -2294,3 +2294,36 @@ Each entry should include:
 - Supersedes: Phase 05-era documentation that treated all Phase 06 search-evolution work as future.
 - Superseded by: none.
 - Memory note: Local Epic 3 acceptance can pass after Phase 06 certification, but GitHub PR checks, remote review, merge, final release certificate, and GitHub Release readiness remain separate gates.
+
+## 2026-07-03: Epic 3 Phase 06 Checker Fixes
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-06-checker-fixes`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Resolved Phase 06 checker findings by clarifying canonical hand-authored records/contracts versus generated advisory outputs.
+- Changed: Expanded `epic_3_acceptance_report.md` with final status, capability readiness, blockers, warnings, known limitations, source-of-truth compliance, and recommended next step.
+- Changed: Expanded `intelligence_capability_matrix.md` with phase, status, command/artifact, validation evidence, limitations, and next-epic dependency for each capability.
+- Changed: Added concrete `weak_result`, `stale_result`, and `low_confidence_result` search-feedback records and clarified historical no-result records are not future proof tokens after commit.
+- Changed: Replaced committed-token no-result validation evidence with a dynamic unpersisted random token validation pattern.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_acceptance_report.md`.
+- Source evidence: `.ai/brain/intelligence/validation/intelligence_capability_matrix.md`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/failed_queries.jsonl`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/search_feedback_log.jsonl`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/retrieval_metrics.md`.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_final_validation_report.md`.
+- Source evidence: `.ai/brain/intelligence/validation/validation_checklist.md`.
+- Files or areas: `.ai/brain/intelligence/`, `.ai/brain/memory/implementation-history.md`, `docs/epics/epic-3/`.
+- Validation: JSONL parse checks for `failed_queries.jsonl` and `search_feedback_log.jsonl`: PASS.
+- Validation: Required search feedback signal records for `blocked_result`, `contradictory_result`, `stale_result`, `weak_result`, and `low_confidence_result`: PASS.
+- Validation: Dynamic unpersisted no-result token search: PASS.
+- Validation: `npm run brain:search:validate`, `npm run brain:context:validate`, `npm run brain:impact:validate`, and `npm run brain:smoke`: PASS.
+- Validation: `npm run brain:index`: PASS; indexed 521 files across 95 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS; typecheck, lint, 28 Vitest tests, web export, web export smoke, and static a11y smoke passed.
+- Review: This is a Phase 06 checker-fix documentation/artifact correction. It does not implement runtime product behavior, runtime search feedback logging, automatic query learning, automatic synonym application, Epic 4 Agent Harness behavior, Epic 5 behavior, remote services, MCP, embeddings, vector DB, external APIs, autonomous SDLC behavior, or source-of-truth overwrites.
+- Supersedes: stale Phase 06 checker evidence that treated committed no-result tokens as reusable no-result proof and conflated canonical hand-authored records with generated advisory outputs.
+- Superseded by: none.
+- Memory note: Requires Phase 06 recertification after validation.

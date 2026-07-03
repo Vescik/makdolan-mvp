@@ -267,7 +267,7 @@ npm --silent run brain:search -- "Operations release rollback certificate" --lim
 npm --silent run brain:search -- "Business KPI monetization hypothesis" --limit=3 --json
 npm --silent run brain:search -- "KC-006 future Architecture services conflict" --limit=3 --json
 npm --silent run brain:search -- "KG-IMP-001 backend API provider contracts missing" --limit=3 --json
-npm --silent run brain:search -- "xqzvzzqplm" --limit=3 --json
+node -e 'const { spawnSync } = require("node:child_process"); const q = `nr${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`; const r = spawnSync("npm", ["--silent", "run", "brain:search", "--", q, "--limit=3", "--json"], { encoding: "utf8" }); if (r.status !== 0) process.exit(r.status); const j = JSON.parse(r.stdout); if (j.result_count !== 0) process.exit(1); console.log("dynamic no-result search: PASS");'
 npm --silent run brain:context -- "Epic 3 final Maker handoff" --json --mode=maker --intent=handoff --domain=Product --limit=5
 npm --silent run brain:context -- "Epic 3 final Checker handoff" --json --mode=checker --intent=review --domain=Testing --limit=5
 npm --silent run brain:impact -- "Epic 3 final handoff readiness and release validation" --json --target=epic-3-final-validation --entity-type=release --domain=Operations --mode=checker --depth=3

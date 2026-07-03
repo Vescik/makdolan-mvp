@@ -34,7 +34,7 @@ This report does not prove production, public, native, release, merge, or GitHub
 | Business/KPI lookup | `npm --silent run brain:search -- "Business KPI monetization hypothesis" --limit=3 --json` | Business evidence appears. | 3 results; top `docs/epics/epic-2/PHASES.md`. | PASS | Business assumptions remain advisory. |
 | Contradiction lookup | `npm --silent run brain:search -- "KC-006 future Architecture services conflict" --limit=3 --json` | Contradictions remain visible. | 3 results with contradiction IDs in envelope/result metadata. | PASS | Direct source inspection required. |
 | Knowledge-gap lookup | `npm --silent run brain:search -- "KG-IMP-001 backend API provider contracts missing" --limit=3 --json` | Gaps remain visible. | 3 results with gap IDs in envelope/result metadata. | PASS | Backend API contract remains a blocker. |
-| No-result signal | `npm --silent run brain:search -- "qzzxxyyzzppqq" --limit=3 --json` | Zero results become an improvement signal. | 0 results for an unlogged random token. The logged `xqzvzzqplm` signal is now discoverable as a failed-query log record. | PASS | Runtime logging deferred. |
+| No-result signal | Dynamic unpersisted random token generated at runtime, then searched with `npm --silent run brain:search -- "$TOKEN" --limit=3 --json` | Zero results become an improvement signal without committing the exact token into searchable repo text. | 0 results for the generated token. Logged tokens are not reused as proof because committed evidence makes them searchable. | PASS | Runtime logging deferred. |
 | Maker context packet | `npm --silent run brain:context -- "Epic 3 final Maker handoff" --json --mode=maker --intent=handoff --domain=Product --limit=5` | Maker packet is generated. | Packet parsed with 5 sources, warnings, human review, and `safe_to_proceed=false`. | PASS | Advisory only. |
 | Checker context packet | `npm --silent run brain:context -- "Epic 3 final Checker handoff" --json --mode=checker --intent=review --domain=Testing --limit=5` | Checker packet is generated. | Packet parsed with 5 sources, warnings, human review, and `safe_to_proceed=false`. | PASS | Advisory only. |
 | Impact report | `npm --silent run brain:impact -- "Epic 3 final handoff readiness and release validation" --json --target=epic-3-final-validation --entity-type=release --domain=Operations --mode=checker --depth=3` | Impact report is generated. | Report parsed with direct/indirect impacts, dependency paths, release warnings, human review, and advisory source-of-truth status. | PASS | Not release readiness. |
@@ -48,7 +48,7 @@ This report does not prove production, public, native, release, merge, or GitHub
 | `npm run brain:impact:validate` | PASS |
 | `npm run brain:smoke` | PASS |
 | JSONL parse checks for `search_evolution/*.jsonl` | PASS |
-| `npm run brain:index` | PASS; indexed 520 files across 95 directories |
+| `npm run brain:index` | PASS; indexed 521 files across 95 directories |
 | `npm run brain:health` | PASS; 0 errors, 0 warnings |
 | `git diff --check` | PASS |
 | `bash scripts/diff-gate.sh` | PASS; typecheck, lint, 28 Vitest tests, web export, web export smoke, and static a11y smoke passed |

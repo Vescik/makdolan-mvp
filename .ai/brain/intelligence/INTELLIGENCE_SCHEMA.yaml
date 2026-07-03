@@ -165,4 +165,4 @@ future_phase_notes:
   phase_03: Authority-aware ranking implemented.
   phase_04: Context packet generation implemented.
   phase_05: Impact/dependency reasoning certified locally.
-  phase_06: Search-evolution policy artifacts and final local validation reporting implemented pending local certificate commit.
+  phase_06: Search-evolution policy artifacts and final local validation reporting certified locally.

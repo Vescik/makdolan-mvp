@@ -466,7 +466,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | `npm run brain:context:validate` | yes | `PASS` | Required before certificate. |
 | `npm run brain:impact:validate` | yes | `PASS` | Required before certificate. |
 | Final eight-domain JSON search smokes | yes | `PASS` | Product, UX, Design, Architecture, Development, Testing, Operations, Business. |
-| Contradiction, gap, and no-result JSON search smokes | yes | `PASS` | `KC-006`, `KG-IMP-001`, and `xqzvzzqplm`. |
+| Contradiction, gap, and no-result JSON search smokes | yes | `PASS` | `KC-006`, `KG-IMP-001`, and a dynamically generated unpersisted random token. |
 | Maker/Checker context packet smokes | yes | `PASS` | Final handoff context validation. |
 | Operations impact JSON smoke | yes | `PASS` | Final handoff/readiness impact validation. |
 | JSONL parse checks for search-evolution logs | yes | `PASS` | Required before certificate. |
