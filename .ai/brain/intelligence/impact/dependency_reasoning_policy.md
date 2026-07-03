@@ -11,7 +11,7 @@ Metadata:
 | authority | Defines deterministic dependency reasoning rules for Phase 05 local graph-backed impact reports. |
 | domain | AI Brain impact |
 | created | 2026-07-02 |
-| last_reviewed | 2026-07-02 |
+| last_reviewed | 2026-07-03 |
 | review_after | 2026-08-02 |
 
 ## Purpose
@@ -58,14 +58,18 @@ Dependency reasoning must stop and report blockers when a change touches:
 
 Impact reports must include:
 
-- `matched_domains` with owner roles and confidence.
-- `dependency_edges` with source and target domains.
-- `impacted_files` with reason and source class.
-- `validation_recommendations`.
+- `report_id`, `generated_at`, `generated_by`, `query`, `change_target`, `target_domain`, `target_domains`, `target_entity_type`, `mode`, and `traversal_depth`.
+- `impact_summary`, `affected_domains`, `direct_impacts`, `indirect_impacts`, and `dependency_paths`.
+- `high_impact_dependencies`, `hidden_dependencies`, `circular_dependencies`, `weak_evidence_dependencies`, and `missing_owner_dependencies`.
+- `risks`, `blockers`, `open_questions`, `validation_requirements`, `tests_or_checks`, `operations_checks`, `business_impacts`, and `release_readiness_warnings`.
 - `contradictions`.
 - `gaps`.
-- `risk_level`.
+- `confidence_summary`, `freshness_summary`, `metadata_missing`, and `suggested_next_files`.
+- `assumptions_not_allowed`.
 - `stop_conditions`.
-- `next_actions`.
+- `safe_to_proceed` and `human_review_required`.
+- `source_records`, `graph_inputs_used`, `graph_normalization`, `domain_quality_findings`, `warnings`, and `validation`.
+
+Generated impact reports must normalize graph domains to canonical single-domain values. If a seed relationship references multiple domains, the report generator must split that relationship into deterministic per-domain graph edges instead of emitting semicolon-combined domain names.
 
 Generated impact reports must not edit source-of-truth docs, mark themselves as canonical implementation evidence, or claim that a change is safe without validation.

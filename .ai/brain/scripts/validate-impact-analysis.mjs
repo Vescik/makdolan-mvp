@@ -1,49 +1,12 @@
 #!/usr/bin/env node
 /* global console */
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import process from "node:process";
 
-const REQUIRED_TOP_LEVEL_FIELDS = [
-  "report_id",
-  "generated_at",
-  "generated_by",
-  "query",
-  "change_target",
-  "target_domain",
-  "target_entity_type",
-  "impact_summary",
-  "affected_domains",
-  "direct_impacts",
-  "indirect_impacts",
-  "dependency_paths",
-  "high_impact_dependencies",
-  "hidden_dependencies",
-  "circular_dependencies",
-  "weak_evidence_dependencies",
-  "missing_owner_dependencies",
-  "risks",
-  "blockers",
-  "gaps",
-  "contradictions",
-  "open_questions",
-  "validation_requirements",
-  "tests_or_checks",
-  "operations_checks",
-  "business_impacts",
-  "release_readiness_warnings",
-  "confidence_summary",
-  "freshness_summary",
-  "metadata_missing",
-  "suggested_next_files",
-  "assumptions_not_allowed",
-  "stop_conditions",
-  "safe_to_proceed",
-  "human_review_required",
-  "source_records",
-  "graph_inputs_used",
-  "graph_normalization",
-  "validation",
-];
+const IMPACT_SCHEMA_PATH = ".ai/brain/intelligence/impact/impact_report.schema.json";
+const impactSchema = JSON.parse(readFileSync(IMPACT_SCHEMA_PATH, "utf8"));
+const REQUIRED_TOP_LEVEL_FIELDS = impactSchema.required;
 
 const cases = [
   {
@@ -197,6 +160,33 @@ const cases = [
       (report) => assertNonEmpty(report.circular_dependencies, "circular dependencies"),
     ],
   },
+  {
+    name: "Multi-domain seed normalization",
+    args: [
+      "Operations release readiness production deployment observability native release",
+      "--json",
+      "--target=release-readiness",
+      "--entity-type=release",
+      "--domain=Operations",
+      "--mode=checker",
+      "--depth=3",
+    ],
+    checks: [
+      (report) => assertNoCompositeDomains(report, "multi-domain normalization"),
+      (report) =>
+        assertIncludes(
+          report.direct_impacts.map((item) => item.dependency_id),
+          "E3-REL-025:development-to-operations",
+          "normalized Development to Operations relationship",
+        ),
+      (report) =>
+        assertIncludes(
+          report.indirect_impacts.map((item) => item.target_domain),
+          "Business",
+          "normalized Business indirect impact",
+        ),
+    ],
+  },
 ];
 
 function runImpact(args) {
@@ -224,6 +214,21 @@ function assertEquals(actual, expected, label) {
   assert(Object.is(actual, expected), `Expected ${label} to be ${expected}; got ${actual}.`);
 }
 
+function assertNoCompositeDomains(report, label) {
+  const values = [
+    report.target_domain,
+    ...(report.target_domains || []),
+    ...(report.affected_domains || []).map((item) => item.domain),
+    ...(report.direct_impacts || []).map((item) => item.target_domain),
+    ...(report.indirect_impacts || []).map((item) => item.target_domain),
+    ...(report.dependency_paths || []).flatMap((item) => item.domains || []),
+    ...(report.source_records || []).flatMap((item) => item.domain || []),
+  ].filter(Boolean);
+
+  const compositeValues = values.filter((value) => String(value).includes(";"));
+  assert(compositeValues.length === 0, `Expected no composite domain values for ${label}; got ${JSON.stringify(compositeValues)}.`);
+}
+
 function validateCommonShape(report, caseName) {
   for (const field of REQUIRED_TOP_LEVEL_FIELDS) {
     assert(Object.prototype.hasOwnProperty.call(report, field), `${caseName}: missing top-level field ${field}.`);
@@ -245,6 +250,7 @@ function validateCommonShape(report, caseName) {
   assertEquals(report.validation.source_of_truth_status, "generated_advisory_not_source_of_truth", `${caseName}: source-of-truth status`);
   assertIncludes(report.release_readiness_warnings.map((item) => item.readiness_area), "local_validation", `${caseName}: local validation warning`);
   assertIncludes(report.release_readiness_warnings.map((item) => item.readiness_area), "production_readiness", `${caseName}: production readiness warning`);
+  assertNoCompositeDomains(report, `${caseName}: normalized domains`);
 }
 
 for (const validationCase of cases) {

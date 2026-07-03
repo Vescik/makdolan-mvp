@@ -190,6 +190,7 @@ Phase 05 implements deterministic local impact/dependency reasoning. Validate th
 - Reports include query, change target, target domain, target entity type, impact summary, affected domains, direct impacts, indirect impacts, dependency paths, high-impact dependencies, hidden dependencies, circular dependencies, weak-evidence dependencies, missing-owner dependencies, risks, blockers, gaps, contradictions, open questions, validation requirements, tests/checks, operations checks, business impacts, release-readiness warnings, confidence summary, freshness summary, metadata missing, suggested next files, assumptions not allowed, stop conditions, safe-to-proceed, and human-review flags.
 - Reports separate direct impacts from indirect impacts.
 - Reports use `.ai/brain/domains/cross_domain_dependency_map.json` and `.ai/brain/domains/epic_3_impact_analysis_seed_map.json`.
+- Reports normalize semicolon-combined seed domains into deterministic single-domain graph edges and report values.
 - Reports surface contradictions, knowledge gaps, weak evidence, missing owners, hidden dependencies, and circular dependencies when local data matches the target.
 - Release-readiness output distinguishes local validation from integration validation, staging readiness, production readiness, and unknown readiness.
 - Reports include validation recommendations and stop conditions.
@@ -206,6 +207,7 @@ npm --silent run brain:impact -- "Budget-first search product feature change" --
 npm --silent run brain:impact -- "KC-006 future Architecture services conflict" --json --target=future-service-contract --entity-type=api --domain=Architecture --depth=2
 npm --silent run brain:impact -- "KG-IMP-001 backend API provider contracts missing" --json --target=backend-api-contract --entity-type=api --domain=Architecture --depth=3
 npm run brain:impact:validate
+npm --silent run brain:impact -- "Operations release readiness production deployment observability native release" --json --target=release-readiness --entity-type=release --domain=Operations --mode=checker --depth=3
 npm run brain:search -- "budget" --limit=3
 npm --silent run brain:search -- "Product MVP budget recommendation" --limit=5 --json
 npm run brain:search:validate

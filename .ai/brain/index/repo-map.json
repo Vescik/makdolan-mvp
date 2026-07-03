@@ -2338,7 +2338,7 @@
     },
     {
       "path": ".ai/brain/intelligence/impact/dependency_reasoning_policy.md",
-      "sizeBytes": 3262,
+      "sizeBytes": 4187,
       "categories": [
         "important",
         "doc"
@@ -2427,7 +2427,7 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/impact_analysis_validation_report.md",
-      "sizeBytes": 4980,
+      "sizeBytes": 5333,
       "categories": [
         "important",
         "doc"
@@ -2454,7 +2454,7 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/validation_checklist.md",
-      "sizeBytes": 10872,
+      "sizeBytes": 11204,
       "categories": [
         "important",
         "doc"
@@ -2644,7 +2644,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 198728,
+      "sizeBytes": 201248,
       "categories": [
         "important",
         "doc"
@@ -2999,7 +2999,7 @@
     },
     {
       "path": ".ai/brain/scripts/analyze-impact.mjs",
-      "sizeBytes": 51162,
+      "sizeBytes": 52278,
       "categories": [
         "important",
         "source"
@@ -3090,7 +3090,7 @@
     },
     {
       "path": ".ai/brain/scripts/validate-impact-analysis.mjs",
-      "sizeBytes": 9121,
+      "sizeBytes": 10141,
       "categories": [
         "important",
         "source"
@@ -3984,7 +3984,7 @@
     },
     {
       "path": "docs/epics/epic-3/PHASES.md",
-      "sizeBytes": 29624,
+      "sizeBytes": 30153,
       "categories": [
         "important",
         "doc"
@@ -3993,7 +3993,7 @@
     },
     {
       "path": "docs/epics/epic-3/RELEASE_NOTES.md",
-      "sizeBytes": 5077,
+      "sizeBytes": 5317,
       "categories": [
         "important",
         "doc"

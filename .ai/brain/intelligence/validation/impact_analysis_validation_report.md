@@ -51,12 +51,14 @@ Generated impact reports are advisory. They are not source of truth and do not p
 | Business KPI impact | Business impacts and relevant contradictions. |
 | Contradiction-driven blocker | `KC-006`, blockers, and unsafe-to-proceed behavior. |
 | Missing owner and circular dependency surfacing | Missing owner report and circular dependency report. |
+| Multi-domain seed normalization | Semicolon-combined seed domains are split into deterministic single-domain graph edges and report values. |
 
 Every case also validates:
 
-- Required top-level impact report fields.
+- Required top-level impact report fields from `impact_report.schema.json`.
 - `cross_domain_dependency_map.json` and `epic_3_impact_analysis_seed_map.json` are listed in `graph_inputs_used`.
 - `impact_summary.advisory_only` is `true`.
+- `target_domain`, `target_domains`, affected domains, impact-item domains, dependency path domains, and source-record domains do not contain semicolon-combined domain values.
 - Release-readiness warnings include local validation and production readiness.
 - No external services, embeddings, vector DB, MCP, Phase 06 search evolution, or Epic 4 Agent Harness behavior are enabled.
 - `source_of_truth_status` is `generated_advisory_not_source_of_truth`.

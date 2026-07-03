@@ -2230,3 +2230,29 @@ Each entry should include:
 - Supersedes: none.
 - Superseded by: none.
 - Memory note: This is a standing policy for future local subagent delegation, not approval for future phase implementation or autonomous SDLC.
+
+## 2026-07-03: Epic 3 Phase 05 Checker Fixes Before Phase 06
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-05-checker-fixes`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Aligned `dependency_reasoning_policy.md` output rules with the Phase 05 `impact_report.schema.json` and generated `brain:impact --json` report shape.
+- Changed: Normalized semicolon-combined seed map domains into deterministic single-domain impact graph edges and report values.
+- Changed: Expanded `brain:impact:validate` to derive required top-level fields from `impact_report.schema.json` and cover multi-domain seed normalization.
+- Changed: Updated Phase 05 workspace and release notes so local Phase 05 certification is not reported as pending after recertification.
+- Source evidence: `.ai/brain/scripts/analyze-impact.mjs`.
+- Source evidence: `.ai/brain/scripts/validate-impact-analysis.mjs`.
+- Source evidence: `.ai/brain/intelligence/impact/dependency_reasoning_policy.md`.
+- Source evidence: `.ai/brain/intelligence/validation/impact_analysis_validation_report.md`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/scripts/`, `.ai/brain/intelligence/impact/`, `.ai/brain/intelligence/validation/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: `node --check .ai/brain/scripts/analyze-impact.mjs` and `node --check .ai/brain/scripts/validate-impact-analysis.mjs`: PASS.
+- Validation: `npm run brain:impact:validate`: PASS for 10 deterministic cases including multi-domain seed normalization.
+- Validation: Phase 05 Product, `KC-006`, `KG-IMP-001`, Operations normalization, human-readable search, JSON search, Markdown context, and Checker JSON context smokes: PASS.
+- Validation: `npm run brain:search:validate`, `npm run brain:context:validate`, `npm run brain:index`, `npm run brain:health`, `git diff --check`, and `bash scripts/diff-gate.sh`: PASS.
+- Review: Required by Epic 3 Phase 05 checker failure before Phase 06; no Phase 06 search evolution, Epic 4 Agent Harness behavior, remote service, MCP, embedding, vector DB, external API, autonomous SDLC, or product runtime change is introduced.
+- Supersedes: stale Phase 05 checker evidence that allowed composite report domains and stale Phase 05 certification status in workspace docs.
+- Superseded by: none.
+- Memory note: This is a Phase 05 acceptance fix and recertification step, not Phase 06 implementation.

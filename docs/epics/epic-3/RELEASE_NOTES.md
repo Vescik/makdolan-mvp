@@ -27,7 +27,7 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | Impact and dependency reports | Local maintainers can generate deterministic JSON impact reports from Epic 2 dependency maps, seed maps, gaps, contradictions, and domain metadata. | Use `npm --silent run brain:impact -- "query" --json --target=... --domain=... --depth=2`. |
 | Search JSON validator | Phase 02 adds deterministic validation for eight domain queries plus contradiction and gap lookups. | `npm run brain:search:validate` |
 | Context packet validator | Phase 04 adds deterministic validation for Maker/Checker packets, gaps, contradictions, metadata preservation, generated-output warnings, and Phase 05 guardrails. | `npm run brain:context:validate` |
-| Impact analysis validator | Phase 05 adds deterministic validation for Product, UX, Design, API/data, Testing, Operations, Business, contradiction, gap, missing-owner, and circular dependency cases. | `npm run brain:impact:validate` |
+| Impact analysis validator | Phase 05 adds deterministic validation for Product, UX, Design, API/data, Testing, Operations, Business, contradiction, gap, missing-owner, circular dependency, and multi-domain normalization cases. | `npm run brain:impact:validate` |
 | Epic 4 handoff placeholder | Future Agent Harness work has an initial contract boundary. | No Epic 4 implementation in Phase 01. |
 
 ## Breaking Changes
@@ -50,6 +50,7 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | Ranking is local deterministic only | Ranking uses local metadata and does not use embeddings, vector DB, model scoring, or remote services. | Future tuning can adjust Phase 03 weights after checker review. |
 | Context packets are advisory | Consumers must inspect returned source files before implementing or reviewing; generated packets are not source of truth. | Preserve source metadata and warnings. |
 | Impact reports are advisory | Consumers must inspect source files before implementation/review; generated reports do not prove release readiness. | Preserve source metadata, dependency findings, gaps, contradictions, and readiness warnings. |
+| Multi-domain seed relationships are normalized | Seed relationships that mention multiple domains are split into deterministic single-domain report values. | Preserve canonical domain ownership and avoid semicolon-combined report domains. |
 | Phase 06 search evolution remains future work | Phase 05 does not add new search infrastructure beyond local impact/dependency reasoning. | Keep embeddings, vector DB, MCP, remote services, and Epic 4 behavior out of scope until approved. |
 
 ## Validation Summary
@@ -60,7 +61,7 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | Local Phase 02 validation | Certified locally. |
 | Local Phase 03 validation | Certified locally. |
 | Local Phase 04 validation | Certified locally. |
-| Local Phase 05 validation | Pending certificate after final validation rerun. |
+| Local Phase 05 validation | Certified locally. |
 
 ## Release Readiness
 

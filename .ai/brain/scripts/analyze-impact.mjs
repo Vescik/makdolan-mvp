@@ -158,6 +158,15 @@ function asArray(value) {
   return [value];
 }
 
+function splitDomainList(value) {
+  return unique(
+    String(value || "")
+      .split(";")
+      .map((domain) => normalizeDomainName(domain.trim()))
+      .filter(Boolean),
+  );
+}
+
 function includesToken(text, tokens) {
   const haystack = String(text || "").toLowerCase();
   return tokens.some((token) => haystack.includes(token));
@@ -224,39 +233,53 @@ function normalizeCrossDomainEdges(crossDomainMap) {
 }
 
 function normalizeSeedEdges(seedMap) {
-  return (seedMap.relationships || []).map((relationship) => ({
-    edge_id: relationship.relationship_id,
-    edge_kind: "entity_relationship",
-    source_node_id: relationship.source_entity,
-    source_label: relationship.source_label,
-    source_domain: relationship.source_domain,
-    source_entity_type: inferEntityType(relationship.source_entity, relationship.source_label, relationship.relationship_type),
-    target_node_id: relationship.target_entity,
-    target_label: relationship.target_label,
-    target_domain: relationship.target_domain,
-    target_entity_type: inferEntityType(relationship.target_entity, relationship.target_label, relationship.relationship_type),
-    relationship_type: relationship.relationship_type || "TBD",
-    impact: relationship.change_impact || "TBD",
-    evidence_status: relationship.evidence_status || (relationship.weak_evidence ? "weak" : "source-backed"),
-    confidence: relationship.confidence || "TBD",
-    freshness: {
-      last_reviewed: seedMap.last_updated || null,
-      review_after: null,
-      freshness_label: seedMap.last_updated ? "Current" : "TBD",
-      stale: "TBD",
-      source_last_updated: seedMap.last_updated || null,
-    },
-    source_path: IMPACT_SEED_MAP_PATH.split(path.sep).join("/"),
-    source_id: relationship.relationship_id,
-    owner_role: "AI Brain maintainers",
-    validation_status: relationship.weak_evidence ? "needs-review" : "partially_validated",
-    impact_level: relationship.high_impact ? "high" : "medium",
-    flags: [relationship.high_impact ? "high-impact" : "", relationship.weak_evidence ? "weak-evidence" : ""].filter(Boolean),
-    related_artifact: asArray(relationship.source),
-    related_files: asArray(relationship.source),
-    example_question: relationship.example_question || "",
-    raw: relationship,
-  }));
+  return (seedMap.relationships || []).flatMap((relationship) => {
+    const sourceDomains = splitDomainList(relationship.source_domain);
+    const targetDomains = splitDomainList(relationship.target_domain);
+    const hasCompositeDomain = sourceDomains.length > 1 || targetDomains.length > 1;
+
+    return sourceDomains.flatMap((sourceDomain) =>
+      targetDomains.map((targetDomain) => ({
+        edge_id: hasCompositeDomain
+          ? `${relationship.relationship_id}:${slugify(sourceDomain)}-to-${slugify(targetDomain)}`
+          : relationship.relationship_id,
+        edge_kind: "entity_relationship",
+        source_node_id: hasCompositeDomain
+          ? `source:${relationship.relationship_id}:${slugify(sourceDomain)}`
+          : relationship.source_entity,
+        source_label: hasCompositeDomain ? `${relationship.source_label} (${sourceDomain})` : relationship.source_label,
+        source_domain: sourceDomain,
+        source_entity_type: inferEntityType(relationship.source_entity, relationship.source_label, relationship.relationship_type),
+        target_node_id: hasCompositeDomain
+          ? `target:${relationship.relationship_id}:${slugify(targetDomain)}`
+          : relationship.target_entity,
+        target_label: hasCompositeDomain ? `${relationship.target_label} (${targetDomain})` : relationship.target_label,
+        target_domain: targetDomain,
+        target_entity_type: inferEntityType(relationship.target_entity, relationship.target_label, relationship.relationship_type),
+        relationship_type: relationship.relationship_type || "TBD",
+        impact: relationship.change_impact || "TBD",
+        evidence_status: relationship.evidence_status || (relationship.weak_evidence ? "weak" : "source-backed"),
+        confidence: relationship.confidence || "TBD",
+        freshness: {
+          last_reviewed: seedMap.last_updated || null,
+          review_after: null,
+          freshness_label: seedMap.last_updated ? "Current" : "TBD",
+          stale: "TBD",
+          source_last_updated: seedMap.last_updated || null,
+        },
+        source_path: IMPACT_SEED_MAP_PATH.split(path.sep).join("/"),
+        source_id: relationship.relationship_id,
+        owner_role: "AI Brain maintainers",
+        validation_status: relationship.weak_evidence ? "needs-review" : "partially_validated",
+        impact_level: relationship.high_impact ? "high" : "medium",
+        flags: [relationship.high_impact ? "high-impact" : "", relationship.weak_evidence ? "weak-evidence" : ""].filter(Boolean),
+        related_artifact: asArray(relationship.source),
+        related_files: asArray(relationship.source),
+        example_question: relationship.example_question || "",
+        raw: relationship,
+      })),
+    );
+  });
 }
 
 function inferEntityType(entityId, label, relationshipType) {

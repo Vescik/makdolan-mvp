@@ -10,7 +10,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | `phase-02` | `source-aware-retrieval` | Extend local Brain search with deterministic JSON retrieval output and source metadata enrichment. | `.ai/brain/scripts/search-brain.mjs`, `.ai/brain/scripts/validate-search-json.mjs`, `.ai/brain/intelligence/retrieval/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | Human-readable search still works; `--json` mode returns retrieval envelope/results with source metadata, contradictions, gaps, and eight-domain coverage; no Phase 03/04/05 behavior is added. | `node --check`, text search smoke, JSON search smoke, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
 | `phase-03` | `authority-aware-ranking` | Rank JSON retrieval results deterministically using source authority, source class, confidence, freshness, validation status, contradictions, gaps, and metadata completeness. | `.ai/brain/scripts/search-brain.mjs`, `.ai/brain/scripts/validate-search-json.mjs`, `.ai/brain/intelligence/retrieval/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | JSON results include ranking fields and deterministic ranking; canonical/current/high-confidence evidence outranks generated/advisory/stale/weak evidence when returned; contradictions and gaps remain visible; no Phase 04/05 behavior is added. | `node --check`, text search smoke, ranked JSON smoke, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
 | `phase-04` | `structured-context-packets` | Generate deterministic Maker and Checker context packets from Phase 03 ranked retrieval output. | `.ai/brain/scripts/create-context-pack.mjs`, `.ai/brain/scripts/validate-context-packet.mjs`, `.ai/brain/intelligence/context/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | `brain:context --json` outputs schema-backed packets with ranked evidence, facts, constraints, dependencies from retrieved metadata, contradictions, gaps, open questions, assumptions, validation requirements, stop conditions, summaries, missing metadata, warnings, and Phase 05 guardrails. | `node --check`, Markdown context smoke, Maker JSON smoke, Checker JSON smoke, `npm run brain:context:validate`, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
-| `phase-05` | `impact-dependency-reasoning` | Generate deterministic local impact/dependency reports from Epic 2 dependency maps, impact seed maps, ranked retrieval/context contracts, contradictions, gaps, and domain quality metadata. | `.ai/brain/scripts/analyze-impact.mjs`, `.ai/brain/scripts/validate-impact-analysis.mjs`, `.ai/brain/intelligence/impact/`, `.ai/brain/intelligence/validation/`, `package.json`, AI Brain index, memory | `brain:impact --json` outputs schema-backed reports with direct/indirect impacts, affected domains, dependency paths, high-impact/hidden/circular/weak-evidence/missing-owner dependency sections, gaps, contradictions, validation requirements, release-readiness warnings, advisory source-of-truth guardrails, and Phase 06/Epic 4 guardrails. | `node --check`, Markdown impact smoke, Product/contradiction/gap JSON smokes, `npm run brain:impact:validate`, `npm run brain:search:validate`, `npm run brain:context:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `implemented-pending-certification` | `not-opened` |
+| `phase-05` | `impact-dependency-reasoning` | Generate deterministic local impact/dependency reports from Epic 2 dependency maps, impact seed maps, ranked retrieval/context contracts, contradictions, gaps, and domain quality metadata. | `.ai/brain/scripts/analyze-impact.mjs`, `.ai/brain/scripts/validate-impact-analysis.mjs`, `.ai/brain/intelligence/impact/`, `.ai/brain/intelligence/validation/`, `package.json`, AI Brain index, memory | `brain:impact --json` outputs schema-backed reports with direct/indirect impacts, affected domains, dependency paths, high-impact/hidden/circular/weak-evidence/missing-owner dependency sections, gaps, contradictions, validation requirements, release-readiness warnings, advisory source-of-truth guardrails, normalized single-domain graph edges, and Phase 06/Epic 4 guardrails. | `node --check`, Markdown impact smoke, Product/contradiction/gap/domain-normalization JSON smokes, `npm run brain:impact:validate`, `npm run brain:search:validate`, `npm run brain:context:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
 
 ## Phase Template
 
@@ -22,7 +22,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `intelligence-layer-contracts` |
 | Goal | Create stable local contracts for retrieval, ranking policy, context packets, impact reports, validation, and Epic 4 handoff. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-certification` |
+| Status | `certified` |
 | Local certificate path | `certificates/phase-01-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -342,8 +342,8 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Path or component | Expected change | Notes |
 | --- | --- | --- |
-| `.ai/brain/scripts/analyze-impact.mjs` | Implement Phase 05 graph-backed local impact/dependency reasoning while preserving human-readable Markdown output and adding `--json`. | Uses Epic 2 graph inputs read-only. |
-| `.ai/brain/scripts/validate-impact-analysis.mjs` | Add deterministic validation cases for Phase 05 reports. | No external services or dependencies. |
+| `.ai/brain/scripts/analyze-impact.mjs` | Implement Phase 05 graph-backed local impact/dependency reasoning while preserving human-readable Markdown output and adding `--json`. | Uses Epic 2 graph inputs read-only and normalizes multi-domain seed edges into single-domain report values. |
+| `.ai/brain/scripts/validate-impact-analysis.mjs` | Add deterministic validation cases for Phase 05 reports. | No external services or dependencies; includes multi-domain seed normalization regression coverage. |
 | `package.json` | Add `brain:impact:validate`. | Local validation helper only. |
 | `.ai/brain/intelligence/impact/impact_report.schema.json` | Update impact report schema for Phase 05 fields. | Requires direct/indirect impacts, dependency findings, readiness warnings, source records, and guardrails. |
 | `.ai/brain/intelligence/impact/impact_examples.md` | Document command usage and deterministic examples. | Generated reports remain advisory. |
@@ -378,7 +378,8 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | `npm --silent run brain:impact -- "Budget-first search product feature change" --json --target=product-feature-001 --entity-type=feature --domain=Product --depth=2` | yes | `PASS` | Verifies Product direct/indirect graph report. |
 | `npm --silent run brain:impact -- "KC-006 future Architecture services conflict" --json --target=future-service-contract --entity-type=api --domain=Architecture --depth=2` | yes | `PASS` | Verifies contradiction surfacing. |
 | `npm --silent run brain:impact -- "KG-IMP-001 backend API provider contracts missing" --json --target=backend-api-contract --entity-type=api --domain=Architecture --depth=3` | yes | `PASS` | Verifies gap and blocker surfacing. |
-| `npm run brain:impact:validate` | yes | `PASS` | Verifies Product, UX, Design, API/data, Testing, Operations, Business, contradiction, gap, missing-owner, and circular dependency cases. |
+| `npm --silent run brain:impact -- "Operations release readiness production deployment observability native release" --json --target=release-readiness --entity-type=release --domain=Operations --mode=checker --depth=3` | yes | `PASS` | Verifies multi-domain seed edges are emitted as normalized single-domain report values. |
+| `npm run brain:impact:validate` | yes | `PASS` | Verifies Product, UX, Design, API/data, Testing, Operations, Business, contradiction, gap, missing-owner, circular dependency, and multi-domain normalization cases. |
 | `npm run brain:search:validate` | yes | `PASS` | Verifies Phase 03 ranked retrieval remains intact. |
 | `npm run brain:context:validate` | yes | `PASS` | Verifies Phase 04 context packet generation remains intact. |
 | `jq empty .ai/brain/intelligence/impact/impact_report.schema.json` | yes | `PASS` | Required before certificate. |
@@ -391,11 +392,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Field | Value |
 | --- | --- |
-| Status | `not-certified` |
+| Status | `certified` |
 | Certificate path | `certificates/phase-05-certificate.json` |
-| Certified HEAD SHA | `none` |
-| Verdict | `not-certified` |
-| Certified at | `none` |
+| Certified HEAD SHA | `see certificate head_sha` |
+| Verdict | `PASS` |
+| Certified at | `see certificate created_at` |
 
 #### GitHub PR Status
 
