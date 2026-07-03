@@ -11,6 +11,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | `phase-03` | `authority-aware-ranking` | Rank JSON retrieval results deterministically using source authority, source class, confidence, freshness, validation status, contradictions, gaps, and metadata completeness. | `.ai/brain/scripts/search-brain.mjs`, `.ai/brain/scripts/validate-search-json.mjs`, `.ai/brain/intelligence/retrieval/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | JSON results include ranking fields and deterministic ranking; canonical/current/high-confidence evidence outranks generated/advisory/stale/weak evidence when returned; contradictions and gaps remain visible; no Phase 04/05 behavior is added. | `node --check`, text search smoke, ranked JSON smoke, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
 | `phase-04` | `structured-context-packets` | Generate deterministic Maker and Checker context packets from Phase 03 ranked retrieval output. | `.ai/brain/scripts/create-context-pack.mjs`, `.ai/brain/scripts/validate-context-packet.mjs`, `.ai/brain/intelligence/context/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | `brain:context --json` outputs schema-backed packets with ranked evidence, facts, constraints, dependencies from retrieved metadata, contradictions, gaps, open questions, assumptions, validation requirements, stop conditions, summaries, missing metadata, warnings, and Phase 05 guardrails. | `node --check`, Markdown context smoke, Maker JSON smoke, Checker JSON smoke, `npm run brain:context:validate`, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
 | `phase-05` | `impact-dependency-reasoning` | Generate deterministic local impact/dependency reports from Epic 2 dependency maps, impact seed maps, ranked retrieval/context contracts, contradictions, gaps, and domain quality metadata. | `.ai/brain/scripts/analyze-impact.mjs`, `.ai/brain/scripts/validate-impact-analysis.mjs`, `.ai/brain/intelligence/impact/`, `.ai/brain/intelligence/validation/`, `package.json`, AI Brain index, memory | `brain:impact --json` outputs schema-backed reports with direct/indirect impacts, affected domains, dependency paths, high-impact/hidden/circular/weak-evidence/missing-owner dependency sections, gaps, contradictions, validation requirements, release-readiness warnings, advisory source-of-truth guardrails, normalized single-domain graph edges, and Phase 06/Epic 4 guardrails. | `node --check`, Markdown impact smoke, Product/contradiction/gap/domain-normalization JSON smokes, `npm run brain:impact:validate`, `npm run brain:search:validate`, `npm run brain:context:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
+| `phase-06` | `search-evolution-final-validation` | Add search-evolution policy/log artifacts, final validation reports, acceptance report, capability matrix, and final Epic 4 handoff packet. | `.ai/brain/intelligence/search_evolution/`, `.ai/brain/intelligence/validation/`, `.ai/brain/intelligence/handoff/`, `.ai/brain/scripts/smoke-check.mjs`, epic workspace, AI Brain index, memory | Search-evolution artifacts record improvement signals without runtime logging; final validation covers eight domains plus contradiction/gap/no-result/context/impact paths; acceptance report distinguishes local PASS from PR/final release readiness; no product runtime/Epic 4 behavior is added. | `node --check`, `npm run brain:smoke`, `npm run brain:search:validate`, `npm run brain:context:validate`, `npm run brain:impact:validate`, final query smokes, `npm run brain:index`, `npm run brain:health`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
 
 ## Phase Template
 
@@ -91,7 +92,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `source-aware-retrieval` |
 | Goal | Make local Brain retrieval source-aware and machine-readable while preserving existing human-readable search. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-certification` |
+| Status | `certified` |
 | Local certificate path | `certificates/phase-02-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -147,7 +148,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | --- | --- |
 | Status | `certified` |
 | Certificate path | `certificates/phase-02-certificate.json` |
-| Certified HEAD SHA | `29e65d21e7c689ad969d2e8be3f85317e99f3fdd` |
+| Certified HEAD SHA | `94c824d9efaa625d00cbfb1d29d4e8bae29460ab` |
 | Verdict | `PASS` |
 | Certified at | `2026-07-03T06:57:00Z` |
 
@@ -174,7 +175,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `authority-aware-ranking` |
 | Goal | Rank JSON retrieval results deterministically and explain the score for each result. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-certification` |
+| Status | `certified` |
 | Local certificate path | `certificates/phase-03-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -225,11 +226,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Field | Value |
 | --- | --- |
-| Status | `not-certified` |
+| Status | `certified` |
 | Certificate path | `certificates/phase-03-certificate.json` |
-| Certified HEAD SHA | `none` |
-| Verdict | `not-certified` |
-| Certified at | `none` |
+| Certified HEAD SHA | `8295c70af8090467515bcec54a1cdcda21d988b7` |
+| Verdict | `PASS` |
+| Certified at | `2026-07-03T07:18:42Z` |
 
 #### GitHub PR Status
 
@@ -334,7 +335,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `impact-dependency-reasoning` |
 | Goal | Generate deterministic local impact and dependency reports from Epic 2 graph inputs while preserving all earlier retrieval, ranking, and context behavior. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-certification` |
+| Status | `certified` |
 | Local certificate path | `certificates/phase-05-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -366,7 +367,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [x] Local validation is distinguished from production readiness.
 - [x] Generated impact reports are advisory and not source of truth.
 - [x] Epic 2 source-of-truth artifacts are consumed read-only and not overwritten.
-- [x] No embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, Phase 06 search evolution, or Epic 4 Agent Harness behavior are introduced.
+- [x] No embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, runtime search evolution, or Epic 4 Agent Harness behavior are introduced.
 
 #### Required Tests
 
@@ -412,4 +413,89 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Impact reports are generated advisory artifacts and must not replace direct source inspection.
 - Phase 05 traversal is local, deterministic, and bounded by `--depth`.
 - Release-readiness warnings distinguish local validation from integration, staging, production, and unknown readiness.
-- Phase 06 search evolution and Epic 4 Agent Harness behavior remain out of scope.
+- Runtime search evolution and Epic 4 Agent Harness behavior remain out of scope for Phase 05 impact traversal.
+
+### phase-06-search-evolution-final-validation
+
+| Field | Value |
+| --- | --- |
+| Phase number | `phase-06` |
+| Phase name | `search-evolution-final-validation` |
+| Goal | Add search-evolution policy/log artifacts, final local validation evidence, acceptance reporting, capability matrix coverage, and final Epic 4 handoff while preserving all prior Intelligence Layer behavior. |
+| Owner | `AI Brain maintainers` |
+| Status | `certified` |
+| Local certificate path | `certificates/phase-06-certificate.json` |
+| GitHub PR URL | `not-opened` |
+
+#### Expected Files Or Components
+
+| Path or component | Expected change | Notes |
+| --- | --- | --- |
+| `.ai/brain/intelligence/search_evolution/` | Add Phase 06 search-evolution README, JSONL signal logs, synonym map, policy, metrics, and backlog. | Advisory policy/log artifacts only; no runtime logging. |
+| `.ai/brain/intelligence/validation/epic_3_final_validation_report.md` | Record final local validation evidence and limitations. | Local validation is not final release readiness. |
+| `.ai/brain/intelligence/validation/epic_3_acceptance_report.md` | Record local Epic 3 acceptance decision. | Distinguishes local PASS from PR/merge/final release gates. |
+| `.ai/brain/intelligence/validation/intelligence_capability_matrix.md` | Map delivered and deferred capabilities. | Keeps forbidden capabilities explicit. |
+| `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md` | Replace placeholder with final handoff packet. | Does not start Epic 4. |
+| `.ai/brain/scripts/smoke-check.mjs` | Seed current impact analyzer graph fixtures for `brain:smoke`. | Smoke helper only; no runtime product code. |
+| `docs/epics/epic-3/` | Update phase, acceptance, release, rollback, and risk evidence. | Local epic workspace source of truth. |
+| `.ai/brain/memory/implementation-history.md` | Record durable Phase 06 memory. | Memory remains advisory. |
+
+#### Acceptance Criteria
+
+- [x] Search-evolution folder and required artifacts exist.
+- [x] Failed/no-result, weak, stale, contradictory, and low-confidence signals are represented as advisory improvement records.
+- [x] Synonym map is curated and advisory; it is not runtime learning state.
+- [x] Query improvement policy defines logging rules, hard limits, escalation, and source-of-truth protections.
+- [x] Retrieval metrics cover representative Product, UX, Design, Architecture, Development, Testing, Operations, Business, contradiction, gap, and no-result queries.
+- [x] Final validation report exists.
+- [x] Acceptance report exists and distinguishes local PASS from PR/final release readiness.
+- [x] Intelligence capability matrix exists.
+- [x] Epic 4 handoff packet is final and does not implement Epic 4 behavior.
+- [x] Existing human-readable search, JSON search, ranked retrieval, Maker/Checker context packets, and impact reports remain available.
+- [x] `brain:smoke` impact fixture reflects current graph-backed impact analyzer inputs.
+- [x] No product runtime code, remote service, MCP, embedding, vector DB, external API, autonomous SDLC, Epic 4, or Epic 5 behavior is introduced.
+- [x] Epic 2 source-of-truth artifacts are consumed read-only and not overwritten.
+
+#### Required Tests
+
+| Command or check | Required? | Expected result | Evidence |
+| --- | --- | --- | --- |
+| `node --check .ai/brain/scripts/smoke-check.mjs` | yes | `PASS` | Required before certificate. |
+| `npm run brain:smoke` | yes | `PASS` | Required before certificate. |
+| `npm run brain:search:validate` | yes | `PASS` | Required before certificate. |
+| `npm run brain:context:validate` | yes | `PASS` | Required before certificate. |
+| `npm run brain:impact:validate` | yes | `PASS` | Required before certificate. |
+| Final eight-domain JSON search smokes | yes | `PASS` | Product, UX, Design, Architecture, Development, Testing, Operations, Business. |
+| Contradiction, gap, and no-result JSON search smokes | yes | `PASS` | `KC-006`, `KG-IMP-001`, and `xqzvzzqplm`. |
+| Maker/Checker context packet smokes | yes | `PASS` | Final handoff context validation. |
+| Operations impact JSON smoke | yes | `PASS` | Final handoff/readiness impact validation. |
+| JSONL parse checks for search-evolution logs | yes | `PASS` | Required before certificate. |
+| `npm run brain:index` | yes | `PASS` | Required before certificate. |
+| `npm run brain:health` | yes | `PASS` | Required before certificate. |
+| `git diff --check` | yes | `PASS` | Required before certificate. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Required before certificate. |
+
+#### Local Certificate Status
+
+| Field | Value |
+| --- | --- |
+| Status | `certified` |
+| Certificate path | `certificates/phase-06-certificate.json` |
+| Certified HEAD SHA | `see certificate head_sha` |
+| Verdict | `PASS` |
+| Certified at | `see certificate created_at` |
+
+#### GitHub PR Status
+
+| Field | Value |
+| --- | --- |
+| PR URL | `not-opened` |
+| CI status | `not-run` |
+| Remote Codex review | `not-run` |
+| Merge status | `not-ready` |
+
+#### Phase Notes
+
+- Phase 06 final validation is local and does not replace GitHub Actions, remote Codex review, human review, merge gates, final release certification, or GitHub Release gates.
+- Search-evolution artifacts are advisory and do not enable default runtime logging, automatic query learning, or automatic synonym application.
+- Epic 4 must start from a separate approved prompt and phase plan.

@@ -18,7 +18,9 @@ Track active epic risks here. Keep resolved risks for traceability.
 | Phase 04 dependency references could be confused with Phase 05 traversal | Medium | Consumers may overread metadata-derived dependency hints as graph-backed impact analysis. | Context packet docs and validation flags state Phase 05 traversal is false; dependencies are derived only from retrieved metadata. | mitigated |
 | Phase 05 impact reports could be mistaken for source-of-truth or release approval | High | Consumers may treat generated impact output as implementation approval or production-readiness evidence. | Reports use `generated_advisory` lifecycle, advisory warnings, source records, stop conditions, human-review flags, and local/integration/staging/production readiness separation. | mitigated |
 | Phase 05 graph traversal could overclaim dependency completeness | Medium | Bounded local graph traversal can miss relationships absent from Epic 2 maps or query matches. | Reports expose graph inputs, traversal depth, weak evidence, missing owners, gaps, contradictions, and suggested next files; direct source inspection remains required. | accepted |
-| Phase 05 could accidentally drift into Phase 06 search evolution or Epic 4 orchestration | High | Scope could expand into new retrieval infrastructure or agent harness behavior before approval. | Validation flags and validator require Phase 06 and Epic 4 behavior to remain false; no embeddings, vector DB, MCP, remote services, or external APIs are introduced. | mitigated |
+| Phase 05 could accidentally drift into runtime search evolution or Epic 4 orchestration | High | Scope could expand into new retrieval infrastructure or agent harness behavior before approval. | Impact analyzer guardrails forbid runtime search evolution and Epic 4 behavior; no embeddings, vector DB, MCP, remote services, or external APIs are introduced. | mitigated |
+| Phase 06 search-evolution artifacts could be mistaken for runtime learning state | High | Future agents may assume failed-query logs, feedback logs, or synonym maps automatically change search/ranking behavior. | Phase 06 policy marks artifacts advisory, manual, and non-runtime; runtime logging, automatic learning, and automatic synonym application require later explicit approval. | mitigated |
+| Local final validation could be mistaken for final release readiness | High | Agents may skip PR checks, remote review, merge gates, or final release certification. | Acceptance and final validation reports distinguish local PASS from GitHub PR, merge, final certificate, production, native, public, and GitHub Release readiness. | mitigated |
 
 ## Risk Status Values
 
@@ -36,7 +38,7 @@ Track active epic risks here. Keep resolved risks for traceability.
 | --- | --- |
 | Review cadence | `Every phase certification` |
 | Last reviewed | `2026-07-03` |
-| Next review | `Before Phase 05 certification` |
+| Next review | `Before final release certification` |
 | Owner | `AI Brain maintainers` |
 
 ## Notes

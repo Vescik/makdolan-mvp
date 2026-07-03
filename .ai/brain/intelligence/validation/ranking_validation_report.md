@@ -106,4 +106,4 @@ The validator also retains Phase 02 coverage for JSON envelope fields, required 
 - Many current domain queries are correctly marked `blocked` because Epic 2 contradiction and gap metadata is intentionally surfaced and penalized.
 - Current source metadata has no returned `Stale` examples in the representative query set; the validator covers the `Stale` negative weight statically and covers runtime freshness penalties through `TBD`/non-current returned results.
 - Generated ranking output remains advisory and must not be treated as source of truth.
-- Phase 04 context packet generation and Phase 05 impact/dependency traversal are not implemented.
+- Phase 04 context packet generation and Phase 05 impact/dependency traversal are implemented and validated in their own later phase reports. This report remains scoped to Phase 03 ranking behavior.

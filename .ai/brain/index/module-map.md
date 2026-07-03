@@ -150,11 +150,11 @@ Key files:
 
 ### `.ai/brain/intelligence`
 
-- Files: 17
+- Files: 27
 - Source: 0
 - Tests: 0
-- Docs: 13
-- Configs: 2
+- Docs: 20
+- Configs: 4
 
 Key files:
 - `.ai/brain/intelligence/context/context_packet.schema.json`

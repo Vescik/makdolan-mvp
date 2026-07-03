@@ -23,11 +23,11 @@ Make AI Brain source-aware and deterministic enough to support retrieval, rankin
 | Source-aware retrieval | Extend local Brain search with JSON retrieval output enriched from Epic 2 source metadata, contradictions, and gaps. | AI Brain maintainers | `certified` |
 | Authority-aware ranking | Rank JSON retrieval output using deterministic source authority, source class, confidence, freshness, validation, contradiction, gap, and metadata completeness signals. | AI Brain maintainers | `certified` |
 | Structured context packets | Generate deterministic Maker and Checker context packets from ranked retrieval output. | AI Brain maintainers | `certified` |
-| Impact and dependency reasoning | Generate deterministic local impact reports from Epic 2 dependency maps, impact seed maps, contradictions, gaps, and domain quality metadata. | AI Brain maintainers | `implemented-pending-certification` |
+| Impact and dependency reasoning | Generate deterministic local impact reports from Epic 2 dependency maps, impact seed maps, contradictions, gaps, and domain quality metadata. | AI Brain maintainers | `certified` |
 | Retrieval policy | Document source-aware retrieval and authority-aware ranking rules. | AI Brain maintainers | `implemented` |
-| Context and impact examples | Provide deterministic local examples for Maker/Checker packets and impact reports. | AI Brain maintainers | `implemented-pending-certification` |
-| Validation and handoff | Add validation checklist, search/ranking/context/impact validation reports, and Epic 4 handoff placeholder. | AI Brain maintainers | `implemented-pending-certification` |
-| Later implementation phases | Phase 06 search evolution and Epic 4 Agent Harness behavior. | AI Brain maintainers | `planned` |
+| Context and impact examples | Provide deterministic local examples for Maker/Checker packets and impact reports. | AI Brain maintainers | `certified` |
+| Search evolution and final validation | Add search-evolution artifacts, final validation report, acceptance report, capability matrix, and final Epic 4 handoff packet. | AI Brain maintainers | `certified` |
+| Validation and handoff | Add validation checklist, search/ranking/context/impact/final validation reports, and Epic 4 handoff packet. | AI Brain maintainers | `certified` |
 
 ## Non-Goals
 
@@ -35,7 +35,7 @@ Make AI Brain source-aware and deterministic enough to support retrieval, rankin
 | --- | --- |
 | Product runtime feature changes | Epic 3 is AI Brain SDLC support, not user-facing Makdolan app behavior. |
 | Remote services, embeddings, vector DB, MCP, or external APIs | Current scope is deterministic and local-first unless a later approved decision changes this boundary. |
-| Phase 06 search evolution or Epic 4 Agent Harness behavior | Phase 05 implements only local impact/dependency reasoning; later agent orchestration remains future work. |
+| Runtime search evolution or Epic 4 Agent Harness behavior | Phase 06 adds policy/log artifacts and final validation only; runtime logging, automatic learning, and later agent orchestration remain future work. |
 | Source-of-truth overwrites from generated intelligence output | Generated outputs must remain advisory/navigation aids and preserve source metadata. |
 
 ## Success Measures
@@ -47,6 +47,7 @@ Make AI Brain source-aware and deterministic enough to support retrieval, rankin
 | Phase 03 ranking completeness | JSON retrieval output includes deterministic ranking score, tier, explanation, signals, penalties, and warnings. | `.ai/brain/intelligence/validation/ranking_validation_report.md`; `npm run brain:search:validate` |
 | Phase 04 context packet completeness | `brain:context --json` generates deterministic Maker and Checker packets from ranked retrieval output. | `.ai/brain/intelligence/validation/context_packet_validation_report.md`; `npm run brain:context:validate` |
 | Phase 05 impact/dependency completeness | `brain:impact --json` generates deterministic reports with direct/indirect impacts, dependency paths, dependency findings, gaps, contradictions, validation requirements, and readiness warnings. | `.ai/brain/intelligence/validation/impact_analysis_validation_report.md`; `npm run brain:impact:validate` |
+| Phase 06 final validation completeness | Search-evolution artifacts, final validation report, acceptance report, capability matrix, and Epic 4 handoff packet exist and distinguish local PASS from release readiness. | `.ai/brain/intelligence/validation/epic_3_final_validation_report.md`; `.ai/brain/intelligence/validation/epic_3_acceptance_report.md` |
 | Local determinism | No remote service, embedding, vector DB, MCP, or runtime product feature code is introduced. | Local diff inspection and validation output. |
 | AI Brain health | Health, index, diff hygiene, and full local diff gate pass before certification. | `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` |
 
@@ -69,7 +70,7 @@ Make AI Brain source-aware and deterministic enough to support retrieval, rankin
 | Field | Value |
 | --- | --- |
 | Status | `active` |
-| Current phase | `phase-05-impact-dependency-reasoning` |
+| Current phase | `phase-06-search-evolution-final-validation` |
 | Last updated | `2026-07-03` |
 | Last reviewed by | `AI Brain maintainers` |
 
@@ -80,3 +81,4 @@ Make AI Brain source-aware and deterministic enough to support retrieval, rankin
 - Phase 02 JSON retrieval output is generated/advisory and does not override canonical source files.
 - Phase 04 context packet output is generated/advisory and does not replace direct source inspection.
 - Phase 05 impact report output is generated/advisory, uses Epic 2 graph inputs read-only, and does not prove release readiness.
+- Phase 06 search-evolution artifacts are advisory policy/log artifacts and do not enable runtime logging, automatic learning, or Epic 4 behavior.

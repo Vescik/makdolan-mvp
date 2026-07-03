@@ -238,4 +238,4 @@ Expected behavior:
 - Traversal starts from matched domains/entities and is bounded by `--depth`.
 - Impact reports consume Epic 2 dependency maps and seed maps read-only; they do not overwrite those artifacts.
 - Reports surface contradictions, gaps, weak evidence, missing owners, hidden dependencies, and cycles when local graph data matches the target.
-- Reports do not implement Phase 06 search evolution, remote retrieval, embeddings, vector databases, MCP, external APIs, autonomous SDLC, or Epic 4 Agent Harness behavior.
+- Reports do not implement runtime search evolution behavior, remote retrieval, embeddings, vector databases, MCP, external APIs, autonomous SDLC, or Epic 4 Agent Harness behavior.

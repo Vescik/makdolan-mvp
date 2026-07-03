@@ -11,18 +11,18 @@ Metadata:
 | authority | Defines structured retrieval output contracts for AI Brain index, search, impact, and context workflows. |
 | domain | AI Brain retrieval |
 | created | 2026-06-26 |
-| last_reviewed | 2026-06-26 |
+| last_reviewed | 2026-07-03 |
 | review_after | 2026-07-26 |
 
 ## Purpose
 
-AI Brain retrieval must remain readable for humans and predictable for agents. Sprint 1 defines contracts before adding heavier search infrastructure.
+AI Brain retrieval must remain readable for humans and predictable for agents. Epic 3 defines local source-aware retrieval, ranking, context packet, impact, and search-evolution contracts without adding heavier search infrastructure.
 
 Do not add vector databases, embeddings, MCP servers, remote services, or network-based retrieval as part of this contract.
 
 ## Shared Retrieval Record
 
-Future structured outputs should use this shape where practical:
+Structured outputs should use this shape where practical:
 
 ```json
 {
@@ -63,15 +63,16 @@ Sprint 1 contract:
 
 ### `npm run brain:search -- "query"`
 
-Current behavior: deterministic local keyword search.
+Current behavior: deterministic local keyword search with source-aware JSON output and authority-aware ranking in JSON mode.
 
-Sprint 1 contract:
+Epic 3 contract:
 
 - Output should remain human-readable.
 - Direct text scope includes AI Brain startup, adapter, certification, governance, knowledge, memory, generated index, context pack, loop harness, planning, review, template, docs, project-context, knowledge-base, `AGENTS.md`, and `README.md` content.
-- Future JSON mode should include query, results, path, title/headings, snippet, class, authority, status, and suggested next files.
+- JSON mode includes query metadata, searched domains/files, results, source metadata, authority/confidence/freshness, contradictions, gaps, suggested next files, validation flags, ranking score/tier/explanation, ranking signals, ranking penalties, and ranking warnings.
 - Search results are discovery aids, not source-of-truth decisions.
 - Canonical files should rank ahead of generated/advisory files when equivalent relevance is available.
+- Search evolution signals are recorded through `.ai/brain/intelligence/search_evolution/` artifacts. Runtime search logging remains deferred unless a later approved phase adds explicit opt-in behavior with redaction and stdout compatibility.
 
 ### `npm run brain:impact -- "change description"`
 
@@ -83,17 +84,33 @@ Sprint 1 / Epic 3 Phase 05 contract:
 - Structured output includes query, change target, target domain, target entity type, impact summary, affected domains, direct impacts, indirect impacts, dependency paths, high-impact dependencies, hidden dependencies, circular dependencies, weak-evidence dependencies, missing-owner dependencies, risks, blockers, gaps, contradictions, validation requirements, local/integration/staging/production readiness warnings, confidence, freshness, generated_at, source records, graph inputs, and stop conditions.
 - Impact analysis consumes `.ai/brain/domains/cross_domain_dependency_map.json` and `.ai/brain/domains/epic_3_impact_analysis_seed_map.json` read-only.
 - Impact analysis must not replace direct repo inspection.
-- Impact analysis must not implement Phase 06 search evolution, embeddings, vector databases, MCP, remote services, external APIs, autonomous SDLC, or Epic 4 Agent Harness behavior.
+- Impact analysis must not implement runtime search evolution logging, embeddings, vector databases, MCP, remote services, external APIs, autonomous SDLC, or Epic 4 Agent Harness behavior.
 
 ### `npm run brain:context -- "Task" --phase=DISCOVER`
 
-Current behavior: generated context pack under `.ai/brain/context-packs/`.
+Current behavior: generated context pack under `.ai/brain/context-packs/`; structured Maker/Checker JSON packets are available with `--json`.
 
-Sprint 1 contract:
+Epic 3 contract:
 
 - Context packs remain task-start maps.
-- Future context packs should include class, generated_at, generated_by, task, phase, valid_until, authority, and source files when feasible.
+- Structured context packets include source evidence, ranked results, contradictions, gaps, validation requirements, stop conditions, confidence/freshness summaries, warnings, and generated-output guardrails.
 - Agents must read linked source docs before planning or editing.
+
+## Search Evolution Contract
+
+Current behavior: Phase 06 introduces local search-evolution artifacts only. It does not add runtime logging to `brain:search`, a new retrieval backend, automatic query learning, embeddings, vector databases, MCP, remote services, external APIs, or autonomous SDLC behavior.
+
+Phase 06 artifacts:
+
+- `.ai/brain/intelligence/search_evolution/README.md`
+- `.ai/brain/intelligence/search_evolution/failed_queries.jsonl`
+- `.ai/brain/intelligence/search_evolution/search_feedback_log.jsonl`
+- `.ai/brain/intelligence/search_evolution/synonym_map.yaml`
+- `.ai/brain/intelligence/search_evolution/query_improvement_policy.md`
+- `.ai/brain/intelligence/search_evolution/retrieval_metrics.md`
+- `.ai/brain/intelligence/search_evolution/search_evolution_backlog.md`
+
+Search-evolution artifacts may record failed, weak, stale, contradictory, low-confidence, or no-result queries as improvement signals. Those records are advisory inputs for future approved work and must not overwrite source-of-truth artifacts or silently modify ranking/retrieval behavior.
 
 ## Retrieval Profiles
 
@@ -118,8 +135,8 @@ Use these profiles to limit context load.
 
 ## Deferred Work
 
-Deferred to later hardening:
+Deferred to later approved hardening:
 
-- Phase 06 search evolution beyond current local keyword/ranked/context/impact behavior.
+- Runtime search feedback logging and automated feedback capture.
 - MCP resources.
 - Embeddings, vector databases, or remote search.

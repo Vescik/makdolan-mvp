@@ -15,6 +15,7 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | None in Phase 03 | No user-facing app behavior changes. | Phase 03 changes ranked local AI Brain JSON retrieval only. |
 | None in Phase 04 | No user-facing app behavior changes. | Phase 04 changes local AI Brain context-packet tooling only. |
 | None in Phase 05 | No user-facing app behavior changes. | Phase 05 changes local AI Brain impact/dependency tooling only. |
+| None in Phase 06 | No user-facing app behavior changes. | Phase 06 changes local AI Brain search-evolution docs, final validation, and handoff artifacts only. |
 
 ## Developer-Facing Changes
 
@@ -28,7 +29,9 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | Search JSON validator | Phase 02 adds deterministic validation for eight domain queries plus contradiction and gap lookups. | `npm run brain:search:validate` |
 | Context packet validator | Phase 04 adds deterministic validation for Maker/Checker packets, gaps, contradictions, metadata preservation, generated-output warnings, and Phase 05 guardrails. | `npm run brain:context:validate` |
 | Impact analysis validator | Phase 05 adds deterministic validation for Product, UX, Design, API/data, Testing, Operations, Business, contradiction, gap, missing-owner, circular dependency, and multi-domain normalization cases. | `npm run brain:impact:validate` |
-| Epic 4 handoff placeholder | Future Agent Harness work has an initial contract boundary. | No Epic 4 implementation in Phase 01. |
+| Search-evolution artifacts | Phase 06 adds advisory failed-query, feedback, synonym, policy, metrics, and backlog artifacts for future approved search hardening. | `.ai/brain/intelligence/search_evolution/`; no runtime logging is enabled. |
+| Final validation and acceptance reports | Phase 06 adds local final validation, local acceptance, and capability matrix reports. | Local PASS remains distinct from PR/merge/final release readiness. |
+| Epic 4 handoff packet | Future Agent Harness work has a final Epic 3 input contract boundary. | No Epic 4 implementation in Phase 06. |
 
 ## Breaking Changes
 
@@ -51,7 +54,7 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | Context packets are advisory | Consumers must inspect returned source files before implementing or reviewing; generated packets are not source of truth. | Preserve source metadata and warnings. |
 | Impact reports are advisory | Consumers must inspect source files before implementation/review; generated reports do not prove release readiness. | Preserve source metadata, dependency findings, gaps, contradictions, and readiness warnings. |
 | Multi-domain seed relationships are normalized | Seed relationships that mention multiple domains are split into deterministic single-domain report values. | Preserve canonical domain ownership and avoid semicolon-combined report domains. |
-| Phase 06 search evolution remains future work | Phase 05 does not add new search infrastructure beyond local impact/dependency reasoning. | Keep embeddings, vector DB, MCP, remote services, and Epic 4 behavior out of scope until approved. |
+| Runtime search evolution remains future work | Phase 06 adds policy/log artifacts only and does not enable default runtime logging, learned ranking, automatic synonym application, or new retrieval infrastructure. | Keep embeddings, vector DB, MCP, remote services, and Epic 4 behavior out of scope until approved. |
 
 ## Validation Summary
 
@@ -62,6 +65,7 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | Local Phase 03 validation | Certified locally. |
 | Local Phase 04 validation | Certified locally. |
 | Local Phase 05 validation | Certified locally. |
+| Local Phase 06 validation | Certified locally after `phase-06-certificate.json` passes. |
 
 ## Release Readiness
 

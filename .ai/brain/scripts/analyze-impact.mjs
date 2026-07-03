@@ -925,14 +925,14 @@ function assumptionsNotAllowed() {
     "Do not infer production readiness from local validation.",
     "Do not assume weak-evidence, missing-owner, TBD, stale, or contradicted dependencies are safe.",
     "Do not assume future backend/API/database/provider/auth/persistence capabilities are shipped.",
-    "Do not add embeddings, vector DB, MCP, external APIs, remote services, Phase 06 search evolution, or Epic 4 Agent Harness behavior.",
+    "Do not add embeddings, vector DB, MCP, external APIs, remote services, runtime search evolution behavior, or Epic 4 Agent Harness behavior.",
   ];
 }
 
 function stopConditions({ blockers, contradictions, gaps, releaseWarnings }) {
   const stops = new Set([
     "Stop before implementation or approval if generated impact output is being treated as source of truth.",
-    "Stop before adding embeddings, vector DB, MCP, remote services, external APIs, Phase 06 search evolution, or Epic 4 Agent Harness behavior.",
+    "Stop before adding embeddings, vector DB, MCP, remote services, external APIs, runtime search evolution behavior, or Epic 4 Agent Harness behavior.",
     "Stop before release/public-readiness claims without local, integration, staging, production, Operations, Testing, and certification evidence.",
   ]);
 

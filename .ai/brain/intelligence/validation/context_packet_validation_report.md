@@ -132,7 +132,7 @@ Checker mode sets `human_review_required` to `true`.
 | Maker mode is implementation-oriented | `Product MVP budget recommendation` | Maker packet includes maker-specific constraints and source-backed facts. |
 | Checker mode is validation-oriented | `Testing coverage smoke diff gate` | Checker packet requires human review and includes checker-specific constraints. |
 | Generated packet is not source of truth | all validation cases | Packet warnings and assumptions explicitly state generated packet output is advisory. |
-| Phase 05 impact traversal is not implemented | all validation cases | Packet validation flags set `phase_05_impact_traversal` to `false`. |
+| Phase 05 impact traversal is separate from context packets | all validation cases | Packet validation flags keep context packets from performing graph-backed traversal themselves; use `brain:impact` for Phase 05 impact reports. |
 
 ## Required Checks
 
@@ -151,7 +151,7 @@ bash scripts/diff-gate.sh
 ## Known Limits
 
 - Phase 04 context packets inherit Phase 03 ranked retrieval recall limits.
-- Phase 04 does not implement graph-backed dependency traversal.
+- Phase 04 context packets do not perform graph-backed dependency traversal; Phase 05 provides that behavior through `brain:impact`.
 - `dependencies` are derived only from domains already visible in retrieved evidence metadata.
 - Generated context packets are advisory and must not replace direct source inspection.
 - Use `npm --silent` or direct Node invocation when piping JSON because normal npm output includes a run banner.

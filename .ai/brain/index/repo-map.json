@@ -106,6 +106,7 @@
     ".ai/brain/intelligence/handoff",
     ".ai/brain/intelligence/impact",
     ".ai/brain/intelligence/retrieval",
+    ".ai/brain/intelligence/search_evolution",
     ".ai/brain/intelligence/validation",
     ".ai/brain/knowledge",
     ".ai/brain/loop-harness",
@@ -2257,7 +2258,7 @@
     },
     {
       "path": ".ai/brain/governance/retrieval-contracts.md",
-      "sizeBytes": 5897,
+      "sizeBytes": 7626,
       "categories": [
         "important",
         "doc"
@@ -2329,7 +2330,7 @@
     },
     {
       "path": ".ai/brain/intelligence/handoff/epic_4_handoff_packet.md",
-      "sizeBytes": 4733,
+      "sizeBytes": 7917,
       "categories": [
         "important",
         "doc"
@@ -2347,7 +2348,7 @@
     },
     {
       "path": ".ai/brain/intelligence/impact/impact_examples.md",
-      "sizeBytes": 8845,
+      "sizeBytes": 8853,
       "categories": [
         "important",
         "doc"
@@ -2364,7 +2365,7 @@
     },
     {
       "path": ".ai/brain/intelligence/INTELLIGENCE_SCHEMA.md",
-      "sizeBytes": 4903,
+      "sizeBytes": 5036,
       "categories": [
         "important",
         "doc"
@@ -2373,7 +2374,7 @@
     },
     {
       "path": ".ai/brain/intelligence/INTELLIGENCE_SCHEMA.yaml",
-      "sizeBytes": 4868,
+      "sizeBytes": 4966,
       "categories": [
         "important",
         "config"
@@ -2382,7 +2383,7 @@
     },
     {
       "path": ".ai/brain/intelligence/README.md",
-      "sizeBytes": 5639,
+      "sizeBytes": 7960,
       "categories": [
         "important",
         "doc",
@@ -2417,8 +2418,88 @@
       "module": ".ai/brain/intelligence"
     },
     {
+      "path": ".ai/brain/intelligence/search_evolution/failed_queries.jsonl",
+      "sizeBytes": 1203,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/search_evolution/query_improvement_policy.md",
+      "sizeBytes": 2674,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/search_evolution/README.md",
+      "sizeBytes": 3265,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/search_evolution/retrieval_metrics.md",
+      "sizeBytes": 2895,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/search_evolution/search_evolution_backlog.md",
+      "sizeBytes": 1847,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/search_evolution/search_feedback_log.jsonl",
+      "sizeBytes": 2718,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/search_evolution/synonym_map.yaml",
+      "sizeBytes": 1871,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
       "path": ".ai/brain/intelligence/validation/context_packet_validation_report.md",
-      "sizeBytes": 5961,
+      "sizeBytes": 6119,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/validation/epic_3_acceptance_report.md",
+      "sizeBytes": 1815,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/validation/epic_3_final_validation_report.md",
+      "sizeBytes": 5850,
       "categories": [
         "important",
         "doc"
@@ -2427,7 +2508,16 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/impact_analysis_validation_report.md",
-      "sizeBytes": 5333,
+      "sizeBytes": 5523,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/validation/intelligence_capability_matrix.md",
+      "sizeBytes": 2586,
       "categories": [
         "important",
         "doc"
@@ -2436,7 +2526,7 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/ranking_validation_report.md",
-      "sizeBytes": 4870,
+      "sizeBytes": 4970,
       "categories": [
         "important",
         "doc"
@@ -2445,7 +2535,7 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/search_quality_report.md",
-      "sizeBytes": 4398,
+      "sizeBytes": 4841,
       "categories": [
         "important",
         "doc"
@@ -2454,7 +2544,7 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/validation_checklist.md",
-      "sizeBytes": 11204,
+      "sizeBytes": 15010,
       "categories": [
         "important",
         "doc"
@@ -2644,7 +2734,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 201248,
+      "sizeBytes": 204892,
       "categories": [
         "important",
         "doc"
@@ -2999,7 +3089,7 @@
     },
     {
       "path": ".ai/brain/scripts/analyze-impact.mjs",
-      "sizeBytes": 52278,
+      "sizeBytes": 52294,
       "categories": [
         "important",
         "source"
@@ -3054,7 +3144,7 @@
     },
     {
       "path": ".ai/brain/scripts/smoke-check.mjs",
-      "sizeBytes": 22017,
+      "sizeBytes": 28718,
       "categories": [
         "important",
         "source"
@@ -3918,7 +4008,7 @@
     },
     {
       "path": "docs/epics/epic-3/ACCEPTANCE.md",
-      "sizeBytes": 7177,
+      "sizeBytes": 9173,
       "categories": [
         "important",
         "doc"
@@ -3967,7 +4057,7 @@
     },
     {
       "path": "docs/epics/epic-3/certificates/phase-05-certificate.json",
-      "sizeBytes": 7781,
+      "sizeBytes": 8428,
       "categories": [
         "important"
       ],
@@ -3975,7 +4065,7 @@
     },
     {
       "path": "docs/epics/epic-3/EPIC.md",
-      "sizeBytes": 6291,
+      "sizeBytes": 6897,
       "categories": [
         "important",
         "doc"
@@ -3984,7 +4074,7 @@
     },
     {
       "path": "docs/epics/epic-3/PHASES.md",
-      "sizeBytes": 30153,
+      "sizeBytes": 36506,
       "categories": [
         "important",
         "doc"
@@ -3993,7 +4083,7 @@
     },
     {
       "path": "docs/epics/epic-3/RELEASE_NOTES.md",
-      "sizeBytes": 5317,
+      "sizeBytes": 6097,
       "categories": [
         "important",
         "doc"
@@ -4002,7 +4092,7 @@
     },
     {
       "path": "docs/epics/epic-3/RISK_REGISTER.md",
-      "sizeBytes": 5129,
+      "sizeBytes": 5874,
       "categories": [
         "important",
         "doc"
@@ -4011,7 +4101,7 @@
     },
     {
       "path": "docs/epics/epic-3/ROLLBACK.md",
-      "sizeBytes": 4079,
+      "sizeBytes": 4502,
       "categories": [
         "important",
         "doc"
@@ -5225,8 +5315,18 @@
         ".ai/brain/intelligence/retrieval/ranking_policy.md",
         ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
         ".ai/brain/intelligence/retrieval/search_examples.md",
+        ".ai/brain/intelligence/search_evolution/failed_queries.jsonl",
+        ".ai/brain/intelligence/search_evolution/query_improvement_policy.md",
+        ".ai/brain/intelligence/search_evolution/README.md",
+        ".ai/brain/intelligence/search_evolution/retrieval_metrics.md",
+        ".ai/brain/intelligence/search_evolution/search_evolution_backlog.md",
+        ".ai/brain/intelligence/search_evolution/search_feedback_log.jsonl",
+        ".ai/brain/intelligence/search_evolution/synonym_map.yaml",
         ".ai/brain/intelligence/validation/context_packet_validation_report.md",
+        ".ai/brain/intelligence/validation/epic_3_acceptance_report.md",
+        ".ai/brain/intelligence/validation/epic_3_final_validation_report.md",
         ".ai/brain/intelligence/validation/impact_analysis_validation_report.md",
+        ".ai/brain/intelligence/validation/intelligence_capability_matrix.md",
         ".ai/brain/intelligence/validation/ranking_validation_report.md",
         ".ai/brain/intelligence/validation/search_quality_report.md",
         ".ai/brain/intelligence/validation/validation_checklist.md"
@@ -5242,15 +5342,24 @@
         ".ai/brain/intelligence/README.md",
         ".ai/brain/intelligence/retrieval/ranking_policy.md",
         ".ai/brain/intelligence/retrieval/search_examples.md",
+        ".ai/brain/intelligence/search_evolution/query_improvement_policy.md",
+        ".ai/brain/intelligence/search_evolution/README.md",
+        ".ai/brain/intelligence/search_evolution/retrieval_metrics.md",
+        ".ai/brain/intelligence/search_evolution/search_evolution_backlog.md",
         ".ai/brain/intelligence/validation/context_packet_validation_report.md",
+        ".ai/brain/intelligence/validation/epic_3_acceptance_report.md",
+        ".ai/brain/intelligence/validation/epic_3_final_validation_report.md",
         ".ai/brain/intelligence/validation/impact_analysis_validation_report.md",
+        ".ai/brain/intelligence/validation/intelligence_capability_matrix.md",
         ".ai/brain/intelligence/validation/ranking_validation_report.md",
         ".ai/brain/intelligence/validation/search_quality_report.md",
         ".ai/brain/intelligence/validation/validation_checklist.md"
       ],
       "configs": [
         ".ai/brain/intelligence/INTELLIGENCE_SCHEMA.yaml",
-        ".ai/brain/intelligence/README.md"
+        ".ai/brain/intelligence/README.md",
+        ".ai/brain/intelligence/search_evolution/README.md",
+        ".ai/brain/intelligence/search_evolution/synonym_map.yaml"
       ]
     },
     {

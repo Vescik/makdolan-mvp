@@ -132,6 +132,12 @@ The validator checks:
 - No embeddings, vector DB, MCP, remote services, Phase 04 context generation, or Phase 05 impact traversal.
 - Phase 03 ranking fields and deterministic ranking order.
 
+## Phase 06 Search Evolution Signals
+
+Phase 06 adds advisory search-evolution artifacts under `.ai/brain/intelligence/search_evolution/`. Failed, weak, stale, contradictory, low-confidence, and no-result queries may be recorded there as improvement signals for future approved hardening.
+
+Runtime search logging is not enabled by default. The existing `brain:search` human-readable output, JSON output, and ranking behavior remain unchanged.
+
 ## Known Limits
 
 - Human-readable result ordering still uses the existing deterministic keyword score for backward compatibility.

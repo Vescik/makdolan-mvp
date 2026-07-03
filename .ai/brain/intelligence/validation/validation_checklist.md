@@ -7,11 +7,11 @@ Metadata:
 | id | `ai-brain-intelligence-validation-checklist` |
 | class | `canonical` |
 | owner | AI Brain maintainers |
-| status | `draft` |
+| status | `active` |
 | authority | Defines validation expectations for Epic 3 Intelligence Layer contracts and later implementation phases. |
 | domain | AI Brain validation |
 | created | 2026-07-02 |
-| last_reviewed | 2026-07-02 |
+| last_reviewed | 2026-07-03 |
 | review_after | 2026-08-02 |
 
 ## Phase 01 Contract Checklist
@@ -223,7 +223,66 @@ bash scripts/diff-gate.sh
 
 Phase 05 must not add:
 
-- Phase 06 search evolution.
+- Runtime search evolution, feedback logging, or automatic query learning.
 - Epic 4 Agent Harness behavior.
 - Remote services, embeddings, vector DB, MCP, external APIs, or autonomous SDLC behavior.
 - Source-of-truth overwrites for Epic 2 dependency maps, seed maps, contradiction reports, gap reports, or domain quality reports.
+
+## Phase 06 Search Evolution And Final Validation Checklist
+
+Phase 06 adds search-evolution policy artifacts and final local validation reporting. Validate that:
+
+- `.ai/brain/intelligence/search_evolution/README.md` exists.
+- `.ai/brain/intelligence/search_evolution/failed_queries.jsonl` exists and uses JSONL records.
+- `.ai/brain/intelligence/search_evolution/search_feedback_log.jsonl` exists and uses JSONL records.
+- `.ai/brain/intelligence/search_evolution/synonym_map.yaml` exists as a curated advisory map, not runtime learning state.
+- `.ai/brain/intelligence/search_evolution/query_improvement_policy.md` defines failed, weak, stale, contradictory, low-confidence, and no-result query signals.
+- `.ai/brain/intelligence/search_evolution/retrieval_metrics.md` records deterministic local validation metrics and known limits.
+- `.ai/brain/intelligence/search_evolution/search_evolution_backlog.md` records future approved hardening work.
+- `.ai/brain/intelligence/validation/epic_3_final_validation_report.md` exists.
+- `.ai/brain/intelligence/validation/epic_3_acceptance_report.md` exists.
+- `.ai/brain/intelligence/validation/intelligence_capability_matrix.md` exists.
+- `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md` is final, not a placeholder.
+- Existing human-readable search, JSON search, ranked retrieval, Maker/Checker context packets, and impact reports remain available.
+- No runtime product code is changed.
+- No runtime search logging is enabled by default.
+- No automatic synonym application or automatic feedback learning is enabled.
+- Local validation is distinguished from PR, merge, production, native, public, and final release readiness.
+
+Required Phase 06 checks:
+
+```bash
+node --check .ai/brain/scripts/smoke-check.mjs
+npm run brain:smoke
+npm run brain:search:validate
+npm run brain:context:validate
+npm run brain:impact:validate
+npm --silent run brain:search -- "Product MVP budget recommendation" --limit=3 --json
+npm --silent run brain:search -- "UX budget flow screen state" --limit=3 --json
+npm --silent run brain:search -- "Design Button component token" --limit=3 --json
+npm --silent run brain:search -- "Architecture backend service boundary" --limit=3 --json
+npm --silent run brain:search -- "Development API map package scripts" --limit=3 --json
+npm --silent run brain:search -- "Testing coverage smoke diff gate" --limit=3 --json
+npm --silent run brain:search -- "Operations release rollback certificate" --limit=3 --json
+npm --silent run brain:search -- "Business KPI monetization hypothesis" --limit=3 --json
+npm --silent run brain:search -- "KC-006 future Architecture services conflict" --limit=3 --json
+npm --silent run brain:search -- "KG-IMP-001 backend API provider contracts missing" --limit=3 --json
+npm --silent run brain:search -- "xqzvzzqplm" --limit=3 --json
+npm --silent run brain:context -- "Epic 3 final Maker handoff" --json --mode=maker --intent=handoff --domain=Product --limit=5
+npm --silent run brain:context -- "Epic 3 final Checker handoff" --json --mode=checker --intent=review --domain=Testing --limit=5
+npm --silent run brain:impact -- "Epic 3 final handoff readiness and release validation" --json --target=epic-3-final-validation --entity-type=release --domain=Operations --mode=checker --depth=3
+npm run brain:index
+npm run brain:health
+git diff --check
+bash scripts/diff-gate.sh
+```
+
+Phase 06 must not add:
+
+- Runtime product behavior.
+- Runtime search feedback logging unless explicitly approved in a later phase.
+- Automatic query learning or learned ranking behavior.
+- Epic 4 Agent Harness behavior.
+- Epic 5 behavior.
+- Remote services, embeddings, vector DB, MCP, external APIs, or autonomous SDLC behavior.
+- Source-of-truth overwrites for Epic 2 domain artifacts.

@@ -38,6 +38,12 @@ The epic is done only when every applicable item below is complete and supported
 | Contradiction impact JSON smoke | yes | Required before Phase 05 certificate; verifies `KC-006` is surfaced with blockers. |
 | Knowledge-gap impact JSON smoke | yes | Required before Phase 05 certificate; verifies `KG-IMP-001` is surfaced with blockers. |
 | `npm run brain:impact:validate` | yes | Required before Phase 05 certificate; covers Product, UX, Design, API/data, Testing, Operations, Business, contradiction, gap, missing-owner, and circular dependency cases. |
+| `node --check .ai/brain/scripts/smoke-check.mjs` | yes | Required before Phase 06 certificate. |
+| `npm run brain:smoke` | yes | Required before Phase 06 certificate; covers isolated AI Brain helper smoke scenarios. |
+| Phase 06 final eight-domain JSON search smokes | yes | Required before Phase 06 certificate; Product, UX, Design, Architecture, Development, Testing, Operations, and Business queries. |
+| Phase 06 contradiction/gap/no-result JSON search smokes | yes | Required before Phase 06 certificate; `KC-006`, `KG-IMP-001`, and no-result query signal. |
+| Phase 06 Maker/Checker context and Operations impact smokes | yes | Required before Phase 06 certificate; final handoff and readiness validation. |
+| JSONL parse checks for search-evolution logs | yes | Required before Phase 06 certificate. |
 | `npm run brain:health` | yes | Required before Phase 01 certificate. |
 | `npm run brain:index` | yes | Required before Phase 01 certificate. |
 | `git diff --check` | yes | Required before Phase 01 certificate. |
@@ -60,32 +66,36 @@ The epic is done only when every applicable item below is complete and supported
 | Document | Required? | Status | Notes |
 | --- | --- | --- | --- |
 | `EPIC.md` | yes | `active` | Epic 3 scope and non-goals defined. |
-| `PHASES.md` | yes | `active` | Phase 01 status and required checks defined. |
-| `ACCEPTANCE.md` | yes | `active` | Acceptance evidence requirements defined for Phase 01 and Phase 02. |
-| `RELEASE_NOTES.md` | yes | `draft` | Contract-only and source-aware retrieval release notes started. |
-| `ROLLBACK.md` | yes | `draft` | Contract-only and source-aware retrieval rollback path defined. |
+| `PHASES.md` | yes | `active` | Phase 01 through Phase 06 status and required checks defined. |
+| `ACCEPTANCE.md` | yes | `active` | Acceptance evidence requirements defined for Phase 01 through Phase 06 plus remaining PR/final-release gates. |
+| `RELEASE_NOTES.md` | yes | `draft-ready-for-final-certification` | Local Epic 3 release notes include Phase 01 through Phase 06 changes and known limits. |
+| `ROLLBACK.md` | yes | `active` | Rollback path defined for Phase 01 through Phase 06 local changes. |
 | `RISK_REGISTER.md` | yes | `active` | Initial risks recorded. |
 | `.ai/brain/intelligence/validation/search_quality_report.md` | yes for Phase 02 | `active` | Records JSON search quality coverage and known limits. |
 | `.ai/brain/intelligence/validation/ranking_validation_report.md` | yes for Phase 03 | `active` | Records ranking quality coverage, weights, validation cases, and known limits. |
 | `.ai/brain/intelligence/validation/context_packet_validation_report.md` | yes for Phase 04 | `active` | Records context packet validation coverage, command usage, and known limits. |
 | `.ai/brain/intelligence/validation/impact_analysis_validation_report.md` | yes for Phase 05 | `active` | Records impact/dependency validation coverage, command usage, and known limits. |
-| AI Brain memory update | when meaningful durable context changed | `complete` | `.ai/brain/memory/implementation-history.md` includes Epic 3 Phase 01 through Phase 05 entries after Phase 05 validation. |
+| `.ai/brain/intelligence/validation/epic_3_final_validation_report.md` | yes for Phase 06 | `active` | Records local final validation coverage and remaining release gates. |
+| `.ai/brain/intelligence/validation/epic_3_acceptance_report.md` | yes for Phase 06 | `active` | Records local acceptance decision and release-readiness boundary. |
+| `.ai/brain/intelligence/validation/intelligence_capability_matrix.md` | yes for Phase 06 | `active` | Records delivered and deferred Intelligence Layer capabilities. |
+| `.ai/brain/intelligence/search_evolution/` | yes for Phase 06 | `active` | Records advisory search-evolution policy, logs, metrics, synonym map, and backlog. |
+| AI Brain memory update | when meaningful durable context changed | `complete` | `.ai/brain/memory/implementation-history.md` includes Epic 3 Phase 01 through Phase 06 entries after Phase 06 validation. |
 
 ## Required Release Notes
 
-- [ ] User-facing changes are documented.
-- [ ] Developer-facing changes are documented.
-- [ ] Breaking changes are documented or explicitly marked none.
-- [ ] Migration notes are documented or explicitly marked none.
-- [ ] Known limitations are documented.
+- [x] User-facing changes are documented.
+- [x] Developer-facing changes are documented.
+- [x] Breaking changes are documented or explicitly marked none.
+- [x] Migration notes are documented or explicitly marked none.
+- [x] Known limitations are documented.
 
 ## Required Rollback Notes
 
-- [ ] Rollback strategy is documented.
-- [ ] Database rollback notes are documented or explicitly marked not applicable.
-- [ ] Feature flag rollback notes are documented or explicitly marked not applicable.
-- [ ] Deployment rollback notes are documented or explicitly marked not applicable.
-- [ ] Manual recovery notes are documented.
+- [x] Rollback strategy is documented.
+- [x] Database rollback notes are documented or explicitly marked not applicable.
+- [x] Feature flag rollback notes are documented or explicitly marked not applicable.
+- [x] Deployment rollback notes are documented or explicitly marked not applicable.
+- [x] Manual recovery notes are documented.
 
 ## Final Acceptance Decision
 
@@ -95,3 +105,7 @@ The epic is done only when every applicable item below is complete and supported
 | Final release certificate | `certificates/final-release-certificate.json` |
 | Decision date | `none` |
 | Decision owner | `AI Brain maintainers` |
+
+## Local Acceptance Boundary
+
+Phase 06 may receive a local `PASS` certificate when its local checks pass. That local result does not satisfy final release acceptance until the Epic 3 PR is opened, required GitHub Actions pass, remote Codex review passes, required human review passes, the branch is merged to `main`, and final release certification stores a passing final certificate on `main`.

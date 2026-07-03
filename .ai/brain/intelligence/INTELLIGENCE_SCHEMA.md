@@ -7,16 +7,16 @@ Metadata:
 | id | `ai-brain-intelligence-schema` |
 | class | `canonical` |
 | owner | AI Brain maintainers |
-| status | `draft` |
+| status | `active` |
 | authority | Defines shared metadata and contract expectations for Epic 3 Intelligence Layer outputs. |
 | domain | AI Brain intelligence |
 | created | 2026-07-02 |
-| last_reviewed | 2026-07-02 |
+| last_reviewed | 2026-07-03 |
 | review_after | 2026-08-02 |
 
 ## Purpose
 
-This schema describes the shared metadata every Intelligence Layer output must preserve. It is designed for local deterministic retrieval, ranking, context packets, impact analysis, dependency reasoning, validation, and future Epic 4 handoff.
+This schema describes the shared metadata every Intelligence Layer output must preserve. It is designed for local deterministic retrieval, ranking, context packets, impact analysis, dependency reasoning, validation, search-evolution artifacts, and future Epic 4 handoff.
 
 The machine-readable field contract lives in `INTELLIGENCE_SCHEMA.yaml`. Capability-specific JSON Schemas live inside their capability folders:
 
@@ -102,6 +102,6 @@ Use source-backed IDs where available:
 
 Phase 01 defines contracts only.
 
-Phase 02 implements source-aware retrieval and JSON search output. Phase 03 implements authority-aware ranking. Phase 04 implements context packet generation. Phase 05 implements deterministic local impact/dependency reasoning from Epic 2 graph inputs.
+Phase 02 implements source-aware retrieval and JSON search output. Phase 03 implements authority-aware ranking. Phase 04 implements context packet generation. Phase 05 implements deterministic local impact/dependency reasoning from Epic 2 graph inputs. Phase 06 implements search-evolution policy/log artifacts and final local validation reporting.
 
-No schema authorizes runtime app changes, remote services, embeddings, vector databases, MCP servers, autonomous SDLC behavior, Phase 06 search evolution, Epic 4 Agent Harness behavior, or source-of-truth overwrites.
+No schema authorizes runtime app changes, remote services, embeddings, vector databases, MCP servers, autonomous SDLC behavior, runtime search evolution behavior, Epic 4 Agent Harness behavior, or source-of-truth overwrites.

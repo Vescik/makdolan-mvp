@@ -2256,3 +2256,41 @@ Each entry should include:
 - Supersedes: stale Phase 05 checker evidence that allowed composite report domains and stale Phase 05 certification status in workspace docs.
 - Superseded by: none.
 - Memory note: This is a Phase 05 acceptance fix and recertification step, not Phase 06 implementation.
+
+## 2026-07-03: Epic 3 Phase 06 Search Evolution Final Validation
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-06-search-evolution-final-validation`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added `.ai/brain/intelligence/search_evolution/` with failed-query JSONL format/examples, search feedback JSONL format/examples, curated advisory synonym map, query improvement policy, retrieval metrics, and a future backlog.
+- Changed: Added Epic 3 final local validation report, local acceptance report, capability matrix, and final Epic 4 handoff packet.
+- Changed: Updated Intelligence Layer README/schema docs, retrieval contracts, validation checklist/reports, Epic 3 workspace docs, release notes, rollback notes, and risk register for Phase 06.
+- Changed: Updated AI Brain smoke impact fixture coverage so `brain:smoke` reflects current Phase 05 graph-backed impact analyzer inputs.
+- Source evidence: `.ai/brain/intelligence/search_evolution/README.md`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/query_improvement_policy.md`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/retrieval_metrics.md`.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_final_validation_report.md`.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_acceptance_report.md`.
+- Source evidence: `.ai/brain/intelligence/validation/intelligence_capability_matrix.md`.
+- Source evidence: `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`.
+- Source evidence: `.ai/brain/scripts/smoke-check.mjs`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/intelligence/`, `.ai/brain/governance/retrieval-contracts.md`, `.ai/brain/scripts/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: `node --check .ai/brain/scripts/smoke-check.mjs` and `node --check .ai/brain/scripts/analyze-impact.mjs`: PASS.
+- Validation: `npm run brain:smoke`: PASS for 7 isolated smoke groups.
+- Validation: `npm run brain:search:validate`: PASS.
+- Validation: `npm run brain:context:validate`: PASS.
+- Validation: `npm run brain:impact:validate`: PASS for 10 deterministic cases.
+- Validation: Final eight-domain JSON search smokes plus `KC-006`, `KG-IMP-001`, and `qzzxxyyzzppqq` no-result smoke: PASS.
+- Validation: Final Maker context, Checker context, and Operations impact JSON smokes: PASS.
+- Validation: JSONL parse checks for `failed_queries.jsonl` and `search_feedback_log.jsonl`: PASS.
+- Validation: `npm run brain:index`: PASS; indexed 520 files across 95 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS; typecheck, lint, 28 Vitest tests, web export, web export smoke, and static a11y smoke passed.
+- Review: Phase 06 implements local search-evolution policy/log artifacts and final validation/handoff docs only. It does not implement runtime product behavior, runtime search feedback logging, automatic query learning, automatic synonym application, Epic 4 Agent Harness behavior, Epic 5 behavior, remote services, MCP, embeddings, vector DB, external APIs, autonomous SDLC behavior, or source-of-truth overwrites.
+- Supersedes: Phase 05-era documentation that treated all Phase 06 search-evolution work as future.
+- Superseded by: none.
+- Memory note: Local Epic 3 acceptance can pass after Phase 06 certification, but GitHub PR checks, remote review, merge, final release certificate, and GitHub Release readiness remain separate gates.

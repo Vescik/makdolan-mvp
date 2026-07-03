@@ -229,6 +229,200 @@ async function seedImpactFixture(root) {
   );
   await writeFixtureFile(root, ".ai/brain/index/module-map.md", "# Module Map\n\n- src/domain/recommendations\n");
   await writeFixtureFile(root, ".ai/brain/knowledge/testing-map.md", "# Testing Map\n\nUse validation profiles.\n");
+  await writeFixtureFile(
+    root,
+    ".ai/brain/domains/cross_domain_dependency_map.json",
+    JSON.stringify(
+      {
+        schema_version: "1.0",
+        last_updated: "2026-07-03",
+        dependencies: [
+          {
+            dependency_id: "smoke-domain-product-development",
+            source_domain: "Product",
+            target_domain: "Development",
+            dependency_type: "scope_to_code",
+            description: "Budget recommendation scope affects recommendation scoring implementation.",
+            impact_if_changed: "Recommendation scoring code and tests must be reviewed when product scoring scope changes.",
+            confidence: "High",
+            owner: "AI Brain smoke tests",
+            flags: ["high-impact"],
+            related_artifact: ["src/domain/recommendations/scoring.ts", "src/domain/recommendations/scoring.test.ts"],
+          },
+          {
+            dependency_id: "smoke-domain-development-testing",
+            source_domain: "Development",
+            target_domain: "Testing",
+            dependency_type: "code_to_validation",
+            description: "Recommendation scoring changes require validation coverage.",
+            impact_if_changed: "Testing map and validation commands must be checked.",
+            confidence: "High",
+            owner: "AI Brain smoke tests",
+            flags: [],
+            related_artifact: ["src/domain/recommendations/scoring.test.ts", ".ai/brain/knowledge/testing-map.md"],
+          },
+        ],
+        hidden_dependency_report: [],
+        circular_dependency_report: [],
+        missing_owner_report: [],
+      },
+      null,
+      2,
+    ),
+  );
+  await writeFixtureFile(
+    root,
+    ".ai/brain/domains/epic_3_impact_analysis_seed_map.json",
+    JSON.stringify(
+      {
+        schema_version: "1.0",
+        last_updated: "2026-07-03",
+        relationships: [
+          {
+            relationship_id: "smoke-relationship-recommendation-scoring",
+            source_entity: "product-feature:budget-recommendations",
+            source_label: "Recommendation domain",
+            source_domain: "Product",
+            target_entity: "module:src/domain/recommendations/scoring.ts",
+            target_label: "Recommendation scoring module",
+            target_domain: "Development",
+            relationship_type: "feature_to_module",
+            change_impact: "Recommendation scoring validation must inspect source logic and matching tests.",
+            evidence_status: "source-backed",
+            confidence: "High",
+            high_impact: true,
+            weak_evidence: false,
+            source: ["src/domain/recommendations/scoring.ts", "src/domain/recommendations/scoring.test.ts"],
+            example_question: "What changes when recommendation scoring validation changes?",
+          },
+        ],
+        high_impact_relationship_ids: ["smoke-relationship-recommendation-scoring"],
+        weak_relationship_evidence_report: [],
+      },
+      null,
+      2,
+    ),
+  );
+  await writeFixtureFile(
+    root,
+    ".ai/brain/domains/domain_registry.yaml",
+    JSON.stringify(
+      {
+        schema_version: "1.0",
+        domains: [
+          {
+            name: "Product",
+            owner_role: "Product owner",
+            purpose: "Own recommendation scope.",
+            source_of_truth: ["docs/product/PRD.md"],
+            validation_requirements: ["Confirm product scope before implementation claims."],
+          },
+          {
+            name: "Development",
+            owner_role: "Development owner",
+            purpose: "Own recommendation scoring implementation.",
+            source_of_truth: ["src/domain/recommendations/scoring.ts"],
+            validation_requirements: ["Run source and static validation for changed implementation paths."],
+          },
+          {
+            name: "Testing",
+            owner_role: "Testing owner",
+            purpose: "Own validation coverage.",
+            source_of_truth: [".ai/brain/knowledge/testing-map.md"],
+            validation_requirements: ["Run applicable tests and smoke checks."],
+          },
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+  await writeFixtureFile(
+    root,
+    ".ai/brain/domains/source_inventory.json",
+    JSON.stringify(
+      {
+        schema_version: "1.0",
+        sources: [
+          {
+            location: ".ai/brain/domains/cross_domain_dependency_map.json",
+            source_class: "canonical",
+          },
+          {
+            location: ".ai/brain/domains/epic_3_impact_analysis_seed_map.json",
+            source_class: "canonical",
+          },
+          {
+            location: ".ai/brain/domains/domain_registry.yaml",
+            source_class: "canonical",
+          },
+          {
+            location: ".ai/brain/domains/source_inventory.json",
+            source_class: "canonical",
+          },
+          {
+            location: ".ai/brain/domains/source_of_truth_resolver.json",
+            source_class: "canonical",
+          },
+          {
+            location: ".ai/brain/domains/domain_quality_report.json",
+            source_class: "generated_advisory",
+          },
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+  await writeFixtureFile(
+    root,
+    ".ai/brain/domains/source_of_truth_resolver.json",
+    JSON.stringify({ schema_version: "1.0", status: "active" }, null, 2),
+  );
+  await writeFixtureFile(
+    root,
+    ".ai/brain/domains/domain_quality_report.json",
+    JSON.stringify(
+      {
+        schema_version: "1.0",
+        domain_results: [
+          {
+            domain: "Product",
+            epic_3_readiness: "fixture-ready",
+            quality_score: 1,
+            blocking_issues: [],
+            recommended_fixes: [],
+          },
+          {
+            domain: "Development",
+            epic_3_readiness: "fixture-ready",
+            quality_score: 1,
+            blocking_issues: [],
+            recommended_fixes: [],
+          },
+          {
+            domain: "Testing",
+            epic_3_readiness: "fixture-ready",
+            quality_score: 1,
+            blocking_issues: [],
+            recommended_fixes: [],
+          },
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+  await writeFixtureFile(
+    root,
+    ".ai/brain/domains/contradiction_report.md",
+    "# Contradiction Report\n\n| ID | Summary | Domain | Severity | Status |\n| --- | --- | --- | --- | --- |\n",
+  );
+  await writeFixtureFile(
+    root,
+    ".ai/brain/domains/knowledge_gap_report.md",
+    "# Knowledge Gap Report\n\n| ID | Summary | Domain | Severity | Status |\n| --- | --- | --- | --- | --- |\n",
+  );
 }
 
 async function seedHealthFixture(root, { includeSecret = false, includeBrokenReference = false } = {}) {
@@ -383,10 +577,11 @@ async function smokeImpact() {
     assert.equal(await exists(path.join(root, outputPath)), true, "impact report output should exist");
 
     const report = await readFixtureFile(root, outputPath);
-    assert.match(report, /Input: recommendation scoring validation/);
-    assert.match(report, /Recommendation domain/);
-    assert.match(report, /src\/domain\/recommendations\/scoring\.ts/);
-    assert.match(report, /Recommended Validation Commands/);
+    assert.match(report, /# Impact Analysis/);
+    assert.match(report, /recommendation scoring validation/);
+    assert.match(report, /Recommendation scoring module/);
+    assert.match(report, /smoke-relationship-recommendation-scoring/);
+    assert.match(report, /## Validation/);
 
     const missingDescription = expectFail(runScript(root, "analyze-impact.mjs"), "impact missing description");
     assert.match(missingDescription, /Missing change description/);
@@ -394,7 +589,7 @@ async function smokeImpact() {
 
   await withFixture("impact-missing-index", async (root) => {
     const missingIndex = expectFail(runScript(root, "analyze-impact.mjs", ["recommendation scoring"]), "impact missing index");
-    assert.match(missingIndex, /repo-map\.json/);
+    assert.match(missingIndex, /repo-map\.json|cross_domain_dependency_map\.json|epic_3_impact_analysis_seed_map\.json/);
   });
 }
 

@@ -60,7 +60,7 @@ Every case also validates:
 - `impact_summary.advisory_only` is `true`.
 - `target_domain`, `target_domains`, affected domains, impact-item domains, dependency path domains, and source-record domains do not contain semicolon-combined domain values.
 - Release-readiness warnings include local validation and production readiness.
-- No external services, embeddings, vector DB, MCP, Phase 06 search evolution, or Epic 4 Agent Harness behavior are enabled.
+- No external services, embeddings, vector DB, MCP, runtime search evolution logging, or Epic 4 Agent Harness behavior are enabled.
 - `source_of_truth_status` is `generated_advisory_not_source_of_truth`.
 
 ## Manual Smoke Commands
@@ -102,4 +102,5 @@ npm run brain:context:validate
 - Weak-evidence, hidden, missing-owner, circular, contradiction, and gap sections are surfaced when local graph/report data matches the affected dependency IDs or query/domain.
 - Reports do not edit Epic 2 source-of-truth artifacts.
 - Reports distinguish local validation from production readiness and keep production readiness unknown or blocked without Operations evidence.
-- Phase 06 search evolution, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC, and Epic 4 Agent Harness behavior remain out of scope.
+- Runtime search evolution logging, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC, and Epic 4 Agent Harness behavior remain out of scope for impact analysis.
+- Phase 06 search-evolution policy artifacts exist separately under `.ai/brain/intelligence/search_evolution/` and do not change impact traversal behavior.

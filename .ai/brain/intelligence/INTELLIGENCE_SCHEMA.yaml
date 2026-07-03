@@ -6,11 +6,12 @@ schema_last_updated: "2026-07-03"
 schema_review_cycle: monthly
 schema_description: >
   Shared metadata contract for Epic 3 Intelligence Layer outputs. Capability
-  schemas live under retrieval/, context/, and impact/. Epic 3 phases implement
-  local source-aware retrieval, authority-aware ranking, context packet generation,
-  and impact/dependency reasoning. They do not implement Phase 06 search evolution,
-  remote services, embeddings, vector databases, MCP, Epic 4 Agent Harness behavior,
-  or app runtime behavior.
+  schemas live under retrieval/, context/, impact/, and search_evolution/. Epic 3
+  phases implement local source-aware retrieval, authority-aware ranking, context
+  packet generation, impact/dependency reasoning, search-evolution policy artifacts,
+  and final local validation reporting. They do not implement runtime search
+  evolution behavior, remote services, embeddings, vector databases, MCP, Epic 4
+  Agent Harness behavior, or app runtime behavior.
 
 shared_metadata:
   source_path:
@@ -163,5 +164,5 @@ future_phase_notes:
   phase_02: Source-aware retrieval and JSON search output implemented.
   phase_03: Authority-aware ranking implemented.
   phase_04: Context packet generation implemented.
-  phase_05: Impact/dependency reasoning implemented-pending-certification.
-  phase_06: Search evolution remains future work.
+  phase_05: Impact/dependency reasoning certified locally.
+  phase_06: Search-evolution policy artifacts and final local validation reporting implemented pending local certificate commit.
