@@ -467,9 +467,18 @@ function bestSourceForPath(filePath, metadataSources) {
   })[0];
 }
 
-function parseMarkdownTableRows(content, idPrefix) {
+function sectionContent(content, heading) {
+  const start = content.indexOf(`## ${heading}`);
+  if (start === -1) return content;
+  const afterStart = content.slice(start);
+  const next = afterStart.slice(1).search(/\n##\s+/);
+  return next === -1 ? afterStart : afterStart.slice(0, next + 1);
+}
+
+function parseMarkdownTableRows(content, idPrefix, heading) {
+  const scopedContent = heading ? sectionContent(content, heading) : content;
   const rows = [];
-  for (const line of content.split(/\r?\n/)) {
+  for (const line of scopedContent.split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed.startsWith("|")) continue;
     if (!trimmed.includes(`\`${idPrefix}-`)) continue;
@@ -489,7 +498,7 @@ async function buildIssueIndex(root) {
   const contradictionContent = await readFile(path.join(root, contradictionPath), "utf8");
   const gapContent = await readFile(path.join(root, gapPath), "utf8");
 
-  const contradictions = parseMarkdownTableRows(contradictionContent, "KC").map((cells) => ({
+  const contradictions = parseMarkdownTableRows(contradictionContent, "KC", "Contradiction Table").map((cells) => ({
     id: cells[0],
     summary: cells[1] || TBD,
     domains: cells[2] || TBD,
@@ -501,7 +510,7 @@ async function buildIssueIndex(root) {
     text: cells.join(" "),
   }));
 
-  const gaps = parseMarkdownTableRows(gapContent, "KG").map((cells) => ({
+  const gaps = parseMarkdownTableRows(gapContent, "KG", "Gap Table").map((cells) => ({
     id: cells[0],
     group: cells[1] || TBD,
     domain: cells[2] || TBD,

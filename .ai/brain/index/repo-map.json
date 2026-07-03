@@ -2606,7 +2606,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 185171,
+      "sizeBytes": 185504,
       "categories": [
         "important",
         "doc"
@@ -3007,7 +3007,7 @@
     },
     {
       "path": ".ai/brain/scripts/search-brain.mjs",
-      "sizeBytes": 30389,
+      "sizeBytes": 30746,
       "categories": [
         "important",
         "source"
@@ -3043,7 +3043,7 @@
     },
     {
       "path": ".ai/brain/scripts/validate-search-json.mjs",
-      "sizeBytes": 6039,
+      "sizeBytes": 6293,
       "categories": [
         "important",
         "source"
@@ -3880,6 +3880,14 @@
     {
       "path": "docs/epics/epic-3/certificates/phase-01-certificate.json",
       "sizeBytes": 3802,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-3/certificates/phase-02-certificate.json",
+      "sizeBytes": 4172,
       "categories": [
         "important"
       ],
@@ -5867,6 +5875,7 @@
         "docs/epics/epic-3/ACCEPTANCE.md",
         "docs/epics/epic-3/certificates/.gitkeep",
         "docs/epics/epic-3/certificates/phase-01-certificate.json",
+        "docs/epics/epic-3/certificates/phase-02-certificate.json",
         "docs/epics/epic-3/EPIC.md",
         "docs/epics/epic-3/PHASES.md",
         "docs/epics/epic-3/RELEASE_NOTES.md",

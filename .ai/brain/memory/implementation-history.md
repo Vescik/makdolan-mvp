@@ -2079,6 +2079,7 @@ Each entry should include:
 - Review after: 2026-08-03.
 - Changed: Extended local `brain:search` with deterministic `--json` output while preserving the existing human-readable search output.
 - Changed: Added source metadata enrichment from Epic 2 local artifacts, including domain registry, source inventory, source-of-truth resolver, domain source maps, contradiction report, and knowledge gap report.
+- Changed: Checker review tightened contradiction and gap parsing so JSON retrieval uses the main Knowledge Gap and Contradiction tables instead of auxiliary summary tables.
 - Changed: Added a retrieval response envelope with query metadata, searched domains, searched files, result count, warnings, gaps, contradictions, suggested next files, validation flags, and source-aware results.
 - Changed: Added `brain:search:validate` to verify JSON parseability, envelope fields, result metadata, all eight Epic 2 domains, contradiction surfacing, knowledge-gap surfacing, and no forbidden Phase 03/04/05 or remote capabilities.
 - Changed: Updated retrieval schema, search examples, validation checklist, search quality report, Epic 3 workspace docs, rollback notes, release notes, and risk register.
@@ -2094,6 +2095,7 @@ Each entry should include:
 - Validation: `npm run brain:search -- "budget" --limit=3`: PASS.
 - Validation: `npm --silent run brain:search -- "budget" --limit=3 --json`: PASS.
 - Validation: `npm run brain:search:validate`: PASS for Product, UX, Design, Architecture, Development, Testing, Operations, Business, contradiction, and knowledge-gap queries.
+- Validation: Checker gap summary smoke for `KG-IMP-001 backend API provider contracts missing`: PASS; surfaced non-TBD gap summaries from the main gap table.
 - Validation: `jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json`: PASS.
 - Review: Phase 02 intentionally did not implement Phase 03 authority-aware ranking, Phase 04 context packet generation, Phase 05 impact traversal, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, or product runtime behavior.
 - Supersedes: `KG-E3-001` only for the missing Phase 02 source-aware JSON retrieval implementation; authority-aware ranking and later reasoning remain future work.

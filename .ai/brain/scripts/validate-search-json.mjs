@@ -115,6 +115,8 @@ for (const testCase of QUERIES) {
     }
     if (testCase.expectGap) {
       assert(response.gaps.length > 0 || response.results.some((result) => result.gaps.length > 0), `${testCase.label}: expected gap`);
+      const gapSummaries = [...response.gaps, ...response.results.flatMap((result) => result.gaps)].map((gap) => gap.summary);
+      assert(gapSummaries.some((summary) => summary && summary !== "TBD"), `${testCase.label}: expected non-TBD gap summary`);
     }
 
     console.log(`[search-json] PASS: ${testCase.label}`);
