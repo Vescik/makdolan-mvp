@@ -2220,6 +2220,15 @@
       "module": ".ai/brain/governance"
     },
     {
+      "path": ".ai/brain/governance/build-loop-subagent-policy.md",
+      "sizeBytes": 9759,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/governance"
+    },
+    {
       "path": ".ai/brain/governance/developer-onboarding.md",
       "sizeBytes": 5928,
       "categories": [
@@ -2275,7 +2284,7 @@
     },
     {
       "path": ".ai/brain/governance/source-of-truth-map.md",
-      "sizeBytes": 14880,
+      "sizeBytes": 15375,
       "categories": [
         "important",
         "doc"
@@ -2635,7 +2644,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 196645,
+      "sizeBytes": 198728,
       "categories": [
         "important",
         "doc"
@@ -3510,7 +3519,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sizeBytes": 20622,
+      "sizeBytes": 21048,
       "categories": [
         "important",
         "doc",
@@ -3951,6 +3960,14 @@
     {
       "path": "docs/epics/epic-3/certificates/phase-04-certificate.json",
       "sizeBytes": 5801,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-3/certificates/phase-05-certificate.json",
+      "sizeBytes": 7781,
       "categories": [
         "important"
       ],
@@ -5152,6 +5169,7 @@
       "files": [
         ".ai/brain/governance/artifact-lifecycle-policy.md",
         ".ai/brain/governance/automation-activation-validation.md",
+        ".ai/brain/governance/build-loop-subagent-policy.md",
         ".ai/brain/governance/developer-onboarding.md",
         ".ai/brain/governance/health-checks.md",
         ".ai/brain/governance/memory-integrity-model.md",
@@ -5166,6 +5184,7 @@
       "docs": [
         ".ai/brain/governance/artifact-lifecycle-policy.md",
         ".ai/brain/governance/automation-activation-validation.md",
+        ".ai/brain/governance/build-loop-subagent-policy.md",
         ".ai/brain/governance/developer-onboarding.md",
         ".ai/brain/governance/health-checks.md",
         ".ai/brain/governance/memory-integrity-model.md",
@@ -5951,6 +5970,7 @@
         "docs/epics/epic-3/certificates/phase-02-certificate.json",
         "docs/epics/epic-3/certificates/phase-03-certificate.json",
         "docs/epics/epic-3/certificates/phase-04-certificate.json",
+        "docs/epics/epic-3/certificates/phase-05-certificate.json",
         "docs/epics/epic-3/EPIC.md",
         "docs/epics/epic-3/PHASES.md",
         "docs/epics/epic-3/RELEASE_NOTES.md",

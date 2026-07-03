@@ -118,15 +118,16 @@ Key files:
 
 ### `.ai/brain/governance`
 
-- Files: 10
+- Files: 11
 - Source: 0
 - Tests: 0
-- Docs: 10
+- Docs: 11
 - Configs: 0
 
 Key files:
 - `.ai/brain/governance/artifact-lifecycle-policy.md`
 - `.ai/brain/governance/automation-activation-validation.md`
+- `.ai/brain/governance/build-loop-subagent-policy.md`
 - `.ai/brain/governance/developer-onboarding.md`
 - `.ai/brain/governance/health-checks.md`
 - `.ai/brain/governance/memory-integrity-model.md`
@@ -685,7 +686,7 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 29
+- Files: 30
 - Source: 0
 - Tests: 0
 - Docs: 20

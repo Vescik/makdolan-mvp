@@ -2209,3 +2209,24 @@ Each entry should include:
 - Supersedes: Phase 04 and earlier documentation that Phase 05 impact/dependency traversal was not implemented.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 3 Phase 05 implementation.
+
+## 2026-07-03: Build-Loop Autonomous Subagent Governance
+
+- Memory ID: `memory-implementation-2026-07-03-build-loop-autonomous-subagent-governance`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added a canonical build-loop subagent policy that grants phase-scoped autonomous authorization for relevant local subagents during build-loop, checker-gate, validation-gate, full-gate, phase implementation, phase checker, and local certification tasks.
+- Changed: Defined `manual`, `phase-autonomous`, `full-gate`, and `restricted` modes, with hard limits for future phases, remote services, MCP, embeddings, vector DB, autonomous SDLC behavior, secrets, release/deployment actions, source-of-truth overwrites, and publication gates.
+- Changed: Added reporting requirements for subagent roles, invocation reason, reviewed inputs, delegated scope, findings, blockers, warnings, integration, validation impact, rejected recommendations, and hard-limit confirmation.
+- Changed: Hardened checker-gate coverage for allowed purposes, default mode recommendations, release-readiness claim limits, escalation before source-of-truth or roadmap changes, and escalation before promoting generated summaries to canonical status.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `AGENTS.md`.
+- Files or areas: `.ai/brain/governance/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`, `AGENTS.md`.
+- Validation: `npm run brain:index`, `npm run brain:health`, `git diff --check`, and `bash scripts/diff-gate.sh` passed for the governance update.
+- Review: Separate checker review not required for this narrow governance-only update; validation profile is AI Brain Governance with full gate because canonical policy changed.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: This is a standing policy for future local subagent delegation, not approval for future phase implementation or autonomous SDLC.
