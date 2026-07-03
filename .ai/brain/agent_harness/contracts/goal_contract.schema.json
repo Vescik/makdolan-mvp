@@ -1,0 +1,956 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/agent_harness/contracts/goal_contract.schema.json",
+  "title": "Makdolan Agent Harness Goal Contract",
+  "description": "Schema for non-trivial Makdolan agent goal contracts. This schema is local SDLC documentation support and does not implement automation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "class",
+    "status",
+    "authority",
+    "owner_role",
+    "created_at",
+    "updated_at",
+    "schema_version",
+    "goal_id",
+    "objective",
+    "task_type",
+    "epic",
+    "phase",
+    "done_when",
+    "done_criteria",
+    "allowed_scope",
+    "forbidden_scope",
+    "required_source_reads",
+    "direct_source_inspection",
+    "epic3_context_intake",
+    "required_context_intake",
+    "validation_commands",
+    "required_validation",
+    "stop_conditions",
+    "human_review_triggers",
+    "memory_update_requirement",
+    "memory_update_required",
+    "handoff_requirement",
+    "handoff_required",
+    "approval_requirements",
+    "assumptions",
+    "assumptions_not_allowed",
+    "security_privacy_constraints",
+    "platform_impact",
+    "tbd_or_unknowns",
+    "source_metadata",
+    "contradictions",
+    "gaps",
+    "freshness",
+    "confidence",
+    "validation_status",
+    "source_evidence",
+    "review_requirement"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "class": {
+      "type": "string",
+      "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "implemented-pending-checker", "certified", "superseded", "archived", "TBD"]
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "goal_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt_id": {
+      "type": ["string", "null"]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "planning-only",
+        "implementation",
+        "checker-only",
+        "validation-gate",
+        "release-sensitive",
+        "restricted"
+      ]
+    },
+    "epic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "secondary_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "done_when": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/criterion"
+      }
+    },
+    "done_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/criterion"
+      }
+    },
+    "allowed_scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "forbidden_scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "required_source_reads": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source_read"
+      }
+    },
+    "direct_source_inspection": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source_read"
+      }
+    },
+    "epic3_context_intake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "search",
+        "context_packet",
+        "impact_report",
+        "preserved_fields",
+        "unsafe_context_resolution",
+        "preserve_generated_guardrails"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "search": {
+          "$ref": "#/$defs/intake_step"
+        },
+        "context_packet": {
+          "$ref": "#/$defs/intake_step"
+        },
+        "impact_report": {
+          "$ref": "#/$defs/intake_step"
+        },
+        "preserved_fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_path",
+            "source_id",
+            "source_class",
+            "authority",
+            "domain",
+            "safe_to_proceed",
+            "human_review_required",
+            "contradictions",
+            "gaps",
+            "open_questions",
+            "freshness",
+            "confidence",
+            "owner_role",
+            "validation_status",
+            "metadata_missing",
+            "lifecycle_status",
+            "generated_at",
+            "generated_by",
+            "stop_conditions",
+            "warnings"
+          ],
+          "properties": {
+            "source_path": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source_id": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source_class": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"]
+              }
+            },
+            "authority": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "domain": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "safe_to_proceed": {
+              "type": ["boolean", "null"],
+              "description": "Value from Epic 3 output. Null only when no Epic 3 output was used."
+            },
+            "human_review_required": {
+              "type": ["boolean", "null"],
+              "description": "Value from Epic 3 output. Null only when no Epic 3 output was used."
+            },
+            "contradictions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence_issue"
+              }
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence_issue"
+              }
+            },
+            "open_questions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "freshness": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/freshness_record"
+              }
+            },
+            "confidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/confidence_record"
+              }
+            },
+            "owner_role": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["source_path", "owner_role"],
+                "properties": {
+                  "source_path": {
+                    "type": "string"
+                  },
+                  "owner_role": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "validation_status": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/validation_status_record"
+              }
+            },
+            "metadata_missing": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "lifecycle_status": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "generated_at": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "generated_by": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "stop_conditions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unsafe_context_resolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "direct_source_inspection_completed",
+            "validation_completed",
+            "human_review_recorded",
+            "resolution_summary"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean",
+              "description": "True when safe_to_proceed is false, human_review_required is true, or blockers/warnings materially affect the claim."
+            },
+            "direct_source_inspection_completed": {
+              "type": "boolean"
+            },
+            "validation_completed": {
+              "type": "boolean"
+            },
+            "human_review_recorded": {
+              "type": "boolean"
+            },
+            "resolution_summary": {
+              "type": "string"
+            },
+            "unresolved_items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            }
+          }
+        },
+        "preserve_generated_guardrails": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "required_context_intake": {
+      "$ref": "#/$defs/epic3_context_intake"
+    },
+    "validation_commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/validation_command"
+      }
+    },
+    "required_validation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/validation_command"
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "human_review_triggers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "memory_update_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "target_files", "evidence_required"],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "target_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skipped_reason": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "memory_update_required": {
+      "$ref": "#/$defs/memory_update"
+    },
+    "handoff_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "audience", "required_contents"],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_contents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "handoff_required": {
+      "$ref": "#/$defs/handoff"
+    },
+    "approval_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions_not_allowed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "security_privacy_constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "platform_impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ios", "android", "web", "runtime_behavior", "native_build_path"],
+      "properties": {
+        "ios": {
+          "type": "string"
+        },
+        "android": {
+          "type": "string"
+        },
+        "web": {
+          "type": "string"
+        },
+        "runtime_behavior": {
+          "type": "string"
+        },
+        "native_build_path": {
+          "type": "string"
+        }
+      }
+    },
+    "tbd_or_unknowns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uncertainty"
+      }
+    },
+    "source_metadata": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/epic3_source_metadata"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence_issue"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence_issue"
+      }
+    },
+    "freshness": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/freshness_record"
+      }
+    },
+    "confidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/confidence_record"
+      }
+    },
+    "validation_status": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/validation_status_record"
+      }
+    },
+    "source_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source_read"
+      }
+    },
+    "review_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "review_type", "before_done"],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "review_type": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["self-audit", "checker", "owner", "human", "release-owner", "security-review"]
+          }
+        },
+        "before_done": {
+          "type": "boolean"
+        },
+        "skipped_reason": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "epic3_context_intake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "search",
+        "context_packet",
+        "impact_report",
+        "preserved_fields",
+        "unsafe_context_resolution",
+        "preserve_generated_guardrails"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "search": {
+          "$ref": "#/$defs/intake_step"
+        },
+        "context_packet": {
+          "$ref": "#/$defs/intake_step"
+        },
+        "impact_report": {
+          "$ref": "#/$defs/intake_step"
+        },
+        "preserved_fields": {
+          "type": "object",
+          "description": "Must preserve the full Epic 3 metadata set required by context_intake_contract.md.",
+          "additionalProperties": true
+        },
+        "unsafe_context_resolution": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "preserve_generated_guardrails": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "memory_update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "target_files", "evidence_required"],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "target_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skipped_reason": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "audience", "required_contents"],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_contents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "epic3_source_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_path",
+        "source_id",
+        "source_class",
+        "authority",
+        "confidence",
+        "freshness",
+        "domain",
+        "owner_role",
+        "validation_status",
+        "lifecycle_status",
+        "generated_at",
+        "generated_by"
+      ],
+      "properties": {
+        "source_path": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": ["string", "null"]
+        },
+        "source_class": {
+          "type": "string",
+          "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"]
+        },
+        "authority": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["High", "Medium", "Low", "TBD"]
+        },
+        "freshness": {
+          "type": "string",
+          "enum": ["Current", "Review soon", "Stale", "TBD"]
+        },
+        "domain": {
+          "type": "string"
+        },
+        "owner_role": {
+          "type": "string"
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": ["validated", "partially_validated", "needs-review", "blocked", "TBD"]
+        },
+        "metadata_missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "lifecycle_status": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": ["string", "null"]
+        },
+        "generated_by": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "freshness_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_path", "freshness_label", "stale"],
+      "properties": {
+        "source_path": {
+          "type": "string"
+        },
+        "freshness_label": {
+          "type": "string",
+          "enum": ["Current", "Review soon", "Stale", "TBD"]
+        },
+        "stale": {
+          "type": ["boolean", "string"],
+          "enum": [true, false, "TBD"]
+        },
+        "review_after": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "confidence_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_path", "confidence"],
+      "properties": {
+        "source_path": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["High", "Medium", "Low", "TBD"]
+        }
+      }
+    },
+    "validation_status_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_path", "validation_status"],
+      "properties": {
+        "source_path": {
+          "type": "string"
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": ["validated", "partially_validated", "needs-review", "blocked", "TBD"]
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "evidence"],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "behaviors", "commands", "claims"],
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "behaviors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source_read": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "source_class", "authority", "required"],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": ["string", "null"]
+        },
+        "source_class": {
+          "type": "string",
+          "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"]
+        },
+        "authority": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "intake_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "command", "mode", "skipped_reason"],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "command": {
+          "type": ["string", "null"]
+        },
+        "mode": {
+          "type": ["string", "null"]
+        },
+        "output_reference": {
+          "type": ["string", "null"]
+        },
+        "skipped_reason": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "validation_command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "required", "expected_result"],
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "expected_result": {
+          "type": "string"
+        },
+        "skipped_reason": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["condition", "action"],
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "owner_or_reviewer": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "evidence_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary", "source_path"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "severity": {
+          "type": ["string", "null"]
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "blocking_status": {
+          "type": ["string", "null"]
+        },
+        "status": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "description", "handling"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["TBD", "unknown", "stale", "weak", "blocked", "contradiction", "gap", "missing_metadata"]
+        },
+        "description": {
+          "type": "string"
+        },
+        "handling": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

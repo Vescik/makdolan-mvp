@@ -1,63 +1,75 @@
-# Epic
+# Epic 4: Agent Harness And Orchestration
 
 ## Epic Identity
 
 | Field | Value |
 | --- | --- |
 | Epic ID | `epic-4` |
-| Epic title | `<epic-title>` |
-| Owner | `<owner>` |
+| Epic title | `Agent Harness and Orchestration` |
+| Owner | `AI Brain maintainers` |
 | Target release version | `v0.1.0` |
 | Target branch | `main` |
 | Epic branch name | `epic/epic-4-agent-harness` |
 
 ## Business Goal
 
-Describe the business outcome this epic is intended to achieve.
+Create the local AI Brain Agent Harness layer so future agents can use Epic 3 intelligence outputs safely, preserve source authority, run Maker/Checker workflows, and prepare for later autonomous SDLC planning without introducing automation in this epic phase.
 
 ## Scope
 
-List the product, technical, documentation, governance, or operational work that is in scope.
-
 | Item | Description | Owner | Status |
 | --- | --- | --- | --- |
-| `<scope-item>` | `<description>` | `<owner>` | `planned` |
+| Agent Harness foundation | Create `.ai/brain/agent_harness/` foundation docs and schema for local SDLC source contracts. | AI Brain maintainers | `implemented-pending-checker` |
+| Goal and context contracts | Define goal contract and Epic 3 context intake rules. | AI Brain maintainers | `implemented-pending-checker` |
+| Agent role contracts | Define Maker, Checker, Maintainer, Planner, Reviewer, and related tool-use boundaries. | AI Brain maintainers | `implemented-pending-checker` |
+| Maker/Checker loops and handoffs | Define local review loops, handoff packet expectations, and validation gate contracts. | AI Brain maintainers | `planned` |
+| Escalation and orchestration readiness | Define stop conditions, escalation, and Epic 5 readiness boundaries without automation. | AI Brain maintainers | `planned` |
 
 ## Non-Goals
 
-List work that must not be included in this epic unless a later approved decision changes scope.
-
 | Non-goal | Reason |
 | --- | --- |
-| `<non-goal>` | `<reason>` |
+| Product-facing AI features | AI Brain is local SDLC support and must not expand MVP product scope. |
+| Runtime app behavior changes | Epic 4 is documentation, schema, and workflow-contract work unless a later approved phase says otherwise. |
+| Epic 5 automation | Scheduled agents, background scans, autonomous SDLC behavior, automatic PR creation, and worktree orchestration are deferred. |
+| Remote retrieval or integrations | MCP, embeddings, vector databases, external APIs, remote services, and enterprise workflow integrations are deferred to Epic 7 or later explicit approval. |
+| Release execution | Local phase certification can support PR readiness only; final release remains governed by the epic branch policy. |
 
 ## Success Measures
 
 | Measure | Target | Evidence |
 | --- | --- | --- |
-| `<measure>` | `<target>` | `<evidence-path-or-command>` |
+| Phase 01 foundation exists | Four required Agent Harness foundation files exist under `.ai/brain/agent_harness/`. | `.ai/brain/agent_harness/README.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`; `.ai/brain/agent_harness/source_boundaries.md` |
+| Source authority preserved | Harness docs distinguish canonical, generated, advisory, memory, template, adapter, and archive artifacts. | `.ai/brain/agent_harness/source_boundaries.md` |
+| Epic 3 boundaries preserved | Harness docs preserve Epic 3 metadata, contradictions, gaps, safety flags, and advisory/generated boundaries. | `.ai/brain/agent_harness/README.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`; `.ai/brain/agent_harness/source_boundaries.md` |
+| Phase 03 role/tool contracts exist | Maker, Checker, Maintainer, Planner, Reviewer, Orchestrator placeholder, permission matrix, and subagent usage rules exist without enabling automation. | `.ai/brain/agent_harness/roles/`; `.ai/brain/agent_harness/tool_use/` |
+| Local validation passes | AI Brain health, index, diff hygiene, and full local diff gate pass before phase certification. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` |
 
 ## Source Links
 
 | Source | Purpose |
 | --- | --- |
 | `AGENTS.md` | Repository rules and Codex workflow. |
+| `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md` | Epic 3 certified handoff for Epic 4. |
+| `.ai/brain/intelligence/validation/epic_3_certification_report.md` | Epic 3 certification evidence. |
+| `.ai/brain/governance/source-of-truth-map.md` | AI Brain source classification and authority. |
+| `.ai/brain/governance/retrieval-contracts.md` | Epic 3 retrieval/context/impact output boundaries. |
+| `.ai/brain/governance/build-loop-subagent-policy.md` | Local subagent and build-loop policy. |
 | `.ai/brain/governance/validation-profiles.md` | Validation profile selection. |
 | `docs/epic-branch-policy.md` | Epic branch, certificate, PR, and release policy. |
+| `docs/local-phase-certification.md` | Local phase certificate schema and publication gate. |
 
 ## Current Status
 
 | Field | Value |
 | --- | --- |
-| Status | `draft` |
-| Current phase | `phase-01-agent-harness` |
-| Last updated | `YYYY-MM-DD` |
-| Last reviewed by | `<reviewer-or-role>` |
+| Status | `active` |
+| Current phase | `phase-03-agent-role-contracts` |
+| Last updated | `2026-07-03` |
+| Last reviewed by | `Codex checker gate` |
 
 ## Notes
 
-- Keep this file concise.
-- Put phase details in `PHASES.md`.
-- Put release content in `RELEASE_NOTES.md`.
-- Put rollback content in `ROLLBACK.md`.
-- Put active risks in `RISK_REGISTER.md`.
+- Epic 3 is certified and approved as the source of local intelligence outputs for Epic 4 intake.
+- Phase 01, Phase 02, and Phase 03 are implemented locally and remain pending checker/certification before publication.
+- No branch push, PR, merge, deployment, final certificate, or GitHub Release is allowed until the applicable local and remote gates pass.

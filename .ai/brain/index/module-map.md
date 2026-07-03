@@ -56,6 +56,28 @@ Key files:
 - `.ai/brain/adapters/generic-agent.md`
 - `.ai/brain/adapters/README.md`
 
+### `.ai/brain/agent_harness`
+
+- Files: 20
+- Source: 0
+- Tests: 0
+- Docs: 18
+- Configs: 4
+
+Key files:
+- `.ai/brain/agent_harness/contracts/context_intake_contract.md`
+- `.ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md`
+- `.ai/brain/agent_harness/contracts/goal_contract.md`
+- `.ai/brain/agent_harness/contracts/goal_contract.schema.json`
+- `.ai/brain/agent_harness/examples/context_intake_example.md`
+- `.ai/brain/agent_harness/examples/goal_contract_example.md`
+- `.ai/brain/agent_harness/HARNESS_SCHEMA.md`
+- `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`
+- `.ai/brain/agent_harness/README.md`
+- `.ai/brain/agent_harness/roles/checker_agent.md`
+- `.ai/brain/agent_harness/roles/maintainer_agent.md`
+- `.ai/brain/agent_harness/roles/maker_agent.md`
+
 ### `.ai/brain/agent-start.md`
 
 - Files: 1
@@ -150,10 +172,10 @@ Key files:
 
 ### `.ai/brain/intelligence`
 
-- Files: 27
+- Files: 28
 - Source: 0
 - Tests: 0
-- Docs: 20
+- Docs: 21
 - Configs: 4
 
 Key files:
@@ -229,10 +251,10 @@ Key files:
 
 ### `.ai/brain/planning`
 
-- Files: 22
+- Files: 23
 - Source: 0
 - Tests: 0
-- Docs: 22
+- Docs: 23
 - Configs: 1
 
 Key files:
@@ -686,10 +708,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 31
+- Files: 39
 - Source: 0
 - Tests: 0
-- Docs: 20
+- Docs: 26
 - Configs: 1
 
 Key files:

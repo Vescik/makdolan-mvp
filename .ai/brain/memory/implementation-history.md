@@ -2327,3 +2327,169 @@ Each entry should include:
 - Supersedes: stale Phase 06 checker evidence that treated committed no-result tokens as reusable no-result proof and conflated canonical hand-authored records with generated advisory outputs.
 - Superseded by: none.
 - Memory note: Requires Phase 06 recertification after validation.
+
+## 2026-07-03: Epic 4 Agent Harness Planning Package
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-agent-harness-planning-package`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added an advisory Epic 4 planning package for Agent Harness and Orchestration.
+- Changed: Defined a six-phase execution plan covering harness foundations, goal/context intake contracts, role/tool contracts, Maker/Checker loops, escalation/orchestration readiness, examples, validation, and Epic 5 handoff.
+- Changed: Proposed the future `.ai/brain/agent_harness/` file structure and documented that planning is ready for Phase 01 after a real Epic 4 branch/workspace is started through the epic policy.
+- Source evidence: `.ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md`.
+- Source evidence: `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_certification_report.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Files or areas: `.ai/brain/planning/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: `npm run brain:index`: PASS; indexed 523 files across 95 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS; typecheck, lint, 28 Vitest tests, web export, web export smoke, and static accessibility smoke passed.
+- Review: Planning-only artifact. It does not implement Epic 4 feature code, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, MCP, embeddings, vector DB, or app behavior.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: Keep the planning artifact advisory unless a future approved Epic 4 phase accepts or promotes parts of it into canonical harness contracts.
+
+## 2026-07-03: Epic 4 Phase 01 Agent Harness Foundation
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-01-agent-harness-foundation`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Started the local Epic 4 branch and workspace with `./scripts/start-epic.sh epic-4 agent-harness v0.1.0`, creating branch `epic/epic-4-agent-harness` and `docs/epics/epic-4/`.
+- Changed: Added the Phase 01 Agent Harness foundation under `.ai/brain/agent_harness/`.
+- Changed: Defined Agent Harness purpose, local SDLC support boundary, shared harness metadata expectations, source-of-truth protections, Epic 3 intake boundaries, contradiction and gap handling, Epic 5 deferrals, Epic 7 deferrals, and validation expectations for later phases.
+- Changed: Applied Phase 01 checker-blocker fixes by explicitly documenting adapter artifact behavior, Epic 3 `safe_to_proceed=false` and `human_review_required=true` handling, and current Epic 4 workspace state.
+- Source evidence: `.ai/brain/agent_harness/README.md`.
+- Source evidence: `.ai/brain/agent_harness/HARNESS_SCHEMA.md`.
+- Source evidence: `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`.
+- Source evidence: `.ai/brain/agent_harness/source_boundaries.md`.
+- Source evidence: `docs/epics/epic-4/EPIC.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Files or areas: `.ai/brain/agent_harness/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: `npm run brain:index`: PASS, indexed 535 files across 98 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `ruby -e 'require "yaml"; YAML.load_file(".ai/brain/agent_harness/HARNESS_SCHEMA.yaml"); puts "HARNESS_SCHEMA.yaml OK"'`: PASS.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS during Phase 01 checker-blocker remediation; diff hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed.
+- Review: Phase 01 only. It does not implement Phase 02 goal contracts, Phase 03 role contracts or tool-use matrix, Phase 04 Maker/Checker loops or handoff schemas, Phase 05 escalation/orchestration readiness, Phase 06 examples/final certification, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, CI, release behavior, or app behavior.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: The prior planning package remains advisory; these Phase 01 files are draft canonical harness foundation documents pending Phase 01 checker/certification.
+
+## 2026-07-03: Epic 4 Phase 02 Goal Contracts And Context Intake
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-02-goal-contracts-context-intake`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added Phase 02 Agent Harness contracts for non-trivial task goal contracts and safe Epic 3 context intake.
+- Changed: Added the goal contract JSON schema and Phase 02 examples for goal contract and context intake usage.
+- Changed: Updated the Epic 4 workspace to track Phase 02 implementation state without claiming certification, PR readiness, merge readiness, production readiness, or release readiness.
+- Changed: Resolved Phase 02 verifier blockers by adding `schema_version` to the prose goal contract field list, requiring preserved Epic 3 safety/evidence fields in `goal_contract.schema.json`, and aligning active Epic 4 workspace phase status.
+- Source evidence: `.ai/brain/agent_harness/contracts/goal_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/contracts/goal_contract.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/contracts/context_intake_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/goal_contract_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/context_intake_example.md`.
+- Source evidence: `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`.
+- Source evidence: `.ai/brain/governance/retrieval-contracts.md`.
+- Files or areas: `.ai/brain/agent_harness/contracts/`, `.ai/brain/agent_harness/examples/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: JSON parse for `.ai/brain/agent_harness/contracts/goal_contract.schema.json`: PASS.
+- Validation: `npm --silent run brain:search -- "Epic 4 Agent Harness goal contract" --json`: PASS after blocker fixes; summarized output reported 8 results, 2 warnings, 5 contradictions, 5 gaps, and generated/advisory warning coverage.
+- Validation: `npm --silent run brain:context -- "Epic 4 Agent Harness context intake" --json --mode=maker --intent=planning --limit=5`: PASS after blocker fixes; summarized output reported 7 required reads, `safe_to_proceed=false`, `human_review_required=true`, 6 stop conditions, 5 warnings, 5 contradictions, and 5 gaps.
+- Validation: `npm run brain:index`: PASS, indexed 541 files across 100 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS after blocker fixes, run conservatively because Phase 02 adds draft canonical workflow contracts; diff hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed.
+- Review: Phase 02 only. It does not implement Phase 03 agent role contracts or tool-use matrix, Phase 04 Maker/Checker loops or handoff schemas, Phase 05 escalation/orchestration readiness or Epic 5 handoff, Phase 06 final certification artifacts beyond the two Phase 02 examples, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, CI, release behavior, or app behavior.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: Phase 02 contracts are draft canonical harness contracts pending Phase 02 checker/certification; examples are template-class examples and not current project state.
+
+## 2026-07-03: Epic 4 Phase 02 Checker Blocker Remediation
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-02-checker-blocker-remediation`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Resolved Phase 02 checker blockers by expanding the goal contract schema with required goal metadata fields, current epic/phase fields, alias-compatible validation/context/memory/handoff fields, approval requirements, disallowed assumptions, security/privacy constraints, platform impact, source metadata, contradictions, gaps, freshness, confidence, and validation status.
+- Changed: Expanded `epic3_context_intake.preserved_fields` in the schema so the full Epic 3 metadata set is required, including source path, source ID, source class, authority, confidence, freshness, domain, owner role, validation status, contradictions, gaps, open questions, metadata missing, lifecycle status, generated-at/generated-by, warnings, stop conditions, `safe_to_proceed`, and `human_review_required`.
+- Changed: Updated the goal contract and context intake examples so they demonstrate full required fields and full Epic 3 metadata carry-forward.
+- Changed: Resolved checker warnings by aligning `HARNESS_SCHEMA.yaml` class values with the broader harness evidence source classes and clarifying the stale Phase 01 checklist wording now that Phase 02 artifacts exist separately.
+- Source evidence: `.ai/brain/agent_harness/contracts/goal_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/contracts/goal_contract.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/examples/goal_contract_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/context_intake_example.md`.
+- Source evidence: `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/contracts/`, `.ai/brain/agent_harness/examples/`, `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: JSON parse for `.ai/brain/agent_harness/contracts/goal_contract.schema.json`: PASS.
+- Validation: YAML parse for `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`: PASS.
+- Validation: Schema coverage audit: PASS; no missing checker-required top-level fields, no missing required fields, no missing full Epic 3 preserved metadata fields, and no missing local `$ref` targets.
+- Validation: `npm --silent run brain:search -- "Epic 4 Agent Harness goal contract" --json`: PASS; summarized output reported 8 results, 2 warnings, 5 contradictions, and 5 gaps.
+- Validation: `npm --silent run brain:context -- "Epic 4 Agent Harness context intake" --json --mode=maker --intent=planning --limit=5`: PASS; summarized output reported 7 required reads, `safe_to_proceed=false`, `human_review_required=true`, 6 stop conditions, 5 warnings, 5 contradictions, and 5 gaps.
+- Validation: `npm --silent run brain:context -- "Epic 4 Phase 02 checker goal contracts context intake" --json --mode=checker --intent=review --limit=5`: PASS; summarized output reported 7 required reads, `safe_to_proceed=false`, `human_review_required=true`, 6 stop conditions, 6 warnings, 5 contradictions, and 5 gaps.
+- Validation: `npm --silent run brain:impact -- "Epic 4 Phase 02 goal and context intake contracts" --json`: PASS; summarized output reported an advisory impact report with 16 direct impacts, 16 indirect impacts, 3 risks, 15 blockers, 8 gaps, 8 contradictions, and 45 validation requirements preserved for review.
+- Validation: `git diff --check`: PASS.
+- Review: Phase 02 blocker remediation only. It does not implement Phase 03 role/tool contracts, Phase 04 loops/handoffs/validation gates, Phase 05 escalation/orchestration readiness, Phase 06 final examples/certification, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, CI, release behavior, or app behavior.
+- Supersedes: Phase 02 checker FAIL evidence for incomplete schema field coverage, incomplete Epic 3 metadata preservation, incomplete examples, narrow harness class wording, and stale Phase 01 checklist wording.
+- Superseded by: none.
+- Memory note: These fixes prepare Phase 02 for checker rerun and certification, but do not create a local phase certificate or publication readiness claim.
+
+## 2026-07-03: Epic 4 Phase 03 Agent Role Contracts And Tool-Use Permissions
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-03-agent-role-contracts-tool-use-permissions`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added Phase 03 Agent Harness role contracts for Maker, Checker, Maintainer, Planner, Reviewer, and a non-executing future Orchestrator placeholder.
+- Changed: Added Phase 03 tool-use permission contracts with conservative local-first operation categories, restricted/forbidden actions, role-specific notes, and subagent usage rules aligned with the Makdolan build-loop subagent policy.
+- Changed: Updated the Epic 4 workspace to track Phase 03 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, final release readiness, or GitHub Release readiness.
+- Changed: Updated acceptance, release notes, rollback notes, and risk tracking so Phase 03 is represented as local SDLC contract work only.
+- Source evidence: `.ai/brain/agent_harness/roles/README.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/maker_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/checker_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/maintainer_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/planner_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/reviewer_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/orchestrator_placeholder.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/permission_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/subagent_usage_rules.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/retrieval-contracts.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md`.
+- Source evidence: `.ai/brain/domains/knowledge_gap_report.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/roles/`, `.ai/brain/agent_harness/tool_use/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: `npm --silent run brain:search -- "Epic 4 Agent Harness role contracts tool permissions" --json`: PASS; summarized output reported 8 results, 2 warnings, 5 contradictions, and 5 gaps. Generated output remains advisory.
+- Validation: `npm --silent run brain:context -- "Epic 4 Agent Harness role contracts" --json --mode=maker --intent=planning --limit=5`: PASS; summarized output reported 5 source records, 7 required reads, `safe_to_proceed=false`, `human_review_required=true`, 6 stop conditions, 5 warnings, 5 contradictions, and 5 gaps. These flags were preserved as review/stop-condition evidence and followed by direct source inspection.
+- Validation: Scope audit: PASS; `.ai/brain/agent_harness/` contains the intended Phase 01, Phase 02, and Phase 03 files only, no app/package/script/workflow/domain/intelligence/build-artifact changes were detected, and no Phase 04+ artifact filenames were introduced.
+- Validation: `npm run brain:index`: PASS, indexed 551 files across 102 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Review: Phase 03 only. It does not implement Phase 04 Maker/Checker loops, handoff schemas, validation loop documents, acceptance gates, Phase 05 escalation/orchestration readiness, Phase 06 final examples/certification/handoff artifacts, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, CI, release behavior, or app behavior.
+- Review: No subagents were invoked during implementation because the available multi-agent tool requires explicit user authorization for delegation; equivalent local fallback validation was performed by the main agent.
+- Supersedes: Phase 02 and planning-era documentation that treated role/tool-use contracts as future Phase 03 work.
+- Superseded by: none.
+- Memory note: Phase 03 role/tool-use contracts are draft canonical harness contracts pending Phase 03 checker/certification. They provide local SDLC guidance only and do not grant execution authority for publication, deployment, release, orchestration, automation, or future Epic 5 behavior.
