@@ -2137,3 +2137,32 @@ Each entry should include:
 - Supersedes: Phase 02 JSON retrieval output warning that authority-aware ranking was not implemented.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 3 Phase 03 implementation.
+
+## 2026-07-03: Epic 3 Phase 04 Structured Context Packets
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-04-structured-context-packets`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Extended `brain:context` with structured `--json` output while preserving the existing Markdown context-pack behavior when `--json` is omitted.
+- Changed: Added Maker and Checker context packet modes that consume Phase 03 ranked JSON retrieval output and preserve source records, source evidence, ranking metadata, facts, constraints, contradictions, gaps, open questions, validation requirements, stop conditions, confidence/freshness summaries, missing metadata, suggested files, and warnings.
+- Changed: Added `brain:context:validate` with deterministic validation cases for Maker packets, Checker packets, gap surfacing, contradiction surfacing, missing metadata preservation, generated-output warnings, and Phase 05 guardrails.
+- Changed: Updated the context packet schema, examples, validation checklist, context packet validation report, Epic 3 workspace docs, rollback notes, release notes, and risk register.
+- Source evidence: `.ai/brain/scripts/create-context-pack.mjs`.
+- Source evidence: `.ai/brain/scripts/validate-context-packet.mjs`.
+- Source evidence: `.ai/brain/intelligence/context/context_packet.schema.json`.
+- Source evidence: `.ai/brain/intelligence/context/packet_examples.md`.
+- Source evidence: `.ai/brain/intelligence/validation/context_packet_validation_report.md`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/scripts/`, `.ai/brain/intelligence/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`, `package.json`.
+- Validation: `node --check .ai/brain/scripts/create-context-pack.mjs`: PASS.
+- Validation: `node --check .ai/brain/scripts/validate-context-packet.mjs`: PASS.
+- Validation: `npm run brain:context -- "Phase 04 markdown smoke" --phase=DISCOVER --output=/tmp/makdolan-phase04-context-smoke.md`: PASS.
+- Validation: `npm --silent run brain:context -- "Product MVP budget recommendation" --json --mode=maker --intent=implementation --domain=Product --limit=5`: PASS.
+- Validation: `npm --silent run brain:context -- "Testing coverage smoke diff gate" --json --mode=checker --intent=review --domain=Testing --limit=5`: PASS.
+- Validation: `npm run brain:context:validate`: PASS for Maker, Checker, gap, contradiction, metadata preservation, generated advisory warning, and Phase 05 guardrail cases.
+- Review: Phase 04 intentionally does not implement Phase 05 impact traversal, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, or product runtime behavior.
+- Supersedes: Phase 03 and earlier documentation that context packet generation was not implemented.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 3 Phase 04 implementation.

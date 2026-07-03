@@ -28,6 +28,9 @@ The epic is done only when every applicable item below is complete and supported
 | `npm run brain:search:validate` | yes | Required before Phase 02 certificate; covers envelope fields, result metadata, eight domains, contradictions, gaps, and forbidden-capability flags. |
 | Ranked JSON `npm --silent run brain:search -- "Product MVP budget recommendation" --limit=5 --json` smoke | yes | Required before Phase 03 certificate. |
 | Phase 03 `npm run brain:search:validate` ranking cases | yes | Required before Phase 03 certificate; covers ranking fields, deterministic sorted order, authority/source-class/freshness/confidence/validation/gap/contradiction signals, and forbidden-capability flags. |
+| Structured context Maker packet smoke | yes | Required before Phase 04 certificate; `npm --silent run brain:context -- "Product MVP budget recommendation" --json --mode=maker --intent=implementation --domain=Product --limit=5`. |
+| Structured context Checker packet smoke | yes | Required before Phase 04 certificate; `npm --silent run brain:context -- "Testing coverage smoke diff gate" --json --mode=checker --intent=review --domain=Testing --limit=5`. |
+| `npm run brain:context:validate` | yes | Required before Phase 04 certificate; covers required packet fields, Maker/Checker modes, gaps, contradictions, missing metadata, advisory warnings, and Phase 05 guardrails. |
 | `npm run brain:health` | yes | Required before Phase 01 certificate. |
 | `npm run brain:index` | yes | Required before Phase 01 certificate. |
 | `git diff --check` | yes | Required before Phase 01 certificate. |
@@ -57,7 +60,8 @@ The epic is done only when every applicable item below is complete and supported
 | `RISK_REGISTER.md` | yes | `active` | Initial risks recorded. |
 | `.ai/brain/intelligence/validation/search_quality_report.md` | yes for Phase 02 | `active` | Records JSON search quality coverage and known limits. |
 | `.ai/brain/intelligence/validation/ranking_validation_report.md` | yes for Phase 03 | `active` | Records ranking quality coverage, weights, validation cases, and known limits. |
-| AI Brain memory update | when meaningful durable context changed | `complete` | `.ai/brain/memory/implementation-history.md` includes Epic 3 Phase 01 and Phase 02 entries. |
+| `.ai/brain/intelligence/validation/context_packet_validation_report.md` | yes for Phase 04 | `active` | Records context packet validation coverage, command usage, and known limits. |
+| AI Brain memory update | when meaningful durable context changed | `complete` | `.ai/brain/memory/implementation-history.md` includes Epic 3 Phase 01 through Phase 04 entries. |
 
 ## Required Release Notes
 

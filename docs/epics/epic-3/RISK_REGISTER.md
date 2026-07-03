@@ -14,6 +14,8 @@ Track active epic risks here. Keep resolved risks for traceability.
 | Phase 03 ranking could be mistaken for source-of-truth decision making | High | Consumers may treat ranking score as approval to implement, release, or ignore blockers. | Ranking output remains advisory, includes gaps/contradictions, and keeps source inspection warnings. | mitigated |
 | Phase 03 keyword prefilter could hide a relevant source before ranking | Medium | Ranking only reorders returned candidates, so recall still depends on local keyword search. | Ranking validation report documents the prefilter limit; future phases can improve retrieval recall without adding remote services. | accepted |
 | Markdown contradiction/gap parsing could miss nuanced report context | Medium | JSON output may surface a related row without all surrounding remediation notes. | Results include source paths and suggested next files; agents must inspect source reports before decisions. | mitigated |
+| Phase 04 context packets could be mistaken for complete task authority | High | Agents may skip direct source inspection or treat generated packet summaries as approval. | Packets include source-of-truth warnings, assumptions not allowed, stop conditions, human-review flags, and source paths. | mitigated |
+| Phase 04 dependency references could be confused with Phase 05 traversal | Medium | Consumers may overread metadata-derived dependency hints as graph-backed impact analysis. | Context packet docs and validation flags state Phase 05 traversal is false; dependencies are derived only from retrieved metadata. | mitigated |
 
 ## Risk Status Values
 
@@ -31,7 +33,7 @@ Track active epic risks here. Keep resolved risks for traceability.
 | --- | --- |
 | Review cadence | `Every phase certification` |
 | Last reviewed | `2026-07-03` |
-| Next review | `Before Phase 03 certification` |
+| Next review | `Before Phase 04 certification` |
 | Owner | `AI Brain maintainers` |
 
 ## Notes

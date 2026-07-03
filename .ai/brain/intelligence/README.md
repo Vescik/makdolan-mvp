@@ -18,27 +18,24 @@ Metadata:
 
 The Intelligence Layer turns Epic 2 Knowledge Domain artifacts into stable, local, source-aware contracts for future retrieval, ranking, context packets, impact analysis, dependency reasoning, validation, and Epic 4 Agent Harness handoff.
 
-Phase 01 is contract-only. It creates schemas, documentation, examples, a validation checklist, and handoff placeholders. It does not implement runtime feature code or executable intelligence generators.
+Epic 3 is being implemented in local phases. Phase 01 created contracts; Phase 02 added source-aware JSON retrieval; Phase 03 added authority-aware ranking; Phase 04 adds deterministic Maker and Checker context packet generation. It does not implement runtime product features, remote services, or Phase 05 graph-backed impact traversal.
 
 ## Scope
 
-In scope for Phase 01:
+In scope for the Intelligence Layer:
 
 - Shared intelligence metadata in `INTELLIGENCE_SCHEMA.md` and `INTELLIGENCE_SCHEMA.yaml`.
 - Retrieval record contract under `retrieval/`.
-- Future ranking policy documentation without ranking code.
+- Authority-aware ranked JSON retrieval output.
 - Context packet contract under `context/`.
+- Deterministic Maker and Checker context packet generation from ranked retrieval output.
 - Impact report contract under `impact/`.
 - Future dependency reasoning policy without traversal code.
 - Validation checklist for Phase 01 and later Epic 3 phases.
 - Epic 4 handoff packet placeholder.
 
-Out of scope for Phase 01:
+Out of scope:
 
-- JSON mode for `npm run brain:search`.
-- Retrieval engine implementation.
-- Authority-aware ranking engine implementation.
-- Context packet generator implementation.
 - Impact traversal or dependency graph execution.
 - Embeddings, vector databases, MCP servers, remote services, external APIs, or autonomous SDLC behavior.
 - Product-facing AI chat or app runtime behavior.
@@ -61,10 +58,10 @@ Every future generated intelligence output must preserve source path, source ID 
 
 | Phase | Status | Contract |
 | --- | --- | --- |
-| Phase 01: Intelligence Layer Contracts | `in-progress` | This folder defines schemas, examples, policy docs, validation checklist, and handoff placeholder. |
-| Phase 02: Source-Aware Retrieval | `planned` | Implement source-aware retrieval and JSON search output based on `retrieval/retrieval_record.schema.json`. |
-| Phase 03: Authority-Aware Ranking | `planned` | Implement authority-aware ranking using source class, authority, confidence, freshness, contradictions, gaps, and validation metadata. |
-| Phase 04: Context Packet Generation | `planned` | Implement deterministic Maker and Checker context packet generation based on `context/context_packet.schema.json`. |
+| Phase 01: Intelligence Layer Contracts | `certified` | This folder defines schemas, examples, policy docs, validation checklist, and handoff placeholder. |
+| Phase 02: Source-Aware Retrieval | `certified` | Implements source-aware retrieval and JSON search output based on `retrieval/retrieval_record.schema.json`. |
+| Phase 03: Authority-Aware Ranking | `certified` | Implements authority-aware ranking using source class, authority, confidence, freshness, contradictions, gaps, and validation metadata. |
+| Phase 04: Context Packet Generation | `implemented-pending-certification` | Implements deterministic Maker and Checker context packet generation based on `context/context_packet.schema.json`. |
 | Phase 05: Impact And Dependency Reasoning | `planned` | Implement impact/dependency reasoning using domain dependency maps and `impact/impact_report.schema.json`. |
 
 ## Folder Map

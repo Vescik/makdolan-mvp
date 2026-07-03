@@ -146,11 +146,40 @@ Phase 03 must not add:
 
 ## Phase 04 Context Packet Checklist
 
-Phase 04 will implement context packet generation. It should validate that:
+Phase 04 implements deterministic local context packet generation. Validate that:
 
+- Existing Markdown `npm run brain:context -- "task" --phase=DISCOVER` behavior remains available.
+- Structured JSON packets are available with `npm --silent run brain:context -- "task" --json --mode=maker|checker`.
 - Maker and Checker packets conform to `context/context_packet.schema.json`.
-- Packets list required reads, source records, constraints, contradictions, gaps, validation requirements, stop conditions, and handoff notes.
+- Packets consume Phase 03 ranked JSON retrieval output.
+- Packets include packet ID, generated timestamp, objective, intent type, mode, relevant domains, source evidence, ranked results, facts, constraints, dependencies already present in retrieved evidence metadata, contradictions, gaps, open questions, assumptions not allowed, validation requirements, tests/checks, stop conditions, human review requirement, safe-to-proceed flag, confidence summary, freshness summary, missing metadata, suggested next files, and warnings.
+- Maker packets emphasize implementation context, constraints, validation, open questions, and stop conditions.
+- Checker packets emphasize source evidence, contradictions, gaps, stale/weak evidence, validation requirements, assumptions not allowed, human review, and acceptance-gate risks.
+- Packets preserve `TBD`, unknown, stale, weak, contradicted, blocked, and missing metadata.
 - Packets remain task-start maps and do not become source-of-truth replacements.
+- Phase 05 impact/dependency traversal remains unimplemented.
+
+Required Phase 04 checks:
+
+```bash
+node --check .ai/brain/scripts/create-context-pack.mjs
+node --check .ai/brain/scripts/validate-context-packet.mjs
+npm run brain:context -- "Phase 04 markdown smoke" --phase=DISCOVER --output=/tmp/makdolan-phase04-context-smoke.md
+npm --silent run brain:context -- "Product MVP budget recommendation" --json --mode=maker --intent=implementation --domain=Product --limit=5
+npm --silent run brain:context -- "Testing coverage smoke diff gate" --json --mode=checker --intent=review --domain=Testing --limit=5
+npm run brain:context:validate
+jq empty .ai/brain/intelligence/context/context_packet.schema.json
+npm run brain:search:validate
+npm run brain:index
+npm run brain:health
+git diff --check
+bash scripts/diff-gate.sh
+```
+
+Phase 04 must not add:
+
+- Phase 05 impact/dependency traversal.
+- Remote services, embeddings, vector DB, MCP, external APIs, or autonomous SDLC behavior.
 
 ## Phase 05 Impact Checklist
 

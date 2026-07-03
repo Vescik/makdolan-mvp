@@ -21,7 +21,8 @@ Make AI Brain source-aware and deterministic enough to support future retrieval,
 | --- | --- | --- | --- |
 | Intelligence contracts | Define shared source-aware metadata and capability schemas for retrieval, context packets, and impact reports. | AI Brain maintainers | `implemented` |
 | Source-aware retrieval | Extend local Brain search with JSON retrieval output enriched from Epic 2 source metadata, contradictions, and gaps. | AI Brain maintainers | `certified` |
-| Authority-aware ranking | Rank JSON retrieval output using deterministic source authority, source class, confidence, freshness, validation, contradiction, gap, and metadata completeness signals. | AI Brain maintainers | `implemented-pending-certification` |
+| Authority-aware ranking | Rank JSON retrieval output using deterministic source authority, source class, confidence, freshness, validation, contradiction, gap, and metadata completeness signals. | AI Brain maintainers | `certified` |
+| Structured context packets | Generate deterministic Maker and Checker context packets from ranked retrieval output. | AI Brain maintainers | `implemented-pending-certification` |
 | Retrieval policy | Document source-aware retrieval and authority-aware ranking rules. | AI Brain maintainers | `implemented` |
 | Context and impact examples | Provide deterministic local examples for Maker/Checker packets and impact reports. | AI Brain maintainers | `in-progress` |
 | Validation and handoff | Add validation checklist, search quality report, and Epic 4 handoff placeholder. | AI Brain maintainers | `in-progress` |
@@ -33,7 +34,7 @@ Make AI Brain source-aware and deterministic enough to support future retrieval,
 | --- | --- |
 | Product runtime feature changes | Epic 3 is AI Brain SDLC support, not user-facing Makdolan app behavior. |
 | Remote services, embeddings, vector DB, MCP, or external APIs | Current scope is deterministic and local-first unless a later approved decision changes this boundary. |
-| Context/impact implementation before their approved phases | Phase 03 implements authority-aware ranking only; Phase 04 context packets and Phase 05 impact traversal remain future work. |
+| Impact implementation before its approved phase | Phase 04 implements structured context packets only; Phase 05 impact traversal remains future work. |
 | Source-of-truth overwrites from generated intelligence output | Generated outputs must remain advisory/navigation aids and preserve source metadata. |
 
 ## Success Measures
@@ -43,6 +44,7 @@ Make AI Brain source-aware and deterministic enough to support future retrieval,
 | Phase 01 contract completeness | All required `.ai/brain/intelligence/` files exist and preserve source-aware metadata. | `.ai/brain/intelligence/validation/validation_checklist.md` |
 | Phase 02 retrieval completeness | `brain:search` supports deterministic JSON output with source metadata, contradictions, gaps, eight-domain coverage, and validation flags. | `.ai/brain/intelligence/validation/search_quality_report.md`; `npm run brain:search:validate` |
 | Phase 03 ranking completeness | JSON retrieval output includes deterministic ranking score, tier, explanation, signals, penalties, and warnings. | `.ai/brain/intelligence/validation/ranking_validation_report.md`; `npm run brain:search:validate` |
+| Phase 04 context packet completeness | `brain:context --json` generates deterministic Maker and Checker packets from ranked retrieval output. | `.ai/brain/intelligence/validation/context_packet_validation_report.md`; `npm run brain:context:validate` |
 | Local determinism | No remote service, embedding, vector DB, MCP, or runtime product feature code is introduced. | Local diff inspection and validation output. |
 | AI Brain health | Health, index, diff hygiene, and full local diff gate pass before certification. | `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` |
 
@@ -64,7 +66,7 @@ Make AI Brain source-aware and deterministic enough to support future retrieval,
 | Field | Value |
 | --- | --- |
 | Status | `active` |
-| Current phase | `phase-03-authority-aware-ranking` |
+| Current phase | `phase-04-structured-context-packets` |
 | Last updated | `2026-07-03` |
 | Last reviewed by | `AI Brain maintainers` |
 
@@ -73,3 +75,4 @@ Make AI Brain source-aware and deterministic enough to support future retrieval,
 - Phase 01 was moved onto the proper `epic/epic-3-intelligence-layer` branch after initially being drafted on a non-epic branch.
 - No publication is allowed until the local phase certificate passes for the current phase-work commit.
 - Phase 02 JSON retrieval output is generated/advisory and does not override canonical source files.
+- Phase 04 context packet output is generated/advisory and does not replace direct source inspection.

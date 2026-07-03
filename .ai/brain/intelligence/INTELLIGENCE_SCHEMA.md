@@ -102,6 +102,6 @@ Use source-backed IDs where available:
 
 Phase 01 defines contracts only.
 
-Phase 02 will implement source-aware retrieval and JSON search output. Phase 03 will implement authority-aware ranking. Phase 04 will implement context packet generation. Phase 05 will implement impact/dependency reasoning.
+Phase 02 implements source-aware retrieval and JSON search output. Phase 03 implements authority-aware ranking. Phase 04 implements context packet generation. Phase 05 will implement impact/dependency reasoning.
 
 No schema in Phase 01 authorizes runtime app changes, remote services, embeddings, vector databases, MCP servers, autonomous SDLC behavior, or source-of-truth overwrites.

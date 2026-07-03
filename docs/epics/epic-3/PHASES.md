@@ -8,7 +8,8 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `phase-01` | `intelligence-layer-contracts` | Create local source-aware Intelligence Layer contracts without runtime implementation. | `.ai/brain/intelligence/`, AI Brain index, memory, epic workspace | Required contract files exist; schemas preserve source-aware metadata and checker-required context/impact fields; no runtime code is added. | `jq empty`, schema field coverage check, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
 | `phase-02` | `source-aware-retrieval` | Extend local Brain search with deterministic JSON retrieval output and source metadata enrichment. | `.ai/brain/scripts/search-brain.mjs`, `.ai/brain/scripts/validate-search-json.mjs`, `.ai/brain/intelligence/retrieval/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | Human-readable search still works; `--json` mode returns retrieval envelope/results with source metadata, contradictions, gaps, and eight-domain coverage; no Phase 03/04/05 behavior is added. | `node --check`, text search smoke, JSON search smoke, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
-| `phase-03` | `authority-aware-ranking` | Rank JSON retrieval results deterministically using source authority, source class, confidence, freshness, validation status, contradictions, gaps, and metadata completeness. | `.ai/brain/scripts/search-brain.mjs`, `.ai/brain/scripts/validate-search-json.mjs`, `.ai/brain/intelligence/retrieval/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | JSON results include ranking fields and deterministic ranking; canonical/current/high-confidence evidence outranks generated/advisory/stale/weak evidence when returned; contradictions and gaps remain visible; no Phase 04/05 behavior is added. | `node --check`, text search smoke, ranked JSON smoke, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `implemented-pending-certification` | `not-opened` |
+| `phase-03` | `authority-aware-ranking` | Rank JSON retrieval results deterministically using source authority, source class, confidence, freshness, validation status, contradictions, gaps, and metadata completeness. | `.ai/brain/scripts/search-brain.mjs`, `.ai/brain/scripts/validate-search-json.mjs`, `.ai/brain/intelligence/retrieval/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | JSON results include ranking fields and deterministic ranking; canonical/current/high-confidence evidence outranks generated/advisory/stale/weak evidence when returned; contradictions and gaps remain visible; no Phase 04/05 behavior is added. | `node --check`, text search smoke, ranked JSON smoke, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
+| `phase-04` | `structured-context-packets` | Generate deterministic Maker and Checker context packets from Phase 03 ranked retrieval output. | `.ai/brain/scripts/create-context-pack.mjs`, `.ai/brain/scripts/validate-context-packet.mjs`, `.ai/brain/intelligence/context/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | `brain:context --json` outputs schema-backed packets with ranked evidence, facts, constraints, dependencies from retrieved metadata, contradictions, gaps, open questions, assumptions, validation requirements, stop conditions, summaries, missing metadata, warnings, and Phase 05 guardrails. | `node --check`, Markdown context smoke, Maker JSON smoke, Checker JSON smoke, `npm run brain:context:validate`, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `implemented-pending-certification` | `not-opened` |
 
 ## Phase Template
 
@@ -243,3 +244,83 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Phase 03 ranks only JSON retrieval output. Human-readable search remains backward-compatible.
 - Ranking is applied after the existing local keyword prefilter; Phase 03 does not implement a new retrieval engine.
 - Phase 04 context packet generation and Phase 05 impact traversal remain future work.
+
+### phase-04-structured-context-packets
+
+| Field | Value |
+| --- | --- |
+| Phase number | `phase-04` |
+| Phase name | `structured-context-packets` |
+| Goal | Generate deterministic local Maker and Checker context packets from ranked retrieval output. |
+| Owner | `AI Brain maintainers` |
+| Status | `implemented-pending-certification` |
+| Local certificate path | `certificates/phase-04-certificate.json` |
+| GitHub PR URL | `not-opened` |
+
+#### Expected Files Or Components
+
+| Path or component | Expected change | Notes |
+| --- | --- | --- |
+| `.ai/brain/scripts/create-context-pack.mjs` | Preserve legacy Markdown context packs and add structured `--json` Maker/Checker packet generation. | Uses local Phase 03 ranked retrieval output. |
+| `.ai/brain/scripts/validate-context-packet.mjs` | Add deterministic validation cases for Phase 04 context packets. | No external services or dependencies. |
+| `package.json` | Add `brain:context:validate`. | Local validation helper only. |
+| `.ai/brain/intelligence/context/context_packet.schema.json` | Update context packet schema for Phase 04 fields. | Includes prompt-required fields and local validation flags. |
+| `.ai/brain/intelligence/context/packet_examples.md` | Document Maker/Checker usage and examples. | Generated packets remain advisory. |
+| `.ai/brain/intelligence/validation/context_packet_validation_report.md` | Record validation coverage and known limits. | Canonical Phase 04 validation report. |
+| `.ai/brain/intelligence/validation/validation_checklist.md` | Add Phase 04 checks and scope boundaries. | Phase 05 remains future work. |
+
+#### Acceptance Criteria
+
+- [x] Existing human-readable `npm run brain:search -- "query"` behavior still works.
+- [x] Existing JSON search and ranked retrieval behavior still work.
+- [x] Existing Markdown `npm run brain:context -- "task" --phase=DISCOVER` behavior remains available.
+- [x] Structured JSON context packets are available with `--json`.
+- [x] Maker and Checker modes are supported.
+- [x] Packets include source records, source evidence, ranked results, facts, constraints, dependencies from retrieved metadata, contradictions, gaps, open questions, assumptions not allowed, validation requirements, tests/checks, stop conditions, human-review requirement, safe-to-proceed flag, confidence summary, freshness summary, missing metadata, suggested next files, warnings, and validation flags.
+- [x] Packets preserve `TBD`, unknown, stale, weak, contradicted, blocked, and missing metadata instead of silently omitting it.
+- [x] Generated packets warn that they are advisory and not source of truth.
+- [x] No embeddings, vector DB, MCP, remote services, external APIs, or autonomous SDLC behavior are introduced.
+- [x] Phase 05 impact/dependency traversal is not implemented.
+- [x] Epic 2 source-of-truth artifacts are consumed read-only and not overwritten.
+
+#### Required Tests
+
+| Command or check | Required? | Expected result | Evidence |
+| --- | --- | --- | --- |
+| `node --check .ai/brain/scripts/create-context-pack.mjs` | yes | `PASS` | Required before certificate. |
+| `node --check .ai/brain/scripts/validate-context-packet.mjs` | yes | `PASS` | Required before certificate. |
+| `npm run brain:context -- "Phase 04 markdown smoke" --phase=DISCOVER --output=/tmp/makdolan-phase04-context-smoke.md` | yes | `PASS` | Verifies legacy Markdown behavior without writing generated smoke output into the repo. |
+| `npm --silent run brain:context -- "Product MVP budget recommendation" --json --mode=maker --intent=implementation --domain=Product --limit=5` | yes | `PASS` | Verifies Maker packet output. |
+| `npm --silent run brain:context -- "Testing coverage smoke diff gate" --json --mode=checker --intent=review --domain=Testing --limit=5` | yes | `PASS` | Verifies Checker packet output. |
+| `npm run brain:context:validate` | yes | `PASS` | Verifies required fields, Maker/Checker modes, gaps, contradictions, metadata preservation, generated-output warnings, and Phase 05 guardrails. |
+| `npm run brain:search:validate` | yes | `PASS` | Verifies Phase 03 ranked retrieval remains intact. |
+| `jq empty .ai/brain/intelligence/context/context_packet.schema.json` | yes | `PASS` | Required before certificate. |
+| `npm run brain:health` | yes | `PASS` | Required before certificate. |
+| `npm run brain:index` | yes | `PASS` | Required before certificate. |
+| `git diff --check` | yes | `PASS` | Required before certificate. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Required before certificate. |
+
+#### Local Certificate Status
+
+| Field | Value |
+| --- | --- |
+| Status | `not-certified` |
+| Certificate path | `certificates/phase-04-certificate.json` |
+| Certified HEAD SHA | `none` |
+| Verdict | `not-certified` |
+| Certified at | `none` |
+
+#### GitHub PR Status
+
+| Field | Value |
+| --- | --- |
+| PR URL | `not-opened` |
+| CI status | `not-run` |
+| Remote Codex review | `not-run` |
+| Merge status | `not-ready` |
+
+#### Phase Notes
+
+- Context packets consume ranked retrieval output but do not perform graph-backed dependency traversal.
+- `dependencies` are derived only from domains already present in retrieved result metadata.
+- Generated packets are advisory task-start maps and must not replace direct source inspection.

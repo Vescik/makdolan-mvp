@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://makdolan.local/ai-brain/intelligence/context/context_packet.schema.json",
   "title": "AI Brain Context Packet",
-  "description": "Contract for future deterministic Maker and Checker context packets. Phase 01 defines schema only and does not implement packet generation.",
+  "description": "Contract for deterministic Maker and Checker context packets generated from ranked local retrieval output.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -12,7 +12,9 @@
     "task",
     "objective",
     "intent",
+    "intent_type",
     "phase",
+    "mode",
     "audience",
     "generated_at",
     "generated_by",
@@ -21,6 +23,7 @@
     "source_evidence",
     "relevant_domains",
     "ranked_results",
+    "facts",
     "dependencies",
     "required_reads",
     "context_summary",
@@ -28,9 +31,19 @@
     "contradictions",
     "gaps",
     "open_questions",
+    "assumptions_not_allowed",
     "validation_requirements",
+    "tests_or_checks",
     "stop_conditions",
-    "handoff_notes"
+    "human_review_required",
+    "safe_to_proceed",
+    "confidence_summary",
+    "freshness_summary",
+    "metadata_missing",
+    "suggested_next_files",
+    "warnings",
+    "handoff_notes",
+    "validation"
   ],
   "properties": {
     "schema_version": { "const": "1.0" },
@@ -47,7 +60,13 @@
       "minLength": 1,
       "description": "Why the packet exists and how the receiver should use it."
     },
+    "intent_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Task intent category supplied by the caller or inferred from the packet mode."
+    },
     "phase": { "enum": ["DISCOVER", "PLAN", "EXECUTE", "VERIFY", "ITERATE", "REVIEW", "HANDOFF"] },
+    "mode": { "enum": ["maker", "checker"] },
     "audience": { "type": "string" },
     "generated_at": { "type": ["string", "null"], "format": "date-time" },
     "generated_by": { "type": ["string", "null"] },
@@ -82,11 +101,16 @@
           "items": { "$ref": "#/$defs/ranked_result" }
         }
       },
-      "description": "Future ranking output or an explicit Phase 01 placeholder. Phase 01 must use a non-implemented placeholder."
+      "description": "Phase 04 consumes generated Phase 03 ranked retrieval results."
+    },
+    "facts": {
+      "type": "array",
+      "items": { "type": "string" }
     },
     "dependencies": {
       "type": "array",
-      "items": { "$ref": "#/$defs/dependency_reference" }
+      "items": { "$ref": "#/$defs/dependency_reference" },
+      "description": "Dependencies already visible in retrieved evidence metadata; Phase 04 does not perform graph traversal."
     },
     "required_reads": {
       "type": "array",
@@ -112,7 +136,16 @@
       "type": "array",
       "items": { "$ref": "#/$defs/open_question" }
     },
+    "assumptions_not_allowed": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
     "validation_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tests_or_checks": {
       "type": "array",
       "items": { "type": "string" }
     },
@@ -120,9 +153,50 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "human_review_required": { "type": "boolean" },
+    "safe_to_proceed": { "type": "boolean" },
+    "confidence_summary": { "$ref": "#/$defs/confidence_summary" },
+    "freshness_summary": { "$ref": "#/$defs/freshness_summary" },
+    "metadata_missing": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/metadata_missing" }
+    },
+    "suggested_next_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
     "handoff_notes": {
       "type": "array",
       "items": { "type": "string" }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "deterministic",
+        "local_first",
+        "external_services_used",
+        "embeddings_used",
+        "vector_db_used",
+        "mcp_used",
+        "phase_04_context_packet_generation",
+        "phase_05_impact_traversal"
+      ],
+      "properties": {
+        "deterministic": { "type": "boolean" },
+        "local_first": { "type": "boolean" },
+        "external_services_used": { "type": "boolean" },
+        "embeddings_used": { "type": "boolean" },
+        "vector_db_used": { "type": "boolean" },
+        "mcp_used": { "type": "boolean" },
+        "phase_04_context_packet_generation": { "type": "boolean" },
+        "phase_05_impact_traversal": { "type": "boolean" },
+        "source_search_validation": { "type": "object" }
+      }
     }
   },
   "$defs": {
@@ -144,16 +218,11 @@
       "properties": {
         "source_path": { "type": "string" },
         "source_id": { "type": ["string", "null"] },
-        "source_class": { "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"] },
+        "source_class": { "$ref": "#/$defs/source_class" },
         "authority": { "type": "string" },
-        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
         "freshness": { "$ref": "#/$defs/freshness" },
-        "domain": {
-          "oneOf": [
-            { "type": "string" },
-            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
-          ]
-        },
+        "domain": { "$ref": "#/$defs/domain" },
         "owner_role": { "type": "string" },
         "validation_status": { "$ref": "#/$defs/validation_status" },
         "lifecycle_status": { "$ref": "#/$defs/lifecycle_status" }
@@ -162,13 +231,30 @@
     "source_evidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_path", "source_id", "claim", "evidence_type", "confidence", "validation_status"],
+      "required": [
+        "source_path",
+        "source_id",
+        "claim",
+        "evidence_type",
+        "confidence",
+        "freshness",
+        "source_class",
+        "authority",
+        "rank",
+        "ranking_tier",
+        "validation_status"
+      ],
       "properties": {
         "source_path": { "type": "string" },
         "source_id": { "type": ["string", "null"] },
         "claim": { "type": "string" },
         "evidence_type": { "enum": ["source", "test", "governance", "memory", "generated", "TBD"] },
-        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "freshness": { "$ref": "#/$defs/freshness" },
+        "source_class": { "$ref": "#/$defs/source_class" },
+        "authority": { "type": "string" },
+        "rank": { "type": "integer", "minimum": 1 },
+        "ranking_tier": { "$ref": "#/$defs/ranking_tier" },
         "validation_status": { "$ref": "#/$defs/validation_status" }
       }
     },
@@ -180,21 +266,44 @@
         "domain": { "type": "string" },
         "owner_role": { "type": "string" },
         "reason": { "type": "string" },
-        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] }
+        "confidence": { "$ref": "#/$defs/confidence" }
       }
     },
     "ranked_result": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["rank", "source_path", "source_id", "source_class", "authority", "confidence", "freshness", "rank_explanation"],
+      "required": [
+        "rank",
+        "source_path",
+        "source_id",
+        "source_class",
+        "authority",
+        "confidence",
+        "freshness",
+        "ranking_score",
+        "ranking_tier",
+        "ranking_warnings",
+        "metadata_missing",
+        "rank_explanation"
+      ],
       "properties": {
         "rank": { "type": "integer", "minimum": 1 },
         "source_path": { "type": "string" },
         "source_id": { "type": ["string", "null"] },
-        "source_class": { "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"] },
+        "source_class": { "$ref": "#/$defs/source_class" },
         "authority": { "type": "string" },
-        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
         "freshness": { "$ref": "#/$defs/freshness" },
+        "ranking_score": { "type": "number" },
+        "ranking_tier": { "$ref": "#/$defs/ranking_tier" },
+        "ranking_warnings": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metadata_missing": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
         "rank_explanation": { "type": "string" }
       }
     },
@@ -208,7 +317,7 @@
         "target_domain": { "type": "string" },
         "dependency_type": { "type": "string" },
         "source_path": { "type": "string" },
-        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] }
+        "confidence": { "$ref": "#/$defs/confidence" }
       }
     },
     "freshness": {
@@ -250,6 +359,57 @@
         "blocking_status": { "enum": ["blocking", "non-blocking", "deferred", "TBD"] },
         "source_path": { "type": ["string", "null"] }
       }
+    },
+    "metadata_missing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_path", "missing_fields"],
+      "properties": {
+        "source_path": { "type": "string" },
+        "missing_fields": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "confidence_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["High", "Medium", "Low", "TBD", "overall"],
+      "properties": {
+        "High": { "type": "integer", "minimum": 0 },
+        "Medium": { "type": "integer", "minimum": 0 },
+        "Low": { "type": "integer", "minimum": 0 },
+        "TBD": { "type": "integer", "minimum": 0 },
+        "overall": { "enum": ["High", "Medium", "Mixed", "Low", "TBD"] }
+      }
+    },
+    "freshness_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Current", "Review soon", "Stale", "TBD", "stale_or_review_required"],
+      "properties": {
+        "Current": { "type": "integer", "minimum": 0 },
+        "Review soon": { "type": "integer", "minimum": 0 },
+        "Stale": { "type": "integer", "minimum": 0 },
+        "TBD": { "type": "integer", "minimum": 0 },
+        "stale_or_review_required": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "domain": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      ]
+    },
+    "source_class": {
+      "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"]
+    },
+    "confidence": {
+      "enum": ["High", "Medium", "Low", "TBD"]
+    },
+    "ranking_tier": {
+      "enum": ["canonical", "strong", "usable", "weak", "blocked", "unknown"]
     },
     "validation_status": {
       "enum": ["validated", "partially_validated", "needs-review", "blocked", "TBD"]
