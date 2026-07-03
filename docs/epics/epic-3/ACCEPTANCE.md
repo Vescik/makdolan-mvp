@@ -21,6 +21,11 @@ The epic is done only when every applicable item below is complete and supported
 | --- | --- | --- |
 | `jq empty` for Intelligence Layer JSON schemas | yes | Required before Phase 01 certificate. |
 | Schema field coverage check | yes | Required before Phase 01 certificate; must cover checker-required retrieval/context/impact fields. |
+| `node --check .ai/brain/scripts/search-brain.mjs` | yes | Required before Phase 02 certificate. |
+| `node --check .ai/brain/scripts/validate-search-json.mjs` | yes | Required before Phase 02 certificate. |
+| Human-readable `npm run brain:search -- "budget" --limit=3` smoke | yes | Required before Phase 02 certificate. |
+| JSON `npm --silent run brain:search -- "budget" --limit=3 --json` smoke | yes | Required before Phase 02 certificate. |
+| `npm run brain:search:validate` | yes | Required before Phase 02 certificate; covers envelope fields, result metadata, eight domains, contradictions, gaps, and forbidden-capability flags. |
 | `npm run brain:health` | yes | Required before Phase 01 certificate. |
 | `npm run brain:index` | yes | Required before Phase 01 certificate. |
 | `git diff --check` | yes | Required before Phase 01 certificate. |
@@ -44,11 +49,12 @@ The epic is done only when every applicable item below is complete and supported
 | --- | --- | --- | --- |
 | `EPIC.md` | yes | `active` | Epic 3 scope and non-goals defined. |
 | `PHASES.md` | yes | `active` | Phase 01 status and required checks defined. |
-| `ACCEPTANCE.md` | yes | `active` | Acceptance evidence requirements defined. |
-| `RELEASE_NOTES.md` | yes | `draft` | Contract-only release notes started. |
-| `ROLLBACK.md` | yes | `draft` | Contract-only rollback path defined. |
+| `ACCEPTANCE.md` | yes | `active` | Acceptance evidence requirements defined for Phase 01 and Phase 02. |
+| `RELEASE_NOTES.md` | yes | `draft` | Contract-only and source-aware retrieval release notes started. |
+| `ROLLBACK.md` | yes | `draft` | Contract-only and source-aware retrieval rollback path defined. |
 | `RISK_REGISTER.md` | yes | `active` | Initial risks recorded. |
-| AI Brain memory update | when meaningful durable context changed | `complete` | `.ai/brain/memory/implementation-history.md` includes Epic 3 Phase 01 entry. |
+| `.ai/brain/intelligence/validation/search_quality_report.md` | yes for Phase 02 | `active` | Records JSON search quality coverage and known limits. |
+| AI Brain memory update | when meaningful durable context changed | `complete` | `.ai/brain/memory/implementation-history.md` includes Epic 3 Phase 01 and Phase 02 entries. |
 
 ## Required Release Notes
 

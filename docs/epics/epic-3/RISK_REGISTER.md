@@ -10,6 +10,9 @@ Track active epic risks here. Keep resolved risks for traceability.
 | Phase 01 contracts could accidentally imply implemented retrieval/ranking behavior | Medium | Future work could overclaim readiness. | Docs explicitly state Phase 02-05 implementation boundaries and that Phase 01 is contract-only. | mitigated |
 | Remote services or embeddings could enter scope prematurely | High | Local-first deterministic AI Brain scope could expand without approval. | Non-goals and validation checklist forbid remote services, embeddings, vector DB, MCP, external APIs, and autonomous SDLC behavior. | mitigated |
 | Epic 3 branch/workspace started after initial implementation draft | Medium | Local evidence could be split across branch contexts. | WIP was moved to `epic/epic-3-intelligence-layer`, workspace was created with `scripts/start-epic.sh`, and Phase 01 must be certified before publication. | mitigated |
+| Phase 02 JSON output could be treated as a final answer instead of retrieval evidence | High | Agents may skip direct source inspection or promote generated output over canonical sources. | JSON response warnings, validation flags, search quality report, and source-of-truth rules state that output is advisory and generated. | mitigated |
+| Phase 02 keyword ordering could be mistaken for authority-aware ranking | Medium | Consumers may assume canonical results are ranked by source authority before Phase 03 exists. | `rank_explanation`, validation flags, examples, and docs state Phase 03 ranking is not implemented. | mitigated |
+| Markdown contradiction/gap parsing could miss nuanced report context | Medium | JSON output may surface a related row without all surrounding remediation notes. | Results include source paths and suggested next files; agents must inspect source reports before decisions. | mitigated |
 
 ## Risk Status Values
 
@@ -26,8 +29,8 @@ Track active epic risks here. Keep resolved risks for traceability.
 | Field | Value |
 | --- | --- |
 | Review cadence | `Every phase certification` |
-| Last reviewed | `2026-07-02` |
-| Next review | `Before Phase 01 certification` |
+| Last reviewed | `2026-07-03` |
+| Next review | `Before Phase 02 certification` |
 | Owner | `AI Brain maintainers` |
 
 ## Notes

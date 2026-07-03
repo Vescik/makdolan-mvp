@@ -16,7 +16,18 @@ Metadata:
 
 ## Purpose
 
-These examples show the expected shape of future Phase 02 JSON search output. They are documentation examples only. Phase 01 does not implement JSON mode for `npm run brain:search`.
+These examples show the implemented Phase 02 JSON search output shape. Use silent npm output or the direct Node script when piping JSON because npm's normal run banner is not machine-readable JSON.
+
+```bash
+npm --silent run brain:search -- "budget recommendation" --limit=5 --json
+node .ai/brain/scripts/search-brain.mjs "budget recommendation" --limit=5 --json
+```
+
+Human-readable search remains available:
+
+```bash
+npm run brain:search -- "budget recommendation" --limit=5
+```
 
 ## Example: Source Authority Query
 
@@ -32,10 +43,13 @@ Expected record shape:
 {
   "schema_version": "1.0",
   "record_type": "search_result",
+  "result_id": "search-result-01-ai-brain-governance-source-of-truth-map-md",
   "query": "Which source defines AI Brain source-of-truth classes?",
   "rank": 1,
   "title": "AI Brain Source-Of-Truth Map",
+  "heading": "AI Brain Source-Of-Truth Map",
   "summary": "Defines canonical, generated, advisory, memory, archive, template, and adapter classifications.",
+  "snippet": "Defines canonical, generated, advisory, memory, archive, template, and adapter classifications.",
   "snippets": [],
   "source_path": ".ai/brain/governance/source-of-truth-map.md",
   "source_id": "ai-brain-source-of-truth-map",
@@ -52,8 +66,13 @@ Expected record shape:
   "domain": "AI Brain governance",
   "owner_role": "AI Brain maintainers",
   "validation_status": "validated",
+  "matched_terms": ["source", "truth", "classes"],
+  "related_entities": ["AI Brain governance"],
   "contradictions": [],
   "gaps": [],
+  "open_questions": [],
+  "suggested_next_files": [".ai/brain/governance/source-of-truth-map.md"],
+  "metadata_missing": [],
   "lifecycle_status": "active",
   "generated_at": "2026-07-02T00:00:00Z",
   "generated_by": "npm run brain:search -- --json",
@@ -83,10 +102,13 @@ Expected abbreviated record:
 {
   "schema_version": "1.0",
   "record_type": "search_result",
+  "result_id": "search-result-01-ai-brain-domains-knowledge-gap-report-md",
   "query": "Can Epic 3 implement backend provider retrieval now?",
   "rank": 1,
   "title": "Knowledge Gap Report",
+  "heading": "Knowledge Gap Report",
   "summary": "Future backend/API/provider/auth/persistence contracts are missing and block service-provider implementation readiness.",
+  "snippet": "Future backend/API/provider/auth/persistence contracts are missing and block service-provider implementation readiness.",
   "snippets": [],
   "source_path": ".ai/brain/domains/knowledge_gap_report.md",
   "source_id": "KG-IMP-001",
@@ -103,6 +125,8 @@ Expected abbreviated record:
   "domain": ["Architecture", "Development", "Operations", "Testing"],
   "owner_role": "Architecture owner",
   "validation_status": "blocked",
+  "matched_terms": ["epic", "backend", "provider", "retrieval"],
+  "related_entities": ["Architecture", "Development", "Operations", "Testing", "KC-006", "KG-IMP-001"],
   "contradictions": [
     {
       "id": "KC-006",
@@ -119,6 +143,18 @@ Expected abbreviated record:
       "source_path": ".ai/brain/domains/knowledge_gap_report.md"
     }
   ],
+  "open_questions": [
+    {
+      "id": "KG-IMP-001",
+      "summary": "Backend, API, provider, authentication, authorization, queue, and event contracts are missing because they are not shipped.",
+      "source_path": ".ai/brain/domains/knowledge_gap_report.md"
+    }
+  ],
+  "suggested_next_files": [
+    ".ai/brain/domains/knowledge_gap_report.md",
+    ".ai/brain/domains/contradiction_report.md"
+  ],
+  "metadata_missing": [],
   "lifecycle_status": "active",
   "generated_at": "2026-07-02T00:00:00Z",
   "generated_by": "npm run brain:search -- --json",
@@ -143,3 +179,26 @@ Expected behavior:
 - Preserve owner roles and validation requirements.
 
 Phase 02 JSON output should include one record per source and never collapse source classes into an unsourced answer.
+
+## Phase 02 Smoke Queries
+
+Use these query classes to validate source-aware retrieval coverage:
+
+| Coverage | Query |
+| --- | --- |
+| Product lookup | `Product MVP budget recommendation` |
+| UX flow lookup | `UX budget flow screen state` |
+| Design component lookup | `Design Button component token` |
+| Architecture/service lookup | `Architecture backend service boundary` |
+| Development/API lookup | `Development API map package scripts` |
+| Testing coverage lookup | `Testing coverage smoke diff gate` |
+| Operations/release lookup | `Operations release rollback certificate` |
+| Business/KPI lookup | `Business KPI monetization hypothesis` |
+| Contradiction lookup | `KC-006 future Architecture services conflict` |
+| Knowledge gap lookup | `KG-IMP-001 backend API provider contracts missing` |
+
+Validate all examples with:
+
+```bash
+npm run brain:search:validate
+```

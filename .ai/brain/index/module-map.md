@@ -149,10 +149,10 @@ Key files:
 
 ### `.ai/brain/intelligence`
 
-- Files: 13
+- Files: 14
 - Source: 0
 - Tests: 0
-- Docs: 9
+- Docs: 10
 - Configs: 2
 
 Key files:
@@ -280,8 +280,8 @@ Key files:
 
 ### `.ai/brain/scripts`
 
-- Files: 9
-- Source: 8
+- Files: 10
+- Source: 9
 - Tests: 0
 - Docs: 1
 - Configs: 1
@@ -296,6 +296,7 @@ Key files:
 - `.ai/brain/scripts/smoke-check.mjs`
 - `.ai/brain/scripts/update-memory.mjs`
 - `.ai/brain/scripts/validate-automation-activation.mjs`
+- `.ai/brain/scripts/validate-search-json.mjs`
 
 ### `.ai/brain/templates`
 

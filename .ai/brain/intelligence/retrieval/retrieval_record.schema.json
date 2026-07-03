@@ -8,10 +8,12 @@
   "required": [
     "schema_version",
     "record_type",
+    "result_id",
     "query",
     "rank",
     "title",
     "summary",
+    "snippet",
     "snippets",
     "source_path",
     "source_id",
@@ -22,8 +24,13 @@
     "domain",
     "owner_role",
     "validation_status",
+    "matched_terms",
+    "related_entities",
     "contradictions",
     "gaps",
+    "open_questions",
+    "suggested_next_files",
+    "metadata_missing",
     "lifecycle_status",
     "generated_at",
     "generated_by",
@@ -35,6 +42,11 @@
     },
     "record_type": {
       "enum": ["search_result", "source_record", "rejected_source"]
+    },
+    "result_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deterministic ID for this returned result within a generated retrieval response."
     },
     "query": {
       "type": "string",
@@ -48,8 +60,16 @@
       "type": "string",
       "minLength": 1
     },
+    "heading": {
+      "type": ["string", "null"],
+      "description": "Nearest heading for the matching snippet when available."
+    },
     "summary": {
       "type": "string"
+    },
+    "snippet": {
+      "type": "string",
+      "description": "Single human-readable snippet for Phase 02 JSON consumers. The structured snippets array remains the canonical multi-snippet field."
     },
     "snippets": {
       "type": "array",
@@ -93,6 +113,14 @@
     "validation_status": {
       "$ref": "#/$defs/validation_status"
     },
+    "matched_terms": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "related_entities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
     "contradictions": {
       "type": "array",
       "items": { "$ref": "#/$defs/issue_reference" }
@@ -100,6 +128,19 @@
     "gaps": {
       "type": "array",
       "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/open_question" }
+    },
+    "suggested_next_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "metadata_missing": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Required metadata fields that were unavailable and therefore represented as unknown or TBD."
     },
     "lifecycle_status": {
       "$ref": "#/$defs/lifecycle_status"
@@ -158,6 +199,18 @@
         "id": { "type": "string" },
         "summary": { "type": "string" },
         "severity": { "type": ["string", "null"] },
+        "source_path": { "type": ["string", "null"] },
+        "status": { "type": ["string", "null"] },
+        "blocking_status": { "type": ["string", "null"] }
+      }
+    },
+    "open_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary", "source_path"],
+      "properties": {
+        "id": { "type": "string" },
+        "summary": { "type": "string" },
         "source_path": { "type": ["string", "null"] }
       }
     },

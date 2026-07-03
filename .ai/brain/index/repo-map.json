@@ -55,6 +55,7 @@
     "brain:impact": "node .ai/brain/scripts/analyze-impact.mjs",
     "brain:health": "node .ai/brain/scripts/health-check.mjs",
     "brain:smoke": "node .ai/brain/scripts/smoke-check.mjs",
+    "brain:search:validate": "node .ai/brain/scripts/validate-search-json.mjs",
     "brain:automation:check": "node .ai/brain/scripts/validate-automation-activation.mjs",
     "brain:memory:update": "node .ai/brain/scripts/update-memory.mjs"
   },
@@ -2389,7 +2390,7 @@
     },
     {
       "path": ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
-      "sizeBytes": 4643,
+      "sizeBytes": 6314,
       "categories": [
         "important"
       ],
@@ -2397,7 +2398,16 @@
     },
     {
       "path": ".ai/brain/intelligence/retrieval/search_examples.md",
-      "sizeBytes": 4894,
+      "sizeBytes": 7370,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/validation/search_quality_report.md",
+      "sizeBytes": 4034,
       "categories": [
         "important",
         "doc"
@@ -2406,7 +2416,7 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/validation_checklist.md",
-      "sizeBytes": 4657,
+      "sizeBytes": 5289,
       "categories": [
         "important",
         "doc"
@@ -2596,7 +2606,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 182276,
+      "sizeBytes": 185171,
       "categories": [
         "important",
         "doc"
@@ -2997,7 +3007,7 @@
     },
     {
       "path": ".ai/brain/scripts/search-brain.mjs",
-      "sizeBytes": 8712,
+      "sizeBytes": 30389,
       "categories": [
         "important",
         "source"
@@ -3025,6 +3035,15 @@
     {
       "path": ".ai/brain/scripts/validate-automation-activation.mjs",
       "sizeBytes": 8838,
+      "categories": [
+        "important",
+        "source"
+      ],
+      "module": ".ai/brain/scripts"
+    },
+    {
+      "path": ".ai/brain/scripts/validate-search-json.mjs",
+      "sizeBytes": 6039,
       "categories": [
         "important",
         "source"
@@ -3843,7 +3862,7 @@
     },
     {
       "path": "docs/epics/epic-3/ACCEPTANCE.md",
-      "sizeBytes": 3560,
+      "sizeBytes": 4445,
       "categories": [
         "important",
         "doc"
@@ -3860,7 +3879,7 @@
     },
     {
       "path": "docs/epics/epic-3/certificates/phase-01-certificate.json",
-      "sizeBytes": 3304,
+      "sizeBytes": 3802,
       "categories": [
         "important"
       ],
@@ -3868,7 +3887,7 @@
     },
     {
       "path": "docs/epics/epic-3/EPIC.md",
-      "sizeBytes": 3888,
+      "sizeBytes": 4527,
       "categories": [
         "important",
         "doc"
@@ -3877,7 +3896,7 @@
     },
     {
       "path": "docs/epics/epic-3/PHASES.md",
-      "sizeBytes": 4450,
+      "sizeBytes": 10295,
       "categories": [
         "important",
         "doc"
@@ -3886,7 +3905,7 @@
     },
     {
       "path": "docs/epics/epic-3/RELEASE_NOTES.md",
-      "sizeBytes": 2166,
+      "sizeBytes": 2794,
       "categories": [
         "important",
         "doc"
@@ -3895,7 +3914,7 @@
     },
     {
       "path": "docs/epics/epic-3/RISK_REGISTER.md",
-      "sizeBytes": 2129,
+      "sizeBytes": 3053,
       "categories": [
         "important",
         "doc"
@@ -3904,7 +3923,7 @@
     },
     {
       "path": "docs/epics/epic-3/ROLLBACK.md",
-      "sizeBytes": 2065,
+      "sizeBytes": 2610,
       "categories": [
         "important",
         "doc"
@@ -4178,7 +4197,7 @@
     },
     {
       "path": "package.json",
-      "sizeBytes": 1978,
+      "sizeBytes": 2059,
       "categories": [
         "important",
         "config"
@@ -5116,6 +5135,7 @@
         ".ai/brain/intelligence/retrieval/ranking_policy.md",
         ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
         ".ai/brain/intelligence/retrieval/search_examples.md",
+        ".ai/brain/intelligence/validation/search_quality_report.md",
         ".ai/brain/intelligence/validation/validation_checklist.md"
       ],
       "sourceFiles": [],
@@ -5129,6 +5149,7 @@
         ".ai/brain/intelligence/README.md",
         ".ai/brain/intelligence/retrieval/ranking_policy.md",
         ".ai/brain/intelligence/retrieval/search_examples.md",
+        ".ai/brain/intelligence/validation/search_quality_report.md",
         ".ai/brain/intelligence/validation/validation_checklist.md"
       ],
       "configs": [
@@ -5334,7 +5355,8 @@
         ".ai/brain/scripts/search-brain.mjs",
         ".ai/brain/scripts/smoke-check.mjs",
         ".ai/brain/scripts/update-memory.mjs",
-        ".ai/brain/scripts/validate-automation-activation.mjs"
+        ".ai/brain/scripts/validate-automation-activation.mjs",
+        ".ai/brain/scripts/validate-search-json.mjs"
       ],
       "sourceFiles": [
         ".ai/brain/scripts/analyze-impact.mjs",
@@ -5344,7 +5366,8 @@
         ".ai/brain/scripts/search-brain.mjs",
         ".ai/brain/scripts/smoke-check.mjs",
         ".ai/brain/scripts/update-memory.mjs",
-        ".ai/brain/scripts/validate-automation-activation.mjs"
+        ".ai/brain/scripts/validate-automation-activation.mjs",
+        ".ai/brain/scripts/validate-search-json.mjs"
       ],
       "testFiles": [],
       "docs": [

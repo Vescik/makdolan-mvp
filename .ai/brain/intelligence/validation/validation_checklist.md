@@ -85,13 +85,34 @@ Skip app-specific validation only when no app source, tests, routes, package scr
 
 ## Phase 02 Retrieval Checklist
 
-Phase 02 will implement source-aware retrieval and JSON search output. It should validate that:
+Phase 02 implements source-aware retrieval and JSON search output. Validate that:
 
 - JSON search records conform to `retrieval/retrieval_record.schema.json`.
 - Human-readable search behavior remains available unless explicitly changed.
 - Results preserve source class, authority, confidence, freshness, owner role, domain, contradictions, gaps, and validation metadata.
 - Generated output does not overwrite canonical source files.
 - No remote services, embeddings, vector DB, MCP, or external APIs are added.
+
+Required Phase 02 checks:
+
+```bash
+node --check .ai/brain/scripts/search-brain.mjs
+node --check .ai/brain/scripts/validate-search-json.mjs
+npm run brain:search -- "budget" --limit=3
+npm --silent run brain:search -- "budget" --limit=3 --json
+npm run brain:search:validate
+jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json
+npm run brain:index
+npm run brain:health
+git diff --check
+bash scripts/diff-gate.sh
+```
+
+Phase 02 must preserve these future boundaries:
+
+- Do not implement Phase 03 authority-aware ranking.
+- Do not implement Phase 04 context packet generation.
+- Do not implement Phase 05 impact/dependency traversal.
 
 ## Phase 03 Ranking Checklist
 

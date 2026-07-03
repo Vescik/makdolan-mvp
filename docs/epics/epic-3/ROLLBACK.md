@@ -6,40 +6,42 @@
 | --- | --- | --- | --- |
 | Phase 01 contract docs cause validation or review failure | Revert the Phase 01 commit and regenerate `.ai/brain/index/` from the previous source state. | AI Brain maintainers | One local revert plus validation rerun. |
 | Intelligence Layer source metadata is incomplete | Fix the contract files and rerun schema parse, AI Brain health, index, diff hygiene, and full local gate. | AI Brain maintainers | Same phase cycle. |
+| Phase 02 JSON search output fails validation | Revert or fix the Phase 02 search/validator/docs commit, then rerun search smoke checks, `brain:search:validate`, AI Brain health, index, diff hygiene, and full local gate. | AI Brain maintainers | Same phase cycle. |
 
 ## Database Rollback Notes
 
 | Item | Applies? | Notes |
 | --- | --- | --- |
-| Database migration rollback | no | Phase 01 does not change database or persistence behavior. |
-| Data repair or backfill reversal | no | Phase 01 has no runtime data migration. |
-| Data backup needed | no | Phase 01 is repository docs/schema work only. |
+| Database migration rollback | no | Phase 01 and Phase 02 do not change database or persistence behavior. |
+| Data repair or backfill reversal | no | Phase 01 and Phase 02 have no runtime data migration. |
+| Data backup needed | no | Phase 02 reads local AI Brain files only and does not mutate source-of-truth artifacts. |
 
 ## Feature Flag Rollback Notes
 
 | Flag | Applies? | Rollback value | Notes |
 | --- | --- | --- | --- |
-| None | no | None | No feature flags are introduced in Phase 01. |
+| None | no | None | No feature flags are introduced in Phase 01 or Phase 02. |
 
 ## Deployment Rollback Notes
 
 | Platform | Rollback action | Notes |
 | --- | --- | --- |
-| Web | Revert docs/schema/index/memory commits if needed. | No web runtime behavior changes in Phase 01. |
-| iOS | Not applicable. | No native runtime behavior changes in Phase 01. |
-| Android | Not applicable. | No native runtime behavior changes in Phase 01. |
+| Web | Revert docs/schema/search-tool/index/memory commits if needed. | No web runtime behavior changes in Phase 01 or Phase 02. |
+| iOS | Not applicable. | No native runtime behavior changes in Phase 01 or Phase 02. |
+| Android | Not applicable. | No native runtime behavior changes in Phase 01 or Phase 02. |
 
 ## Manual Recovery Notes
 
 | Recovery step | Owner | Evidence |
 | --- | --- | --- |
 | Regenerate AI Brain index after rollback or fix. | AI Brain maintainers | `npm run brain:index` |
+| Re-run search validator after Phase 02 rollback or fix. | AI Brain maintainers | `npm run brain:search:validate` |
 | Re-run AI Brain health and full local gate. | AI Brain maintainers | `npm run brain:health`, `bash scripts/diff-gate.sh` |
 
 ## Rollback Validation
 
 | Check | Required? | Evidence |
 | --- | --- | --- |
-| Rollback path reviewed | yes | This file records contract-only rollback. |
-| Data safety reviewed | yes | No runtime data or persistence changes in Phase 01. |
+| Rollback path reviewed | yes | This file records contract and source-aware retrieval rollback. |
+| Data safety reviewed | yes | No runtime data or persistence changes in Phase 01 or Phase 02. |
 | Release notes align with rollback notes | yes | `RELEASE_NOTES.md` marks no user-facing/runtime changes. |
