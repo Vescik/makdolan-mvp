@@ -118,15 +118,16 @@ Key files:
 
 ### `.ai/brain/governance`
 
-- Files: 10
+- Files: 11
 - Source: 0
 - Tests: 0
-- Docs: 10
+- Docs: 11
 - Configs: 0
 
 Key files:
 - `.ai/brain/governance/artifact-lifecycle-policy.md`
 - `.ai/brain/governance/automation-activation-validation.md`
+- `.ai/brain/governance/build-loop-subagent-policy.md`
 - `.ai/brain/governance/developer-onboarding.md`
 - `.ai/brain/governance/health-checks.md`
 - `.ai/brain/governance/memory-integrity-model.md`
@@ -146,6 +147,28 @@ Key files:
 
 Key files:
 - `.ai/brain/index/README.md`
+
+### `.ai/brain/intelligence`
+
+- Files: 27
+- Source: 0
+- Tests: 0
+- Docs: 20
+- Configs: 4
+
+Key files:
+- `.ai/brain/intelligence/context/context_packet.schema.json`
+- `.ai/brain/intelligence/context/packet_examples.md`
+- `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`
+- `.ai/brain/intelligence/impact/dependency_reasoning_policy.md`
+- `.ai/brain/intelligence/impact/impact_examples.md`
+- `.ai/brain/intelligence/impact/impact_report.schema.json`
+- `.ai/brain/intelligence/INTELLIGENCE_SCHEMA.md`
+- `.ai/brain/intelligence/INTELLIGENCE_SCHEMA.yaml`
+- `.ai/brain/intelligence/README.md`
+- `.ai/brain/intelligence/retrieval/ranking_policy.md`
+- `.ai/brain/intelligence/retrieval/retrieval_record.schema.json`
+- `.ai/brain/intelligence/retrieval/search_examples.md`
 
 ### `.ai/brain/knowledge`
 
@@ -258,8 +281,8 @@ Key files:
 
 ### `.ai/brain/scripts`
 
-- Files: 9
-- Source: 8
+- Files: 12
+- Source: 11
 - Tests: 0
 - Docs: 1
 - Configs: 1
@@ -274,6 +297,9 @@ Key files:
 - `.ai/brain/scripts/smoke-check.mjs`
 - `.ai/brain/scripts/update-memory.mjs`
 - `.ai/brain/scripts/validate-automation-activation.mjs`
+- `.ai/brain/scripts/validate-context-packet.mjs`
+- `.ai/brain/scripts/validate-impact-analysis.mjs`
+- `.ai/brain/scripts/validate-search-json.mjs`
 
 ### `.ai/brain/templates`
 
@@ -443,11 +469,11 @@ Key files:
 
 ### `.github/workflows`
 
-- Files: 6
+- Files: 7
 - Source: 0
 - Tests: 0
 - Docs: 0
-- Configs: 6
+- Configs: 7
 
 Key files:
 - `.github/workflows/codex-nightly-discovery.yml`
@@ -455,6 +481,7 @@ Key files:
 - `.github/workflows/create-github-release.yml`
 - `.github/workflows/epic-pr-review.yml`
 - `.github/workflows/final-epic-certification.yml`
+- `.github/workflows/store-final-release-certificate.yml`
 - `.github/workflows/verify-mobile-web.yml`
 
 ### `.gitignore`
@@ -659,10 +686,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 17
+- Files: 31
 - Source: 0
 - Tests: 0
-- Docs: 14
+- Docs: 20
 - Configs: 1
 
 Key files:
@@ -675,9 +702,9 @@ Key files:
 - `docs/epics/_template/ROLLBACK.md`
 - `docs/epics/epic-2/ACCEPTANCE.md`
 - `docs/epics/epic-2/certificates/.gitkeep`
+- `docs/epics/epic-2/certificates/final-release-certificate.json`
 - `docs/epics/epic-2/certificates/phase-01-certificate.json`
 - `docs/epics/epic-2/CLEAN_PASS_DECISIONS.md`
-- `docs/epics/epic-2/EPIC.md`
 
 ### `docs/FEATURE_PLAN_TEMPLATE.md`
 
@@ -891,13 +918,14 @@ Key files:
 
 ### `scripts`
 
-- Files: 11
-- Source: 3
+- Files: 12
+- Source: 4
 - Tests: 0
 - Docs: 0
 - Configs: 0
 
 Key files:
+- `scripts/check-epic-publication-readiness.mjs`
 - `scripts/check-phase-certificate.sh`
 - `scripts/codex-loop.sh`
 - `scripts/collect-context.sh`

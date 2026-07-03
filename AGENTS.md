@@ -24,6 +24,7 @@ Important local context:
 - Use `.ai/brain/governance/source-of-truth-map.md` to resolve canonical, generated, advisory, memory, archive, template, and adapter file status.
 - Use `.ai/brain/governance/security-preflight.md` before large, ambiguous, security-sensitive, automation-related, AI Brain governance, or multi-file work.
 - Use `.ai/brain/governance/developer-onboarding.md` for the first-hour path, command cheat sheet, and task-size workflow modes.
+- Use `.ai/brain/governance/build-loop-subagent-policy.md` when deciding whether local subagents may be invoked autonomously during build-loop, checker-gate, validation-gate, full-gate, phase implementation, phase checker, or local certification tasks.
 - Use `project-context/`, `docs/`, and `knowledge-base/` as source material for product and architecture facts.
 
 ## Development commands
@@ -199,6 +200,7 @@ Use AI Brain before large implementation:
 - Run the security/session preflight in `.ai/brain/governance/security-preflight.md` before large, ambiguous, security-sensitive, automation-related, AI Brain governance, or multi-file work.
 - Check `.ai/brain/governance/source-of-truth-map.md` before relying on generated, advisory, memory, archive, template, or adapter files.
 - Use `.ai/brain/governance/developer-onboarding.md` to choose tiny, small, medium, major, or security/release-sensitive workflow modes.
+- Use `.ai/brain/governance/build-loop-subagent-policy.md` to choose `manual`, `phase-autonomous`, `full-gate`, or `restricted` subagent mode for build-loop and gate work.
 - Use `.ai/brain/governance/validation-profiles.md` to choose docs-only, AI Brain governance, domain logic, UI/screens, navigation/routes, scripts/tooling, security/privacy, release-sensitive, or full confidence validation.
 - Read the relevant files in `.ai/brain/knowledge/` before changing architecture, data flow, validation policy, or cross-platform behavior.
 - Create or update a context pack under `.ai/brain/context-packs/` before broad implementation work when startup context would otherwise be scattered. Use `npm run brain:context -- "Task name" --phase=DISCOVER` as the deterministic helper.

@@ -1,0 +1,168 @@
+schema_version: "1.0"
+schema_id: ai-brain-intelligence-schema
+schema_status: draft
+schema_owner_role: AI Brain maintainers
+schema_last_updated: "2026-07-03"
+schema_review_cycle: monthly
+schema_description: >
+  Shared metadata contract for Epic 3 Intelligence Layer outputs. Capability
+  schemas live under retrieval/, context/, impact/, and search_evolution/. Epic 3
+  phases implement local source-aware retrieval, authority-aware ranking, context
+  packet generation, impact/dependency reasoning, search-evolution policy artifacts,
+  and final local validation reporting. They do not implement runtime search
+  evolution behavior, remote services, embeddings, vector databases, MCP, Epic 4
+  Agent Harness behavior, or app runtime behavior.
+
+shared_metadata:
+  source_path:
+    type: string
+    required: true
+    description: Repository-relative path to the source file or source root.
+    example: .ai/brain/domains/source_inventory.json
+  source_id:
+    type: string_or_null
+    required: true
+    description: Stable source identifier when available; null only when no source ID exists.
+    example: KS-001
+  source_class:
+    type: enum
+    required: true
+    allowed_values:
+      - canonical
+      - source_code
+      - test
+      - config
+      - adapter
+      - memory
+      - advisory
+      - generated
+      - template
+      - archive
+      - TBD
+    description: Source class from AI Brain source-of-truth governance or domain inventories.
+  authority:
+    type: string
+    required: true
+    description: What this source is allowed to decide or how it should be used.
+    example: Defines source-of-truth routing for AI Brain work.
+  confidence:
+    type: enum
+    required: true
+    allowed_values:
+      - High
+      - Medium
+      - Low
+      - TBD
+    description: Evidence confidence from source confidence policy.
+  freshness:
+    type: object
+    required: true
+    fields:
+      last_reviewed:
+        type: date_or_null_or_TBD
+        required: true
+      review_after:
+        type: date_or_null_or_TBD
+        required: true
+      freshness_label:
+        type: enum
+        required: true
+        allowed_values:
+          - Current
+          - Review soon
+          - Stale
+          - TBD
+      stale:
+        type: boolean_or_TBD
+        required: true
+      source_last_updated:
+        type: date_or_null_or_TBD
+        required: false
+    description: Source review and staleness metadata.
+  domain:
+    type: string_or_array
+    required: true
+    description: Owning knowledge domain or domains.
+    example:
+      - Product
+      - Testing
+  owner_role:
+    type: string
+    required: true
+    description: Role accountable for source accuracy or review.
+    example: Quality lead
+  validation_status:
+    type: enum
+    required: true
+    allowed_values:
+      - validated
+      - partially_validated
+      - needs-review
+      - blocked
+      - TBD
+    description: Validation state of the source claim or generated output.
+  contradictions:
+    type: array
+    required: true
+    item_schema:
+      id:
+        type: string_or_TBD
+        required: true
+      summary:
+        type: string
+        required: true
+      severity:
+        type: string_or_TBD
+        required: false
+      source_path:
+        type: string_or_null
+        required: false
+    description: Known contradiction references. Empty array means no known contradiction found, not no contradiction exists globally.
+  gaps:
+    type: array
+    required: true
+    item_schema:
+      id:
+        type: string_or_TBD
+        required: true
+      summary:
+        type: string
+        required: true
+      blocking_status:
+        type: string_or_TBD
+        required: false
+      source_path:
+        type: string_or_null
+        required: false
+    description: Known gap references or explicit TBDs.
+  lifecycle_status:
+    type: enum
+    required: true
+    allowed_values:
+      - draft
+      - active
+      - needs-review
+      - superseded
+      - archived
+      - TBD
+    description: Current usability state of the output or source claim.
+  generated_at:
+    type: datetime_or_null
+    required: true
+    description: ISO 8601 generation timestamp for generated outputs; null for hand-authored contracts.
+  generated_by:
+    type: string_or_null
+    required: true
+    description: Script, command, automation, or agent that generated the output; null for hand-authored contracts.
+
+capability_schemas:
+  retrieval_record: .ai/brain/intelligence/retrieval/retrieval_record.schema.json
+  context_packet: .ai/brain/intelligence/context/context_packet.schema.json
+  impact_report: .ai/brain/intelligence/impact/impact_report.schema.json
+
+future_phase_notes:
+  phase_02: Source-aware retrieval and JSON search output implemented.
+  phase_03: Authority-aware ranking implemented.
+  phase_04: Context packet generation implemented.
+  phase_05: Impact/dependency reasoning certified locally.
+  phase_06: Search-evolution policy artifacts and final local validation reporting certified locally.

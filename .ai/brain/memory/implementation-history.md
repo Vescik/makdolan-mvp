@@ -1990,7 +1990,6 @@ Each entry should include:
 - Supersedes: stale Phase 01 status fields that still said `pending-certificate` or `not-opened`.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 2 remote PR review fixes.
-
 ## 2026-07-02: Future Epic Workflow Simplification
 
 - Memory ID: `memory-implementation-2026-07-02-future-epic-workflow-simplification`.
@@ -2014,3 +2013,317 @@ Each entry should include:
 - Supersedes: informal Epic 2 closure workaround notes about manually storing final certificates.
 - Superseded by: none.
 - Memory note: Future sessions should use the separate certificate-storage workflow before `create-github-release`; the release workflow remains branchless and must not create certificate evidence.
+
+## 2026-07-02: Epic 3 Phase 01 Intelligence contracts
+
+- Memory ID: `memory-implementation-2026-07-02-epic-3-phase-01-intelligence-contracts`.
+- Status: `active`.
+- Created: 2026-07-02.
+- Last reviewed: 2026-07-02.
+- Review after: 2026-08-01.
+- Changed: Created the local source-aware Intelligence Layer contract folder with shared metadata, retrieval, context, impact, validation, and Epic 4 handoff schemas and docs; no runtime feature code was implemented.
+- Source evidence: .ai/brain/intelligence/README.md.
+- Source evidence: .ai/brain/intelligence/INTELLIGENCE_SCHEMA.md.
+- Source evidence: .ai/brain/intelligence/validation/validation_checklist.md.
+- Source evidence: .ai/brain/domains/epic_3_handoff_packet.md.
+- Source evidence: .ai/brain/governance/retrieval-contracts.md.
+- Files or areas: `.ai/brain/intelligence/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: npm run brain:health: PASS.
+- Validation: npm run brain:index: PASS.
+- Validation: jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json .ai/brain/intelligence/context/context_packet.schema.json .ai/brain/intelligence/impact/impact_report.schema.json: PASS.
+- Validation: git diff --check: PASS.
+- Validation: bash scripts/diff-gate.sh: PASS.
+- Review: No separate checker review was run; scoped docs/schema-only Phase 01 contract work was validated with AI Brain health, schema parse checks, index refresh, diff hygiene, and full local diff gate.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: captured with `npm run brain:memory:update`.
+
+## 2026-07-02: Epic 3 Phase 01 Checker Schema Alignment
+
+- Memory ID: `memory-implementation-2026-07-02-epic-3-phase-01-checker-schema-alignment`.
+- Status: `active`.
+- Created: 2026-07-02.
+- Last reviewed: 2026-07-02.
+- Review after: 2026-08-01.
+- Changed: Addressed the Epic 3 Phase 01 checker finding that context and impact schemas did not expose every required field by exact checker-facing name.
+- Changed: Added required context packet fields for objective, intent, relevant domains, source evidence, ranked results, dependencies, and open questions while preserving docs-only Phase 01 scope.
+- Changed: Added required impact report fields for change target, affected domains, direct impacts, indirect impacts, dependency paths, risks, blockers, and validation requirements while preserving docs-only Phase 01 scope.
+- Changed: Updated Intelligence examples, validation checklist, and Epic 3 workspace acceptance/status docs so future checks include JSON/YAML parsing and exact field coverage.
+- Source evidence: `.ai/brain/intelligence/context/context_packet.schema.json`.
+- Source evidence: `.ai/brain/intelligence/impact/impact_report.schema.json`.
+- Source evidence: `.ai/brain/intelligence/context/packet_examples.md`.
+- Source evidence: `.ai/brain/intelligence/impact/impact_examples.md`.
+- Source evidence: `.ai/brain/intelligence/validation/validation_checklist.md`.
+- Source evidence: `docs/epics/epic-3/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/intelligence/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: Node schema field coverage check: PASS for retrieval, context, and impact exact required fields.
+- Validation: `jq empty` for retrieval, context, and impact JSON schemas: PASS.
+- Validation: Markdown JSON example block parse checks for retrieval, context, and impact examples: PASS.
+- Validation: Ruby YAML parse for `.ai/brain/intelligence/INTELLIGENCE_SCHEMA.yaml`: PASS.
+- Validation: `npm run brain:index`: PASS.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS.
+- Review: Local checker review found blocking schema naming gaps, fixed them, and revalidated before recertification.
+- Supersedes: the Phase 01 implementation memory note that said no separate checker review was run.
+- Superseded by: none.
+- Memory note: manual durable memory update for checker-driven schema alignment.
+
+## 2026-07-03: Epic 3 Phase 02 Source-Aware Retrieval
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-02-source-aware-retrieval`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Extended local `brain:search` with deterministic `--json` output while preserving the existing human-readable search output.
+- Changed: Added source metadata enrichment from Epic 2 local artifacts, including domain registry, source inventory, source-of-truth resolver, domain source maps, contradiction report, and knowledge gap report.
+- Changed: Checker review tightened contradiction and gap parsing so JSON retrieval uses the main Knowledge Gap and Contradiction tables instead of auxiliary summary tables.
+- Changed: Added a retrieval response envelope with query metadata, searched domains, searched files, result count, warnings, gaps, contradictions, suggested next files, validation flags, and source-aware results.
+- Changed: Added `brain:search:validate` to verify JSON parseability, envelope fields, result metadata, all eight Epic 2 domains, contradiction surfacing, knowledge-gap surfacing, and no forbidden Phase 03/04/05 or remote capabilities.
+- Changed: Updated retrieval schema, search examples, validation checklist, search quality report, Epic 3 workspace docs, rollback notes, release notes, and risk register.
+- Source evidence: `.ai/brain/scripts/search-brain.mjs`.
+- Source evidence: `.ai/brain/scripts/validate-search-json.mjs`.
+- Source evidence: `.ai/brain/intelligence/retrieval/retrieval_record.schema.json`.
+- Source evidence: `.ai/brain/intelligence/retrieval/search_examples.md`.
+- Source evidence: `.ai/brain/intelligence/validation/search_quality_report.md`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/scripts/`, `.ai/brain/intelligence/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`, `package.json`.
+- Validation: `node --check .ai/brain/scripts/search-brain.mjs`: PASS.
+- Validation: `node --check .ai/brain/scripts/validate-search-json.mjs`: PASS.
+- Validation: `npm run brain:search -- "budget" --limit=3`: PASS.
+- Validation: `npm --silent run brain:search -- "budget" --limit=3 --json`: PASS.
+- Validation: `npm run brain:search:validate`: PASS for Product, UX, Design, Architecture, Development, Testing, Operations, Business, contradiction, and knowledge-gap queries.
+- Validation: Checker gap summary smoke for `KG-IMP-001 backend API provider contracts missing`: PASS; surfaced non-TBD gap summaries from the main gap table.
+- Validation: `jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json`: PASS.
+- Review: Phase 02 intentionally did not implement Phase 03 authority-aware ranking, Phase 04 context packet generation, Phase 05 impact traversal, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, or product runtime behavior.
+- Supersedes: `KG-E3-001` only for the missing Phase 02 source-aware JSON retrieval implementation; authority-aware ranking and later reasoning remain future work.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 3 Phase 02 implementation.
+
+## 2026-07-03: Epic 3 Phase 03 Authority-Aware Ranking
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-03-authority-aware-ranking`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added deterministic authority-aware ranking to JSON `brain:search` output while preserving the existing human-readable keyword search behavior.
+- Changed: Ranked JSON retrieval records now include `ranking_score`, `ranking_tier`, `ranking_explanation`, `ranking_signals`, `ranking_penalties`, and `ranking_warnings`.
+- Changed: Ranking uses query match strength, domain relevance, source class, authority/source-of-truth signals, confidence, freshness, validation status, owner role presence, source path specificity, contradiction relevance, gap relevance, and metadata completeness.
+- Changed: Added Phase 03 initial weights and tiers to ranking policy, expanded retrieval schema, updated search examples, and added a ranking validation report.
+- Changed: Extended `brain:search:validate` with ranking field checks and deterministic ranking cases for Product, Architecture, implementation source code, Testing, Operations, Business, and contradiction/gap surfacing.
+- Changed: Checker review tightened Phase 03 validation so generated weaker evidence must be present for the Product comparison, generated summaries must carry a source-class penalty, non-current freshness penalties are asserted, and `Stale`/`Low`/`generated` negative weights are checked statically.
+- Source evidence: `.ai/brain/scripts/search-brain.mjs`.
+- Source evidence: `.ai/brain/scripts/validate-search-json.mjs`.
+- Source evidence: `.ai/brain/intelligence/retrieval/ranking_policy.md`.
+- Source evidence: `.ai/brain/intelligence/retrieval/retrieval_record.schema.json`.
+- Source evidence: `.ai/brain/intelligence/validation/ranking_validation_report.md`.
+- Files or areas: `.ai/brain/scripts/`, `.ai/brain/intelligence/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: `node --check .ai/brain/scripts/search-brain.mjs`: PASS.
+- Validation: `node --check .ai/brain/scripts/validate-search-json.mjs`: PASS.
+- Validation: `npm run brain:search -- "budget" --limit=3`: PASS.
+- Validation: `npm --silent run brain:search -- "Product MVP budget recommendation" --limit=5 --json`: PASS.
+- Validation: `npm run brain:search:validate`: PASS for Phase 02 metadata coverage, Phase 03 ranking cases, required weaker-result presence, generated-source penalties, freshness penalties, and ranking policy penalties.
+- Validation: `jq empty` for retrieval, context, and impact schemas: PASS.
+- Validation: Markdown JSON example block parse checks: PASS.
+- Validation: `npm run brain:index`: PASS.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `npm run lint`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS.
+- Review: Phase 03 intentionally does not implement Phase 04 context packet generation, Phase 05 impact traversal, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, or product runtime behavior.
+- Supersedes: Phase 02 JSON retrieval output warning that authority-aware ranking was not implemented.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 3 Phase 03 implementation.
+
+## 2026-07-03: Epic 3 Phase 04 Structured Context Packets
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-04-structured-context-packets`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Extended `brain:context` with structured `--json` output while preserving the existing Markdown context-pack behavior when `--json` is omitted.
+- Changed: Added Maker and Checker context packet modes that consume Phase 03 ranked JSON retrieval output and preserve source records, source evidence, ranking metadata, facts, constraints, contradictions, gaps, open questions, validation requirements, stop conditions, confidence/freshness summaries, missing metadata, suggested files, and warnings.
+- Changed: Added `brain:context:validate` with deterministic validation cases for Maker packets, Checker packets, gap surfacing, contradiction surfacing, missing metadata preservation, generated-output warnings, and Phase 05 guardrails.
+- Changed: Updated the context packet schema, examples, validation checklist, context packet validation report, Epic 3 workspace docs, rollback notes, release notes, and risk register.
+- Source evidence: `.ai/brain/scripts/create-context-pack.mjs`.
+- Source evidence: `.ai/brain/scripts/validate-context-packet.mjs`.
+- Source evidence: `.ai/brain/intelligence/context/context_packet.schema.json`.
+- Source evidence: `.ai/brain/intelligence/context/packet_examples.md`.
+- Source evidence: `.ai/brain/intelligence/validation/context_packet_validation_report.md`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/scripts/`, `.ai/brain/intelligence/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`, `package.json`.
+- Validation: `node --check .ai/brain/scripts/create-context-pack.mjs`: PASS.
+- Validation: `node --check .ai/brain/scripts/validate-context-packet.mjs`: PASS.
+- Validation: `npm run brain:context -- "Phase 04 markdown smoke" --phase=DISCOVER --output=/tmp/makdolan-phase04-context-smoke.md`: PASS.
+- Validation: `npm --silent run brain:context -- "Product MVP budget recommendation" --json --mode=maker --intent=implementation --domain=Product --limit=5`: PASS.
+- Validation: `npm --silent run brain:context -- "Testing coverage smoke diff gate" --json --mode=checker --intent=review --domain=Testing --limit=5`: PASS.
+- Validation: `npm run brain:context:validate`: PASS for Maker, Checker, gap, contradiction, metadata preservation, generated advisory warning, and Phase 05 guardrail cases.
+- Review: Phase 04 intentionally does not implement Phase 05 impact traversal, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, or product runtime behavior.
+- Supersedes: Phase 03 and earlier documentation that context packet generation was not implemented.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 3 Phase 04 implementation.
+
+## 2026-07-03: Epic 3 Phase 05 Impact Dependency Reasoning
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-05-impact-dependency-reasoning`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Replaced the older heuristic `brain:impact` implementation with deterministic local Phase 05 impact/dependency reasoning while preserving human-readable Markdown report generation when `--json` is omitted.
+- Changed: Added structured `brain:impact --json` reports with query/target metadata, affected domains, direct impacts, indirect impacts, dependency paths, high-impact dependencies, hidden dependencies, circular dependencies, weak-evidence dependencies, missing-owner dependencies, gaps, contradictions, open questions, validation requirements, operations checks, business impacts, release-readiness warnings, confidence/freshness summaries, metadata missing, suggested next files, assumptions, stop conditions, safe-to-proceed, human-review flags, source records, graph inputs, and validation guardrails.
+- Changed: Added `brain:impact:validate` with deterministic Product, UX, Design, API/data, Testing, Operations, Business, contradiction, gap, missing-owner, and circular dependency validation cases.
+- Changed: Updated impact schema, dependency reasoning policy, impact examples, validation checklist, impact validation report, retrieval contracts, Intelligence Layer docs/schema/handoff notes, Epic 3 workspace docs, rollback notes, release notes, and risk register.
+- Source evidence: `.ai/brain/scripts/analyze-impact.mjs`.
+- Source evidence: `.ai/brain/scripts/validate-impact-analysis.mjs`.
+- Source evidence: `.ai/brain/intelligence/impact/impact_report.schema.json`.
+- Source evidence: `.ai/brain/intelligence/impact/impact_examples.md`.
+- Source evidence: `.ai/brain/intelligence/validation/impact_analysis_validation_report.md`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/scripts/`, `.ai/brain/intelligence/`, `.ai/brain/governance/retrieval-contracts.md`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`, `package.json`.
+- Validation: `node --check .ai/brain/scripts/analyze-impact.mjs`: PASS.
+- Validation: `node --check .ai/brain/scripts/validate-impact-analysis.mjs`: PASS.
+- Validation: `npm run brain:impact -- "Phase 05 markdown smoke" --output=/tmp/makdolan-phase05-impact-smoke.md`: PASS.
+- Validation: Product impact JSON smoke: PASS; report included direct impacts, indirect impacts, dependency paths, high-impact dependencies, and `phase_06_search_evolution=false`.
+- Validation: `KC-006` contradiction impact JSON smoke: PASS; surfaced `KC-006`, blockers, and `safe_to_proceed=false`.
+- Validation: `KG-IMP-001` knowledge-gap impact JSON smoke: PASS; surfaced `KG-IMP-001`, blockers, and `safe_to_proceed=false`.
+- Validation: `npm run brain:impact:validate`: PASS for 9 deterministic cases.
+- Validation: `npm run brain:search -- "budget" --limit=3`: PASS.
+- Validation: ranked JSON search smoke: PASS; `phase_05_impact_traversal=false` remains preserved in search validation flags.
+- Validation: `npm run brain:search:validate`: PASS.
+- Validation: `npm run brain:context -- "Phase 05 markdown context smoke" --phase=DISCOVER --output=/tmp/makdolan-phase05-context-smoke.md`: PASS.
+- Validation: Checker JSON context smoke: PASS; `phase_05_impact_traversal=false` remains preserved in context packet validation flags.
+- Validation: `npm run brain:context:validate`: PASS.
+- Validation: `jq empty` for retrieval, context, and impact schemas plus YAML parse for intelligence schema/domain registry: PASS.
+- Validation: AJV structural validation for `/tmp/makdolan-phase05-product-impact.json`, `/tmp/makdolan-phase05-kc006-impact.json`, and `/tmp/makdolan-phase05-kgimp001-impact.json`: PASS after removing only the draft-2020 `$schema` declaration for local Ajv compatibility.
+- Validation: `npm run brain:index`: PASS; indexed 508 files across 94 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `npm run lint`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS; typecheck, lint, 28 Vitest tests, web export, web export smoke, and static a11y smoke passed.
+- Review: Phase 05 intentionally does not implement Phase 06 search evolution, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, Epic 4 Agent Harness behavior, or product runtime behavior.
+- Supersedes: Phase 04 and earlier documentation that Phase 05 impact/dependency traversal was not implemented.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 3 Phase 05 implementation.
+
+## 2026-07-03: Build-Loop Autonomous Subagent Governance
+
+- Memory ID: `memory-implementation-2026-07-03-build-loop-autonomous-subagent-governance`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added a canonical build-loop subagent policy that grants phase-scoped autonomous authorization for relevant local subagents during build-loop, checker-gate, validation-gate, full-gate, phase implementation, phase checker, and local certification tasks.
+- Changed: Defined `manual`, `phase-autonomous`, `full-gate`, and `restricted` modes, with hard limits for future phases, remote services, MCP, embeddings, vector DB, autonomous SDLC behavior, secrets, release/deployment actions, source-of-truth overwrites, and publication gates.
+- Changed: Added reporting requirements for subagent roles, invocation reason, reviewed inputs, delegated scope, findings, blockers, warnings, integration, validation impact, rejected recommendations, and hard-limit confirmation.
+- Changed: Hardened checker-gate coverage for allowed purposes, default mode recommendations, release-readiness claim limits, escalation before source-of-truth or roadmap changes, and escalation before promoting generated summaries to canonical status.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `AGENTS.md`.
+- Files or areas: `.ai/brain/governance/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`, `AGENTS.md`.
+- Validation: `npm run brain:index`, `npm run brain:health`, `git diff --check`, and `bash scripts/diff-gate.sh` passed for the governance update.
+- Review: Separate checker review not required for this narrow governance-only update; validation profile is AI Brain Governance with full gate because canonical policy changed.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: This is a standing policy for future local subagent delegation, not approval for future phase implementation or autonomous SDLC.
+
+## 2026-07-03: Epic 3 Phase 05 Checker Fixes Before Phase 06
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-05-checker-fixes`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Aligned `dependency_reasoning_policy.md` output rules with the Phase 05 `impact_report.schema.json` and generated `brain:impact --json` report shape.
+- Changed: Normalized semicolon-combined seed map domains into deterministic single-domain impact graph edges and report values.
+- Changed: Expanded `brain:impact:validate` to derive required top-level fields from `impact_report.schema.json` and cover multi-domain seed normalization.
+- Changed: Updated Phase 05 workspace and release notes so local Phase 05 certification is not reported as pending after recertification.
+- Source evidence: `.ai/brain/scripts/analyze-impact.mjs`.
+- Source evidence: `.ai/brain/scripts/validate-impact-analysis.mjs`.
+- Source evidence: `.ai/brain/intelligence/impact/dependency_reasoning_policy.md`.
+- Source evidence: `.ai/brain/intelligence/validation/impact_analysis_validation_report.md`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/scripts/`, `.ai/brain/intelligence/impact/`, `.ai/brain/intelligence/validation/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: `node --check .ai/brain/scripts/analyze-impact.mjs` and `node --check .ai/brain/scripts/validate-impact-analysis.mjs`: PASS.
+- Validation: `npm run brain:impact:validate`: PASS for 10 deterministic cases including multi-domain seed normalization.
+- Validation: Phase 05 Product, `KC-006`, `KG-IMP-001`, Operations normalization, human-readable search, JSON search, Markdown context, and Checker JSON context smokes: PASS.
+- Validation: `npm run brain:search:validate`, `npm run brain:context:validate`, `npm run brain:index`, `npm run brain:health`, `git diff --check`, and `bash scripts/diff-gate.sh`: PASS.
+- Review: Required by Epic 3 Phase 05 checker failure before Phase 06; no Phase 06 search evolution, Epic 4 Agent Harness behavior, remote service, MCP, embedding, vector DB, external API, autonomous SDLC, or product runtime change is introduced.
+- Supersedes: stale Phase 05 checker evidence that allowed composite report domains and stale Phase 05 certification status in workspace docs.
+- Superseded by: none.
+- Memory note: This is a Phase 05 acceptance fix and recertification step, not Phase 06 implementation.
+
+## 2026-07-03: Epic 3 Phase 06 Search Evolution Final Validation
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-06-search-evolution-final-validation`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added `.ai/brain/intelligence/search_evolution/` with failed-query JSONL format/examples, search feedback JSONL format/examples, curated advisory synonym map, query improvement policy, retrieval metrics, and a future backlog.
+- Changed: Added Epic 3 final local validation report, local acceptance report, capability matrix, and final Epic 4 handoff packet.
+- Changed: Updated Intelligence Layer README/schema docs, retrieval contracts, validation checklist/reports, Epic 3 workspace docs, release notes, rollback notes, and risk register for Phase 06.
+- Changed: Updated AI Brain smoke impact fixture coverage so `brain:smoke` reflects current Phase 05 graph-backed impact analyzer inputs.
+- Source evidence: `.ai/brain/intelligence/search_evolution/README.md`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/query_improvement_policy.md`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/retrieval_metrics.md`.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_final_validation_report.md`.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_acceptance_report.md`.
+- Source evidence: `.ai/brain/intelligence/validation/intelligence_capability_matrix.md`.
+- Source evidence: `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`.
+- Source evidence: `.ai/brain/scripts/smoke-check.mjs`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/intelligence/`, `.ai/brain/governance/retrieval-contracts.md`, `.ai/brain/scripts/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: `node --check .ai/brain/scripts/smoke-check.mjs` and `node --check .ai/brain/scripts/analyze-impact.mjs`: PASS.
+- Validation: `npm run brain:smoke`: PASS for 7 isolated smoke groups.
+- Validation: `npm run brain:search:validate`: PASS.
+- Validation: `npm run brain:context:validate`: PASS.
+- Validation: `npm run brain:impact:validate`: PASS for 10 deterministic cases.
+- Validation: Final eight-domain JSON search smokes plus `KC-006`, `KG-IMP-001`, and a dynamic unpersisted no-result token smoke: PASS.
+- Validation: Final Maker context, Checker context, and Operations impact JSON smokes: PASS.
+- Validation: JSONL parse checks for `failed_queries.jsonl` and `search_feedback_log.jsonl`: PASS.
+- Validation: `npm run brain:index`: PASS; indexed 520 files across 95 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS; typecheck, lint, 28 Vitest tests, web export, web export smoke, and static a11y smoke passed.
+- Review: Phase 06 implements local search-evolution policy/log artifacts and final validation/handoff docs only. It does not implement runtime product behavior, runtime search feedback logging, automatic query learning, automatic synonym application, Epic 4 Agent Harness behavior, Epic 5 behavior, remote services, MCP, embeddings, vector DB, external APIs, autonomous SDLC behavior, or source-of-truth overwrites.
+- Supersedes: Phase 05-era documentation that treated all Phase 06 search-evolution work as future.
+- Superseded by: none.
+- Memory note: Local Epic 3 acceptance can pass after Phase 06 certification, but GitHub PR checks, remote review, merge, final release certificate, and GitHub Release readiness remain separate gates.
+
+## 2026-07-03: Epic 3 Phase 06 Checker Fixes
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-06-checker-fixes`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Resolved Phase 06 checker findings by clarifying canonical hand-authored records/contracts versus generated advisory outputs.
+- Changed: Expanded `epic_3_acceptance_report.md` with final status, capability readiness, blockers, warnings, known limitations, source-of-truth compliance, and recommended next step.
+- Changed: Expanded `intelligence_capability_matrix.md` with phase, status, command/artifact, validation evidence, limitations, and next-epic dependency for each capability.
+- Changed: Added concrete `weak_result`, `stale_result`, and `low_confidence_result` search-feedback records and clarified historical no-result records are not future proof tokens after commit.
+- Changed: Replaced committed-token no-result validation evidence with a dynamic unpersisted random token validation pattern.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_acceptance_report.md`.
+- Source evidence: `.ai/brain/intelligence/validation/intelligence_capability_matrix.md`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/failed_queries.jsonl`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/search_feedback_log.jsonl`.
+- Source evidence: `.ai/brain/intelligence/search_evolution/retrieval_metrics.md`.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_final_validation_report.md`.
+- Source evidence: `.ai/brain/intelligence/validation/validation_checklist.md`.
+- Files or areas: `.ai/brain/intelligence/`, `.ai/brain/memory/implementation-history.md`, `docs/epics/epic-3/`.
+- Validation: JSONL parse checks for `failed_queries.jsonl` and `search_feedback_log.jsonl`: PASS.
+- Validation: Required search feedback signal records for `blocked_result`, `contradictory_result`, `stale_result`, `weak_result`, and `low_confidence_result`: PASS.
+- Validation: Dynamic unpersisted no-result token search: PASS.
+- Validation: `npm run brain:search:validate`, `npm run brain:context:validate`, `npm run brain:impact:validate`, and `npm run brain:smoke`: PASS.
+- Validation: `npm run brain:index`: PASS; indexed 521 files across 95 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS; typecheck, lint, 28 Vitest tests, web export, web export smoke, and static a11y smoke passed.
+- Review: This is a Phase 06 checker-fix documentation/artifact correction. It does not implement runtime product behavior, runtime search feedback logging, automatic query learning, automatic synonym application, Epic 4 Agent Harness behavior, Epic 5 behavior, remote services, MCP, embeddings, vector DB, external APIs, autonomous SDLC behavior, or source-of-truth overwrites.
+- Supersedes: stale Phase 06 checker evidence that treated committed no-result tokens as reusable no-result proof and conflated canonical hand-authored records with generated advisory outputs.
+- Superseded by: none.
+- Memory note: Requires Phase 06 recertification after validation.

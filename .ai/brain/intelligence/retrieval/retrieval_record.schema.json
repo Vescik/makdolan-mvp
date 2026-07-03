@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/intelligence/retrieval/retrieval_record.schema.json",
+  "title": "AI Brain Retrieval Record",
+  "description": "Contract for one future source-aware retrieval or JSON search result. Phase 01 defines schema only and does not implement search output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_type",
+    "result_id",
+    "query",
+    "rank",
+    "title",
+    "summary",
+    "snippet",
+    "snippets",
+    "source_path",
+    "source_id",
+    "source_class",
+    "authority",
+    "confidence",
+    "freshness",
+    "domain",
+    "owner_role",
+    "validation_status",
+    "matched_terms",
+    "related_entities",
+    "contradictions",
+    "gaps",
+    "open_questions",
+    "suggested_next_files",
+    "metadata_missing",
+    "ranking_score",
+    "ranking_tier",
+    "ranking_explanation",
+    "ranking_signals",
+    "ranking_penalties",
+    "ranking_warnings",
+    "lifecycle_status",
+    "generated_at",
+    "generated_by",
+    "next_actions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "record_type": {
+      "enum": ["search_result", "source_record", "rejected_source"]
+    },
+    "result_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deterministic ID for this returned result within a generated retrieval response."
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rank": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "heading": {
+      "type": ["string", "null"],
+      "description": "Nearest heading for the matching snippet when available."
+    },
+    "summary": {
+      "type": "string"
+    },
+    "snippet": {
+      "type": "string",
+      "description": "Single human-readable snippet for Phase 02 JSON consumers. The structured snippets array remains the canonical multi-snippet field."
+    },
+    "snippets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "heading", "line_start", "line_end"],
+        "properties": {
+          "text": { "type": "string" },
+          "heading": { "type": ["string", "null"] },
+          "line_start": { "type": ["integer", "null"], "minimum": 1 },
+          "line_end": { "type": ["integer", "null"], "minimum": 1 }
+        }
+      }
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": ["string", "null"]
+    },
+    "source_class": {
+      "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"]
+    },
+    "authority": {
+      "type": "string"
+    },
+    "confidence": {
+      "enum": ["High", "Medium", "Low", "TBD"]
+    },
+    "freshness": {
+      "$ref": "#/$defs/freshness"
+    },
+    "domain": {
+      "$ref": "#/$defs/domain"
+    },
+    "owner_role": {
+      "type": "string"
+    },
+    "validation_status": {
+      "$ref": "#/$defs/validation_status"
+    },
+    "matched_terms": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "related_entities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "gaps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue_reference" }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/open_question" }
+    },
+    "suggested_next_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "metadata_missing": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Required metadata fields that were unavailable and therefore represented as unknown or TBD."
+    },
+    "ranking_score": {
+      "type": "number",
+      "description": "Deterministic Phase 03 authority-aware ranking score."
+    },
+    "ranking_tier": {
+      "enum": ["canonical", "strong", "usable", "weak", "blocked", "unknown"]
+    },
+    "ranking_explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ranking_signals": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "query_match",
+        "domain_relevance",
+        "source_class",
+        "authority",
+        "confidence",
+        "freshness",
+        "validation_status",
+        "owner_role_presence",
+        "source_path_specificity",
+        "issue_relevance",
+        "metadata_completeness",
+        "result_kind",
+        "total_score",
+        "ranking_tier"
+      ],
+      "properties": {
+        "query_match": { "$ref": "#/$defs/ranking_signal" },
+        "domain_relevance": { "$ref": "#/$defs/ranking_signal" },
+        "source_class": { "$ref": "#/$defs/ranking_signal" },
+        "authority": { "$ref": "#/$defs/ranking_signal" },
+        "confidence": { "$ref": "#/$defs/ranking_signal" },
+        "freshness": { "$ref": "#/$defs/ranking_signal" },
+        "validation_status": { "$ref": "#/$defs/ranking_signal" },
+        "owner_role_presence": { "$ref": "#/$defs/ranking_signal" },
+        "source_path_specificity": { "$ref": "#/$defs/ranking_signal" },
+        "issue_relevance": { "$ref": "#/$defs/ranking_signal" },
+        "metadata_completeness": { "$ref": "#/$defs/ranking_signal" },
+        "result_kind": {
+          "enum": ["evidence_result", "contradiction_result", "knowledge_gap_result", "advisory_or_generated_result", "canonical_or_source_of_truth_result"]
+        },
+        "total_score": { "type": "number" },
+        "ranking_tier": { "enum": ["canonical", "strong", "usable", "weak", "blocked", "unknown"] }
+      }
+    },
+    "ranking_penalties": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ranking_penalty" }
+    },
+    "ranking_warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "lifecycle_status": {
+      "$ref": "#/$defs/lifecycle_status"
+    },
+    "generated_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "generated_by": {
+      "type": ["string", "null"]
+    },
+    "rank_explanation": {
+      "type": ["string", "null"],
+      "description": "Backward-compatible alias for ranking_explanation."
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "domain": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      ]
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["last_reviewed", "review_after", "freshness_label", "stale"],
+      "properties": {
+        "last_reviewed": { "type": ["string", "null"], "pattern": "^(\\d{4}-\\d{2}-\\d{2}|TBD)$" },
+        "review_after": { "type": ["string", "null"], "pattern": "^(\\d{4}-\\d{2}-\\d{2}|TBD)$" },
+        "freshness_label": { "enum": ["Current", "Review soon", "Stale", "TBD"] },
+        "stale": {
+          "oneOf": [
+            { "type": "boolean" },
+            { "const": "TBD" }
+          ]
+        },
+        "source_last_updated": { "type": ["string", "null"], "pattern": "^(\\d{4}-\\d{2}-\\d{2}|TBD)$" }
+      }
+    },
+    "issue_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary"],
+      "properties": {
+        "id": { "type": "string" },
+        "summary": { "type": "string" },
+        "severity": { "type": ["string", "null"] },
+        "source_path": { "type": ["string", "null"] },
+        "status": { "type": ["string", "null"] },
+        "blocking_status": { "type": ["string", "null"] }
+      }
+    },
+    "open_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary", "source_path"],
+      "properties": {
+        "id": { "type": "string" },
+        "summary": { "type": "string" },
+        "source_path": { "type": ["string", "null"] }
+      }
+    },
+    "ranking_signal": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["score"],
+      "properties": {
+        "score": { "type": "number" }
+      }
+    },
+    "ranking_penalty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signal", "value", "reason"],
+      "properties": {
+        "signal": { "type": "string" },
+        "value": { "type": "number" },
+        "reason": { "type": "string" }
+      }
+    },
+    "validation_status": {
+      "enum": ["validated", "partially_validated", "needs-review", "blocked", "TBD"]
+    },
+    "lifecycle_status": {
+      "enum": ["draft", "active", "needs-review", "superseded", "archived", "TBD"]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+id: ai-brain-search-evolution-synonym-map
+class: canonical
+owner: AI Brain maintainers
+status: active
+authority: Deterministic local synonym candidates for future search improvement.
+domain: AI Brain search evolution
+created: "2026-07-03"
+last_reviewed: "2026-07-03"
+review_after: "2026-08-03"
+runtime_status: advisory_not_runtime_enabled
+notes:
+  - "Synonyms are local suggestions for future search tuning; Phase 06 does not wire them into brain:search."
+  - "Do not add embeddings, vector DB, MCP, remote services, external APIs, or autonomous SDLC behavior."
+domains:
+  Product:
+    budget: ["price", "cost", "spend", "food budget"]
+    recommendation: ["suggestion", "ranking", "food decision"]
+    mvp_scope: ["product boundary", "approved scope", "non-goal"]
+  UX:
+    flow: ["journey", "screen state", "interaction path"]
+    preference: ["chip", "selection", "filter"]
+  Design:
+    button: ["control", "cta", "pressable"]
+    token: ["color", "spacing", "typography", "component rule"]
+  Architecture:
+    boundary: ["contract", "service boundary", "system boundary"]
+    local_first: ["offline", "deterministic", "no remote service"]
+  Development:
+    api: ["function", "module", "interface", "script"]
+    package_scripts: ["npm script", "command", "tooling"]
+  Testing:
+    coverage: ["validation", "test evidence", "quality gate"]
+    smoke: ["sanity check", "local gate", "manual check"]
+  Operations:
+    release: ["publication", "certification", "rollback", "deployment"]
+    readiness: ["gate", "approval", "production readiness"]
+  Business:
+    kpi: ["metric", "hypothesis", "success measure"]
+    monetization: ["pricing", "revenue", "business model"]
+cross_domain:
+  contradiction: ["conflict", "inconsistency", "blocker"]
+  knowledge_gap: ["missing evidence", "open question", "TBD"]
+  source_of_truth: ["canonical", "authority", "primary source"]
