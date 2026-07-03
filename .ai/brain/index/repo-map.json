@@ -2381,7 +2381,7 @@
     },
     {
       "path": ".ai/brain/intelligence/retrieval/ranking_policy.md",
-      "sizeBytes": 3914,
+      "sizeBytes": 6445,
       "categories": [
         "important",
         "doc"
@@ -2390,7 +2390,7 @@
     },
     {
       "path": ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
-      "sizeBytes": 6314,
+      "sizeBytes": 8918,
       "categories": [
         "important"
       ],
@@ -2398,7 +2398,16 @@
     },
     {
       "path": ".ai/brain/intelligence/retrieval/search_examples.md",
-      "sizeBytes": 7370,
+      "sizeBytes": 10753,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/validation/ranking_validation_report.md",
+      "sizeBytes": 4022,
       "categories": [
         "important",
         "doc"
@@ -2407,7 +2416,7 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/search_quality_report.md",
-      "sizeBytes": 4034,
+      "sizeBytes": 4398,
       "categories": [
         "important",
         "doc"
@@ -2416,7 +2425,7 @@
     },
     {
       "path": ".ai/brain/intelligence/validation/validation_checklist.md",
-      "sizeBytes": 5289,
+      "sizeBytes": 5941,
       "categories": [
         "important",
         "doc"
@@ -2606,7 +2615,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 185504,
+      "sizeBytes": 188498,
       "categories": [
         "important",
         "doc"
@@ -3007,7 +3016,7 @@
     },
     {
       "path": ".ai/brain/scripts/search-brain.mjs",
-      "sizeBytes": 30746,
+      "sizeBytes": 41647,
       "categories": [
         "important",
         "source"
@@ -3043,7 +3052,7 @@
     },
     {
       "path": ".ai/brain/scripts/validate-search-json.mjs",
-      "sizeBytes": 6293,
+      "sizeBytes": 11051,
       "categories": [
         "important",
         "source"
@@ -3862,7 +3871,7 @@
     },
     {
       "path": "docs/epics/epic-3/ACCEPTANCE.md",
-      "sizeBytes": 4445,
+      "sizeBytes": 5051,
       "categories": [
         "important",
         "doc"
@@ -3887,7 +3896,7 @@
     },
     {
       "path": "docs/epics/epic-3/certificates/phase-02-certificate.json",
-      "sizeBytes": 4172,
+      "sizeBytes": 4483,
       "categories": [
         "important"
       ],
@@ -3895,7 +3904,7 @@
     },
     {
       "path": "docs/epics/epic-3/EPIC.md",
-      "sizeBytes": 4527,
+      "sizeBytes": 4911,
       "categories": [
         "important",
         "doc"
@@ -3904,7 +3913,7 @@
     },
     {
       "path": "docs/epics/epic-3/PHASES.md",
-      "sizeBytes": 10295,
+      "sizeBytes": 15898,
       "categories": [
         "important",
         "doc"
@@ -3913,7 +3922,7 @@
     },
     {
       "path": "docs/epics/epic-3/RELEASE_NOTES.md",
-      "sizeBytes": 2794,
+      "sizeBytes": 3328,
       "categories": [
         "important",
         "doc"
@@ -3922,7 +3931,7 @@
     },
     {
       "path": "docs/epics/epic-3/RISK_REGISTER.md",
-      "sizeBytes": 3053,
+      "sizeBytes": 3369,
       "categories": [
         "important",
         "doc"
@@ -3931,7 +3940,7 @@
     },
     {
       "path": "docs/epics/epic-3/ROLLBACK.md",
-      "sizeBytes": 2610,
+      "sizeBytes": 3071,
       "categories": [
         "important",
         "doc"
@@ -5143,6 +5152,7 @@
         ".ai/brain/intelligence/retrieval/ranking_policy.md",
         ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
         ".ai/brain/intelligence/retrieval/search_examples.md",
+        ".ai/brain/intelligence/validation/ranking_validation_report.md",
         ".ai/brain/intelligence/validation/search_quality_report.md",
         ".ai/brain/intelligence/validation/validation_checklist.md"
       ],
@@ -5157,6 +5167,7 @@
         ".ai/brain/intelligence/README.md",
         ".ai/brain/intelligence/retrieval/ranking_policy.md",
         ".ai/brain/intelligence/retrieval/search_examples.md",
+        ".ai/brain/intelligence/validation/ranking_validation_report.md",
         ".ai/brain/intelligence/validation/search_quality_report.md",
         ".ai/brain/intelligence/validation/validation_checklist.md"
       ],

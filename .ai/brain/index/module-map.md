@@ -149,10 +149,10 @@ Key files:
 
 ### `.ai/brain/intelligence`
 
-- Files: 14
+- Files: 15
 - Source: 0
 - Tests: 0
-- Docs: 10
+- Docs: 11
 - Configs: 2
 
 Key files:

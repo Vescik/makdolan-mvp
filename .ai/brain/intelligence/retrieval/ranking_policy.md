@@ -8,7 +8,7 @@ Metadata:
 | class | `canonical` |
 | owner | AI Brain maintainers |
 | status | `draft` |
-| authority | Defines future authority-aware ranking policy for Epic 3 retrieval without implementing ranking code. |
+| authority | Defines authority-aware ranking policy for Epic 3 retrieval. |
 | domain | AI Brain retrieval |
 | created | 2026-07-02 |
 | last_reviewed | 2026-07-02 |
@@ -16,13 +16,13 @@ Metadata:
 
 ## Purpose
 
-This policy defines how future Phase 03 authority-aware ranking should order local retrieval results. It is policy only. It does not implement a ranking engine.
+This policy defines how Phase 03 authority-aware ranking orders local retrieval results. Ranking remains deterministic, local-first, and advisory.
 
-Phase 02 will implement source-aware retrieval and JSON search output. Phase 03 will implement authority-aware ranking using this policy and `retrieval_record.schema.json`.
+Phase 02 implemented source-aware retrieval and JSON search output. Phase 03 implements authority-aware ranking using this policy and `retrieval_record.schema.json`.
 
 ## Ranking Inputs
 
-Future ranking must consider:
+Ranking considers:
 
 - Query relevance from deterministic local search.
 - Source class from AI Brain governance and domain inventories.
@@ -79,3 +79,47 @@ Future ranking must be deterministic:
 ## Scope Guardrail
 
 Ranking must never promote Business hypotheses, future architecture, generated summaries, memory, or advisory reports into implementation scope unless Product, Architecture, Security, Operations, and Testing source-of-truth evidence supports the promotion.
+
+## Phase 03 Initial Weights
+
+These are conservative Phase 03 defaults. They are intentionally simple and deterministic so future checker runs can audit the score without a model, embedding index, network service, or vector database.
+
+| Signal | Positive weights | Penalties |
+| --- | --- | --- |
+| Query match strength | Existing keyword score divided by 4, capped at `30`. | None. |
+| Domain relevance | `+10` exact domain query match; `+5` token-level domain match. | `0` when unknown. |
+| Source class | `source_code`/`test` `+24`; `config` `+22`; `canonical` `+20`; `adapter` `+12`; `memory` `+6`. | `advisory` `0`; `generated` `-8`; `template` `-10`; `archive` `-14`; `TBD` `-16`. |
+| Authority/source-of-truth | `+18` source-of-truth or authority-defining text; `+12` primary; `+10` approved/accepted/ADR; `+4` supporting. | `-8` unknown/TBD authority. |
+| Confidence | `High` `+14`; `Medium` `+4`. | `Low` `-10`; `TBD` `-12`. |
+| Freshness | `Current` `+10`. | `Review soon` `-3`; `Stale` `-14`; `TBD` `-8`. |
+| Validation status | `validated` `+10`; `partially_validated` `+2`. | `needs-review` `-8`; `blocked` `-24`; `TBD` `-10`. |
+| Owner role presence | `+4` when owner role is known. | `0` when unknown/TBD; missing owner is also represented in `metadata_missing` when applicable. |
+| Source path specificity | `+6` exact file path; `+3` folder/pattern source. | `0` unknown. |
+| Contradictions | `+3` resolved contradiction visibility. | `-10` related contradiction; `-16` high-severity unresolved contradiction. |
+| Gaps | None, except issue report boost below. | `-8` related gap; `-16` high-severity or blocking gap. |
+| Issue report surfacing | `+18` for contradiction/gap report result files so blockers remain visible. | Issue reports still keep their contradiction/gap penalties. |
+| Metadata completeness | None. | `-3` per field in `metadata_missing`. |
+
+## Phase 03 Ranking Tiers
+
+| Tier | Rule |
+| --- | --- |
+| `canonical` | Score `>= 82` and not blocked. |
+| `strong` | Score `>= 62` and not blocked. |
+| `usable` | Score `>= 38` and not blocked. |
+| `weak` | Score below `38` and not blocked/unknown. |
+| `blocked` | Validation status is `blocked` or a blocking related gap exists. |
+| `unknown` | Source class/confidence is `TBD` or four or more metadata fields are missing. |
+
+## Phase 03 Output Fields
+
+Ranked JSON retrieval records include:
+
+- `ranking_score`.
+- `ranking_tier`.
+- `ranking_explanation`.
+- `ranking_signals`.
+- `ranking_penalties`.
+- `ranking_warnings`.
+
+The legacy `rank_explanation` field remains as a backward-compatible alias of `ranking_explanation`.

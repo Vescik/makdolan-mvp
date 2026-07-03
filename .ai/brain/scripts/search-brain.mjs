@@ -48,6 +48,59 @@ const SOURCE_CLASSES = new Set([
 ]);
 const VALIDATION_STATUS_VALUES = new Set(["validated", "partially_validated", "needs-review", "blocked", "TBD"]);
 const LIFECYCLE_STATUS_VALUES = new Set(["draft", "active", "needs-review", "superseded", "archived", "TBD"]);
+const RANKING_WEIGHTS = {
+  queryMatchDivisor: 4,
+  queryMatchCap: 30,
+  domainRelevance: 10,
+  sourceClass: {
+    source_code: 24,
+    test: 24,
+    config: 22,
+    canonical: 20,
+    adapter: 12,
+    memory: 6,
+    advisory: 0,
+    generated: -8,
+    template: -10,
+    archive: -14,
+    TBD: -16,
+  },
+  authority: {
+    sourceOfTruth: 18,
+    primary: 12,
+    approved: 10,
+    supporting: 4,
+    unknown: -8,
+  },
+  confidence: {
+    High: 14,
+    Medium: 4,
+    Low: -10,
+    TBD: -12,
+  },
+  freshness: {
+    Current: 10,
+    "Review soon": -3,
+    Stale: -14,
+    TBD: -8,
+  },
+  validationStatus: {
+    validated: 10,
+    partially_validated: 2,
+    "needs-review": -8,
+    blocked: -24,
+    TBD: -10,
+  },
+  ownerPresent: 4,
+  pathSpecificity: 6,
+  metadataMissing: -3,
+  contradiction: -10,
+  highContradiction: -16,
+  resolvedContradictionBonus: 3,
+  gap: -8,
+  blockingGap: -16,
+  issueReportBoost: 18,
+};
 
 function usage() {
   return `Usage:
@@ -362,8 +415,8 @@ function pathMatchesSource(filePath, sourcePath) {
   if (!sourcePath) return false;
   const normalized = sourcePath.replace(/\\/g, "/").replace(/\/$/, "");
   if (normalized.includes("*")) {
-    const prefix = normalized.split("*")[0];
-    return filePath.startsWith(prefix);
+    const pattern = `^${escapeRegExp(normalized).replace(/\\\*/g, "[^/]*")}$`;
+    return new RegExp(pattern).test(filePath);
   }
   return filePath === normalized || filePath.startsWith(`${normalized}/`) || normalized.startsWith(`${filePath}/`);
 }
@@ -654,6 +707,196 @@ function metadataMissing(metadata) {
   return missing;
 }
 
+function domainsForRanking(domain) {
+  return Array.isArray(domain) ? domain : asArray(domain);
+}
+
+function sourceClassScore(sourceClass) {
+  return RANKING_WEIGHTS.sourceClass[sourceClass] ?? RANKING_WEIGHTS.sourceClass.TBD;
+}
+
+function authoritySignals(authority) {
+  const lowerAuthority = String(authority || "").toLowerCase();
+  return {
+    source_of_truth: /source.of.truth|primary source|primary for|approved|adr|defines|authority/.test(lowerAuthority),
+    primary: /primary/.test(lowerAuthority),
+    approved: /approved|accepted|adr/.test(lowerAuthority),
+    supporting: /secondary|supporting/.test(lowerAuthority),
+    unknown: !authority || authority === UNKNOWN || authority === TBD,
+  };
+}
+
+function authorityScore(authority) {
+  const signals = authoritySignals(authority);
+  if (signals.unknown) return RANKING_WEIGHTS.authority.unknown;
+  if (signals.source_of_truth) return RANKING_WEIGHTS.authority.sourceOfTruth;
+  if (signals.primary) return RANKING_WEIGHTS.authority.primary;
+  if (signals.approved) return RANKING_WEIGHTS.authority.approved;
+  if (signals.supporting) return RANKING_WEIGHTS.authority.supporting;
+  return 0;
+}
+
+function validationScore(validationStatus) {
+  return RANKING_WEIGHTS.validationStatus[validationStatus] ?? RANKING_WEIGHTS.validationStatus.TBD;
+}
+
+function freshnessScore(freshness) {
+  return RANKING_WEIGHTS.freshness[freshness?.freshness_label] ?? RANKING_WEIGHTS.freshness.TBD;
+}
+
+function confidenceScore(confidence) {
+  return RANKING_WEIGHTS.confidence[confidence] ?? RANKING_WEIGHTS.confidence.TBD;
+}
+
+function domainRelevanceScore(result, query, tokens) {
+  const domainText = domainsForRanking(result.domain).join(" ").toLowerCase();
+  const lowerQuery = query.toLowerCase();
+  if (!domainText || domainText === TBD.toLowerCase()) return 0;
+  if (domainText && lowerQuery.includes(domainText)) return RANKING_WEIGHTS.domainRelevance;
+  if (tokens.some((token) => domainText.includes(token))) return Math.round(RANKING_WEIGHTS.domainRelevance / 2);
+  return 0;
+}
+
+function pathSpecificityScore(sourcePath) {
+  if (!sourcePath || sourcePath === UNKNOWN) return 0;
+  if (/\.[a-z0-9]+$/i.test(sourcePath) && !sourcePath.includes("*")) return RANKING_WEIGHTS.pathSpecificity;
+  return Math.round(RANKING_WEIGHTS.pathSpecificity / 2);
+}
+
+function classifyResultKind(result) {
+  if (result.source_path === ".ai/brain/domains/contradiction_report.md") return "contradiction_result";
+  if (result.source_path === ".ai/brain/domains/knowledge_gap_report.md") return "knowledge_gap_result";
+  if (["generated", "advisory", "memory", "template", "archive"].includes(result.source_class)) return "advisory_or_generated_result";
+  if (["canonical", "source_code", "test", "config"].includes(result.source_class)) return "canonical_or_source_of_truth_result";
+  return "evidence_result";
+}
+
+function issuePenalty(result) {
+  let score = 0;
+  const penalties = [];
+  const warnings = [];
+
+  for (const contradiction of result.contradictions) {
+    if (contradiction.status === "resolved") {
+      score += RANKING_WEIGHTS.resolvedContradictionBonus;
+      warnings.push(`Resolved contradiction ${contradiction.id} remains visible for traceability.`);
+      continue;
+    }
+    const penalty = contradiction.severity === "High" ? RANKING_WEIGHTS.highContradiction : RANKING_WEIGHTS.contradiction;
+    score += penalty;
+    penalties.push({ signal: "contradiction_relevance", value: penalty, reason: `${contradiction.id}: ${contradiction.summary}` });
+    warnings.push(`Related contradiction ${contradiction.id} should be inspected before using this result.`);
+  }
+
+  for (const gap of result.gaps) {
+    const blocking = /block/i.test(gap.blocking_status || "") || gap.severity === "High";
+    const penalty = blocking ? RANKING_WEIGHTS.blockingGap : RANKING_WEIGHTS.gap;
+    score += penalty;
+    penalties.push({ signal: "gap_relevance", value: penalty, reason: `${gap.id}: ${gap.summary}` });
+    warnings.push(`Related gap ${gap.id} should be inspected before using this result.`);
+  }
+
+  if ([".ai/brain/domains/contradiction_report.md", ".ai/brain/domains/knowledge_gap_report.md"].includes(result.source_path)) {
+    score += RANKING_WEIGHTS.issueReportBoost;
+  }
+
+  return { score, penalties, warnings };
+}
+
+function rankingTier(score, result) {
+  if (result.validation_status === "blocked" || result.gaps.some((gap) => /block/i.test(gap.blocking_status || ""))) return "blocked";
+  if (result.metadata_missing.length >= 4 || result.confidence === TBD || result.source_class === TBD) return "unknown";
+  if (score >= 82) return "canonical";
+  if (score >= 62) return "strong";
+  if (score >= 38) return "usable";
+  return "weak";
+}
+
+function explainRanking(result, signals, penalties) {
+  const strengths = [];
+  if (signals.source_class.score > 0) strengths.push(`${result.source_class} source`);
+  if (signals.authority.score > 0) strengths.push("authority/source-of-truth signal");
+  if (signals.confidence.score > 0) strengths.push(`${result.confidence} confidence`);
+  if (signals.freshness.score > 0) strengths.push(`${result.freshness.freshness_label} freshness`);
+  if (signals.query_match.score > 0) strengths.push("query relevance");
+  const penaltyText = penalties.length > 0 ? ` Penalties: ${penalties.map((penalty) => penalty.signal).join(", ")}.` : "";
+  return `${strengths.length > 0 ? strengths.join(", ") : "Limited positive authority signals"}; tier=${signals.ranking_tier}; score=${signals.total_score}.${penaltyText}`;
+}
+
+function rankResults(enrichedResults, query, tokens) {
+  const ranked = enrichedResults.map((result) => {
+    const queryMatchScore = Math.min(Math.round((result.keyword_score || 0) / RANKING_WEIGHTS.queryMatchDivisor), RANKING_WEIGHTS.queryMatchCap);
+    const domainScore = domainRelevanceScore(result, query, tokens);
+    const classScore = sourceClassScore(result.source_class);
+    const authorityValue = authorityScore(result.authority);
+    const confidenceValue = confidenceScore(result.confidence);
+    const freshnessValue = freshnessScore(result.freshness);
+    const validationValue = validationScore(result.validation_status);
+    const ownerValue = result.owner_role && ![UNKNOWN, TBD].includes(result.owner_role) ? RANKING_WEIGHTS.ownerPresent : 0;
+    const pathValue = pathSpecificityScore(result.source_path);
+    const metadataPenalty = result.metadata_missing.length * RANKING_WEIGHTS.metadataMissing;
+    const issues = issuePenalty(result);
+    const totalScore =
+      queryMatchScore +
+      domainScore +
+      classScore +
+      authorityValue +
+      confidenceValue +
+      freshnessValue +
+      validationValue +
+      ownerValue +
+      pathValue +
+      metadataPenalty +
+      issues.score;
+    const penalties = [
+      ...(metadataPenalty < 0 ? [{ signal: "metadata_completeness", value: metadataPenalty, reason: `${result.metadata_missing.length} metadata fields missing or TBD` }] : []),
+      ...(classScore < 0 ? [{ signal: "source_class", value: classScore, reason: `${result.source_class} sources are downgraded by Phase 03 ranking` }] : []),
+      ...(authorityValue < 0 ? [{ signal: "authority", value: authorityValue, reason: "Authority is unknown or TBD" }] : []),
+      ...(confidenceValue < 0 ? [{ signal: "confidence", value: confidenceValue, reason: `${result.confidence} confidence is penalized` }] : []),
+      ...(freshnessValue < 0 ? [{ signal: "freshness", value: freshnessValue, reason: `${result.freshness.freshness_label} freshness is penalized` }] : []),
+      ...(validationValue < 0 ? [{ signal: "validation_status", value: validationValue, reason: `${result.validation_status} validation status is penalized` }] : []),
+      ...issues.penalties,
+    ];
+    const signals = {
+      query_match: { score: queryMatchScore, raw_keyword_score: result.keyword_score || 0, matched_terms: result.matched_terms },
+      domain_relevance: { score: domainScore, domains: domainsForRanking(result.domain) },
+      source_class: { score: classScore, value: result.source_class },
+      authority: { score: authorityValue, source_of_truth: authoritySignals(result.authority).source_of_truth, value: result.authority },
+      confidence: { score: confidenceValue, value: result.confidence },
+      freshness: { score: freshnessValue, value: result.freshness.freshness_label },
+      validation_status: { score: validationValue, value: result.validation_status },
+      owner_role_presence: { score: ownerValue, present: ownerValue > 0 },
+      source_path_specificity: { score: pathValue, value: result.source_path },
+      issue_relevance: { score: issues.score, contradictions: result.contradictions.map((issue) => issue.id), gaps: result.gaps.map((issue) => issue.id) },
+      metadata_completeness: { score: metadataPenalty, missing: result.metadata_missing },
+      result_kind: classifyResultKind(result),
+      total_score: totalScore,
+    };
+    const tier = rankingTier(totalScore, result);
+    signals.ranking_tier = tier;
+
+    return {
+      ...result,
+      ranking_score: totalScore,
+      ranking_tier: tier,
+      ranking_signals: signals,
+      ranking_penalties: penalties,
+      ranking_warnings: unique(issues.warnings),
+      ranking_explanation: explainRanking(result, signals, penalties),
+      rank_explanation: explainRanking(result, signals, penalties),
+    };
+  });
+
+  return ranked
+    .sort((a, b) => b.ranking_score - a.ranking_score || b.keyword_score - a.keyword_score || a.source_path.localeCompare(b.source_path))
+    .map((result, index) => ({
+      ...result,
+      rank: index + 1,
+      result_id: `search-result-${String(index + 1).padStart(2, "0")}-${result.source_path.replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase()}`,
+      keyword_score: undefined,
+    }));
+}
+
 function enrichResult(result, rank, query, tokens, metadataContext, generatedAt) {
   const source = bestSourceForPath(result.path, metadataContext.metadataSources);
   const fallbackDomains = inferDomainsForPath(result.path, metadataContext.domainRegistry);
@@ -703,6 +946,7 @@ function enrichResult(result, rank, query, tokens, metadataContext, generatedAt)
     domain: domains.length === 1 ? domains[0] : domains.length > 1 ? domains : TBD,
     owner_role: ownerRole,
     validation_status: validationStatus,
+    keyword_score: result.score,
     matched_terms: matchedTermsForResult({ ...result, title }, query, tokens),
     related_entities: relatedEntities,
     contradictions: relatedIssues.contradictions,
@@ -719,7 +963,7 @@ function enrichResult(result, rank, query, tokens, metadataContext, generatedAt)
     lifecycle_status: normalizeLifecycleStatus(source?.status || result.metadata?.status),
     generated_at: generatedAt,
     generated_by: GENERATED_BY,
-    rank_explanation: "Deterministic keyword relevance from the existing local search; Phase 03 authority-aware ranking is not implemented.",
+    rank_explanation: "Pending Phase 03 ranking.",
     next_actions: suggestedFiles.map((filePath) => `Inspect ${filePath} before using this result as evidence.`),
   };
 }
@@ -777,18 +1021,22 @@ async function searchJson(parsed) {
   const generatedAt = new Date().toISOString();
   const tokens = tokenize(parsed.query);
   const metadataContext = await buildMetadataContext(root);
-  const searchResult = await search(parsed);
+  const searchResult = await search({
+    ...parsed,
+    limit: Math.max(parsed.limit * 4, 40),
+  });
   const enrichedResults = searchResult.results.map((result, index) =>
     enrichResult(result, index + 1, parsed.query, tokens, metadataContext, generatedAt),
   );
-  const resultPaths = new Set(enrichedResults.map((result) => result.source_path));
-  const relatedContradictions = unique(enrichedResults.flatMap((result) => result.contradictions.map((issue) => issue.id))).map((id) =>
-    enrichedResults.flatMap((result) => result.contradictions).find((issue) => issue.id === id),
+  const rankedResults = rankResults(enrichedResults, parsed.query, tokens).slice(0, parsed.limit);
+  const resultPaths = new Set(rankedResults.map((result) => result.source_path));
+  const relatedContradictions = unique(rankedResults.flatMap((result) => result.contradictions.map((issue) => issue.id))).map((id) =>
+    rankedResults.flatMap((result) => result.contradictions).find((issue) => issue.id === id),
   );
-  const relatedGaps = unique(enrichedResults.flatMap((result) => result.gaps.map((issue) => issue.id))).map((id) =>
-    enrichedResults.flatMap((result) => result.gaps).find((issue) => issue.id === id),
+  const relatedGaps = unique(rankedResults.flatMap((result) => result.gaps.map((issue) => issue.id))).map((id) =>
+    rankedResults.flatMap((result) => result.gaps).find((issue) => issue.id === id),
   );
-  const missingMetadataCount = enrichedResults.reduce((count, result) => count + result.metadata_missing.length, 0);
+  const missingMetadataCount = rankedResults.reduce((count, result) => count + result.metadata_missing.length, 0);
 
   return {
     schema_version: "1.0",
@@ -799,11 +1047,11 @@ async function searchJson(parsed) {
     mode: "json",
     searched_domains: searchResult.searchedDomains,
     searched_files: searchResult.searchedFiles,
-    result_count: enrichedResults.length,
-    results: enrichedResults,
+    result_count: rankedResults.length,
+    results: rankedResults,
     warnings: [
       "Retrieval output is generated and advisory; inspect source files before planning or editing.",
-      "Phase 03 authority-aware ranking is not implemented; ordering uses existing deterministic keyword relevance.",
+      "Phase 03 authority-aware ranking is implemented with deterministic local default weights.",
       ...(missingMetadataCount > 0 ? [`${missingMetadataCount} metadata fields were marked unknown or TBD across returned results.`] : []),
     ],
     gaps: relatedGaps,
@@ -816,9 +1064,11 @@ async function searchJson(parsed) {
       embeddings_used: false,
       vector_db_used: false,
       mcp_used: false,
-      phase_03_authority_ranking: false,
+      phase_03_authority_ranking: true,
       phase_04_context_packet_generation: false,
       phase_05_impact_traversal: false,
+      ranking_policy: ".ai/brain/intelligence/retrieval/ranking_policy.md",
+      ranking_deterministic: true,
       record_schema: ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
       metadata_sources: metadataContext.metadataSourcePaths,
       missing_metadata_policy: "Missing source metadata is represented as unknown or TBD and listed in metadata_missing.",

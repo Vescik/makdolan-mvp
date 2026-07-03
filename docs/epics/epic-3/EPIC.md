@@ -20,11 +20,12 @@ Make AI Brain source-aware and deterministic enough to support future retrieval,
 | Item | Description | Owner | Status |
 | --- | --- | --- | --- |
 | Intelligence contracts | Define shared source-aware metadata and capability schemas for retrieval, context packets, and impact reports. | AI Brain maintainers | `implemented` |
-| Source-aware retrieval | Extend local Brain search with JSON retrieval output enriched from Epic 2 source metadata, contradictions, and gaps. | AI Brain maintainers | `implemented-pending-certification` |
-| Retrieval policy | Document future source-aware retrieval and authority-aware ranking rules without implementing ranking code before Phase 03. | AI Brain maintainers | `in-progress` |
+| Source-aware retrieval | Extend local Brain search with JSON retrieval output enriched from Epic 2 source metadata, contradictions, and gaps. | AI Brain maintainers | `certified` |
+| Authority-aware ranking | Rank JSON retrieval output using deterministic source authority, source class, confidence, freshness, validation, contradiction, gap, and metadata completeness signals. | AI Brain maintainers | `implemented-pending-certification` |
+| Retrieval policy | Document source-aware retrieval and authority-aware ranking rules. | AI Brain maintainers | `implemented` |
 | Context and impact examples | Provide deterministic local examples for Maker/Checker packets and impact reports. | AI Brain maintainers | `in-progress` |
 | Validation and handoff | Add validation checklist, search quality report, and Epic 4 handoff placeholder. | AI Brain maintainers | `in-progress` |
-| Later implementation phases | Phase 03 ranking, Phase 04 context packets, and Phase 05 dependency reasoning. | AI Brain maintainers | `planned` |
+| Later implementation phases | Phase 04 context packets and Phase 05 dependency reasoning. | AI Brain maintainers | `planned` |
 
 ## Non-Goals
 
@@ -32,7 +33,7 @@ Make AI Brain source-aware and deterministic enough to support future retrieval,
 | --- | --- |
 | Product runtime feature changes | Epic 3 is AI Brain SDLC support, not user-facing Makdolan app behavior. |
 | Remote services, embeddings, vector DB, MCP, or external APIs | Current scope is deterministic and local-first unless a later approved decision changes this boundary. |
-| Ranking/context/impact implementation before their approved phases | Phase 02 implements source-aware retrieval only; Phase 03 ranking, Phase 04 context packets, and Phase 05 impact traversal remain future work. |
+| Context/impact implementation before their approved phases | Phase 03 implements authority-aware ranking only; Phase 04 context packets and Phase 05 impact traversal remain future work. |
 | Source-of-truth overwrites from generated intelligence output | Generated outputs must remain advisory/navigation aids and preserve source metadata. |
 
 ## Success Measures
@@ -41,6 +42,7 @@ Make AI Brain source-aware and deterministic enough to support future retrieval,
 | --- | --- | --- |
 | Phase 01 contract completeness | All required `.ai/brain/intelligence/` files exist and preserve source-aware metadata. | `.ai/brain/intelligence/validation/validation_checklist.md` |
 | Phase 02 retrieval completeness | `brain:search` supports deterministic JSON output with source metadata, contradictions, gaps, eight-domain coverage, and validation flags. | `.ai/brain/intelligence/validation/search_quality_report.md`; `npm run brain:search:validate` |
+| Phase 03 ranking completeness | JSON retrieval output includes deterministic ranking score, tier, explanation, signals, penalties, and warnings. | `.ai/brain/intelligence/validation/ranking_validation_report.md`; `npm run brain:search:validate` |
 | Local determinism | No remote service, embedding, vector DB, MCP, or runtime product feature code is introduced. | Local diff inspection and validation output. |
 | AI Brain health | Health, index, diff hygiene, and full local diff gate pass before certification. | `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` |
 
@@ -62,7 +64,7 @@ Make AI Brain source-aware and deterministic enough to support future retrieval,
 | Field | Value |
 | --- | --- |
 | Status | `active` |
-| Current phase | `phase-02-source-aware-retrieval` |
+| Current phase | `phase-03-authority-aware-ranking` |
 | Last updated | `2026-07-03` |
 | Last reviewed by | `AI Brain maintainers` |
 

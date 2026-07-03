@@ -8,7 +8,7 @@ Metadata:
 | class | `canonical` |
 | owner | AI Brain maintainers |
 | status | `active` |
-| authority | Records Phase 02 source-aware retrieval quality, validation coverage, and known limits. |
+| authority | Records source-aware retrieval and ranked JSON search quality, validation coverage, and known limits. |
 | domain | AI Brain retrieval |
 | created | 2026-07-03 |
 | last_reviewed | 2026-07-03 |
@@ -16,7 +16,7 @@ Metadata:
 
 ## Scope
 
-Epic 3 Phase 02 extends the existing local `npm run brain:search` command with a deterministic JSON mode. The existing human-readable output remains available.
+Epic 3 Phase 02 extended the existing local `npm run brain:search` command with deterministic JSON mode. Epic 3 Phase 03 adds authority-aware ranking to JSON results. The existing human-readable output remains available.
 
 JSON mode usage:
 
@@ -67,6 +67,12 @@ Each result includes:
 - `open_questions`
 - `suggested_next_files`
 - `metadata_missing`
+- `ranking_score`
+- `ranking_tier`
+- `ranking_explanation`
+- `ranking_signals`
+- `ranking_penalties`
+- `ranking_warnings`
 
 ## Metadata Sources
 
@@ -123,11 +129,13 @@ The validator checks:
 - Contradiction surfacing.
 - Gap surfacing.
 - Local-first flags.
-- No embeddings, vector DB, MCP, remote services, Phase 03 ranking, Phase 04 context generation, or Phase 05 impact traversal.
+- No embeddings, vector DB, MCP, remote services, Phase 04 context generation, or Phase 05 impact traversal.
+- Phase 03 ranking fields and deterministic ranking order.
 
 ## Known Limits
 
-- Result ordering still uses the existing deterministic keyword score. Phase 03 authority-aware ranking is not implemented.
+- Human-readable result ordering still uses the existing deterministic keyword score for backward compatibility.
+- JSON mode applies Phase 03 authority-aware ranking after the existing keyword prefilter; it does not implement a new retrieval engine.
 - JSON output is a generated discovery aid and must not be treated as source of truth.
 - Markdown table extraction surfaces relevant contradiction and gap rows heuristically; agents must inspect the source report before relying on a finding.
 - `npm run brain:search -- --json` prints npm's run banner unless npm is invoked with `--silent`; use `npm --silent run brain:search -- ... --json` for machine consumers.

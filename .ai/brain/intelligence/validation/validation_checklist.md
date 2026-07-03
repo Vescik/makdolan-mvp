@@ -123,6 +123,27 @@ Phase 03 will implement authority-aware ranking. It should validate that:
 - `rank_explanation` is emitted for auditable deterministic ordering.
 - Contradictions and gaps remain visible even when lower ranked.
 
+Required Phase 03 checks:
+
+```bash
+node --check .ai/brain/scripts/search-brain.mjs
+node --check .ai/brain/scripts/validate-search-json.mjs
+npm run brain:search -- "budget" --limit=3
+npm --silent run brain:search -- "Product MVP budget recommendation" --limit=5 --json
+npm run brain:search:validate
+jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json
+npm run brain:index
+npm run brain:health
+git diff --check
+bash scripts/diff-gate.sh
+```
+
+Phase 03 must not add:
+
+- Phase 04 context packet generation.
+- Phase 05 impact/dependency traversal.
+- Remote services, embeddings, vector DB, MCP, external APIs, or autonomous SDLC behavior.
+
 ## Phase 04 Context Packet Checklist
 
 Phase 04 will implement context packet generation. It should validate that:

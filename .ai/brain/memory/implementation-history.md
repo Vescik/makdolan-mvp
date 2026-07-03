@@ -2101,3 +2101,38 @@ Each entry should include:
 - Supersedes: `KG-E3-001` only for the missing Phase 02 source-aware JSON retrieval implementation; authority-aware ranking and later reasoning remain future work.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 3 Phase 02 implementation.
+
+## 2026-07-03: Epic 3 Phase 03 Authority-Aware Ranking
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-03-authority-aware-ranking`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added deterministic authority-aware ranking to JSON `brain:search` output while preserving the existing human-readable keyword search behavior.
+- Changed: Ranked JSON retrieval records now include `ranking_score`, `ranking_tier`, `ranking_explanation`, `ranking_signals`, `ranking_penalties`, and `ranking_warnings`.
+- Changed: Ranking uses query match strength, domain relevance, source class, authority/source-of-truth signals, confidence, freshness, validation status, owner role presence, source path specificity, contradiction relevance, gap relevance, and metadata completeness.
+- Changed: Added Phase 03 initial weights and tiers to ranking policy, expanded retrieval schema, updated search examples, and added a ranking validation report.
+- Changed: Extended `brain:search:validate` with ranking field checks and deterministic ranking cases for Product, Architecture, implementation source code, Testing, Operations, Business, and contradiction/gap surfacing.
+- Source evidence: `.ai/brain/scripts/search-brain.mjs`.
+- Source evidence: `.ai/brain/scripts/validate-search-json.mjs`.
+- Source evidence: `.ai/brain/intelligence/retrieval/ranking_policy.md`.
+- Source evidence: `.ai/brain/intelligence/retrieval/retrieval_record.schema.json`.
+- Source evidence: `.ai/brain/intelligence/validation/ranking_validation_report.md`.
+- Files or areas: `.ai/brain/scripts/`, `.ai/brain/intelligence/`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: `node --check .ai/brain/scripts/search-brain.mjs`: PASS.
+- Validation: `node --check .ai/brain/scripts/validate-search-json.mjs`: PASS.
+- Validation: `npm run brain:search -- "budget" --limit=3`: PASS.
+- Validation: `npm --silent run brain:search -- "Product MVP budget recommendation" --limit=5 --json`: PASS.
+- Validation: `npm run brain:search:validate`: PASS for Phase 02 metadata coverage and Phase 03 ranking cases.
+- Validation: `jq empty` for retrieval, context, and impact schemas: PASS.
+- Validation: Markdown JSON example block parse checks: PASS.
+- Validation: `npm run brain:index`: PASS.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `npm run lint`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS.
+- Review: Phase 03 intentionally does not implement Phase 04 context packet generation, Phase 05 impact traversal, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, or product runtime behavior.
+- Supersedes: Phase 02 JSON retrieval output warning that authority-aware ranking was not implemented.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 3 Phase 03 implementation.

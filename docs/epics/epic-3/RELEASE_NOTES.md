@@ -12,6 +12,7 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | --- | --- | --- |
 | None in Phase 01 | No user-facing app behavior changes. | Phase 01 is docs and schema contracts only. |
 | None in Phase 02 | No user-facing app behavior changes. | Phase 02 changes local AI Brain tooling only. |
+| None in Phase 03 | No user-facing app behavior changes. | Phase 03 changes ranked local AI Brain JSON retrieval only. |
 
 ## Developer-Facing Changes
 
@@ -19,6 +20,7 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | --- | --- | --- |
 | Intelligence Layer contracts | Future AI Brain retrieval, ranking, context, and impact work has stable local schemas and policy docs. | `.ai/brain/intelligence/` |
 | Source-aware Brain search JSON mode | Local maintainers can run deterministic JSON retrieval with source metadata, contradictions, gaps, searched domains, searched files, and validation flags. | Use `npm --silent run brain:search -- "query" --json` for machine-readable output. |
+| Authority-aware JSON ranking | JSON retrieval results include `ranking_score`, `ranking_tier`, `ranking_explanation`, `ranking_signals`, `ranking_penalties`, and `ranking_warnings`. | Human-readable search remains keyword-ranked for backward compatibility. |
 | Search JSON validator | Phase 02 adds deterministic validation for eight domain queries plus contradiction and gap lookups. | `npm run brain:search:validate` |
 | Epic 4 handoff placeholder | Future Agent Harness work has an initial contract boundary. | No Epic 4 implementation in Phase 01. |
 
@@ -39,7 +41,7 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | Limitation | Impact | Follow-up |
 | --- | --- | --- |
 | JSON search output is advisory | Consumers must inspect source files before planning or editing; generated retrieval output is not source of truth. | Preserve source metadata and use source-of-truth routing. |
-| No ranking implementation yet | Authority-aware ranking remains policy only. | Implement Phase 03 ranking. |
+| Ranking is local deterministic only | Ranking uses local metadata and does not use embeddings, vector DB, model scoring, or remote services. | Future tuning can adjust Phase 03 weights after checker review. |
 | No context packet generator yet | Maker/Checker packets remain examples only. | Implement Phase 04 context packet generation. |
 | No impact traversal yet | Impact reports remain schema/examples only. | Implement Phase 05 dependency reasoning. |
 
@@ -48,7 +50,8 @@ Epic 3 builds the AI Brain Intelligence Layer: deterministic, local, source-awar
 | Evidence | Result |
 | --- | --- |
 | Local Phase 01 validation | Certified locally. |
-| Local Phase 02 validation | Pending certificate after final validation rerun. |
+| Local Phase 02 validation | Certified locally. |
+| Local Phase 03 validation | Pending certificate after final validation rerun. |
 
 ## Release Readiness
 

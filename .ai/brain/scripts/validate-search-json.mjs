@@ -38,6 +38,12 @@ const REQUIRED_RESULT_FIELDS = [
   "open_questions",
   "suggested_next_files",
   "metadata_missing",
+  "ranking_score",
+  "ranking_tier",
+  "ranking_explanation",
+  "ranking_signals",
+  "ranking_penalties",
+  "ranking_warnings",
 ];
 const QUERIES = [
   { label: "Product lookup", query: "Product MVP budget recommendation", expectDomain: "Product" },
@@ -50,6 +56,46 @@ const QUERIES = [
   { label: "Business KPI lookup", query: "Business KPI monetization hypothesis", expectDomain: "Business" },
   { label: "Contradiction lookup", query: "KC-006 future Architecture services conflict", expectContradiction: true },
   { label: "Knowledge gap lookup", query: "KG-IMP-001 backend API provider contracts missing", expectGap: true },
+];
+const RANKING_CASES = [
+  {
+    label: "Canonical Product outranks generated Product summary",
+    query: "Product MVP budget recommendation",
+    better: (result) => result.source_class === "canonical" && result.source_path.startsWith("docs/product/"),
+    worse: (result) => result.source_class === "generated" && result.source_path.startsWith(".ai/brain/domains/product/"),
+  },
+  {
+    label: "Architecture source of truth outranks informal notes",
+    query: "Architecture ADR backend service boundary",
+    better: (result) => result.source_class === "canonical" && result.source_path.startsWith("docs/architecture/"),
+    worse: (result) => result.source_path.startsWith("project-context/"),
+  },
+  {
+    label: "Source code evidence outranks stale docs for implementation behavior",
+    query: "src/screens/HomeBudgetScreen.tsx",
+    better: (result) => result.source_class === "source_code" && result.source_path.startsWith("src/screens/"),
+    worse: (result) => result.freshness?.freshness_label === "Review soon" || result.confidence === "Medium",
+  },
+  {
+    label: "Testing coverage ranks test evidence high",
+    query: "recommendations test coverage reason chips",
+    better: (result) => result.source_class === "test" || /test|coverage|validation/i.test(result.source_path),
+  },
+  {
+    label: "Operations release ranks operational config high",
+    query: "Operations release workflow certificate",
+    better: (result) => ["config", "canonical"].includes(result.source_class) && /workflow|epic|certificate|release|operations/i.test(result.source_path),
+  },
+  {
+    label: "Business KPI source ranks high for KPI query",
+    query: "Business KPI monetization hypothesis",
+    better: (result) => domainsForResult(result).includes("Business") && /kpi|business|monetization/i.test(result.source_path),
+  },
+  {
+    label: "Contradiction and gap surfaced for affected query",
+    query: "KG-IMP-001 backend API provider contracts missing",
+    expectIssue: true,
+  },
 ];
 
 function assert(condition, message) {
@@ -71,6 +117,29 @@ function domainsFromResults(response) {
   );
 }
 
+function domainsForResult(result) {
+  return Array.isArray(result.domain) ? result.domain : [result.domain].filter(Boolean);
+}
+
+function assertRankingFields(response, label) {
+  let previousScore = Number.POSITIVE_INFINITY;
+  for (const result of response.results) {
+    assert(typeof result.ranking_score === "number", `${label}: ranking_score must be number`);
+    assert(["canonical", "strong", "usable", "weak", "blocked", "unknown"].includes(result.ranking_tier), `${label}: bad ranking_tier`);
+    assert(result.ranking_explanation && typeof result.ranking_explanation === "string", `${label}: ranking_explanation missing`);
+    assert(result.ranking_signals && typeof result.ranking_signals === "object", `${label}: ranking_signals missing`);
+    assert(Array.isArray(result.ranking_penalties), `${label}: ranking_penalties missing`);
+    assert(Array.isArray(result.ranking_warnings), `${label}: ranking_warnings missing`);
+    assert(result.ranking_score <= previousScore, `${label}: results are not sorted by ranking_score`);
+    previousScore = result.ranking_score;
+  }
+}
+
+function rankOf(response, predicate) {
+  const index = response.results.findIndex(predicate);
+  return index === -1 ? Number.POSITIVE_INFINITY : index + 1;
+}
+
 let failures = 0;
 
 for (const testCase of QUERIES) {
@@ -89,7 +158,7 @@ for (const testCase of QUERIES) {
     assert(response.validation.embeddings_used === false, `${testCase.label}: embeddings must be false`);
     assert(response.validation.vector_db_used === false, `${testCase.label}: vector DB must be false`);
     assert(response.validation.mcp_used === false, `${testCase.label}: MCP must be false`);
-    assert(response.validation.phase_03_authority_ranking === false, `${testCase.label}: Phase 03 flag must be false`);
+    assert(response.validation.phase_03_authority_ranking === true, `${testCase.label}: Phase 03 flag must be true`);
     assert(response.validation.phase_04_context_packet_generation === false, `${testCase.label}: Phase 04 flag must be false`);
     assert(response.validation.phase_05_impact_traversal === false, `${testCase.label}: Phase 05 flag must be false`);
 
@@ -106,6 +175,7 @@ for (const testCase of QUERIES) {
       assert(result.validation_status, `${testCase.label}: validation_status empty`);
       assert(result.freshness && result.freshness.freshness_label, `${testCase.label}: freshness missing`);
     }
+    assertRankingFields(response, testCase.label);
 
     if (testCase.expectDomain) {
       assert(domainsFromResults(response).has(testCase.expectDomain), `${testCase.label}: expected result domain ${testCase.expectDomain}`);
@@ -123,6 +193,31 @@ for (const testCase of QUERIES) {
   } catch (error) {
     failures += 1;
     console.error(`[search-json] FAIL: ${testCase.label}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+for (const testCase of RANKING_CASES) {
+  try {
+    const response = runSearch(testCase.query);
+    assertRankingFields(response, testCase.label);
+    if (testCase.better && testCase.worse) {
+      const betterRank = rankOf(response, testCase.better);
+      const worseRank = rankOf(response, testCase.worse);
+      assert(betterRank !== Number.POSITIVE_INFINITY, `${testCase.label}: better evidence not found`);
+      if (worseRank !== Number.POSITIVE_INFINITY) {
+        assert(betterRank < worseRank, `${testCase.label}: better evidence did not outrank weaker evidence`);
+      }
+    } else if (testCase.better) {
+      assert(rankOf(response, testCase.better) <= 3, `${testCase.label}: expected evidence not in top 3`);
+    }
+    if (testCase.expectIssue) {
+      assert(response.gaps.length > 0 || response.contradictions.length > 0, `${testCase.label}: expected surfaced issue`);
+      assert(response.results.some((result) => result.ranking_warnings.length > 0 || result.ranking_penalties.some((penalty) => /gap|contradiction/.test(penalty.signal))), `${testCase.label}: expected issue ranking warnings or penalties`);
+    }
+    console.log(`[ranking] PASS: ${testCase.label}`);
+  } catch (error) {
+    failures += 1;
+    console.error(`[ranking] FAIL: ${testCase.label}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 

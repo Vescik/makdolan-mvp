@@ -7,7 +7,8 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase number | Phase name | Goal | Expected files/components | Acceptance criteria | Required tests | Local certificate status | GitHub PR status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `phase-01` | `intelligence-layer-contracts` | Create local source-aware Intelligence Layer contracts without runtime implementation. | `.ai/brain/intelligence/`, AI Brain index, memory, epic workspace | Required contract files exist; schemas preserve source-aware metadata and checker-required context/impact fields; no runtime code is added. | `jq empty`, schema field coverage check, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
-| `phase-02` | `source-aware-retrieval` | Extend local Brain search with deterministic JSON retrieval output and source metadata enrichment. | `.ai/brain/scripts/search-brain.mjs`, `.ai/brain/scripts/validate-search-json.mjs`, `.ai/brain/intelligence/retrieval/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | Human-readable search still works; `--json` mode returns retrieval envelope/results with source metadata, contradictions, gaps, and eight-domain coverage; no Phase 03/04/05 behavior is added. | `node --check`, text search smoke, JSON search smoke, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `implemented-pending-certification` | `not-opened` |
+| `phase-02` | `source-aware-retrieval` | Extend local Brain search with deterministic JSON retrieval output and source metadata enrichment. | `.ai/brain/scripts/search-brain.mjs`, `.ai/brain/scripts/validate-search-json.mjs`, `.ai/brain/intelligence/retrieval/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | Human-readable search still works; `--json` mode returns retrieval envelope/results with source metadata, contradictions, gaps, and eight-domain coverage; no Phase 03/04/05 behavior is added. | `node --check`, text search smoke, JSON search smoke, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `certified` | `not-opened` |
+| `phase-03` | `authority-aware-ranking` | Rank JSON retrieval results deterministically using source authority, source class, confidence, freshness, validation status, contradictions, gaps, and metadata completeness. | `.ai/brain/scripts/search-brain.mjs`, `.ai/brain/scripts/validate-search-json.mjs`, `.ai/brain/intelligence/retrieval/`, `.ai/brain/intelligence/validation/`, AI Brain index, memory | JSON results include ranking fields and deterministic ranking; canonical/current/high-confidence evidence outranks generated/advisory/stale/weak evidence when returned; contradictions and gaps remain visible; no Phase 04/05 behavior is added. | `node --check`, text search smoke, ranked JSON smoke, `npm run brain:search:validate`, `jq empty`, `npm run brain:health`, `npm run brain:index`, `git diff --check`, `bash scripts/diff-gate.sh` | `implemented-pending-certification` | `not-opened` |
 
 ## Phase Template
 
@@ -142,11 +143,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Field | Value |
 | --- | --- |
-| Status | `not-certified` |
+| Status | `certified` |
 | Certificate path | `certificates/phase-02-certificate.json` |
-| Certified HEAD SHA | `none` |
-| Verdict | `not-certified` |
-| Certified at | `none` |
+| Certified HEAD SHA | `29e65d21e7c689ad969d2e8be3f85317e99f3fdd` |
+| Verdict | `PASS` |
+| Certified at | `2026-07-03T06:57:00Z` |
 
 #### GitHub PR Status
 
@@ -162,3 +163,83 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - JSON output is generated/advisory and must not be used as source of truth without direct source inspection.
 - `npm --silent run brain:search -- "query" --json` is the recommended machine-readable npm invocation because default npm output includes a run banner.
 - Phase 03 should add authority-aware ranking using the Phase 02 metadata, without changing Phase 02's local-first constraints.
+
+### phase-03-authority-aware-ranking
+
+| Field | Value |
+| --- | --- |
+| Phase number | `phase-03` |
+| Phase name | `authority-aware-ranking` |
+| Goal | Rank JSON retrieval results deterministically and explain the score for each result. |
+| Owner | `AI Brain maintainers` |
+| Status | `implemented-pending-certification` |
+| Local certificate path | `certificates/phase-03-certificate.json` |
+| GitHub PR URL | `not-opened` |
+
+#### Expected Files Or Components
+
+| Path or component | Expected change | Notes |
+| --- | --- | --- |
+| `.ai/brain/scripts/search-brain.mjs` | Add Phase 03 ranker for JSON mode, ranking fields, deterministic score/tier/explanation, and ranking warnings/penalties. | Human-readable output remains keyword-ranked for backward compatibility. |
+| `.ai/brain/scripts/validate-search-json.mjs` | Add ranking field checks and deterministic ranking validation cases. | No external services or dependencies. |
+| `.ai/brain/intelligence/retrieval/retrieval_record.schema.json` | Require ranking fields on retrieval records. | Keeps Phase 02 metadata required. |
+| `.ai/brain/intelligence/retrieval/ranking_policy.md` | Define Phase 03 initial weights and tiers. | Conservative deterministic defaults. |
+| `.ai/brain/intelligence/retrieval/search_examples.md` | Add ranked JSON examples. | Examples remain illustrative. |
+| `.ai/brain/intelligence/validation/ranking_validation_report.md` | Record ranking validation coverage and known limits. | Canonical Phase 03 validation report. |
+
+#### Acceptance Criteria
+
+- [x] Existing human-readable `npm run brain:search -- "query"` behavior still works.
+- [x] Existing JSON mode still works through `--json`.
+- [x] JSON retrieval results include `ranking_score`, `ranking_tier`, `ranking_explanation`, `ranking_signals`, `ranking_penalties`, and `ranking_warnings`.
+- [x] Ranking is deterministic and local-first.
+- [x] Ranking uses source class, authority, source-of-truth signals, confidence, freshness, validation status, domain relevance, owner role presence, source path specificity, query match strength, contradiction relevance, gap relevance, and metadata completeness.
+- [x] Ranking penalizes stale, low-confidence, generated, contradicted, blocked, and metadata-incomplete results.
+- [x] Related gaps and contradictions remain surfaced for relevant queries.
+- [x] Missing metadata remains visible through `metadata_missing` and ranking penalties.
+- [x] Ranking examples and ranking validation report are updated.
+- [x] Deterministic validation cases exist.
+- [x] No embeddings, vector DB, MCP, remote services, external APIs, or autonomous SDLC behavior are introduced.
+- [x] Phase 04 context packet generation is not implemented.
+- [x] Phase 05 impact/dependency traversal is not implemented.
+- [x] Epic 2 source-of-truth artifacts are consumed read-only and not overwritten.
+
+#### Required Tests
+
+| Command or check | Required? | Expected result | Evidence |
+| --- | --- | --- | --- |
+| `node --check .ai/brain/scripts/search-brain.mjs` | yes | `PASS` | Required before certificate. |
+| `node --check .ai/brain/scripts/validate-search-json.mjs` | yes | `PASS` | Required before certificate. |
+| `npm run brain:search -- "budget" --limit=3` | yes | `PASS` | Verifies human-readable output. |
+| `npm --silent run brain:search -- "Product MVP budget recommendation" --limit=5 --json` | yes | `PASS` | Verifies ranked JSON parseability. |
+| `npm run brain:search:validate` | yes | `PASS` | Verifies Phase 02 fields plus Phase 03 ranking fields and ranking cases. |
+| `jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json` | yes | `PASS` | Required before certificate. |
+| `npm run brain:health` | yes | `PASS` | Required before certificate. |
+| `npm run brain:index` | yes | `PASS` | Required before certificate. |
+| `git diff --check` | yes | `PASS` | Required before certificate. |
+| `bash scripts/diff-gate.sh` | yes | `PASS` | Required before certificate. |
+
+#### Local Certificate Status
+
+| Field | Value |
+| --- | --- |
+| Status | `not-certified` |
+| Certificate path | `certificates/phase-03-certificate.json` |
+| Certified HEAD SHA | `none` |
+| Verdict | `not-certified` |
+| Certified at | `none` |
+
+#### GitHub PR Status
+
+| Field | Value |
+| --- | --- |
+| PR URL | `not-opened` |
+| CI status | `not-run` |
+| Remote Codex review | `not-run` |
+| Merge status | `not-ready` |
+
+#### Phase Notes
+
+- Phase 03 ranks only JSON retrieval output. Human-readable search remains backward-compatible.
+- Ranking is applied after the existing local keyword prefilter; Phase 03 does not implement a new retrieval engine.
+- Phase 04 context packet generation and Phase 05 impact traversal remain future work.

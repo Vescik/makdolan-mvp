@@ -16,7 +16,7 @@ Metadata:
 
 ## Purpose
 
-These examples show the implemented Phase 02 JSON search output shape. Use silent npm output or the direct Node script when piping JSON because npm's normal run banner is not machine-readable JSON.
+These examples show the implemented Phase 03 ranked JSON search output shape. Use silent npm output or the direct Node script when piping JSON because npm's normal run banner is not machine-readable JSON.
 
 ```bash
 npm --silent run brain:search -- "budget recommendation" --limit=5 --json
@@ -73,6 +73,27 @@ Expected record shape:
   "open_questions": [],
   "suggested_next_files": [".ai/brain/governance/source-of-truth-map.md"],
   "metadata_missing": [],
+  "ranking_score": 96,
+  "ranking_tier": "canonical",
+  "ranking_explanation": "canonical source, authority/source-of-truth signal, High confidence, Current freshness, query relevance; tier=canonical; score=96.",
+  "ranking_signals": {
+    "query_match": { "score": 18, "raw_keyword_score": 72, "matched_terms": ["source", "truth", "classes"] },
+    "domain_relevance": { "score": 0, "domains": ["AI Brain governance"] },
+    "source_class": { "score": 20, "value": "canonical" },
+    "authority": { "score": 18, "source_of_truth": true, "value": "Defines AI Brain knowledge authority, file classification, and metadata expectations." },
+    "confidence": { "score": 14, "value": "High" },
+    "freshness": { "score": 10, "value": "Current" },
+    "validation_status": { "score": 10, "value": "validated" },
+    "owner_role_presence": { "score": 4, "present": true },
+    "source_path_specificity": { "score": 6, "value": ".ai/brain/governance/source-of-truth-map.md" },
+    "issue_relevance": { "score": 0, "contradictions": [], "gaps": [] },
+    "metadata_completeness": { "score": 0, "missing": [] },
+    "result_kind": "canonical_or_source_of_truth_result",
+    "total_score": 96,
+    "ranking_tier": "canonical"
+  },
+  "ranking_penalties": [],
+  "ranking_warnings": [],
   "lifecycle_status": "active",
   "generated_at": "2026-07-02T00:00:00Z",
   "generated_by": "npm run brain:search -- --json",
@@ -155,6 +176,34 @@ Expected abbreviated record:
     ".ai/brain/domains/contradiction_report.md"
   ],
   "metadata_missing": [],
+  "ranking_score": 42,
+  "ranking_tier": "blocked",
+  "ranking_explanation": "canonical source, authority/source-of-truth signal, High confidence, Current freshness, query relevance; tier=blocked; score=42. Penalties: validation_status, contradiction_relevance, gap_relevance.",
+  "ranking_signals": {
+    "query_match": { "score": 22, "raw_keyword_score": 88, "matched_terms": ["epic", "backend", "provider", "retrieval"] },
+    "domain_relevance": { "score": 5, "domains": ["Architecture", "Development", "Operations", "Testing"] },
+    "source_class": { "score": 20, "value": "canonical" },
+    "authority": { "score": 18, "source_of_truth": true, "value": "Tracks source gaps and blocking status for Knowledge Domains." },
+    "confidence": { "score": 14, "value": "High" },
+    "freshness": { "score": 10, "value": "Current" },
+    "validation_status": { "score": -24, "value": "blocked" },
+    "owner_role_presence": { "score": 4, "present": true },
+    "source_path_specificity": { "score": 6, "value": ".ai/brain/domains/knowledge_gap_report.md" },
+    "issue_relevance": { "score": -33, "contradictions": ["KC-006"], "gaps": ["KG-IMP-001"] },
+    "metadata_completeness": { "score": 0, "missing": [] },
+    "result_kind": "knowledge_gap_result",
+    "total_score": 42,
+    "ranking_tier": "blocked"
+  },
+  "ranking_penalties": [
+    { "signal": "validation_status", "value": -24, "reason": "blocked validation status is penalized" },
+    { "signal": "contradiction_relevance", "value": -16, "reason": "KC-006: Future Architecture services conflict with current local-only Development implementation." },
+    { "signal": "gap_relevance", "value": -16, "reason": "KG-IMP-001: Backend, API, provider, authentication, authorization, queue, and event contracts are missing because they are not shipped." }
+  ],
+  "ranking_warnings": [
+    "Related contradiction KC-006 should be inspected before using this result.",
+    "Related gap KG-IMP-001 should be inspected before using this result."
+  ],
   "lifecycle_status": "active",
   "generated_at": "2026-07-02T00:00:00Z",
   "generated_by": "npm run brain:search -- --json",
@@ -178,9 +227,9 @@ Expected behavior:
 - Include domain dependency records as routing aids, not implementation truth.
 - Preserve owner roles and validation requirements.
 
-Phase 02 JSON output should include one record per source and never collapse source classes into an unsourced answer.
+Phase 03 JSON output should include one record per source and never collapse source classes into an unsourced answer. Ranking must reorder returned JSON records by `ranking_score` and keep contradictions/gaps visible.
 
-## Phase 02 Smoke Queries
+## Phase 03 Smoke Queries
 
 Use these query classes to validate source-aware retrieval coverage:
 

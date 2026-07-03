@@ -31,6 +31,12 @@
     "open_questions",
     "suggested_next_files",
     "metadata_missing",
+    "ranking_score",
+    "ranking_tier",
+    "ranking_explanation",
+    "ranking_signals",
+    "ranking_penalties",
+    "ranking_warnings",
     "lifecycle_status",
     "generated_at",
     "generated_by",
@@ -142,6 +148,63 @@
       "items": { "type": "string" },
       "description": "Required metadata fields that were unavailable and therefore represented as unknown or TBD."
     },
+    "ranking_score": {
+      "type": "number",
+      "description": "Deterministic Phase 03 authority-aware ranking score."
+    },
+    "ranking_tier": {
+      "enum": ["canonical", "strong", "usable", "weak", "blocked", "unknown"]
+    },
+    "ranking_explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ranking_signals": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "query_match",
+        "domain_relevance",
+        "source_class",
+        "authority",
+        "confidence",
+        "freshness",
+        "validation_status",
+        "owner_role_presence",
+        "source_path_specificity",
+        "issue_relevance",
+        "metadata_completeness",
+        "result_kind",
+        "total_score",
+        "ranking_tier"
+      ],
+      "properties": {
+        "query_match": { "$ref": "#/$defs/ranking_signal" },
+        "domain_relevance": { "$ref": "#/$defs/ranking_signal" },
+        "source_class": { "$ref": "#/$defs/ranking_signal" },
+        "authority": { "$ref": "#/$defs/ranking_signal" },
+        "confidence": { "$ref": "#/$defs/ranking_signal" },
+        "freshness": { "$ref": "#/$defs/ranking_signal" },
+        "validation_status": { "$ref": "#/$defs/ranking_signal" },
+        "owner_role_presence": { "$ref": "#/$defs/ranking_signal" },
+        "source_path_specificity": { "$ref": "#/$defs/ranking_signal" },
+        "issue_relevance": { "$ref": "#/$defs/ranking_signal" },
+        "metadata_completeness": { "$ref": "#/$defs/ranking_signal" },
+        "result_kind": {
+          "enum": ["evidence_result", "contradiction_result", "knowledge_gap_result", "advisory_or_generated_result", "canonical_or_source_of_truth_result"]
+        },
+        "total_score": { "type": "number" },
+        "ranking_tier": { "enum": ["canonical", "strong", "usable", "weak", "blocked", "unknown"] }
+      }
+    },
+    "ranking_penalties": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ranking_penalty" }
+    },
+    "ranking_warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
     "lifecycle_status": {
       "$ref": "#/$defs/lifecycle_status"
     },
@@ -154,7 +217,7 @@
     },
     "rank_explanation": {
       "type": ["string", "null"],
-      "description": "Human-readable explanation for the future ranking decision. Required by policy when ranking is implemented, but optional in Phase 01 schema examples."
+      "description": "Backward-compatible alias for ranking_explanation."
     },
     "next_actions": {
       "type": "array",
@@ -212,6 +275,24 @@
         "id": { "type": "string" },
         "summary": { "type": "string" },
         "source_path": { "type": ["string", "null"] }
+      }
+    },
+    "ranking_signal": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["score"],
+      "properties": {
+        "score": { "type": "number" }
+      }
+    },
+    "ranking_penalty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signal", "value", "reason"],
+      "properties": {
+        "signal": { "type": "string" },
+        "value": { "type": "number" },
+        "reason": { "type": "string" }
       }
     },
     "validation_status": {
