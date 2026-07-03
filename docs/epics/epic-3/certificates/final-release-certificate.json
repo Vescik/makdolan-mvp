@@ -1,0 +1,25 @@
+{
+  "certificate_type": "final_epic_release_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-3",
+  "version": "v0.3.0",
+  "target_branch": "main",
+  "target_sha": "12a9e1286412a3a0d4ee5b8a7d2749d1c63f2491",
+  "created_at": "2026-07-03T10:13:50Z",
+  "phase_certificates_reviewed": [
+    "docs/epics/epic-3/certificates/phase-01-certificate.json",
+    "docs/epics/epic-3/certificates/phase-02-certificate.json",
+    "docs/epics/epic-3/certificates/phase-03-certificate.json",
+    "docs/epics/epic-3/certificates/phase-04-certificate.json",
+    "docs/epics/epic-3/certificates/phase-05-certificate.json",
+    "docs/epics/epic-3/certificates/phase-06-certificate.json"
+  ],
+  "summary": "PASS. Reviewed required epic policy, local certification, epic workspace, release notes, rollback notes, risk register, preflight evidence, and all six phase certificates. The checked-out target branch is main at the requested target SHA, which is the merge commit for epic/epic-3-intelligence-layer. All phase certificates are PASS, have push_allowed true, have empty blocking_findings arrays, and certify commits present in repository history. No P0/P1 release blocker remains.",
+  "test_summary": "Workflow inputs state phase certificate preflight, npm run typecheck, npm run lint, npm run test, and npm run build:web passed. Phase certificates also record passing phase-specific validation including AI Brain validators, npm run brain:health, npm run brain:index, git diff --check, and bash scripts/diff-gate.sh where applicable.",
+  "security_summary": "No unresolved security risk found. The epic scope is local AI Brain tooling, schemas, validation, and documentation; it does not add auth, payments, secrets, external APIs, remote services, embeddings, MCP, vector database, or product runtime behavior. Phase evidence records npm run brain:health passing with no errors or warnings, and the risk register lists advisory-output risks as mitigated or accepted without P0/P1 security blockers.",
+  "migration_summary": "No migration is required. Epic 3 does not change database migrations, persistence, app data model, feature flags, native projects, deployment topology, or production runtime behavior. Package script and AI Brain tooling changes are local developer/validation surfaces with rollback documented by reverting the relevant commits and rerunning AI Brain validation.",
+  "release_notes_summary": "Release notes exist for v0.3.0 and are adequate: they summarize the Intelligence Layer, explicitly state no user-facing app behavior changes, list developer-facing command and artifact changes, mark breaking changes and migrations as none known, and document known limitations.",
+  "rollback_summary": "Rollback notes exist and are adequate: they describe rollback actions for each phase, confirm database and feature-flag rollback are not applicable, cover Web/iOS/Android deployment impact, and list manual recovery validation commands including AI Brain index, health, validators, and diff-gate.",
+  "blocking_findings": [],
+  "release_allowed": true
+}
