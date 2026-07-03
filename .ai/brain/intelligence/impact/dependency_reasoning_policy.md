@@ -7,8 +7,8 @@ Metadata:
 | id | `ai-brain-intelligence-dependency-reasoning-policy` |
 | class | `canonical` |
 | owner | AI Brain maintainers |
-| status | `draft` |
-| authority | Defines future deterministic dependency reasoning rules without implementing traversal code. |
+| status | `active` |
+| authority | Defines deterministic dependency reasoning rules for Phase 05 local graph-backed impact reports. |
 | domain | AI Brain impact |
 | created | 2026-07-02 |
 | last_reviewed | 2026-07-02 |
@@ -16,13 +16,11 @@ Metadata:
 
 ## Purpose
 
-This policy defines how future Phase 05 impact and dependency reasoning should use Epic 2 dependency artifacts. It is policy only. It does not implement impact traversal or graph execution.
-
-Phase 05 will implement impact/dependency reasoning using `impact_report.schema.json`.
+This policy defines how Phase 05 impact and dependency reasoning uses Epic 2 dependency artifacts. The executable implementation is `npm run brain:impact`, and the report contract is `impact_report.schema.json`.
 
 ## Source Inputs
 
-Future dependency reasoning should use:
+Dependency reasoning uses:
 
 - `.ai/brain/domains/cross_domain_dependency_map.json` for domain-to-domain dependencies.
 - `.ai/brain/domains/epic_3_impact_analysis_seed_map.json` for entity-level feature, flow, component, code, test, operations, and KPI relationships.
@@ -34,7 +32,7 @@ Future dependency reasoning should use:
 
 ## Reasoning Rules
 
-Future impact reports must:
+Impact reports must:
 
 1. Start from explicit change text and matched paths or domains.
 2. Use local deterministic matching only.
@@ -47,7 +45,7 @@ Future impact reports must:
 
 ## Stop Conditions
 
-Future dependency reasoning must stop and report blockers when a change touches:
+Dependency reasoning must stop and report blockers when a change touches:
 
 - Product scope expansion without Product decision evidence.
 - Backend, API, provider, auth, analytics, persistence, database, queue, payment, or external data behavior without approved contracts.

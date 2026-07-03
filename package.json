@@ -24,6 +24,7 @@
     "brain:health": "node .ai/brain/scripts/health-check.mjs",
     "brain:smoke": "node .ai/brain/scripts/smoke-check.mjs",
     "brain:search:validate": "node .ai/brain/scripts/validate-search-json.mjs",
+    "brain:impact:validate": "node .ai/brain/scripts/validate-impact-analysis.mjs",
     "brain:context:validate": "node .ai/brain/scripts/validate-context-packet.mjs",
     "brain:automation:check": "node .ai/brain/scripts/validate-automation-activation.mjs",
     "brain:memory:update": "node .ai/brain/scripts/update-memory.mjs"

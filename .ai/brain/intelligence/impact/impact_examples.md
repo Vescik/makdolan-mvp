@@ -7,198 +7,235 @@ Metadata:
 | id | `ai-brain-intelligence-impact-examples` |
 | class | `canonical` |
 | owner | AI Brain maintainers |
-| status | `draft` |
-| authority | Provides representative future impact and dependency report examples for Epic 3. |
+| status | `active` |
+| authority | Provides representative deterministic impact and dependency report examples for Epic 3 Phase 05. |
 | domain | AI Brain impact |
 | created | 2026-07-02 |
-| last_reviewed | 2026-07-02 |
-| review_after | 2026-08-02 |
+| last_reviewed | 2026-07-03 |
+| review_after | 2026-08-03 |
 
 ## Purpose
 
-These examples show expected future Phase 05 impact report shape. They are examples only. Phase 01 does not implement impact traversal or dependency reasoning code.
+Epic 3 Phase 05 implements deterministic local impact and dependency reasoning through:
 
-## Example: Preference Tag Change
+```bash
+npm run brain:impact -- "change description"
+npm --silent run brain:impact -- "change description" --json --target=src/domain/recommendations --domain=Development --entity-type=module --depth=2
+```
+
+Generated reports are advisory. They are not source of truth, do not prove implementation safety, and do not prove release readiness.
+
+## Input Options
+
+`brain:impact` supports:
+
+- positional query/change description
+- `--json`
+- `--target=<path|entity|domain>`
+- `--entity-type=<type>`
+- `--domain=<Product|UX|Design|Architecture|Development|Testing|Operations|Business>`
+- `--depth=<1..5>`
+- `--mode=<maker|checker>`
+- `--output=<path>`
+
+Without `--json`, the command preserves the previous human-readable behavior by writing a Markdown report and printing its path.
+
+## Output Shape
+
+All JSON reports include:
+
+- `report_id`, `generated_at`, `generated_by`
+- `query`, `change_target`, `target_domain`, `target_domains`, `target_entity_type`, `mode`, `traversal_depth`
+- `impact_summary`, `affected_domains`, `direct_impacts`, `indirect_impacts`, `dependency_paths`
+- `high_impact_dependencies`, `hidden_dependencies`, `circular_dependencies`, `weak_evidence_dependencies`, `missing_owner_dependencies`
+- `risks`, `blockers`, `gaps`, `contradictions`, `open_questions`
+- `validation_requirements`, `tests_or_checks`, `operations_checks`, `business_impacts`, `release_readiness_warnings`
+- `confidence_summary`, `freshness_summary`, `metadata_missing`, `suggested_next_files`
+- `assumptions_not_allowed`, `stop_conditions`, `safe_to_proceed`, `human_review_required`
+- `source_records`, `graph_inputs_used`, `graph_normalization`, `domain_quality_findings`, `warnings`, `validation`
+
+The `validation` object always keeps these Phase 05 guardrails explicit:
 
 ```json
 {
-  "schema_version": "1.0",
-  "report_type": "impact_report",
-  "report_id": "impact-preference-tag-change",
-  "change_description": "Add a new preference tag to recommendation filtering.",
-  "change_target": {
-    "target_type": "domain",
-    "target_path": "src/domain/recommendations/",
-    "summary": "Potential future change to preference vocabulary and scoring inputs."
-  },
-  "generated_at": "2026-07-02T00:00:00Z",
-  "generated_by": "future npm run brain:impact -- --json",
-  "lifecycle_status": "draft",
-  "source_records": [
-    {
-      "source_path": ".ai/brain/domains/epic_3_impact_analysis_seed_map.json",
-      "source_id": "E3-REL-002",
-      "source_class": "canonical",
-      "authority": "Provides entity-level relationship seed graph for Epic 3 impact analysis.",
-      "confidence": "High",
-      "freshness": {
-        "last_reviewed": "2026-07-01",
-        "review_after": "2026-08-01",
-        "freshness_label": "Current",
-        "stale": false,
-        "source_last_updated": "2026-07-01"
-      },
-      "domain": ["Product", "UX"],
-      "owner_role": "AI Brain maintainers",
-      "validation_status": "validated",
-      "lifecycle_status": "active"
-    }
-  ],
-  "affected_domains": [
-    {
-      "domain": "Product",
-      "owner_role": "Product owner",
-      "impact_type": "direct",
-      "confidence": "High"
-    },
-    {
-      "domain": "Development",
-      "owner_role": "Engineering lead",
-      "impact_type": "direct",
-      "confidence": "High"
-    },
-    {
-      "domain": "Testing",
-      "owner_role": "Quality lead",
-      "impact_type": "validation",
-      "confidence": "High"
-    }
-  ],
-  "direct_impacts": [
-    {
-      "target": "src/domain/recommendations/",
-      "impact": "Preference vocabulary can affect deterministic scoring and filters.",
-      "source_path": ".ai/brain/domains/epic_3_impact_analysis_seed_map.json",
-      "confidence": "High"
-    }
-  ],
-  "indirect_impacts": [
-    {
-      "target": "src/screens/PreferencesScreen.tsx",
-      "impact": "Preference labels or selected states may need UI and accessibility review if implementation scope is approved.",
-      "source_path": ".ai/brain/domains/cross_domain_dependency_map.json",
-      "confidence": "High"
-    }
-  ],
-  "dependency_paths": [
-    {
-      "path_id": "path-preference-product-development-testing",
-      "dependency_ids": ["XD-004", "XD-018"],
-      "domains": ["Product", "Development", "Testing"],
-      "summary": "Product preference scope affects implementation; implementation changes require testing evidence.",
-      "confidence": "High"
-    }
-  ],
-  "matched_domains": [
-    {
-      "domain": "Product",
-      "owner_role": "Product owner",
-      "why_matched": "Preference vocabulary changes affect Product feature scope and acceptance criteria.",
-      "confidence": "High"
-    },
-    {
-      "domain": "Development",
-      "owner_role": "Engineering lead",
-      "why_matched": "Preference parser, tag labels, scoring, and tests may change.",
-      "confidence": "High"
-    },
-    {
-      "domain": "Testing",
-      "owner_role": "Quality lead",
-      "why_matched": "Changed vocabulary needs domain tests and UI smoke checks.",
-      "confidence": "High"
-    }
-  ],
-  "dependency_edges": [
-    {
-      "dependency_id": "XD-004",
-      "source_domain": "Product",
-      "target_domain": "Development",
-      "dependency_type": "implementation",
-      "impact_if_changed": "Product behavior changes require implementation updates, source-aware tests, and possibly domain artifact updates.",
-      "confidence": "High",
-      "source_path": ".ai/brain/domains/cross_domain_dependency_map.json"
-    },
-    {
-      "dependency_id": "XD-018",
-      "source_domain": "Development",
-      "target_domain": "Testing",
-      "dependency_type": "testing",
-      "impact_if_changed": "Interface or data-model changes require tests or explicit uncovered/manual-required gaps.",
-      "confidence": "High",
-      "source_path": ".ai/brain/domains/cross_domain_dependency_map.json"
-    }
-  ],
-  "impacted_files": [
-    {
-      "path": "src/domain/recommendations/",
-      "reason": "Preference tags can affect deterministic recommendation logic and test fixtures.",
-      "source_class": "source_code",
-      "validation_status": "needs-review"
-    },
-    {
-      "path": "src/screens/PreferencesScreen.tsx",
-      "reason": "Preference chips and labels are user-facing.",
-      "source_class": "source_code",
-      "validation_status": "needs-review"
-    }
-  ],
-  "validation_recommendations": [
-    "Use Domain Logic profile if scoring/filtering changes.",
-    "Escalate to UI/Screens profile if preference UI changes.",
-    "Run npm run typecheck, npm test, npm run lint, npm run build:web, and git diff --check when UI and domain logic both change."
-  ],
-  "risks": [
-    {
-      "id": "risk-preference-scope-expansion",
-      "summary": "A new preference tag could expand Product scope without an accepted decision.",
-      "severity": "medium",
-      "mitigation": "Require Product source evidence before implementation."
-    }
-  ],
-  "blockers": [
-    {
-      "id": "blocker-product-approval",
-      "summary": "Implementation is blocked if the preference tag is not approved by Product source-of-truth.",
-      "blocking_status": "blocking",
-      "required_resolution": "Add or cite an accepted Product decision before implementation."
-    }
-  ],
-  "validation_requirements": [
-    "Use Domain Logic profile if recommendation scoring or filtering changes.",
-    "Use UI/Screens profile if visible preference UI changes.",
-    "Run AI Brain impact validation again after source changes."
-  ],
-  "contradictions": [],
-  "gaps": [],
-  "risk_level": "medium",
-  "confidence": "High",
-  "stop_conditions": [
-    "Stop if the tag expands Product scope beyond approved preference vocabulary without Product decision evidence."
-  ],
-  "next_actions": [
-    "Inspect Product scope docs, recommendation source, PreferencesScreen, and tests before planning implementation."
-  ]
+  "external_services_used": false,
+  "embeddings_used": false,
+  "vector_db_used": false,
+  "mcp_used": false,
+  "phase_05_impact_traversal": true,
+  "phase_06_search_evolution": false,
+  "epic_4_agent_harness_behavior": false,
+  "source_of_truth_status": "generated_advisory_not_source_of_truth"
 }
 ```
 
-## Example: Backend Provider Proposal
+## Example: Product Feature Change Impact
 
-Expected report behavior:
+Command:
 
-- Risk level should be `high` or `critical`.
-- Contradictions should include `KC-006` and likely `KC-010`.
-- Gaps should include `KG-IMP-001`, `KG-IMP-002` when persistence is involved, and Operations gaps when deployment/secrets are implied.
-- Stop conditions should block implementation unless Product, Architecture, Security, Operations, and Testing approvals exist.
+```bash
+npm --silent run brain:impact -- "Budget-first search product feature change" --json --target=product-feature-001 --entity-type=feature --domain=Product --depth=2
+```
 
-This example is intentionally not a green-light implementation plan.
+Expected behavior:
+
+- `affected_domains` includes `Product`.
+- `direct_impacts` includes Product-driven relationships.
+- `indirect_impacts` and `dependency_paths` show downstream UX, Design, Development, Testing, Operations, or Business implications where graph data exists.
+- `high_impact_dependencies` surfaces high-impact Product edges such as Product to UX/Development/Testing/Operations.
+
+Representative excerpt:
+
+```json
+{
+  "target_domain": "Product",
+  "impact_summary": { "advisory_only": true },
+  "affected_domains": [{ "domain": "Product", "impact_type": "direct" }],
+  "validation": { "phase_05_impact_traversal": true, "phase_06_search_evolution": false }
+}
+```
+
+## Example: UX Flow Change Impact
+
+Command:
+
+```bash
+npm --silent run brain:impact -- "Preference selection UX flow change" --json --target=UX-FLOW-002 --entity-type=flow --domain=UX --depth=2
+```
+
+Expected behavior:
+
+- UX is direct.
+- Design and Testing may be affected through flow/component/test dependencies.
+- Validation requirements include source inspection for shipped flow claims.
+
+## Example: Design Component Change Impact
+
+Command:
+
+```bash
+npm --silent run brain:impact -- "Preference chip design component accessibility state change" --json --target=DESIGN-COMP-006 --entity-type=component --domain=Design --depth=2
+```
+
+Expected behavior:
+
+- Design is direct.
+- `metadata_missing` preserves missing design authority, owner, or evidence markers when relevant.
+- Gaps and contradictions about design-system authority, accessibility evidence, visual readiness, and Testing evidence remain visible.
+
+## Example: API/Data Model Change Impact
+
+Command:
+
+```bash
+npm --silent run brain:impact -- "KG-IMP-001 backend API provider contracts missing" --json --target=backend-api-contract --entity-type=api --domain=Architecture --depth=3
+```
+
+Expected behavior:
+
+- `gaps` includes `KG-IMP-001`.
+- `blockers` is non-empty.
+- `safe_to_proceed` is `false`.
+- Stop conditions block backend/API/provider/auth work until source contracts, tests, security, and Operations controls exist.
+
+Representative excerpt:
+
+```json
+{
+  "gaps": [{ "id": "KG-IMP-001", "source_path": ".ai/brain/domains/knowledge_gap_report.md" }],
+  "safe_to_proceed": false
+}
+```
+
+## Example: Testing Coverage Impact
+
+Command:
+
+```bash
+npm --silent run brain:impact -- "Testing coverage route E2E and manual smoke gap" --json --target=testing-coverage --entity-type=test --domain=Testing --depth=2
+```
+
+Expected behavior:
+
+- Testing is direct.
+- Gaps such as route E2E, rendered component, accessibility execution, visual regression, native, or contract tests surface when relevant.
+- `tests_or_checks` includes `bash scripts/diff-gate.sh` for broad Testing/Operations implications.
+
+## Example: Operations Release-Readiness Impact
+
+Command:
+
+```bash
+npm --silent run brain:impact -- "Operations release readiness production deployment observability native release" --json --target=release-readiness --entity-type=release --domain=Operations --mode=checker --depth=3
+```
+
+Expected behavior:
+
+- `release_readiness_warnings` separates `local_validation`, `integration_validation`, `staging_readiness`, and `production_readiness`.
+- Local checks are represented as necessary but not sufficient.
+- Production readiness remains blocked or unknown without hosted deployment, observability, support, incident, secrets/access, and native release evidence.
+- Checker mode sets `human_review_required` to `true`.
+
+## Example: Business KPI Impact
+
+Command:
+
+```bash
+npm --silent run brain:impact -- "Business KPI monetization launch public readiness" --json --target=business-kpi --entity-type=kpi --domain=Business --depth=2
+```
+
+Expected behavior:
+
+- Business is direct.
+- Product, Testing, and Operations dependencies appear when graph traversal finds them.
+- Contradictions and gaps related to KPI formulas, launch, monetization, public readiness, owner evidence, and Product scope are surfaced.
+
+## Example: Contradiction-Driven Blocker
+
+Command:
+
+```bash
+npm --silent run brain:impact -- "KC-006 future Architecture services conflict" --json --target=future-service-contract --entity-type=api --domain=Architecture --depth=2
+```
+
+Expected behavior:
+
+- `contradictions` includes `KC-006`.
+- `blockers` includes a contradiction blocker.
+- `safe_to_proceed` is `false`.
+- Output blocks claims that future backend/API/database/provider/auth capabilities are shipped.
+
+## Example: Knowledge-Gap-Driven Blocker
+
+Command:
+
+```bash
+npm --silent run brain:impact -- "KG-IMP-001 backend API provider contracts missing" --json --target=backend-api-contract --entity-type=api --domain=Architecture --depth=3
+```
+
+Expected behavior:
+
+- `gaps` includes `KG-IMP-001`.
+- `open_questions` asks what source evidence resolves the gap.
+- `stop_conditions` blocks service/provider/auth implementation and readiness claims.
+
+## Example: Circular Or Missing-Owner Dependency
+
+Command:
+
+```bash
+npm --silent run brain:impact -- "Product Testing acceptance readiness circular dependency missing owner" --json --target=acceptance-readiness --entity-type=release --domain=Product --depth=2
+```
+
+Expected behavior:
+
+- `missing_owner_dependencies` includes Product/Testing owner gaps when affected dependency IDs match the graph.
+- `circular_dependencies` includes active Product/Testing cycles where graph data exists, such as Product acceptance driving tests while Testing coverage constrains Product readiness.
+
+## Known Limits
+
+- Phase 05 uses deterministic local graph inputs only.
+- Traversal starts from matched domains/entities and is bounded by `--depth`.
+- Impact reports consume Epic 2 dependency maps and seed maps read-only; they do not overwrite those artifacts.
+- Reports surface contradictions, gaps, weak evidence, missing owners, hidden dependencies, and cycles when local graph data matches the target.
+- Reports do not implement Phase 06 search evolution, remote retrieval, embeddings, vector databases, MCP, external APIs, autonomous SDLC, or Epic 4 Agent Harness behavior.

@@ -1,60 +1,102 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://makdolan.local/ai-brain/intelligence/impact/impact_report.schema.json",
-  "title": "AI Brain Impact Report",
-  "description": "Contract for future deterministic impact and dependency reasoning reports. Phase 01 defines schema only and does not implement traversal.",
+  "title": "AI Brain Phase 05 Impact Report",
+  "description": "Contract for deterministic local impact and dependency reasoning reports. Reports are generated advisory artifacts and are not source of truth.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
     "report_type",
     "report_id",
-    "change_description",
-    "change_target",
     "generated_at",
     "generated_by",
     "lifecycle_status",
-    "source_records",
+    "query",
+    "change_target",
+    "target_domain",
+    "target_domains",
+    "target_entity_type",
+    "mode",
+    "traversal_depth",
+    "impact_summary",
     "affected_domains",
     "direct_impacts",
     "indirect_impacts",
     "dependency_paths",
-    "matched_domains",
-    "dependency_edges",
-    "impacted_files",
+    "high_impact_dependencies",
+    "hidden_dependencies",
+    "circular_dependencies",
+    "weak_evidence_dependencies",
+    "missing_owner_dependencies",
     "risks",
     "blockers",
-    "validation_requirements",
-    "validation_recommendations",
-    "contradictions",
     "gaps",
-    "risk_level",
-    "confidence",
+    "contradictions",
+    "open_questions",
+    "validation_requirements",
+    "tests_or_checks",
+    "operations_checks",
+    "business_impacts",
+    "release_readiness_warnings",
+    "confidence_summary",
+    "freshness_summary",
+    "metadata_missing",
+    "suggested_next_files",
+    "assumptions_not_allowed",
     "stop_conditions",
-    "next_actions"
+    "safe_to_proceed",
+    "human_review_required",
+    "source_records",
+    "graph_inputs_used",
+    "graph_normalization",
+    "domain_quality_findings",
+    "warnings",
+    "validation"
   ],
   "properties": {
     "schema_version": { "const": "1.0" },
     "report_type": { "enum": ["impact_report", "dependency_report", "release_readiness_impact"] },
     "report_id": { "type": "string", "minLength": 1 },
-    "change_description": { "type": "string", "minLength": 1 },
-    "change_target": {
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "minLength": 1 },
+    "lifecycle_status": { "enum": ["generated_advisory", "draft", "active", "needs-review", "superseded", "archived", "TBD"] },
+    "query": { "type": "string", "minLength": 1 },
+    "change_target": { "type": "string", "minLength": 1 },
+    "target_domain": { "type": "string", "minLength": 1 },
+    "target_domains": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "target_entity_type": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["maker", "checker"] },
+    "traversal_depth": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "impact_summary": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["target_type", "target_path", "summary"],
+      "required": [
+        "summary",
+        "affected_domain_count",
+        "direct_impact_count",
+        "indirect_impact_count",
+        "dependency_path_count",
+        "high_impact_dependency_count",
+        "weak_evidence_dependency_count",
+        "missing_owner_dependency_count",
+        "advisory_only"
+      ],
       "properties": {
-        "target_type": { "enum": ["file", "directory", "domain", "workflow", "policy", "release", "TBD"] },
-        "target_path": { "type": ["string", "null"] },
-        "summary": { "type": "string" }
+        "summary": { "type": "string" },
+        "affected_domain_count": { "type": "integer", "minimum": 0 },
+        "direct_impact_count": { "type": "integer", "minimum": 0 },
+        "indirect_impact_count": { "type": "integer", "minimum": 0 },
+        "dependency_path_count": { "type": "integer", "minimum": 0 },
+        "high_impact_dependency_count": { "type": "integer", "minimum": 0 },
+        "weak_evidence_dependency_count": { "type": "integer", "minimum": 0 },
+        "missing_owner_dependency_count": { "type": "integer", "minimum": 0 },
+        "advisory_only": { "const": true }
       }
-    },
-    "generated_at": { "type": ["string", "null"], "format": "date-time" },
-    "generated_by": { "type": ["string", "null"] },
-    "lifecycle_status": { "$ref": "#/$defs/lifecycle_status" },
-    "source_records": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/source_record" },
-      "minItems": 1
     },
     "affected_domains": {
       "type": "array",
@@ -73,54 +115,25 @@
       "type": "array",
       "items": { "$ref": "#/$defs/dependency_path" }
     },
-    "matched_domains": {
+    "high_impact_dependencies": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["domain", "owner_role", "why_matched", "confidence"],
-        "properties": {
-          "domain": { "type": "string" },
-          "owner_role": { "type": "string" },
-          "why_matched": { "type": "string" },
-          "confidence": { "enum": ["High", "Medium", "Low", "TBD"] }
-        }
-      }
+      "items": { "$ref": "#/$defs/dependency_item" }
     },
-    "dependency_edges": {
+    "hidden_dependencies": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["dependency_id", "source_domain", "target_domain", "dependency_type", "impact_if_changed", "confidence", "source_path"],
-        "properties": {
-          "dependency_id": { "type": "string" },
-          "source_domain": { "type": "string" },
-          "target_domain": { "type": "string" },
-          "dependency_type": { "type": "string" },
-          "impact_if_changed": { "type": "string" },
-          "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
-          "source_path": { "type": "string" }
-        }
-      }
+      "items": { "$ref": "#/$defs/hidden_dependency" }
     },
-    "impacted_files": {
+    "circular_dependencies": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["path", "reason", "source_class", "validation_status"],
-        "properties": {
-          "path": { "type": "string" },
-          "reason": { "type": "string" },
-          "source_class": { "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"] },
-          "validation_status": { "$ref": "#/$defs/validation_status" }
-        }
-      }
+      "items": { "$ref": "#/$defs/circular_dependency" }
     },
-    "validation_recommendations": {
+    "weak_evidence_dependencies": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "$ref": "#/$defs/weak_dependency" }
+    },
+    "missing_owner_dependencies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/missing_owner_dependency" }
     },
     "risks": {
       "type": "array",
@@ -130,78 +143,206 @@
       "type": "array",
       "items": { "$ref": "#/$defs/blocker_item" }
     },
-    "validation_requirements": {
+    "gaps": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "$ref": "#/$defs/issue_reference" }
     },
     "contradictions": {
       "type": "array",
       "items": { "$ref": "#/$defs/issue_reference" }
     },
-    "gaps": {
+    "open_questions": {
       "type": "array",
-      "items": { "$ref": "#/$defs/issue_reference" }
+      "items": { "$ref": "#/$defs/open_question" }
     },
-    "risk_level": { "enum": ["low", "medium", "high", "critical", "TBD"] },
-    "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+    "validation_requirements": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "tests_or_checks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "operations_checks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/readiness_check" }
+    },
+    "business_impacts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/business_impact" }
+    },
+    "release_readiness_warnings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/release_warning" }
+    },
+    "confidence_summary": { "$ref": "#/$defs/confidence_summary" },
+    "freshness_summary": { "$ref": "#/$defs/freshness_summary" },
+    "metadata_missing": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/metadata_missing" }
+    },
+    "suggested_next_files": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "assumptions_not_allowed": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
     "stop_conditions": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
     },
-    "next_actions": {
+    "safe_to_proceed": { "type": "boolean" },
+    "human_review_required": { "type": "boolean" },
+    "source_records": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "$ref": "#/$defs/source_record" },
+      "minItems": 1
+    },
+    "graph_inputs_used": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 2
+    },
+    "graph_normalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_shape",
+        "relationship_shape",
+        "domain_dependency_count",
+        "entity_relationship_count",
+        "deterministic_sorting"
+      ],
+      "properties": {
+        "node_shape": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "relationship_shape": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "domain_dependency_count": { "type": "integer", "minimum": 0 },
+        "entity_relationship_count": { "type": "integer", "minimum": 0 },
+        "deterministic_sorting": { "const": true }
+      }
+    },
+    "domain_quality_findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/domain_quality_finding" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deterministic",
+        "local_first",
+        "external_services_used",
+        "embeddings_used",
+        "vector_db_used",
+        "mcp_used",
+        "phase_03_authority_ranking_preserved",
+        "phase_04_context_packet_generation_preserved",
+        "phase_05_impact_traversal",
+        "phase_06_search_evolution",
+        "epic_4_agent_harness_behavior",
+        "source_of_truth_status",
+        "schema_path"
+      ],
+      "properties": {
+        "deterministic": { "const": true },
+        "local_first": { "const": true },
+        "external_services_used": { "const": false },
+        "embeddings_used": { "const": false },
+        "vector_db_used": { "const": false },
+        "mcp_used": { "const": false },
+        "phase_03_authority_ranking_preserved": { "const": true },
+        "phase_04_context_packet_generation_preserved": { "const": true },
+        "phase_05_impact_traversal": { "const": true },
+        "phase_06_search_evolution": { "const": false },
+        "epic_4_agent_harness_behavior": { "const": false },
+        "source_of_truth_status": { "const": "generated_advisory_not_source_of_truth" },
+        "schema_path": { "type": "string", "minLength": 1 }
+      }
     }
   },
   "$defs": {
-    "source_record": {
+    "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
+    "freshness": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_path", "source_id", "source_class", "authority", "confidence", "freshness", "domain", "owner_role", "validation_status", "lifecycle_status"],
+      "required": ["last_reviewed", "review_after", "freshness_label", "stale", "source_last_updated"],
       "properties": {
-        "source_path": { "type": "string" },
-        "source_id": { "type": ["string", "null"] },
-        "source_class": { "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"] },
-        "authority": { "type": "string" },
-        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] },
-        "freshness": { "$ref": "#/$defs/freshness" },
-        "domain": {
+        "last_reviewed": { "type": ["string", "null"] },
+        "review_after": { "type": ["string", "null"] },
+        "freshness_label": { "enum": ["Current", "Review soon", "Stale", "TBD"] },
+        "stale": {
           "oneOf": [
-            { "type": "string" },
-            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+            { "type": "boolean" },
+            { "const": "TBD" }
           ]
         },
-        "owner_role": { "type": "string" },
-        "validation_status": { "$ref": "#/$defs/validation_status" },
-        "lifecycle_status": { "$ref": "#/$defs/lifecycle_status" }
+        "source_last_updated": { "type": ["string", "null"] }
       }
     },
     "affected_domain": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["domain", "owner_role", "impact_type", "confidence"],
+      "required": ["domain", "owner_role", "impact_type", "confidence", "reason"],
       "properties": {
         "domain": { "type": "string" },
         "owner_role": { "type": "string" },
-        "impact_type": { "enum": ["direct", "indirect", "validation", "release", "security", "TBD"] },
-        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] }
+        "impact_type": { "enum": ["direct", "indirect", "validation", "release", "security", "business", "TBD"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "reason": { "type": "string" }
       }
     },
     "impact_item": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["target", "impact", "source_path", "confidence"],
+      "required": [
+        "impact_id",
+        "target_id",
+        "target_label",
+        "target_domain",
+        "target_entity_type",
+        "impact",
+        "relationship_type",
+        "dependency_id",
+        "evidence_status",
+        "impact_level",
+        "source_path",
+        "confidence"
+      ],
       "properties": {
-        "target": { "type": "string" },
+        "impact_id": { "type": "string" },
+        "target_id": { "type": "string" },
+        "target_label": { "type": "string" },
+        "target_domain": { "type": "string" },
+        "target_entity_type": { "type": "string" },
         "impact": { "type": "string" },
+        "relationship_type": { "type": "string" },
+        "dependency_id": { "type": "string" },
+        "evidence_status": { "enum": ["source-backed", "weak", "mixed", "inferred", "TBD"] },
+        "impact_level": { "enum": ["low", "medium", "high", "critical", "TBD"] },
         "source_path": { "type": "string" },
-        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] }
+        "confidence": { "$ref": "#/$defs/confidence" }
       }
     },
     "dependency_path": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path_id", "dependency_ids", "domains", "summary", "confidence"],
+      "required": ["path_id", "dependency_ids", "domains", "summary", "confidence", "evidence_status", "source_paths"],
       "properties": {
         "path_id": { "type": "string" },
         "dependency_ids": {
@@ -210,10 +351,110 @@
         },
         "domains": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": { "type": "string" },
+          "minItems": 1
         },
         "summary": { "type": "string" },
-        "confidence": { "enum": ["High", "Medium", "Low", "TBD"] }
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "evidence_status": { "enum": ["source-backed", "weak", "mixed", "inferred", "TBD"] },
+        "source_paths": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "dependency_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dependency_id",
+        "source_domain",
+        "target_domain",
+        "dependency_type",
+        "impact_if_changed",
+        "confidence",
+        "evidence_status",
+        "owner_role",
+        "source_path"
+      ],
+      "properties": {
+        "dependency_id": { "type": "string" },
+        "source_domain": { "type": "string" },
+        "target_domain": { "type": "string" },
+        "dependency_type": { "type": "string" },
+        "impact_if_changed": { "type": "string" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "evidence_status": { "enum": ["source-backed", "weak", "mixed", "inferred", "TBD"] },
+        "owner_role": { "type": "string" },
+        "source_path": { "type": "string" }
+      }
+    },
+    "hidden_dependency": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["hidden_id", "dependency_ids", "hidden_dependency", "risk", "required_follow_up", "source_path"],
+      "properties": {
+        "hidden_id": { "type": "string" },
+        "dependency_ids": { "type": "array", "items": { "type": "string" } },
+        "hidden_dependency": { "type": "string" },
+        "risk": { "type": "string" },
+        "required_follow_up": { "type": "string" },
+        "source_path": { "type": "string" }
+      }
+    },
+    "circular_dependency": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["cycle_id", "dependency_ids", "domains", "status", "impact", "handling", "source_path"],
+      "properties": {
+        "cycle_id": { "type": "string" },
+        "dependency_ids": { "type": "array", "items": { "type": "string" } },
+        "domains": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string" },
+        "impact": { "type": "string" },
+        "handling": { "type": "string" },
+        "source_path": { "type": "string" }
+      }
+    },
+    "weak_dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dependency_id",
+        "source_domain",
+        "target_domain",
+        "dependency_type",
+        "weak_or_missing_evidence",
+        "impact",
+        "required_source_to_strengthen",
+        "evidence_status",
+        "confidence",
+        "source_path"
+      ],
+      "properties": {
+        "dependency_id": { "type": "string" },
+        "source_domain": { "type": "string" },
+        "target_domain": { "type": "string" },
+        "dependency_type": { "type": "string" },
+        "weak_or_missing_evidence": { "type": "string" },
+        "impact": { "type": "string" },
+        "required_source_to_strengthen": { "type": "string" },
+        "evidence_status": { "enum": ["weak", "source-backed", "mixed", "inferred", "TBD"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "source_path": { "type": "string" }
+      }
+    },
+    "missing_owner_dependency": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["owner_gap_id", "affected_dependencies", "missing_owner", "impact", "source", "source_path"],
+      "properties": {
+        "owner_gap_id": { "type": "string" },
+        "affected_dependencies": { "type": "array", "items": { "type": "string" } },
+        "missing_owner": { "type": "string" },
+        "impact": { "type": "string" },
+        "source": { "type": "array", "items": { "type": "string" } },
+        "source_path": { "type": "string" }
       }
     },
     "risk_item": {
@@ -238,39 +479,152 @@
         "required_resolution": { "type": "string" }
       }
     },
-    "freshness": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["last_reviewed", "review_after", "freshness_label", "stale"],
-      "properties": {
-        "last_reviewed": { "type": ["string", "null"] },
-        "review_after": { "type": ["string", "null"] },
-        "freshness_label": { "enum": ["Current", "Review soon", "Stale", "TBD"] },
-        "stale": {
-          "oneOf": [
-            { "type": "boolean" },
-            { "const": "TBD" }
-          ]
-        },
-        "source_last_updated": { "type": ["string", "null"] }
-      }
-    },
     "issue_reference": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "summary"],
+      "required": ["id", "summary", "severity", "source_path", "blocking_status"],
       "properties": {
         "id": { "type": "string" },
         "summary": { "type": "string" },
-        "severity": { "type": ["string", "null"] },
-        "source_path": { "type": ["string", "null"] }
+        "severity": { "type": "string" },
+        "source_path": { "type": "string" },
+        "blocking_status": { "type": "string" }
       }
     },
-    "validation_status": {
-      "enum": ["validated", "partially_validated", "needs-review", "blocked", "TBD"]
+    "open_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "question", "owner_role", "blocking_status", "source_path"],
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "type": "string" },
+        "owner_role": { "type": "string" },
+        "blocking_status": { "type": "string" },
+        "source_path": { "type": "string" }
+      }
     },
-    "lifecycle_status": {
-      "enum": ["draft", "active", "needs-review", "superseded", "archived", "TBD"]
+    "readiness_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["readiness_area", "status", "check"],
+      "properties": {
+        "readiness_area": {
+          "enum": ["local_validation", "integration_validation", "staging_readiness", "production_readiness", "unknown_readiness"]
+        },
+        "status": { "type": "string" },
+        "check": { "type": "string" }
+      }
+    },
+    "business_impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["impact_id", "summary", "status", "source_path"],
+      "properties": {
+        "impact_id": { "type": "string" },
+        "summary": { "type": "string" },
+        "status": { "type": "string" },
+        "source_path": { "type": "string" }
+      }
+    },
+    "release_warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["readiness_area", "status", "warning", "source_path"],
+      "properties": {
+        "readiness_area": {
+          "enum": ["local_validation", "integration_validation", "staging_readiness", "production_readiness", "unknown_readiness"]
+        },
+        "status": { "type": "string" },
+        "warning": { "type": "string" },
+        "source_path": { "type": "string" }
+      }
+    },
+    "confidence_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["High", "Medium", "Low", "TBD", "overall", "rationale"],
+      "properties": {
+        "High": { "type": "integer", "minimum": 0 },
+        "Medium": { "type": "integer", "minimum": 0 },
+        "Low": { "type": "integer", "minimum": 0 },
+        "TBD": { "type": "integer", "minimum": 0 },
+        "overall": { "enum": ["High", "Mixed", "Low", "TBD"] },
+        "rationale": { "type": "string" }
+      }
+    },
+    "freshness_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Current", "Review soon", "Stale", "TBD", "stale_or_review_required", "rationale"],
+      "properties": {
+        "Current": { "type": "integer", "minimum": 0 },
+        "Review soon": { "type": "integer", "minimum": 0 },
+        "Stale": { "type": "integer", "minimum": 0 },
+        "TBD": { "type": "integer", "minimum": 0 },
+        "stale_or_review_required": { "type": "integer", "minimum": 0 },
+        "rationale": { "type": "string" }
+      }
+    },
+    "metadata_missing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "missing_fields"],
+      "properties": {
+        "item_id": { "type": "string" },
+        "missing_fields": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    },
+    "source_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_path",
+        "source_id",
+        "source_class",
+        "authority",
+        "confidence",
+        "freshness",
+        "domain",
+        "owner_role",
+        "validation_status",
+        "lifecycle_status"
+      ],
+      "properties": {
+        "source_path": { "type": "string" },
+        "source_id": { "type": ["string", "null"] },
+        "source_class": {
+          "enum": ["canonical", "source_code", "test", "config", "adapter", "memory", "advisory", "generated", "template", "archive", "TBD"]
+        },
+        "authority": { "type": "string" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "freshness": { "$ref": "#/$defs/freshness" },
+        "domain": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          ]
+        },
+        "owner_role": { "type": "string" },
+        "validation_status": { "enum": ["validated", "partially_validated", "needs-review", "blocked", "TBD"] },
+        "lifecycle_status": { "enum": ["generated_advisory", "draft", "active", "needs-review", "superseded", "archived", "TBD"] }
+      }
+    },
+    "domain_quality_finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "epic_3_readiness", "quality_score", "blocking_issues", "recommended_fixes", "source_path"],
+      "properties": {
+        "domain": { "type": "string" },
+        "epic_3_readiness": { "type": "string" },
+        "quality_score": { "type": ["number", "null"] },
+        "blocking_issues": { "type": "array", "items": { "type": "string" } },
+        "recommended_fixes": { "type": "array", "items": { "type": "string" } },
+        "source_path": { "type": "string" }
+      }
     }
   }
 }

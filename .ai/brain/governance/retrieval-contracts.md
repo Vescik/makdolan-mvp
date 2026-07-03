@@ -75,13 +75,15 @@ Sprint 1 contract:
 
 ### `npm run brain:impact -- "change description"`
 
-Current behavior: heuristic Markdown report under `.ai/brain/context-packs/`.
+Current behavior: deterministic local Phase 05 impact/dependency reasoning. Human-readable mode writes a generated advisory Markdown report and prints the path. JSON mode is available with `--json` and supports `--target`, `--entity-type`, `--domain`, `--depth`, `--mode`, and `--output`.
 
-Sprint 1 contract:
+Sprint 1 / Epic 3 Phase 05 contract:
 
 - Impact reports remain generated and advisory.
-- Future structured output should include planned change, matched areas, likely files, validation suggestions, risks, confidence, generated_at, source index, and stop conditions.
+- Structured output includes query, change target, target domain, target entity type, impact summary, affected domains, direct impacts, indirect impacts, dependency paths, high-impact dependencies, hidden dependencies, circular dependencies, weak-evidence dependencies, missing-owner dependencies, risks, blockers, gaps, contradictions, validation requirements, local/integration/staging/production readiness warnings, confidence, freshness, generated_at, source records, graph inputs, and stop conditions.
+- Impact analysis consumes `.ai/brain/domains/cross_domain_dependency_map.json` and `.ai/brain/domains/epic_3_impact_analysis_seed_map.json` read-only.
 - Impact analysis must not replace direct repo inspection.
+- Impact analysis must not implement Phase 06 search evolution, embeddings, vector databases, MCP, remote services, external APIs, autonomous SDLC, or Epic 4 Agent Harness behavior.
 
 ### `npm run brain:context -- "Task" --phase=DISCOVER`
 
@@ -118,8 +120,6 @@ Use these profiles to limit context load.
 
 Deferred to later hardening:
 
-- JSON output implementation for `brain:search`.
-- JSON output implementation for `brain:impact`.
-- Authority-aware ranking.
+- Phase 06 search evolution beyond current local keyword/ranked/context/impact behavior.
 - MCP resources.
 - Embeddings, vector databases, or remote search.

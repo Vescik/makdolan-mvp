@@ -49,14 +49,14 @@ Use Epic 3 Intelligence Layer outputs as deterministic local context inputs for 
 
 ## CONTEXT
 
-Epic 3 Phase 01 defines contracts only. Later Epic 3 phases are expected to add:
+Epic 3 phases provide local Intelligence Layer capabilities:
 
 - Phase 02: source-aware retrieval and JSON search output.
 - Phase 03: authority-aware ranking.
 - Phase 04: context packet generation.
 - Phase 05: impact/dependency reasoning.
 
-Epic 4 must not assume those later outputs exist until they are implemented and validated.
+Epic 4 must not assume final harness readiness until the relevant Epic 3 outputs are implemented, validated, certified, and accepted under the epic workflow.
 
 ## INPUTS
 
@@ -93,7 +93,7 @@ Required inputs for future Epic 4 work:
 
 ## TASKS
 
-Future Epic 4 tasks are `TBD` until Epic 3 implementation phases are complete and validated.
+Future Epic 4 tasks are `TBD` until Epic 3 implementation phases are complete, certified, and accepted.
 
 Likely task categories:
 

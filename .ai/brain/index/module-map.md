@@ -149,10 +149,10 @@ Key files:
 
 ### `.ai/brain/intelligence`
 
-- Files: 16
+- Files: 17
 - Source: 0
 - Tests: 0
-- Docs: 12
+- Docs: 13
 - Configs: 2
 
 Key files:
@@ -280,8 +280,8 @@ Key files:
 
 ### `.ai/brain/scripts`
 
-- Files: 11
-- Source: 10
+- Files: 12
+- Source: 11
 - Tests: 0
 - Docs: 1
 - Configs: 1
@@ -297,6 +297,7 @@ Key files:
 - `.ai/brain/scripts/update-memory.mjs`
 - `.ai/brain/scripts/validate-automation-activation.mjs`
 - `.ai/brain/scripts/validate-context-packet.mjs`
+- `.ai/brain/scripts/validate-impact-analysis.mjs`
 - `.ai/brain/scripts/validate-search-json.mjs`
 
 ### `.ai/brain/templates`
@@ -684,7 +685,7 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 28
+- Files: 29
 - Source: 0
 - Tests: 0
 - Docs: 20

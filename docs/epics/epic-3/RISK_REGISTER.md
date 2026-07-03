@@ -16,6 +16,9 @@ Track active epic risks here. Keep resolved risks for traceability.
 | Markdown contradiction/gap parsing could miss nuanced report context | Medium | JSON output may surface a related row without all surrounding remediation notes. | Results include source paths and suggested next files; agents must inspect source reports before decisions. | mitigated |
 | Phase 04 context packets could be mistaken for complete task authority | High | Agents may skip direct source inspection or treat generated packet summaries as approval. | Packets include source-of-truth warnings, assumptions not allowed, stop conditions, human-review flags, and source paths. | mitigated |
 | Phase 04 dependency references could be confused with Phase 05 traversal | Medium | Consumers may overread metadata-derived dependency hints as graph-backed impact analysis. | Context packet docs and validation flags state Phase 05 traversal is false; dependencies are derived only from retrieved metadata. | mitigated |
+| Phase 05 impact reports could be mistaken for source-of-truth or release approval | High | Consumers may treat generated impact output as implementation approval or production-readiness evidence. | Reports use `generated_advisory` lifecycle, advisory warnings, source records, stop conditions, human-review flags, and local/integration/staging/production readiness separation. | mitigated |
+| Phase 05 graph traversal could overclaim dependency completeness | Medium | Bounded local graph traversal can miss relationships absent from Epic 2 maps or query matches. | Reports expose graph inputs, traversal depth, weak evidence, missing owners, gaps, contradictions, and suggested next files; direct source inspection remains required. | accepted |
+| Phase 05 could accidentally drift into Phase 06 search evolution or Epic 4 orchestration | High | Scope could expand into new retrieval infrastructure or agent harness behavior before approval. | Validation flags and validator require Phase 06 and Epic 4 behavior to remain false; no embeddings, vector DB, MCP, remote services, or external APIs are introduced. | mitigated |
 
 ## Risk Status Values
 
@@ -33,7 +36,7 @@ Track active epic risks here. Keep resolved risks for traceability.
 | --- | --- |
 | Review cadence | `Every phase certification` |
 | Last reviewed | `2026-07-03` |
-| Next review | `Before Phase 04 certification` |
+| Next review | `Before Phase 05 certification` |
 | Owner | `AI Brain maintainers` |
 
 ## Notes

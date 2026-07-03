@@ -183,9 +183,45 @@ Phase 04 must not add:
 
 ## Phase 05 Impact Checklist
 
-Phase 05 will implement impact/dependency reasoning. It should validate that:
+Phase 05 implements deterministic local impact/dependency reasoning. Validate that:
 
 - Reports conform to `impact/impact_report.schema.json`.
 - Reports preserve dependency IDs, relationship IDs, source paths, owner roles, confidence, and high-impact flags.
+- Reports include query, change target, target domain, target entity type, impact summary, affected domains, direct impacts, indirect impacts, dependency paths, high-impact dependencies, hidden dependencies, circular dependencies, weak-evidence dependencies, missing-owner dependencies, risks, blockers, gaps, contradictions, open questions, validation requirements, tests/checks, operations checks, business impacts, release-readiness warnings, confidence summary, freshness summary, metadata missing, suggested next files, assumptions not allowed, stop conditions, safe-to-proceed, and human-review flags.
+- Reports separate direct impacts from indirect impacts.
+- Reports use `.ai/brain/domains/cross_domain_dependency_map.json` and `.ai/brain/domains/epic_3_impact_analysis_seed_map.json`.
+- Reports surface contradictions, knowledge gaps, weak evidence, missing owners, hidden dependencies, and circular dependencies when local data matches the target.
+- Release-readiness output distinguishes local validation from integration validation, staging readiness, production readiness, and unknown readiness.
 - Reports include validation recommendations and stop conditions.
 - Reports remain generated/advisory until direct source inspection confirms findings.
+- Existing human-readable `brain:search`, JSON search, ranked JSON retrieval, Markdown context packets, and Maker/Checker JSON context packets remain available.
+
+Required Phase 05 checks:
+
+```bash
+node --check .ai/brain/scripts/analyze-impact.mjs
+node --check .ai/brain/scripts/validate-impact-analysis.mjs
+npm run brain:impact -- "Phase 05 markdown smoke" --output=/tmp/makdolan-phase05-impact-smoke.md
+npm --silent run brain:impact -- "Budget-first search product feature change" --json --target=product-feature-001 --entity-type=feature --domain=Product --depth=2
+npm --silent run brain:impact -- "KC-006 future Architecture services conflict" --json --target=future-service-contract --entity-type=api --domain=Architecture --depth=2
+npm --silent run brain:impact -- "KG-IMP-001 backend API provider contracts missing" --json --target=backend-api-contract --entity-type=api --domain=Architecture --depth=3
+npm run brain:impact:validate
+npm run brain:search -- "budget" --limit=3
+npm --silent run brain:search -- "Product MVP budget recommendation" --limit=5 --json
+npm run brain:search:validate
+npm run brain:context -- "Phase 05 markdown context smoke" --phase=DISCOVER --output=/tmp/makdolan-phase05-context-smoke.md
+npm --silent run brain:context -- "Testing coverage smoke diff gate" --json --mode=checker --intent=review --domain=Testing --limit=5
+npm run brain:context:validate
+jq empty .ai/brain/intelligence/impact/impact_report.schema.json
+npm run brain:index
+npm run brain:health
+git diff --check
+bash scripts/diff-gate.sh
+```
+
+Phase 05 must not add:
+
+- Phase 06 search evolution.
+- Epic 4 Agent Harness behavior.
+- Remote services, embeddings, vector DB, MCP, external APIs, or autonomous SDLC behavior.
+- Source-of-truth overwrites for Epic 2 dependency maps, seed maps, contradiction reports, gap reports, or domain quality reports.

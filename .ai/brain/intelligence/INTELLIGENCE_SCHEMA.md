@@ -16,7 +16,7 @@ Metadata:
 
 ## Purpose
 
-This schema describes the shared metadata every future Intelligence Layer output must preserve. It is designed for local deterministic retrieval, ranking, context packets, impact analysis, dependency reasoning, validation, and Epic 4 handoff.
+This schema describes the shared metadata every Intelligence Layer output must preserve. It is designed for local deterministic retrieval, ranking, context packets, impact analysis, dependency reasoning, validation, and future Epic 4 handoff.
 
 The machine-readable field contract lives in `INTELLIGENCE_SCHEMA.yaml`. Capability-specific JSON Schemas live inside their capability folders:
 
@@ -102,6 +102,6 @@ Use source-backed IDs where available:
 
 Phase 01 defines contracts only.
 
-Phase 02 implements source-aware retrieval and JSON search output. Phase 03 implements authority-aware ranking. Phase 04 implements context packet generation. Phase 05 will implement impact/dependency reasoning.
+Phase 02 implements source-aware retrieval and JSON search output. Phase 03 implements authority-aware ranking. Phase 04 implements context packet generation. Phase 05 implements deterministic local impact/dependency reasoning from Epic 2 graph inputs.
 
-No schema in Phase 01 authorizes runtime app changes, remote services, embeddings, vector databases, MCP servers, autonomous SDLC behavior, or source-of-truth overwrites.
+No schema authorizes runtime app changes, remote services, embeddings, vector databases, MCP servers, autonomous SDLC behavior, Phase 06 search evolution, Epic 4 Agent Harness behavior, or source-of-truth overwrites.

@@ -31,6 +31,13 @@ The epic is done only when every applicable item below is complete and supported
 | Structured context Maker packet smoke | yes | Required before Phase 04 certificate; `npm --silent run brain:context -- "Product MVP budget recommendation" --json --mode=maker --intent=implementation --domain=Product --limit=5`. |
 | Structured context Checker packet smoke | yes | Required before Phase 04 certificate; `npm --silent run brain:context -- "Testing coverage smoke diff gate" --json --mode=checker --intent=review --domain=Testing --limit=5`. |
 | `npm run brain:context:validate` | yes | Required before Phase 04 certificate; covers required packet fields, Maker/Checker modes, gaps, contradictions, missing metadata, advisory warnings, and Phase 05 guardrails. |
+| `node --check .ai/brain/scripts/analyze-impact.mjs` | yes | Required before Phase 05 certificate. |
+| `node --check .ai/brain/scripts/validate-impact-analysis.mjs` | yes | Required before Phase 05 certificate. |
+| Human-readable `npm run brain:impact -- "Phase 05 markdown smoke" --output=/tmp/makdolan-phase05-impact-smoke.md` smoke | yes | Required before Phase 05 certificate. |
+| Product impact JSON smoke | yes | Required before Phase 05 certificate; verifies direct impacts, indirect impacts, affected domains, dependency paths, and high-impact dependencies. |
+| Contradiction impact JSON smoke | yes | Required before Phase 05 certificate; verifies `KC-006` is surfaced with blockers. |
+| Knowledge-gap impact JSON smoke | yes | Required before Phase 05 certificate; verifies `KG-IMP-001` is surfaced with blockers. |
+| `npm run brain:impact:validate` | yes | Required before Phase 05 certificate; covers Product, UX, Design, API/data, Testing, Operations, Business, contradiction, gap, missing-owner, and circular dependency cases. |
 | `npm run brain:health` | yes | Required before Phase 01 certificate. |
 | `npm run brain:index` | yes | Required before Phase 01 certificate. |
 | `git diff --check` | yes | Required before Phase 01 certificate. |
@@ -61,7 +68,8 @@ The epic is done only when every applicable item below is complete and supported
 | `.ai/brain/intelligence/validation/search_quality_report.md` | yes for Phase 02 | `active` | Records JSON search quality coverage and known limits. |
 | `.ai/brain/intelligence/validation/ranking_validation_report.md` | yes for Phase 03 | `active` | Records ranking quality coverage, weights, validation cases, and known limits. |
 | `.ai/brain/intelligence/validation/context_packet_validation_report.md` | yes for Phase 04 | `active` | Records context packet validation coverage, command usage, and known limits. |
-| AI Brain memory update | when meaningful durable context changed | `complete` | `.ai/brain/memory/implementation-history.md` includes Epic 3 Phase 01 through Phase 04 entries. |
+| `.ai/brain/intelligence/validation/impact_analysis_validation_report.md` | yes for Phase 05 | `active` | Records impact/dependency validation coverage, command usage, and known limits. |
+| AI Brain memory update | when meaningful durable context changed | `complete` | `.ai/brain/memory/implementation-history.md` includes Epic 3 Phase 01 through Phase 05 entries after Phase 05 validation. |
 
 ## Required Release Notes
 

@@ -2166,3 +2166,46 @@ Each entry should include:
 - Supersedes: Phase 03 and earlier documentation that context packet generation was not implemented.
 - Superseded by: none.
 - Memory note: manual durable memory update for Epic 3 Phase 04 implementation.
+
+## 2026-07-03: Epic 3 Phase 05 Impact Dependency Reasoning
+
+- Memory ID: `memory-implementation-2026-07-03-epic-3-phase-05-impact-dependency-reasoning`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Replaced the older heuristic `brain:impact` implementation with deterministic local Phase 05 impact/dependency reasoning while preserving human-readable Markdown report generation when `--json` is omitted.
+- Changed: Added structured `brain:impact --json` reports with query/target metadata, affected domains, direct impacts, indirect impacts, dependency paths, high-impact dependencies, hidden dependencies, circular dependencies, weak-evidence dependencies, missing-owner dependencies, gaps, contradictions, open questions, validation requirements, operations checks, business impacts, release-readiness warnings, confidence/freshness summaries, metadata missing, suggested next files, assumptions, stop conditions, safe-to-proceed, human-review flags, source records, graph inputs, and validation guardrails.
+- Changed: Added `brain:impact:validate` with deterministic Product, UX, Design, API/data, Testing, Operations, Business, contradiction, gap, missing-owner, and circular dependency validation cases.
+- Changed: Updated impact schema, dependency reasoning policy, impact examples, validation checklist, impact validation report, retrieval contracts, Intelligence Layer docs/schema/handoff notes, Epic 3 workspace docs, rollback notes, release notes, and risk register.
+- Source evidence: `.ai/brain/scripts/analyze-impact.mjs`.
+- Source evidence: `.ai/brain/scripts/validate-impact-analysis.mjs`.
+- Source evidence: `.ai/brain/intelligence/impact/impact_report.schema.json`.
+- Source evidence: `.ai/brain/intelligence/impact/impact_examples.md`.
+- Source evidence: `.ai/brain/intelligence/validation/impact_analysis_validation_report.md`.
+- Source evidence: `docs/epics/epic-3/PHASES.md`.
+- Files or areas: `.ai/brain/scripts/`, `.ai/brain/intelligence/`, `.ai/brain/governance/retrieval-contracts.md`, `docs/epics/epic-3/`, `.ai/brain/index/`, `.ai/brain/memory/implementation-history.md`, `package.json`.
+- Validation: `node --check .ai/brain/scripts/analyze-impact.mjs`: PASS.
+- Validation: `node --check .ai/brain/scripts/validate-impact-analysis.mjs`: PASS.
+- Validation: `npm run brain:impact -- "Phase 05 markdown smoke" --output=/tmp/makdolan-phase05-impact-smoke.md`: PASS.
+- Validation: Product impact JSON smoke: PASS; report included direct impacts, indirect impacts, dependency paths, high-impact dependencies, and `phase_06_search_evolution=false`.
+- Validation: `KC-006` contradiction impact JSON smoke: PASS; surfaced `KC-006`, blockers, and `safe_to_proceed=false`.
+- Validation: `KG-IMP-001` knowledge-gap impact JSON smoke: PASS; surfaced `KG-IMP-001`, blockers, and `safe_to_proceed=false`.
+- Validation: `npm run brain:impact:validate`: PASS for 9 deterministic cases.
+- Validation: `npm run brain:search -- "budget" --limit=3`: PASS.
+- Validation: ranked JSON search smoke: PASS; `phase_05_impact_traversal=false` remains preserved in search validation flags.
+- Validation: `npm run brain:search:validate`: PASS.
+- Validation: `npm run brain:context -- "Phase 05 markdown context smoke" --phase=DISCOVER --output=/tmp/makdolan-phase05-context-smoke.md`: PASS.
+- Validation: Checker JSON context smoke: PASS; `phase_05_impact_traversal=false` remains preserved in context packet validation flags.
+- Validation: `npm run brain:context:validate`: PASS.
+- Validation: `jq empty` for retrieval, context, and impact schemas plus YAML parse for intelligence schema/domain registry: PASS.
+- Validation: AJV structural validation for `/tmp/makdolan-phase05-product-impact.json`, `/tmp/makdolan-phase05-kc006-impact.json`, and `/tmp/makdolan-phase05-kgimp001-impact.json`: PASS after removing only the draft-2020 `$schema` declaration for local Ajv compatibility.
+- Validation: `npm run brain:index`: PASS; indexed 508 files across 94 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `npm run lint`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS; typecheck, lint, 28 Vitest tests, web export, web export smoke, and static a11y smoke passed.
+- Review: Phase 05 intentionally does not implement Phase 06 search evolution, embeddings, vector DB, MCP, remote services, external APIs, autonomous SDLC behavior, Epic 4 Agent Harness behavior, or product runtime behavior.
+- Supersedes: Phase 04 and earlier documentation that Phase 05 impact/dependency traversal was not implemented.
+- Superseded by: none.
+- Memory note: manual durable memory update for Epic 3 Phase 05 implementation.
