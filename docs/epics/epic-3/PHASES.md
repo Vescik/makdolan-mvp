@@ -212,7 +212,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | `node --check .ai/brain/scripts/validate-search-json.mjs` | yes | `PASS` | Required before certificate. |
 | `npm run brain:search -- "budget" --limit=3` | yes | `PASS` | Verifies human-readable output. |
 | `npm --silent run brain:search -- "Product MVP budget recommendation" --limit=5 --json` | yes | `PASS` | Verifies ranked JSON parseability. |
-| `npm run brain:search:validate` | yes | `PASS` | Verifies Phase 02 fields plus Phase 03 ranking fields and ranking cases. |
+| `npm run brain:search:validate` | yes | `PASS` | Verifies Phase 02 fields plus Phase 03 ranking fields, required weaker-result presence, generated-source penalties, freshness penalties, and ranking policy penalties. |
 | `jq empty .ai/brain/intelligence/retrieval/retrieval_record.schema.json` | yes | `PASS` | Required before certificate. |
 | `npm run brain:health` | yes | `PASS` | Required before certificate. |
 | `npm run brain:index` | yes | `PASS` | Required before certificate. |

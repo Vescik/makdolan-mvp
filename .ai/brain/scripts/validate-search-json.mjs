@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* global console */
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import process from "node:process";
 
 const REQUIRED_DOMAINS = ["Product", "UX", "Design", "Architecture", "Development", "Testing", "Operations", "Business"];
@@ -60,9 +61,11 @@ const QUERIES = [
 const RANKING_CASES = [
   {
     label: "Canonical Product outranks generated Product summary",
-    query: "Product MVP budget recommendation",
-    better: (result) => result.source_class === "canonical" && result.source_path.startsWith("docs/product/"),
+    query: "Product source map generated feature inventory",
+    limit: 20,
+    better: (result) => result.source_class === "canonical" && result.source_path === ".ai/brain/domains/product/source_map.json",
     worse: (result) => result.source_class === "generated" && result.source_path.startsWith(".ai/brain/domains/product/"),
+    requireWorse: true,
   },
   {
     label: "Architecture source of truth outranks informal notes",
@@ -75,6 +78,23 @@ const RANKING_CASES = [
     query: "src/screens/HomeBudgetScreen.tsx",
     better: (result) => result.source_class === "source_code" && result.source_path.startsWith("src/screens/"),
     worse: (result) => result.freshness?.freshness_label === "Review soon" || result.confidence === "Medium",
+  },
+  {
+    label: "Freshness penalty is applied to non-current sources",
+    query: "External dependency tree node_modules excluded runtime dependency set",
+    limit: 10,
+    better: (result) => result.ranking_penalties.some((penalty) => penalty.signal === "freshness"),
+    allowAnyRank: true,
+  },
+  {
+    label: "Generated summary is not treated as canonical source of truth",
+    query: "Product source map generated feature inventory",
+    limit: 20,
+    better: (result) =>
+      result.source_class === "generated" &&
+      result.ranking_tier !== "canonical" &&
+      result.ranking_penalties.some((penalty) => penalty.signal === "source_class"),
+    allowAnyRank: true,
   },
   {
     label: "Testing coverage ranks test evidence high",
@@ -97,13 +117,27 @@ const RANKING_CASES = [
     expectIssue: true,
   },
 ];
+const STATIC_RANKING_POLICY_CASES = [
+  {
+    label: "Stale source is penalized by scoring policy",
+    pattern: /Stale:\s*-14/,
+  },
+  {
+    label: "Low-confidence source is penalized by scoring policy",
+    pattern: /Low:\s*-10/,
+  },
+  {
+    label: "Generated source class is penalized by scoring policy",
+    pattern: /generated:\s*-8/,
+  },
+];
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-function runSearch(query) {
-  const output = execFileSync(process.execPath, [".ai/brain/scripts/search-brain.mjs", query, "--limit=5", "--json"], {
+function runSearch(query, limit = 5) {
+  const output = execFileSync(process.execPath, [".ai/brain/scripts/search-brain.mjs", query, `--limit=${limit}`, "--json"], {
     cwd: process.cwd(),
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
@@ -198,17 +232,24 @@ for (const testCase of QUERIES) {
 
 for (const testCase of RANKING_CASES) {
   try {
-    const response = runSearch(testCase.query);
+    const response = runSearch(testCase.query, testCase.limit || 5);
     assertRankingFields(response, testCase.label);
     if (testCase.better && testCase.worse) {
       const betterRank = rankOf(response, testCase.better);
       const worseRank = rankOf(response, testCase.worse);
       assert(betterRank !== Number.POSITIVE_INFINITY, `${testCase.label}: better evidence not found`);
+      if (testCase.requireWorse) {
+        assert(worseRank !== Number.POSITIVE_INFINITY, `${testCase.label}: weaker evidence not found`);
+      }
       if (worseRank !== Number.POSITIVE_INFINITY) {
         assert(betterRank < worseRank, `${testCase.label}: better evidence did not outrank weaker evidence`);
       }
     } else if (testCase.better) {
-      assert(rankOf(response, testCase.better) <= 3, `${testCase.label}: expected evidence not in top 3`);
+      const betterRank = rankOf(response, testCase.better);
+      assert(betterRank !== Number.POSITIVE_INFINITY, `${testCase.label}: expected evidence not found`);
+      if (!testCase.allowAnyRank) {
+        assert(betterRank <= 3, `${testCase.label}: expected evidence not in top 3`);
+      }
     }
     if (testCase.expectIssue) {
       assert(response.gaps.length > 0 || response.contradictions.length > 0, `${testCase.label}: expected surfaced issue`);
@@ -218,6 +259,17 @@ for (const testCase of RANKING_CASES) {
   } catch (error) {
     failures += 1;
     console.error(`[ranking] FAIL: ${testCase.label}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+const searchBrainSource = readFileSync(".ai/brain/scripts/search-brain.mjs", "utf8");
+for (const testCase of STATIC_RANKING_POLICY_CASES) {
+  try {
+    assert(testCase.pattern.test(searchBrainSource), `${testCase.label}: expected ranking weight not found`);
+    console.log(`[ranking-policy] PASS: ${testCase.label}`);
+  } catch (error) {
+    failures += 1;
+    console.error(`[ranking-policy] FAIL: ${testCase.label}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 

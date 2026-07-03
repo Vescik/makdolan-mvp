@@ -2114,6 +2114,7 @@ Each entry should include:
 - Changed: Ranking uses query match strength, domain relevance, source class, authority/source-of-truth signals, confidence, freshness, validation status, owner role presence, source path specificity, contradiction relevance, gap relevance, and metadata completeness.
 - Changed: Added Phase 03 initial weights and tiers to ranking policy, expanded retrieval schema, updated search examples, and added a ranking validation report.
 - Changed: Extended `brain:search:validate` with ranking field checks and deterministic ranking cases for Product, Architecture, implementation source code, Testing, Operations, Business, and contradiction/gap surfacing.
+- Changed: Checker review tightened Phase 03 validation so generated weaker evidence must be present for the Product comparison, generated summaries must carry a source-class penalty, non-current freshness penalties are asserted, and `Stale`/`Low`/`generated` negative weights are checked statically.
 - Source evidence: `.ai/brain/scripts/search-brain.mjs`.
 - Source evidence: `.ai/brain/scripts/validate-search-json.mjs`.
 - Source evidence: `.ai/brain/intelligence/retrieval/ranking_policy.md`.
@@ -2124,7 +2125,7 @@ Each entry should include:
 - Validation: `node --check .ai/brain/scripts/validate-search-json.mjs`: PASS.
 - Validation: `npm run brain:search -- "budget" --limit=3`: PASS.
 - Validation: `npm --silent run brain:search -- "Product MVP budget recommendation" --limit=5 --json`: PASS.
-- Validation: `npm run brain:search:validate`: PASS for Phase 02 metadata coverage and Phase 03 ranking cases.
+- Validation: `npm run brain:search:validate`: PASS for Phase 02 metadata coverage, Phase 03 ranking cases, required weaker-result presence, generated-source penalties, freshness penalties, and ranking policy penalties.
 - Validation: `jq empty` for retrieval, context, and impact schemas: PASS.
 - Validation: Markdown JSON example block parse checks: PASS.
 - Validation: `npm run brain:index`: PASS.
