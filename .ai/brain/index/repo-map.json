@@ -4718,8 +4718,32 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
+      "sizeBytes": 2768,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
+      "sizeBytes": 2904,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
-      "sizeBytes": 5401,
+      "sizeBytes": 2884,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
+      "sizeBytes": 2710,
       "categories": [
         "important"
       ],
@@ -4727,7 +4751,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 5023,
+      "sizeBytes": 3730,
       "categories": [
         "important"
       ],
@@ -4735,7 +4759,15 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
-      "sizeBytes": 4029,
+      "sizeBytes": 3645,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
+      "sizeBytes": 2953,
       "categories": [
         "important"
       ],
@@ -4743,7 +4775,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
-      "sizeBytes": 6266,
+      "sizeBytes": 4502,
       "categories": [
         "important"
       ],
@@ -6915,9 +6947,13 @@
         "docs/epics/epic-3/ROLLBACK.md",
         "docs/epics/epic-4/ACCEPTANCE.md",
         "docs/epics/epic-4/certificates/.gitkeep",
+        "docs/epics/epic-4/certificates/phase-01-certificate.json",
+        "docs/epics/epic-4/certificates/phase-02-certificate.json",
         "docs/epics/epic-4/certificates/phase-03-certificate.json",
+        "docs/epics/epic-4/certificates/phase-04-certificate.json",
         "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
         "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
+        "docs/epics/epic-4/certificates/phase-05-certificate.json",
         "docs/epics/epic-4/certificates/phase-06-certificate.json",
         "docs/epics/epic-4/EPIC.md",
         "docs/epics/epic-4/PHASES.md",
