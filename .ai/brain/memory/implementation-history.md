@@ -2799,3 +2799,40 @@ Each entry should include:
 - Supersedes: Phase 06 checker findings that Phase 05.5 was stale and Phase 05.6/Phase 06 certificate files were missing for local certificate checks.
 - Superseded by: none.
 - Memory note: Phase 05.5, Phase 05.6, and Phase 06 local certificate PASS evidence supports local gate cleanliness only. It does not make earlier phases, final release, PR, merge, production, public, native, or GitHub Release readiness complete.
+
+## 2026-07-04: Epic 4 Final Local Agent Harness Certification
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-final-local-agent-harness-certification`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Resolved final acceptance blockers by updating the active Epic 4 workspace from stale `implemented-pending-checker` and `not-certified` state to local-certified state for Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, and Phase 06.
+- Changed: Added the final local Epic 4 Agent Harness certification report with verdict `CERTIFIED`, `READY FOR EPIC 5 PLANNING`, no local certification blockers, and explicit warnings that publication, merge, final release, native, production, public, and GitHub Release readiness remain separate gates.
+- Changed: Prepared the certificate evidence path so all Epic 4 local phase certificates can be regenerated together as a certificate-only evidence commit that points at the certified phase-work parent commit.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_certification_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_final_validation_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_validation_checklist.md`.
+- Source evidence: `docs/epics/epic-4/EPIC.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/certificates/`.
+- Files or areas: `.ai/brain/agent_harness/validation/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: `npm run brain:index`: PASS after final certification report and workspace updates.
+- Validation: `npm run brain:health`: PASS after final certification report and workspace updates.
+- Validation: `git diff --check`: PASS after final certification report and workspace updates.
+- Validation: `bash scripts/diff-gate.sh`: PASS after final certification report and workspace updates.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-01`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-02`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-03`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-04`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05-5`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05-6`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-06`: PASS after certificate-only evidence commit.
+- Review: Final acceptance sidecar verifier findings were accepted as blockers and then remediated by adding or refreshing phase certificate evidence and removing stale workspace status language.
+- Review: This certification remains local SDLC governance only. It does not implement Epic 5 automation, scheduled agents, background scans, worktree orchestration, automatic PR behavior, remote services, external APIs, MCP, embeddings, vector DB, deployment, release, publication, or app runtime behavior.
+- Supersedes: Final acceptance report state that returned `NOT CERTIFIED` due missing Phase 01, Phase 02, Phase 04, and Phase 05 certificates, stale Phase 03 certificate, and stale active Epic 4 workspace state.
+- Superseded by: none.
+- Memory note: Epic 4 is locally certified for Epic 5 planning readiness only. Epic 5 implementation and automation activation still require a separate approved Epic 5 goal, readiness checks, first-run review, and explicit approval record.

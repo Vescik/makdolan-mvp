@@ -20,14 +20,14 @@ This checklist validates the local Epic 4 Agent Harness contract set before Epic
 
 | Phase | Required evidence | Local status |
 | --- | --- | --- |
-| Phase 01 foundations | `README.md`, `HARNESS_SCHEMA.md`, `HARNESS_SCHEMA.yaml`, and `source_boundaries.md` exist and preserve Epic 3 source metadata, source classes, contradiction/gap visibility, and deferrals. | `implemented-pending-checker` in active epic workspace. |
-| Phase 02 goal/context intake | Goal contract, goal schema, context intake contract, Epic 3 intake checklist, and examples define task type, scope, direct source inspection, generated/advisory handling, validation, stop conditions, review, memory, and handoff requirements. | `implemented-pending-checker` in active epic workspace. |
-| Phase 03 roles/tool permissions | Maker, Checker, Maintainer, Planner, Reviewer, Orchestrator placeholder, permission matrix, and subagent usage rules define local role responsibilities and conservative tool-use boundaries. | `implemented-pending-checker` in active epic workspace. |
-| Phase 04 loops/handoff/validation/acceptance | Maker/Checker loop, handoff packet contract/schema, validation loop, acceptance gate, and examples separate local task done, checker acceptance, phase acceptance, publication, merge, release, and GitHub Release gates. | `implemented-pending-checker` in active epic workspace. |
-| Phase 05 escalation/orchestration readiness | Stop conditions, escalation matrix, orchestration readiness contract, Epic 5 handoff requirements, automation boundary, and Agent Harness risk register document non-executing readiness only. | `implemented-pending-checker` in active epic workspace. |
-| Phase 05.5 subagent delegation | Subagent registry, capability matrix, delegation packet schema, output contract, review levels, chain policy, escalation rules, and examples define bounded local subagent use. | `implemented-pending-checker` in active epic workspace. |
-| Phase 05.6 dynamic subagent policy | Dynamic subagent policy, proposal schema, and examples define temporary phase-local dynamic profiles for real capability gaps without persistent agents or automation. | `implemented-pending-checker` in active epic workspace. |
-| Phase 06 examples/final validation/handoff | Five task-mode examples, validation checklist, final validation report, and Epic 5 handoff packet exist and preserve local-only boundaries. | `implemented-pending-checker` until Phase 06 checker and certificate path run. |
+| Phase 01 foundations | `README.md`, `HARNESS_SCHEMA.md`, `HARNESS_SCHEMA.yaml`, and `source_boundaries.md` exist and preserve Epic 3 source metadata, source classes, contradiction/gap visibility, and deferrals. | `certificate-pass-local` in active epic workspace. |
+| Phase 02 goal/context intake | Goal contract, goal schema, context intake contract, Epic 3 intake checklist, and examples define task type, scope, direct source inspection, generated/advisory handling, validation, stop conditions, review, memory, and handoff requirements. | `certificate-pass-local` in active epic workspace. |
+| Phase 03 roles/tool permissions | Maker, Checker, Maintainer, Planner, Reviewer, Orchestrator placeholder, permission matrix, and subagent usage rules define local role responsibilities and conservative tool-use boundaries. | `certificate-pass-local` in active epic workspace. |
+| Phase 04 loops/handoff/validation/acceptance | Maker/Checker loop, handoff packet contract/schema, validation loop, acceptance gate, and examples separate local task done, checker acceptance, phase acceptance, publication, merge, release, and GitHub Release gates. | `certificate-pass-local` in active epic workspace. |
+| Phase 05 escalation/orchestration readiness | Stop conditions, escalation matrix, orchestration readiness contract, Epic 5 handoff requirements, automation boundary, and Agent Harness risk register document non-executing readiness only. | `certificate-pass-local` in active epic workspace. |
+| Phase 05.5 subagent delegation | Subagent registry, capability matrix, delegation packet schema, output contract, review levels, chain policy, escalation rules, and examples define bounded local subagent use. | `certificate-pass-local` in active epic workspace. |
+| Phase 05.6 dynamic subagent policy | Dynamic subagent policy, proposal schema, and examples define temporary phase-local dynamic profiles for real capability gaps without persistent agents or automation. | `certificate-pass-local` in active epic workspace. |
+| Phase 06 examples/final validation/handoff | Five task-mode examples, validation checklist, final validation report, and Epic 5 handoff packet exist and preserve local-only boundaries. | `certificate-pass-local` in active epic workspace. |
 
 ## Source-Of-Truth Compliance
 
@@ -91,7 +91,7 @@ This checklist validates the local Epic 4 Agent Harness contract set before Epic
 | Decision | Meaning |
 | --- | --- |
 | `READY FOR PHASE 06 CHECKER` | Required artifacts exist and local validation passes. |
-| `READY FOR EPIC 5 PLANNING` | Phase 06 checker accepts the artifacts and any required local certification workflow is satisfied. |
+| `READY FOR EPIC 5 PLANNING` | Final local Epic 4 certification accepts the artifacts and all required local phase certificate checks pass. |
 | `NOT READY FOR EPIC 5 AUTOMATION` | Always true after Epic 4 alone. Epic 5 must still plan, review, and approve automation separately. |
 | `NOT RELEASE READY` | Local Epic 4 validation does not prove PR, merge, production, public, native, final release, or GitHub Release readiness. |
 

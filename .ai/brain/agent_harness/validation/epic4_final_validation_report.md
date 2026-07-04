@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | artifact_class | canonical |
-| lifecycle_status | draft |
+| lifecycle_status | active |
 | owner_role | AI Brain maintainers |
 | domain | AI Brain agent harness |
 | phase | Epic 4 Phase 06 |
@@ -15,7 +15,7 @@
 
 ## Purpose
 
-This report records local Epic 4 Agent Harness final validation evidence for Phase 06 implementation. It validates local contract completeness and Epic 5 planning handoff readiness. It does not certify publication, merge, production, public, native, final release, or GitHub Release readiness.
+This report records local Epic 4 Agent Harness final validation evidence for Phase 06 implementation and subsequent local certification. It validates local contract completeness and Epic 5 planning handoff readiness. It does not certify publication, merge, production, public, native, final release, or GitHub Release readiness.
 
 ## Files Created
 
@@ -45,13 +45,13 @@ This report records local Epic 4 Agent Harness final validation evidence for Pha
 
 | Command or check | Result | Key output | Scope covered | Follow-up |
 | --- | --- | --- | --- | --- |
-| Phase 06 required file audit | PASS | Required examples, validation files, and handoff packet exist. | Required file presence. | Run `MIP-E4-PHASE-06-CHECKER` next. |
-| Example coverage audit | PASS | All five Phase 06 examples include goal contract, context intake, direct source inspection, validation evidence, handoff, stop conditions, contradiction/knowledge gap handling, and local validation boundary sections; examples do not include product/domain facts. | Required task-mode examples and content coverage. | Run `MIP-E4-PHASE-06-CHECKER` next. |
-| Scope/future artifact audit | PASS | No forbidden app runtime, package, script, workflow, native, Epic 2, or Epic 3 source-of-truth changes detected. | Detects forbidden app/runtime/future automation artifact changes. | Run `MIP-E4-PHASE-06-CHECKER` next. |
-| `npm run brain:index` | PASS | Refreshed generated AI Brain index after Phase 06 artifacts and workspace updates. | AI Brain generated index freshness. | Run `MIP-E4-PHASE-06-CHECKER` next. |
-| `npm run brain:health` | PASS | Metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan passed with 0 errors and 0 warnings. | Metadata, memory integrity, generated freshness, local references, generated text secret scan. | Run `MIP-E4-PHASE-06-CHECKER` next. |
-| `git diff --check` | PASS | Diff hygiene check passed. | Diff hygiene. | Run `MIP-E4-PHASE-06-CHECKER` next. |
-| `bash scripts/diff-gate.sh` | PASS | Full local gate passed, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke. | Full local confidence gate for final governance/handoff work. | Run `MIP-E4-PHASE-06-CHECKER` next. |
+| Phase 06 required file audit | PASS | Required examples, validation files, and handoff packet exist. | Required file presence. | Complete; final local certification verifies all phase certificates. |
+| Example coverage audit | PASS | All five Phase 06 examples include goal contract, context intake, direct source inspection, validation evidence, handoff, stop conditions, contradiction/knowledge gap handling, and local validation boundary sections; examples do not include product/domain facts. | Required task-mode examples and content coverage. | Complete; final local certification verifies all phase certificates. |
+| Scope/future artifact audit | PASS | No forbidden app runtime, package, script, workflow, native, Epic 2, or Epic 3 source-of-truth changes detected. | Detects forbidden app/runtime/future automation artifact changes. | Complete; final local certification verifies all phase certificates. |
+| `npm run brain:index` | PASS | Refreshed generated AI Brain index after Phase 06 artifacts and workspace updates. | AI Brain generated index freshness. | Complete; rerun after final certification report updates. |
+| `npm run brain:health` | PASS | Metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan passed with 0 errors and 0 warnings. | Metadata, memory integrity, generated freshness, local references, generated text secret scan. | Complete; rerun after final certification report updates. |
+| `git diff --check` | PASS | Diff hygiene check passed. | Diff hygiene. | Complete; rerun after final certification report updates. |
+| `bash scripts/diff-gate.sh` | PASS | Full local gate passed, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke. | Full local confidence gate for final governance/handoff work. | Complete; rerun after final certification report updates. |
 
 ## Skipped Checks
 
@@ -61,7 +61,7 @@ No required local Phase 06 checks were skipped. Remote PR checks, branch protect
 
 | Warning | Follow-up |
 | --- | --- |
-| Phase 06 implementation is local evidence only until checker and applicable certificate workflow run. | Run `MIP-E4-PHASE-06-CHECKER` next. |
+| Phase 06 implementation is local certification evidence only; publication and release gates remain separate. | Do not push, update PRs, merge, deploy, create final release certificates, or create GitHub Releases until the applicable later gates pass. |
 | Active domain contradictions and knowledge gaps remain visible and unresolved by Phase 06. | Future owners must resolve them through owner-backed source updates, not assumptions. |
 | Prior local phase certification state remains governed by active epic workspace and certificate files. | Do not claim publication readiness until certificate checks pass for the relevant `HEAD`. |
 | Native production readiness is not proven locally; no native `ios/` or `android/` project folders are present. | Use the future Expo/EAS/native validation path before native release claims. |
@@ -96,10 +96,10 @@ No required local Phase 06 checks were skipped. Remote PR checks, branch protect
 
 ## Epic 5 Readiness
 
-Epic 4 provides a local Agent Harness contract package that Epic 5 planning may consume after Phase 06 checker/certification requirements are satisfied. Epic 5 must still create its own approved goal, scope, owner/reviewer assignments, security review, data exposure statement, sandbox, secrets posture, validation plan, stop conditions, rollback/disable path, first-run review, and approval record before any automation activation.
+Epic 4 provides a local Agent Harness contract package that Epic 5 planning may consume after final local certification. Epic 5 must still create its own approved goal, scope, owner/reviewer assignments, security review, data exposure statement, sandbox, secrets posture, validation plan, stop conditions, rollback/disable path, first-run review, and approval record before any automation activation.
 
 ## Final Local Status
 
-`IMPLEMENTED_PENDING_CHECKER`.
+`CERTIFIED_LOCAL`.
 
-This report supports the next checker step. It does not certify Epic 4, permit publication, permit merge, prove release readiness, or authorize GitHub Release creation.
+This report supports local Epic 4 Agent Harness certification. It does not permit publication, permit merge, prove release readiness, or authorize GitHub Release creation.

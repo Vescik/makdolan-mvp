@@ -1,19 +1,25 @@
 # Epic 4 Acceptance
 
-## Definition Of Done
+## Local Agent Harness Definition Of Done
 
-The epic is done only when every applicable item below is complete and supported by evidence.
+The local Epic 4 Agent Harness certification is done only when every applicable item below is complete and supported by evidence.
 
-- [ ] All approved scope in `EPIC.md` is complete.
-- [ ] All phases in `PHASES.md` are complete.
-- [ ] Every phase has a local certificate with `PASS`.
+- [x] All approved local Agent Harness scope in `EPIC.md` is complete.
+- [x] All local phases in `PHASES.md` are complete.
+- [x] Every local phase has a local certificate with `PASS`.
+- [x] Documentation workspace is initialized and no longer uses template placeholders for active Phase 01 state.
+- [x] Release notes are ready for the local Agent Harness contract package.
+- [x] Rollback notes are ready for the local Agent Harness contract package.
+- [x] Final local Agent Harness certification report has `CERTIFIED`.
+
+## Publication And Release Gates
+
+These gates are required before PR update, merge, final release certification, or GitHub Release creation. They are intentionally not claimed by local Epic 4 certification.
+
 - [ ] Required GitHub PR checks passed.
 - [ ] Required remote Codex review passed.
 - [ ] Required human review passed, if applicable.
-- [x] Documentation workspace is initialized and no longer uses template placeholders for active Phase 01 state.
-- [ ] Release notes are ready.
-- [ ] Rollback notes are ready.
-- [ ] Final release certificate has `PASS`.
+- [ ] Final release certificate has `PASS` on `main` after merge.
 
 ## Required CI Checks
 
@@ -60,14 +66,14 @@ The epic is done only when every applicable item below is complete and supported
 
 | Phase | Local implementation | Local certificate | Publication readiness |
 | --- | --- | --- | --- |
-| `phase-01` | `implemented-pending-checker` | `not-certified` | `not-ready` |
-| `phase-02` | `implemented-pending-checker` | `not-certified` | `not-ready` |
-| `phase-03` | `implemented-pending-checker` | `not-certified` | `not-ready` |
-| `phase-04` | `implemented-pending-checker` | `not-certified` | `not-ready` |
-| `phase-05` | `implemented-pending-checker` | `not-certified` | `not-ready` |
-| `phase-05-5` | `implemented-pending-checker` | `certificate-pass-local` | `not-published` |
-| `phase-05-6` | `implemented-pending-checker` | `certificate-pass-local` | `not-published` |
-| `phase-06` | `implemented-pending-checker` | `certificate-pass-local` | `not-published` |
+| `phase-01` | `certified-local` | `certificate-pass-local` | `not-published` |
+| `phase-02` | `certified-local` | `certificate-pass-local` | `not-published` |
+| `phase-03` | `certified-local` | `certificate-pass-local` | `not-published` |
+| `phase-04` | `certified-local` | `certificate-pass-local` | `not-published` |
+| `phase-05` | `certified-local` | `certificate-pass-local` | `not-published` |
+| `phase-05-5` | `certified-local` | `certificate-pass-local` | `not-published` |
+| `phase-05-6` | `certified-local` | `certificate-pass-local` | `not-published` |
+| `phase-06` | `certified-local` | `certificate-pass-local` | `not-published` |
 
 ## Required Rollback Notes
 
@@ -81,7 +87,9 @@ The epic is done only when every applicable item below is complete and supported
 
 | Field | Value |
 | --- | --- |
-| Final verdict | `not-certified` |
+| Final verdict | `certified-local` |
 | Final release certificate | `certificates/final-release-certificate.json` |
-| Decision date | `not-decided` |
+| Decision date | `2026-07-04` |
 | Decision owner | `AI Brain maintainers` |
+
+Local certification does not authorize push, PR update, merge, deployment, final release certification, or GitHub Release creation.

@@ -871,8 +871,17 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/validation/epic4_certification_report.md",
+      "sizeBytes": 14711,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
-      "sizeBytes": 7972,
+      "sizeBytes": 8265,
       "categories": [
         "important",
         "doc"
@@ -881,7 +890,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
-      "sizeBytes": 7682,
+      "sizeBytes": 7629,
       "categories": [
         "important",
         "doc"
@@ -3292,7 +3301,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 262124,
+      "sizeBytes": 266140,
       "categories": [
         "important",
         "doc"
@@ -4693,7 +4702,7 @@
     },
     {
       "path": "docs/epics/epic-4/ACCEPTANCE.md",
-      "sizeBytes": 5226,
+      "sizeBytes": 5808,
       "categories": [
         "important",
         "doc"
@@ -4718,7 +4727,23 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 5057,
+      "sizeBytes": 5023,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
+      "sizeBytes": 4029,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
+      "sizeBytes": 6266,
       "categories": [
         "important"
       ],
@@ -4726,7 +4751,7 @@
     },
     {
       "path": "docs/epics/epic-4/EPIC.md",
-      "sizeBytes": 8239,
+      "sizeBytes": 8072,
       "categories": [
         "important",
         "doc"
@@ -4735,7 +4760,7 @@
     },
     {
       "path": "docs/epics/epic-4/PHASES.md",
-      "sizeBytes": 55829,
+      "sizeBytes": 56453,
       "categories": [
         "important",
         "doc"
@@ -4744,7 +4769,7 @@
     },
     {
       "path": "docs/epics/epic-4/RELEASE_NOTES.md",
-      "sizeBytes": 18373,
+      "sizeBytes": 18455,
       "categories": [
         "important",
         "doc"
@@ -5542,6 +5567,7 @@
         ".ai/brain/agent_harness/tool_use/permission_matrix.md",
         ".ai/brain/agent_harness/tool_use/README.md",
         ".ai/brain/agent_harness/tool_use/subagent_usage_rules.md",
+        ".ai/brain/agent_harness/validation/epic4_certification_report.md",
         ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
         ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
         ".ai/brain/agent_harness/validation/README.md"
@@ -5600,6 +5626,7 @@
         ".ai/brain/agent_harness/tool_use/permission_matrix.md",
         ".ai/brain/agent_harness/tool_use/README.md",
         ".ai/brain/agent_harness/tool_use/subagent_usage_rules.md",
+        ".ai/brain/agent_harness/validation/epic4_certification_report.md",
         ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
         ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
         ".ai/brain/agent_harness/validation/README.md"
@@ -6890,6 +6917,8 @@
         "docs/epics/epic-4/certificates/.gitkeep",
         "docs/epics/epic-4/certificates/phase-03-certificate.json",
         "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
+        "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
+        "docs/epics/epic-4/certificates/phase-06-certificate.json",
         "docs/epics/epic-4/EPIC.md",
         "docs/epics/epic-4/PHASES.md",
         "docs/epics/epic-4/RELEASE_NOTES.md",

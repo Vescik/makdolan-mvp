@@ -6,11 +6,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Phase number | Phase name | Goal | Expected files/components | Acceptance criteria | Required tests | Local certificate status | GitHub PR status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `phase-01` | `agent-harness-foundation` | Create the Agent Harness foundation and source contract layer. | `.ai/brain/agent_harness/README.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`; `.ai/brain/agent_harness/source_boundaries.md`; Epic 4 workspace state | Foundation docs exist, preserve Epic 3 metadata/source boundaries, defer Epic 5/Epic 7, and do not implement later phases. | `npm run brain:index`; `npm run brain:health`; `git diff --check`; `bash scripts/diff-gate.sh` when required or full-gate review runs | `not-certified` | `not-opened` |
-| `phase-02` | `goal-and-context-contracts` | Define goal contracts and Epic 3 context intake rules. | `.ai/brain/agent_harness/contracts/goal_contract.md`; `.ai/brain/agent_harness/contracts/goal_contract.schema.json`; `.ai/brain/agent_harness/contracts/context_intake_contract.md`; `.ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md`; `.ai/brain/agent_harness/examples/goal_contract_example.md`; `.ai/brain/agent_harness/examples/context_intake_example.md` | Goal fields, task classification, scope, source reads, Epic 3 intake, validation, stop/review, memory, handoff, uncertainty, and direct source inspection rules are defined. | JSON parse; `brain:search --json`; `brain:context --json`; `npm run brain:index`; `npm run brain:health`; `git diff --check` | `not-certified` | `not-opened` |
-| `phase-03` | `agent-role-contracts` | Define role contracts and tool-use boundaries. | `.ai/brain/agent_harness/roles/maker_agent.md`; `.ai/brain/agent_harness/roles/checker_agent.md`; `.ai/brain/agent_harness/roles/maintainer_agent.md`; `.ai/brain/agent_harness/roles/planner_agent.md`; `.ai/brain/agent_harness/roles/reviewer_agent.md`; `.ai/brain/agent_harness/roles/orchestrator_placeholder.md`; `.ai/brain/agent_harness/tool_use/permission_matrix.md`; `.ai/brain/agent_harness/tool_use/subagent_usage_rules.md` | Role contracts define responsibilities, inputs, allowed/prohibited actions, validation, stop/review triggers, and conservative local-first tool permissions without automation. | `brain:search --json`; `brain:context --json`; `npm run brain:index`; `npm run brain:health`; `git diff --check`; `bash scripts/diff-gate.sh` when required | `not-certified` | `not-opened` |
-| `phase-04` | `maker-checker-loops` | Define Maker/Checker loops, handoffs, and validation gates. | `.ai/brain/agent_harness/loops/maker_checker_loop.md`; `.ai/brain/agent_harness/loops/handoff_packet_contract.md`; `.ai/brain/agent_harness/loops/handoff_packet.schema.json`; `.ai/brain/agent_harness/loops/validation_loop.md`; `.ai/brain/agent_harness/loops/acceptance_gate.md`; `.ai/brain/agent_harness/loops/README.md`; `.ai/brain/agent_harness/examples/maker_checker_example.md`; `.ai/brain/agent_harness/examples/handoff_packet_example.md` | Maker/Checker states, handoff packet requirements, validation profiles, acceptance gates, blocker/warning handling, stale evidence handling, and readiness language rules are defined without automation or release overclaims. | JSON parse; `brain:context:validate`; `brain:impact:validate`; `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` when required | `not-certified` | `not-opened` |
-| `phase-05` | `escalation-orchestration-readiness` | Define escalation and Epic 5 readiness without automation. | `.ai/brain/agent_harness/escalation/stop_conditions.md`; `.ai/brain/agent_harness/escalation/escalation_matrix.md`; `.ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md`; `.ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md`; `.ai/brain/agent_harness/orchestration/automation_boundary.md`; `.ai/brain/agent_harness/risk_register.md` | Stop conditions, escalation matrix, non-executing orchestration readiness, Epic 5 handoff requirements, automation boundary, and Agent Harness risk register are defined without activation. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` because Phase 05 changes automation/release-sensitive governance language | `not-certified` | `not-opened` |
+| `phase-01` | `agent-harness-foundation` | Create the Agent Harness foundation and source contract layer. | `.ai/brain/agent_harness/README.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`; `.ai/brain/agent_harness/source_boundaries.md`; Epic 4 workspace state | Foundation docs exist, preserve Epic 3 metadata/source boundaries, defer Epic 5/Epic 7, and do not implement later phases. | `npm run brain:index`; `npm run brain:health`; `git diff --check`; `bash scripts/diff-gate.sh` when required or full-gate review runs | `certificate-pass-local` | `not-opened` |
+| `phase-02` | `goal-and-context-contracts` | Define goal contracts and Epic 3 context intake rules. | `.ai/brain/agent_harness/contracts/goal_contract.md`; `.ai/brain/agent_harness/contracts/goal_contract.schema.json`; `.ai/brain/agent_harness/contracts/context_intake_contract.md`; `.ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md`; `.ai/brain/agent_harness/examples/goal_contract_example.md`; `.ai/brain/agent_harness/examples/context_intake_example.md` | Goal fields, task classification, scope, source reads, Epic 3 intake, validation, stop/review, memory, handoff, uncertainty, and direct source inspection rules are defined. | JSON parse; `brain:search --json`; `brain:context --json`; `npm run brain:index`; `npm run brain:health`; `git diff --check` | `certificate-pass-local` | `not-opened` |
+| `phase-03` | `agent-role-contracts` | Define role contracts and tool-use boundaries. | `.ai/brain/agent_harness/roles/maker_agent.md`; `.ai/brain/agent_harness/roles/checker_agent.md`; `.ai/brain/agent_harness/roles/maintainer_agent.md`; `.ai/brain/agent_harness/roles/planner_agent.md`; `.ai/brain/agent_harness/roles/reviewer_agent.md`; `.ai/brain/agent_harness/roles/orchestrator_placeholder.md`; `.ai/brain/agent_harness/tool_use/permission_matrix.md`; `.ai/brain/agent_harness/tool_use/subagent_usage_rules.md` | Role contracts define responsibilities, inputs, allowed/prohibited actions, validation, stop/review triggers, and conservative local-first tool permissions without automation. | `brain:search --json`; `brain:context --json`; `npm run brain:index`; `npm run brain:health`; `git diff --check`; `bash scripts/diff-gate.sh` when required | `certificate-pass-local` | `not-opened` |
+| `phase-04` | `maker-checker-loops` | Define Maker/Checker loops, handoffs, and validation gates. | `.ai/brain/agent_harness/loops/maker_checker_loop.md`; `.ai/brain/agent_harness/loops/handoff_packet_contract.md`; `.ai/brain/agent_harness/loops/handoff_packet.schema.json`; `.ai/brain/agent_harness/loops/validation_loop.md`; `.ai/brain/agent_harness/loops/acceptance_gate.md`; `.ai/brain/agent_harness/loops/README.md`; `.ai/brain/agent_harness/examples/maker_checker_example.md`; `.ai/brain/agent_harness/examples/handoff_packet_example.md` | Maker/Checker states, handoff packet requirements, validation profiles, acceptance gates, blocker/warning handling, stale evidence handling, and readiness language rules are defined without automation or release overclaims. | JSON parse; `brain:context:validate`; `brain:impact:validate`; `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` when required | `certificate-pass-local` | `not-opened` |
+| `phase-05` | `escalation-orchestration-readiness` | Define escalation and Epic 5 readiness without automation. | `.ai/brain/agent_harness/escalation/stop_conditions.md`; `.ai/brain/agent_harness/escalation/escalation_matrix.md`; `.ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md`; `.ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md`; `.ai/brain/agent_harness/orchestration/automation_boundary.md`; `.ai/brain/agent_harness/risk_register.md` | Stop conditions, escalation matrix, non-executing orchestration readiness, Epic 5 handoff requirements, automation boundary, and Agent Harness risk register are defined without activation. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` because Phase 05 changes automation/release-sensitive governance language | `certificate-pass-local` | `not-opened` |
 | `phase-05-5` | `subagent-capability-delegation` | Define expanded but bounded local subagent capability and delegation contracts before final validation. | `.ai/brain/agent_harness/subagents/README.md`; `.ai/brain/agent_harness/subagents/subagent_registry.md`; `.ai/brain/agent_harness/subagents/subagent_capability_matrix.md`; `.ai/brain/agent_harness/subagents/delegation_contract.md`; `.ai/brain/agent_harness/subagents/delegation_packet.schema.json`; `.ai/brain/agent_harness/subagents/subagent_output_contract.md`; `.ai/brain/agent_harness/subagents/subagent_review_levels.md`; `.ai/brain/agent_harness/subagents/subagent_chain_policy.md`; `.ai/brain/agent_harness/subagents/subagent_escalation_rules.md`; `.ai/brain/agent_harness/subagents/subagent_examples.md` | Subagent categories, capability levels, delegation packet, output contract, review levels, chain policy, escalation rules, and examples expand local subagent usage while preserving phase scope, source authority, hard limits, and Epic 5 automation deferral. | JSON parse; required file audit; future/scope audit; `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` because Phase 05.5 changes delegation/automation-sensitive governance language | `certificate-pass-local` | `not-opened` |
 | `phase-05-6` | `dynamic-subagent-creation-policy` | Define safe temporary phase-local dynamic subagent profile creation for real capability gaps. | `.ai/brain/agent_harness/subagents/dynamic_subagent_policy.md`; `.ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json`; `.ai/brain/agent_harness/subagents/dynamic_subagent_examples.md`; subagent README, registry, capability matrix, delegation, chain, and escalation references | Dynamic subagent profiles are proposal-gated, current-phase by default, expire by default, require Checker review, require Maintainer/Governance acceptance for promotion, inherit hard limits, and cannot activate future phases, future epics, Epic 5 automation, remote/MCP/embedding/vector behavior, secrets access, publication, deployment, or release behavior. | JSON parse; examples JSON parse; required file audit; future/scope audit; `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` because Phase 05.6 changes dynamic delegation and automation-sensitive governance language | `certificate-pass-local` | `not-opened` |
 | `phase-06` | `examples-final-validation-handoff` | Add final Agent Harness task-mode examples, local validation artifacts, and Epic 5 planning handoff packet. | `.ai/brain/agent_harness/examples/planning_only_example.md`; `.ai/brain/agent_harness/examples/maker_task_example.md`; `.ai/brain/agent_harness/examples/checker_review_example.md`; `.ai/brain/agent_harness/examples/validation_gate_example.md`; `.ai/brain/agent_harness/examples/restricted_task_example.md`; `.ai/brain/agent_harness/validation/README.md`; `.ai/brain/agent_harness/validation/epic4_validation_checklist.md`; `.ai/brain/agent_harness/validation/epic4_final_validation_report.md`; `.ai/brain/agent_harness/handoff/README.md`; `.ai/brain/agent_harness/handoff/epic5_handoff_packet.md` | Examples cover planning, Maker, Checker, validation-gate, and restricted modes; final validation and handoff preserve source authority, contradictions/gaps, local-readiness limits, Epic 5 automation deferral, and Epic 7 scale deferral. | Required file audit; example coverage audit; scope/future audit; `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` because Phase 06 is final full-gate governance/handoff work | `certificate-pass-local` | `not-opened` |
@@ -23,7 +23,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `agent-harness-foundation` |
 | Goal | Create the Agent Harness foundation and source contract layer under `.ai/brain/agent_harness/`. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-checker` |
+| Status | `certified-local` |
 | Local certificate path | `certificates/phase-01-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -50,7 +50,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [x] Generated/advisory artifacts are not promoted to canonical source of truth.
 - [x] Phase 01 did not implement Phase 02 artifacts before Phase 02 approval; Phase 02 artifacts now exist under the separate Phase 02 section.
 - [x] No Epic 5 automation, scheduled/background agents, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, or autonomous SDLC behavior is introduced.
-- [ ] Phase 01 local certificate has `PASS`.
+- [x] Phase 01 local certificate has `PASS`.
 
 ### Required Tests
 
@@ -66,11 +66,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Field | Value |
 | --- | --- |
-| Status | `not-certified` |
+| Status | `certificate-pass-local` |
 | Certificate path | `certificates/phase-01-certificate.json` |
-| Certified HEAD SHA | `none` |
-| Verdict | `not-certified` |
-| Certified at | `none` |
+| Certified HEAD SHA | See `certificates/phase-01-certificate.json` `head_sha`. |
+| Verdict | `PASS` |
+| Certified at | See `certificates/phase-01-certificate.json` `created_at`. |
 
 ### GitHub PR Status
 
@@ -83,9 +83,9 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 ### Phase Notes
 
-- Phase 01 has local implementation and checker-blocker remediation in progress.
-- Phase 01 is not certified until a certificate is created, checked, and matched to the certified phase-work commit.
-- Later Epic 4 phases remain planned and must not be implemented as part of Phase 01.
+- Phase 01 has local certificate evidence with `PASS`.
+- Phase 01 remains local evidence only until publication and remote gates are run.
+- Later Epic 4 phases are implemented under their separate phase sections; Phase 01 itself does not activate automation, publication, deployment, or release behavior.
 
 ## phase-02-goal-and-context-contracts
 
@@ -95,7 +95,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `goal-and-context-contracts` |
 | Goal | Define required non-trivial task goal contracts and safe Epic 3 context intake rules. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-checker` |
+| Status | `certified-local` |
 | Local certificate path | `certificates/phase-02-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -123,7 +123,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [x] Generated Epic 3 outputs remain advisory/generated and are not promoted to canonical source of truth.
 - [x] No Phase 03, Phase 04, Phase 05, or Phase 06 artifacts are implemented beyond the two Phase 02 examples listed in the goal.
 - [x] No Epic 5 automation, scheduled/background agents, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, or autonomous SDLC behavior is introduced.
-- [ ] Phase 02 local certificate has `PASS`.
+- [x] Phase 02 local certificate has `PASS`.
 
 ### Required Tests
 
@@ -141,11 +141,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Field | Value |
 | --- | --- |
-| Status | `not-certified` |
+| Status | `certificate-pass-local` |
 | Certificate path | `certificates/phase-02-certificate.json` |
-| Certified HEAD SHA | `none` |
-| Verdict | `not-certified` |
-| Certified at | `none` |
+| Certified HEAD SHA | See `certificates/phase-02-certificate.json` `head_sha`. |
+| Verdict | `PASS` |
+| Certified at | See `certificates/phase-02-certificate.json` `created_at`. |
 
 ### GitHub PR Status
 
@@ -158,9 +158,9 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 ### Phase Notes
 
-- Phase 02 has local implementation in progress and needs checker review.
-- Phase 02 is not certified until a certificate is created, checked, and matched to the certified phase-work commit.
-- Later Epic 4 phases remain planned and must not be implemented as part of Phase 02.
+- Phase 02 has local certificate evidence with `PASS`.
+- Phase 02 remains local evidence only until publication and remote gates are run.
+- Later Epic 4 phases are implemented under their separate phase sections; Phase 02 itself does not activate automation, publication, deployment, or release behavior.
 
 ## phase-03-agent-role-contracts
 
@@ -170,7 +170,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `agent-role-contracts` |
 | Goal | Define Agent Harness role contracts and conservative local-first tool-use permissions. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-checker` |
+| Status | `certified-local` |
 | Local certificate path | `certificates/phase-03-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -203,7 +203,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [x] Contradictions, knowledge gaps, `TBD`, stale, weak, blocked, low-confidence, unknown, and missing-metadata evidence remain visible.
 - [x] Local validation is not treated as production, release, merge, PR, native, or public readiness.
 - [x] No Phase 04 loop/handoff/validation gate artifacts, Phase 05 escalation/orchestration artifacts, Phase 06 final artifacts, Epic 5 automation, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, or autonomous SDLC behavior is introduced.
-- [ ] Phase 03 local certificate has `PASS`.
+- [x] Phase 03 local certificate has `PASS`.
 
 ### Required Tests
 
@@ -220,11 +220,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Field | Value |
 | --- | --- |
-| Status | `not-certified` |
+| Status | `certificate-pass-local` |
 | Certificate path | `certificates/phase-03-certificate.json` |
-| Certified HEAD SHA | `none` |
-| Verdict | `not-certified` |
-| Certified at | `none` |
+| Certified HEAD SHA | See `certificates/phase-03-certificate.json` `head_sha`. |
+| Verdict | `PASS` |
+| Certified at | See `certificates/phase-03-certificate.json` `created_at`. |
 
 ### GitHub PR Status
 
@@ -237,9 +237,9 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 ### Phase Notes
 
-- Phase 03 has local implementation in progress and needs checker review.
-- Phase 03 is not certified until a certificate is created, checked, and matched to the certified phase-work commit.
-- Later Epic 4 phases remain planned and must not be implemented as part of Phase 03.
+- Phase 03 has local certificate evidence with `PASS`.
+- Phase 03 remains local evidence only until publication and remote gates are run.
+- Later Epic 4 phases are implemented under their separate phase sections; Phase 03 itself does not activate automation, publication, deployment, or release behavior.
 
 ## phase-04-maker-checker-loops
 
@@ -249,7 +249,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `maker-checker-loops` |
 | Goal | Define local Maker/Checker loop, handoff packet, validation loop, and acceptance gate contracts. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-checker` |
+| Status | `certified-local` |
 | Local certificate path | `certificates/phase-04-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -279,7 +279,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [x] Local validation is explicitly not production readiness, public readiness, native readiness, PR readiness, merge readiness, final release readiness, or GitHub Release approval.
 - [x] Generated/advisory output remains non-canonical unless promoted through accepted source-of-truth governance.
 - [x] No Phase 05 escalation/orchestration readiness artifacts, Phase 06 final examples/certification artifacts, Epic 5 automation, scheduled/background agents, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, new dependencies, push, PR, merge, deploy, or release behavior is introduced.
-- [ ] Phase 04 local certificate has `PASS`.
+- [x] Phase 04 local certificate has `PASS`.
 
 ### Required Tests
 
@@ -297,11 +297,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Field | Value |
 | --- | --- |
-| Status | `not-certified` |
+| Status | `certificate-pass-local` |
 | Certificate path | `certificates/phase-04-certificate.json` |
-| Certified HEAD SHA | `none` |
-| Verdict | `not-certified` |
-| Certified at | `none` |
+| Certified HEAD SHA | See `certificates/phase-04-certificate.json` `head_sha`. |
+| Verdict | `PASS` |
+| Certified at | See `certificates/phase-04-certificate.json` `created_at`. |
 
 ### GitHub PR Status
 
@@ -314,9 +314,9 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 ### Phase Notes
 
-- Phase 04 has local implementation in progress and needs checker review.
-- Phase 04 is not certified until a certificate is created, checked, and matched to the certified phase-work commit.
-- Later Epic 4 phases remain planned and must not be implemented as part of Phase 04.
+- Phase 04 has local certificate evidence with `PASS`.
+- Phase 04 remains local evidence only until publication and remote gates are run.
+- Later Epic 4 phases are implemented under their separate phase sections; Phase 04 itself does not activate automation, publication, deployment, or release behavior.
 
 ## phase-05-escalation-orchestration-readiness
 
@@ -326,7 +326,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `escalation-orchestration-readiness` |
 | Goal | Define local stop conditions, escalation, and non-executing Epic 5 orchestration readiness boundaries. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-checker` |
+| Status | `certified-local` |
 | Local certificate path | `certificates/phase-05-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -357,7 +357,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [x] Local validation is not treated as production, release, merge, PR, native, public, final release, or GitHub Release readiness.
 - [x] Epic 5 autonomous SDLC automation and Epic 7 scale infrastructure remain deferred.
 - [x] No Phase 06 final examples, final validation, final certification, final handoff packet, Epic 5 automation, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, dependencies, push, PR, merge, deploy, or release behavior is introduced.
-- [ ] Phase 05 local certificate has `PASS`.
+- [x] Phase 05 local certificate has `PASS`.
 
 ### Required Tests
 
@@ -373,11 +373,11 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Field | Value |
 | --- | --- |
-| Status | `not-certified` |
+| Status | `certificate-pass-local` |
 | Certificate path | `certificates/phase-05-certificate.json` |
-| Certified HEAD SHA | `none` |
-| Verdict | `not-certified` |
-| Certified at | `none` |
+| Certified HEAD SHA | See `certificates/phase-05-certificate.json` `head_sha`. |
+| Verdict | `PASS` |
+| Certified at | See `certificates/phase-05-certificate.json` `created_at`. |
 
 ### GitHub PR Status
 
@@ -390,8 +390,8 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 ### Phase Notes
 
-- Phase 05 has local implementation in progress and needs checker review.
-- Phase 05 is not certified until a certificate is created, checked, and matched to the certified phase-work commit.
+- Phase 05 has local certificate evidence with `PASS`.
+- Phase 05 remains local evidence only until publication and remote gates are run.
 - Phase 05 defines readiness only; it does not execute orchestration or activate automation.
 - Phase 06 final examples, final validation, and final Epic 5 handoff are implemented under the separate Phase 06 section. Phase 06 does not create final release certification or activate Epic 5 automation.
 
@@ -404,7 +404,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `subagent-capability-delegation` |
 | Goal | Expand local subagent usage through bounded categories, capability levels, delegation rules, output contracts, review levels, chain policy, and hard limits before Phase 06 final validation. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-checker` |
+| Status | `certified-local` |
 | Local certificate path | `certificates/phase-05-5-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -476,7 +476,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - Phase 05.5 has local certificate evidence with `PASS`.
 - Phase 05.5 remains local evidence only until publication and remote gates are run.
 - Phase 05.5 expands local subagent contract guidance only; it does not execute orchestration, activate automation, create background work, or approve publication/release.
-- Phase 06 final examples, final validation, final certification, and final Epic 5 handoff remain deferred.
+- Phase 06 final examples, final validation, final certification, and final Epic 5 handoff are implemented and locally certified. Final release certification remains deferred until the post-merge release-governance path.
 
 ## phase-05-6-dynamic-subagent-creation-policy
 
@@ -487,7 +487,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `dynamic-subagent-creation-policy` |
 | Goal | Define safe temporary phase-local dynamic subagent profile creation for real capability gaps while preserving existing hard limits. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-checker` |
+| Status | `certified-local` |
 | Local certificate path | `certificates/phase-05-6-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
@@ -578,7 +578,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `examples-final-validation-handoff` |
 | Goal | Add final Agent Harness task-mode examples, final local validation artifacts, and Epic 5 planning handoff packet without implementing automation. |
 | Owner | `AI Brain maintainers` |
-| Status | `implemented-pending-checker` |
+| Status | `certified-local` |
 | Local certificate path | `certificates/phase-06-certificate.json` |
 | GitHub PR URL | `not-opened` |
 
