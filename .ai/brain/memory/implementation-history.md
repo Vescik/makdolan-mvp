@@ -2768,3 +2768,34 @@ Each entry should include:
 - Supersedes: Phase 05 and Phase 05.6 handoff requirements that treated final examples, final local validation artifacts, and the Epic 5 handoff packet as future Phase 06 work.
 - Superseded by: none.
 - Memory note: Phase 06 provides local Agent Harness handoff evidence for future Epic 5 planning only. Epic 5 must still define and approve its own goal, scope, owners, review requirements, security posture, validation plan, stop conditions, rollback path, first-run review, and explicit automation approvals before any automation can run.
+
+## 2026-07-04: Epic 4 Phase 05.5-06 Certificate Gate Fixes
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-05-5-06-certificate-gate-fixes`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Updated local phase certificate checking so a committed certificate-only evidence commit may contain multiple phase certificate JSON files for the same epic when several certificate gates are being fixed together.
+- Changed: Preserved the publication hard limit that certificate evidence commits must contain only phase certificate JSON files, not source, workspace, index, script, configuration, generated build output, release, deployment, or runtime changes.
+- Changed: Updated local phase certification documentation and Epic 4 workspace status so Phase 05.5, Phase 05.6, and Phase 06 can be checked as local certificate PASS evidence while final release and remote gates remain separate.
+- Source evidence: `scripts/check-phase-certificate.sh`.
+- Source evidence: `docs/local-phase-certification.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/EPIC.md`.
+- Files or areas: local phase certification tooling, Epic 4 workspace state, release notes, AI Brain memory, AI Brain index.
+- Validation: `bash -n scripts/check-phase-certificate.sh`: PASS.
+- Validation: `git diff --check`: PASS after the tooling and workspace patch.
+- Validation: `npm run brain:index`: PASS after the tooling and workspace patch.
+- Validation: `npm run brain:health`: PASS after the tooling and workspace patch.
+- Validation: `bash scripts/diff-gate.sh`: PASS after the tooling and workspace patch.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05-5`: PASS after the certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05-6`: PASS after the certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-06`: PASS after the certificate-only evidence commit.
+- Review: This fix does not weaken source-of-truth protections, phase scope, remote gate requirements, PR requirements, branch protection, human review, final release certification, or GitHub Release rules.
+- Review: This fix does not implement Epic 5 automation, scheduled agents, background scans, worktree orchestration, automatic PR behavior, remote services, external APIs, MCP, embeddings, vector DB, deployment, release, publication, or app runtime behavior.
+- Supersedes: Phase 06 checker findings that Phase 05.5 was stale and Phase 05.6/Phase 06 certificate files were missing for local certificate checks.
+- Superseded by: none.
+- Memory note: Phase 05.5, Phase 05.6, and Phase 06 local certificate PASS evidence supports local gate cleanliness only. It does not make earlier phases, final release, PR, merge, production, public, native, or GitHub Release readiness complete.

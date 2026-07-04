@@ -65,9 +65,9 @@ The epic is done only when every applicable item below is complete and supported
 | `phase-03` | `implemented-pending-checker` | `not-certified` | `not-ready` |
 | `phase-04` | `implemented-pending-checker` | `not-certified` | `not-ready` |
 | `phase-05` | `implemented-pending-checker` | `not-certified` | `not-ready` |
-| `phase-05-5` | `implemented-pending-checker` | `not-certified` | `not-ready` |
-| `phase-05-6` | `implemented-pending-checker` | `not-certified` | `not-ready` |
-| `phase-06` | `implemented-pending-checker` | `not-certified` | `not-ready` |
+| `phase-05-5` | `implemented-pending-checker` | `certificate-pass-local` | `not-published` |
+| `phase-05-6` | `implemented-pending-checker` | `certificate-pass-local` | `not-published` |
+| `phase-06` | `implemented-pending-checker` | `certificate-pass-local` | `not-published` |
 
 ## Required Rollback Notes
 

@@ -3292,7 +3292,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 259077,
+      "sizeBytes": 262124,
       "categories": [
         "important",
         "doc"
@@ -4693,7 +4693,7 @@
     },
     {
       "path": "docs/epics/epic-4/ACCEPTANCE.md",
-      "sizeBytes": 5187,
+      "sizeBytes": 5226,
       "categories": [
         "important",
         "doc"
@@ -4726,7 +4726,7 @@
     },
     {
       "path": "docs/epics/epic-4/EPIC.md",
-      "sizeBytes": 8111,
+      "sizeBytes": 8239,
       "categories": [
         "important",
         "doc"
@@ -4735,7 +4735,7 @@
     },
     {
       "path": "docs/epics/epic-4/PHASES.md",
-      "sizeBytes": 55647,
+      "sizeBytes": 55829,
       "categories": [
         "important",
         "doc"
@@ -4744,7 +4744,7 @@
     },
     {
       "path": "docs/epics/epic-4/RELEASE_NOTES.md",
-      "sizeBytes": 17784,
+      "sizeBytes": 18373,
       "categories": [
         "important",
         "doc"
@@ -4808,7 +4808,7 @@
     },
     {
       "path": "docs/local-phase-certification.md",
-      "sizeBytes": 8350,
+      "sizeBytes": 8979,
       "categories": [
         "important",
         "doc"
@@ -5147,7 +5147,7 @@
     },
     {
       "path": "scripts/check-phase-certificate.sh",
-      "sizeBytes": 6128,
+      "sizeBytes": 6671,
       "categories": [
         "other"
       ],

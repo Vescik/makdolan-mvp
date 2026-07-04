@@ -79,6 +79,6 @@ Create the local AI Brain Agent Harness layer so future agents can use Epic 3 in
 ## Notes
 
 - Epic 3 is certified and approved as the source of local intelligence outputs for Epic 4 intake.
-- Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, and Phase 06 are implemented locally and remain pending checker/certification before publication.
+- Phase 01, Phase 02, Phase 03, Phase 04, and Phase 05 are implemented locally and remain pending complete local certification before publication. Phase 05.5, Phase 05.6, and Phase 06 have local certificate PASS evidence only; remote PR, merge, final release, and GitHub Release gates remain separate.
 - Phase 05 defines non-executing readiness only. Phase 05.5 expands local subagent contract guidance only. Phase 05.6 defines temporary phase-local dynamic subagent profiles only. Phase 06 adds examples, final local validation artifacts, and an Epic 5 planning handoff only. These phases do not activate Epic 5 automation, Epic 7 scale infrastructure, publication behavior, deployment behavior, or release behavior.
 - No branch push, PR, merge, deployment, final certificate, or GitHub Release is allowed until the applicable local and remote gates pass.

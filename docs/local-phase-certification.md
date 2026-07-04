@@ -89,7 +89,7 @@ A certificate may return `PASS` only when all of these are true:
 - Rollback notes in `docs/epics/<epic-id>/ROLLBACK.md` are updated when rollback or recovery behavior is relevant.
 - The working tree has no uncommitted changes outside the certificate file being checked.
 - If the certificate is not committed yet, `head_sha` equals current local `HEAD`.
-- If the certificate is committed for PR evidence, current local `HEAD` is a certificate-only commit and `head_sha` equals its parent commit.
+- If the certificate is committed for PR evidence, current local `HEAD` is a certificate-only commit and `head_sha` equals its parent commit. A certificate-only evidence commit may contain one or more phase certificate JSON files under the same epic workspace when multiple phases are being certified together; it must not contain source, workspace, index, script, configuration, or other non-certificate files.
 
 ## FAIL Rules
 
@@ -131,13 +131,13 @@ The checker verifies:
 - `base_branch` is `main`.
 - `verdict` is `PASS`.
 - `push_allowed` is `true`.
-- `head_sha` equals current `HEAD`, or equals the parent of current `HEAD` when current `HEAD` is a certificate-only commit.
+- `head_sha` equals current `HEAD`, or equals the parent of current `HEAD` when current `HEAD` is a certificate-only commit. A certificate-only commit may include multiple `phase-NN-certificate.json` or `phase-NN-S-certificate.json` files for the same epic, but no non-certificate files.
 - `blocking_findings` is an empty array.
 
 The checker supports two safe states:
 
 - Local pre-publication state: the certificate file may be uncommitted or modified, but it must certify the exact current `HEAD`. This lets Codex check phase work before publication.
-- PR evidence state: the certificate may be committed in a certificate-only commit. In that case, the certificate `head_sha` must equal the parent commit, and the certificate commit must change only that certificate file.
+- PR evidence state: the certificate may be committed in a certificate-only commit. In that case, the certificate `head_sha` must equal the parent commit, and the certificate commit must change only phase certificate JSON files for that epic.
 
 Any other uncommitted change blocks push readiness.
 
@@ -150,7 +150,7 @@ The checker does not create certificates, run tests, call external APIs, push to
 3. Run the relevant validation profile from `.ai/brain/governance/validation-profiles.md`.
 4. Update phase, release, rollback, and risk notes when relevant.
 5. Create or update the phase certificate for the exact current phase-work `HEAD`.
-6. To include the certificate as PR evidence, commit only the certificate file in a separate certificate commit.
+6. To include the certificate as PR evidence, commit only the certificate file in a separate certificate commit. When multiple phase certificates are being fixed for the same phase-work `HEAD`, one certificate-only evidence commit may contain those phase certificate JSON files together.
 7. Run:
 
 ```bash

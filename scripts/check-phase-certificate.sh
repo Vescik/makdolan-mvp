@@ -63,6 +63,12 @@ CURRENT_BRANCH="$(git branch --show-current)"
 
 CERT_PATH="docs/epics/${EPIC_ID}/certificates/${PHASE}-certificate.json"
 [[ -f "$CERT_PATH" ]] || fail "missing certificate file: $CERT_PATH"
+CERT_DIR="docs/epics/${EPIC_ID}/certificates"
+
+is_phase_certificate_path() {
+  local path="$1"
+  [[ "$path" =~ ^${CERT_DIR}/phase-[0-9][0-9](-[0-9]+)?-certificate\.json$ ]]
+}
 
 DIRTY_OUTSIDE_CERT=()
 CERT_DIRTY="false"
@@ -70,7 +76,9 @@ while IFS= read -r status_line; do
   [[ -n "$status_line" ]] || continue
   status_path="${status_line:3}"
   if [[ "$status_path" != "$CERT_PATH" ]]; then
-    DIRTY_OUTSIDE_CERT+=("$status_line")
+    if ! is_phase_certificate_path "$status_path"; then
+      DIRTY_OUTSIDE_CERT+=("$status_line")
+    fi
   else
     CERT_DIRTY="true"
   fi
@@ -184,7 +192,15 @@ const isCertificateOnlyCommit = () => {
   if (cert.head_sha !== parent) return false;
 
   const files = changedFiles(parent, expectedHead);
-  return files.length === 1 && files[0] === certPath;
+  const certDir = `docs/epics/${expectedEpicId}/certificates/`;
+  const isPhaseCertificate = (file) => {
+    if (!file.startsWith(certDir)) return false;
+    return /^phase-[0-9][0-9](-[0-9]+)?-certificate\.json$/.test(
+      file.slice(certDir.length),
+    );
+  };
+
+  return files.length > 0 && files.includes(certPath) && files.every(isPhaseCertificate);
 };
 
 if (certDirty === "true") {

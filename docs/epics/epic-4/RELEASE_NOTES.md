@@ -46,7 +46,7 @@ Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates th
 | Final task-mode examples | Demonstrates planning-only, Maker, Checker, validation-gate, and restricted task behavior without defining current project state or approval evidence. | `.ai/brain/agent_harness/examples/planning_only_example.md`; `.ai/brain/agent_harness/examples/maker_task_example.md`; `.ai/brain/agent_harness/examples/checker_review_example.md`; `.ai/brain/agent_harness/examples/validation_gate_example.md`; `.ai/brain/agent_harness/examples/restricted_task_example.md` |
 | Final Agent Harness validation artifacts | Defines final local checklist and validation report for Epic 4 Agent Harness. | `.ai/brain/agent_harness/validation/` |
 | Epic 5 planning handoff | Provides the final local handoff packet for Epic 5 planning without activating automation. | `.ai/brain/agent_harness/handoff/epic5_handoff_packet.md` |
-| Fractional phase certificate support | Allows local phase certificate tooling and the optional pre-push hook to recognize approved fractional phase slugs such as `phase-05-5`. | `scripts/check-phase-certificate.sh`; `scripts/hooks/pre-push`; `docs/local-phase-certification.md` |
+| Fractional and bundled phase certificate support | Allows local phase certificate tooling and the optional pre-push hook to recognize approved fractional phase slugs such as `phase-05-5`; allows a certificate-only evidence commit to contain multiple phase certificate JSON files for the same epic when fixing several certificate gates together. | `scripts/check-phase-certificate.sh`; `scripts/hooks/pre-push`; `docs/local-phase-certification.md` |
 | Epic 4 workspace state | Tracks Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, and Phase 06 implementation state without claiming certification or release readiness. | `docs/epics/epic-4/` |
 
 ## Breaking Changes
@@ -131,6 +131,9 @@ Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates th
 | `npm run brain:index` | PASS after Phase 06 changes. |
 | `git diff --check` | PASS after Phase 06 changes. |
 | `bash scripts/diff-gate.sh` | PASS after Phase 06 changes, including typecheck, lint, tests, web build, web export smoke, and static accessibility smoke. |
+| `./scripts/check-phase-certificate.sh epic-4 phase-05-5` | PASS after bundled certificate evidence fixes. |
+| `./scripts/check-phase-certificate.sh epic-4 phase-05-6` | PASS after bundled certificate evidence fixes. |
+| `./scripts/check-phase-certificate.sh epic-4 phase-06` | PASS after bundled certificate evidence fixes. |
 
 ## Release Readiness
 
@@ -138,4 +141,4 @@ Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates th
 | --- | --- |
 | Final certificate path | `certificates/final-release-certificate.json` |
 | GitHub Release allowed? | `no` |
-| Reason | `Final release certificate has not passed and Phase 01/Phase 02/Phase 03/Phase 04/Phase 05/Phase 05.5/Phase 05.6/Phase 06 are not locally certified yet.` |
+| Reason | `Final release certificate has not passed and earlier Epic 4 phase/final release certification remains incomplete. Phase 05.5, Phase 05.6, and Phase 06 have local certificate PASS evidence only; remote PR, merge, and release gates have not run.` |
