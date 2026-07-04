@@ -4,10 +4,10 @@
   "epic_id": "epic-4",
   "phase": "phase-05",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "c2722a02d0a75babc43bc136cc2c9de72b94b0b0",
+  "head_sha": "f1ec6e3b8e7cca88ade28373b73139e05ad86825",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-04T18:05:28Z",
+  "created_at": "2026-07-04T18:06:57Z",
   "summary": "Reviewed Epic 4 Phase 05 Escalation, Stop Conditions, and Orchestration Readiness. Required stop-condition, escalation, non-executing orchestration readiness, Epic 5 handoff requirement, automation boundary, and risk-register contracts are present and preserve local-only readiness boundaries.",
   "tests_run": [
     "Phase 05 required file audit: PASS; all required escalation, orchestration, and Agent Harness risk register files exist.",
