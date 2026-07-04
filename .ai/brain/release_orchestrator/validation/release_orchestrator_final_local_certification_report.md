@@ -25,9 +25,9 @@ This certification means Release Orchestrator Phases 01 through 04 are locally c
 | Phase | Scope | Required artifacts | Local result | Notes |
 | --- | --- | --- | --- | --- |
 | Phase 01 | Contracts and RAL model | Release Orchestrator contracts, policies, gates, loops, schemas, examples, validation checklists | complete | Local contract surface exists and remains policy/report only. |
-| Phase 02 | Local release candidate preflight | `scripts/check-release-candidate-preflight.mjs`, preflight policy, report schema, example, validation report | complete | Current Epic 4 preflight returns 8 expected phases, 8 certificates, 0 blockers, 2 warnings, and no remote actions. |
-| Phase 03 | Release candidate packet builder | `scripts/build-release-candidate-packet.mjs`, packet schema, example, validation report | complete | Current packet is `RAL-1`, has 10 source inputs, 8 phase certificates, 0 blockers, 2 warnings, and no remote actions allowed. |
-| Phase 04 | RAL-3 PR lifecycle policy and dry-run plan | RAL-3 policy, gate, loops, plan schema, dry-run planner, example, validation report | complete | Current plan is `RAL-3`, `dry_run=true`, has 0 blockers, 3 warnings, and forbids merge/release/deploy/secrets. |
+| Phase 02 | Local release candidate preflight | `scripts/check-release-candidate-preflight.mjs`, preflight policy, report schema, example, validation report | complete | Current Epic 4 preflight returns 8 expected phases, 8 certificates, 0 blockers, 1 expected final-certificate warning, and no remote actions. |
+| Phase 03 | Release candidate packet builder | `scripts/build-release-candidate-packet.mjs`, packet schema, example, validation report | complete | Current packet is `RAL-1`, has 10 source inputs, 8 phase certificates, 0 blockers, 1 expected final-certificate warning, and no remote actions allowed. |
+| Phase 04 | RAL-3 PR lifecycle policy and dry-run plan | RAL-3 policy, gate, loops, plan schema, dry-run planner, example, validation report | complete | Current plan is `RAL-3`, `dry_run=true`, has 0 blockers, 2 expected warnings, and forbids merge/release/deploy/secrets. |
 
 ## Artifact Matrix
 
@@ -47,9 +47,9 @@ This certification means Release Orchestrator Phases 01 through 04 are locally c
 
 | Command | Result | Evidence |
 | --- | --- | --- |
-| `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json` | PASS | `pass_with_warnings`; expected phases 8; certificates 8; blockers 0; warnings 2; `remote_actions_performed=false`. |
-| `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json` | PASS | `RAL-1`; source inputs 10; phase certificates 8; blockers 0; warnings 2; `remote_actions_allowed=0`. |
-| `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json` | PASS | `RAL-3`; `dry_run=true`; gate `dry_run_pass`; blockers 0; warnings 3; `remote_actions_executed=false`; `secrets_accessed=false`. |
+| `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json` | PASS | `pass_with_warnings`; expected phases 8; certificates 8; blockers 0; warnings 1; `remote_actions_performed=false`. |
+| `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json` | PASS | `RAL-1`; source inputs 10; phase certificates 8; blockers 0; warnings 1; `remote_actions_allowed=0`. |
+| `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json` | PASS | `RAL-3`; `dry_run=true`; gate `dry_run_pass`; blockers 0; warnings 2; `remote_actions_executed=false`; `secrets_accessed=false`. |
 | Release Orchestrator script syntax checks | PASS | `node --check` passed for preflight, packet, and RAL-3 plan scripts. |
 | Release Orchestrator schema compile | PASS | Contract and evidence JSON schemas compiled with local AJV. |
 | `npm run brain:health` | PASS | AI Brain health check passed with 0 errors and 0 warnings. |
@@ -94,6 +94,8 @@ This certification means Release Orchestrator Phases 01 through 04 are locally c
 
 Release Orchestrator is locally certified for Epic 4 release preparation handoff with warnings. This means local evidence generation, packet planning, and RAL-3 dry-run planning are ready for checker review and controlled next-step planning.
 
+Local git alignment has been completed. Release Orchestrator artifacts are committed on the local `epic/epic-4-agent-harness` branch and the current worktree is clean.
+
 It does not mean Epic 4 is ready to push, open or update a PR, merge, run final certification, store a final certificate, create a GitHub Release, deploy, release native builds, or perform production/public release actions.
 
 ## Remaining Blockers
@@ -102,11 +104,16 @@ None for local Release Orchestrator Phase 05 certification.
 
 ## Remaining Warnings
 
-- Working tree has uncommitted Release Orchestrator artifacts. This is allowed for local certification but must be resolved before publication or PR lifecycle actions.
 - `final-release-certificate.json` is absent, expected before post-merge final certification and storage.
 - Future RAL-3 execution requires a separate explicit approval profile and gate pass.
 - Remote PR checks, branch protection, remote Codex review, and human review have not run in this local certification.
 - `bash scripts/diff-gate.sh` runs `npm run build:web`; Expo reported loading `.env.local` and exporting the `OPENAI_API_KEY` variable name. No secret value was printed, copied, or persisted in generated reports.
+
+## Resolved Cleanup Items
+
+- Dirty worktree warning resolved by committing Release Orchestrator artifacts locally.
+- Untracked Release Orchestrator files resolved by committing them locally.
+- Live preflight, packet, and RAL-3 plan outputs no longer include the dirty-worktree warning.
 
 ## Next Step Recommendation
 

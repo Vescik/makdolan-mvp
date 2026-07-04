@@ -24,6 +24,7 @@ Metadata:
 - Epic 4 local preflight currently maps 8 expected phases to local PASS certificates.
 - Release notes, rollback notes, risk register, acceptance, and certificate evidence are available locally for packet generation.
 - RAL-3 PR lifecycle planning can be reviewed as dry-run evidence.
+- Release Orchestrator artifacts have been committed locally and the worktree is clean after post-commit validation.
 
 ## What Remains Blocked
 
