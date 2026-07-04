@@ -282,6 +282,28 @@ Key files:
 Key files:
 - `.ai/brain/README.md`
 
+### `.ai/brain/release_orchestrator`
+
+- Files: 44
+- Source: 0
+- Tests: 0
+- Docs: 37
+- Configs: 2
+
+Key files:
+- `.ai/brain/release_orchestrator/contracts/deployment_contract.md`
+- `.ai/brain/release_orchestrator/contracts/release_goal_contract.md`
+- `.ai/brain/release_orchestrator/contracts/release_goal_contract.schema.json`
+- `.ai/brain/release_orchestrator/contracts/remote_action_contract.md`
+- `.ai/brain/release_orchestrator/evidence/pr_lifecycle_plan.schema.json`
+- `.ai/brain/release_orchestrator/evidence/release_audit_log.schema.json`
+- `.ai/brain/release_orchestrator/evidence/release_candidate_packet.schema.json`
+- `.ai/brain/release_orchestrator/evidence/release_candidate_preflight_report.schema.json`
+- `.ai/brain/release_orchestrator/evidence/remote_action_log.schema.json`
+- `.ai/brain/release_orchestrator/examples/blocked_release_example.md`
+- `.ai/brain/release_orchestrator/examples/ral3_autonomous_pr_lifecycle_example.md`
+- `.ai/brain/release_orchestrator/examples/release_candidate_packet_example.md`
+
 ### `.ai/brain/reviews`
 
 - Files: 9
@@ -940,25 +962,25 @@ Key files:
 
 ### `scripts`
 
-- Files: 13
-- Source: 5
+- Files: 16
+- Source: 8
 - Tests: 0
 - Docs: 0
 - Configs: 0
 
 Key files:
 - `scripts/aggregate-epic-release-readiness.mjs`
+- `scripts/build-release-candidate-packet.mjs`
 - `scripts/check-epic-publication-readiness.mjs`
 - `scripts/check-phase-certificate.sh`
+- `scripts/check-release-candidate-preflight.mjs`
 - `scripts/codex-loop.sh`
 - `scripts/collect-context.sh`
 - `scripts/diff-gate.sh`
 - `scripts/hooks/pre-push`
 - `scripts/install-hooks.sh`
 - `scripts/lint-workflows.mjs`
-- `scripts/smoke-accessibility-static.mjs`
-- `scripts/smoke-web-export.mjs`
-- `scripts/start-epic.sh`
+- `scripts/plan-ral3-pr-lifecycle.mjs`
 
 ### `src/domain/recommendations`
 

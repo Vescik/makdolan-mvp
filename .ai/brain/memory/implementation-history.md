@@ -2870,3 +2870,139 @@ Each entry should include:
 - Supersedes: Release-process checker blockers that the aggregation report was missing and `.github/workflows/final-epic-certification.yml` silently ignored fractional phase certificates.
 - Superseded by: none.
 - Memory note: Before Epic 4 release preparation, run `npm run epic:release-readiness -- --epic-id epic-4` and resolve any aggregation blockers. Final release certification and GitHub Release creation remain separate manual workflow gates after merge to `main`.
+
+## 2026-07-04: Release Orchestrator Phase 01 Contracts And Autonomy Profiles
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase-01-contracts`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added `.ai/brain/release_orchestrator/` as the local contract surface for future policy-bounded autonomous release orchestration.
+- Changed: Added release goal, remote action, and deployment contracts, plus release autonomy levels 0 through 7.
+- Changed: Marked Level 3, autonomous PR lifecycle, as the first recommended future target while keeping merge, final certification, GitHub Release, deployment, native release, production actions, branch protection changes, and secret access disabled unless a later approved autonomy profile explicitly allows them.
+- Changed: Added remote action, approval profile, emergency stop, rollback, gate matrix, PR, merge, final certification, GitHub Release, deployment, release loop, CI repair loop, rollback loop, post-release learning, evidence schema, example, and validation checklist artifacts.
+- Changed: Registered Release Orchestrator in the AI Brain source-of-truth map as a local contract authority that does not override epic branch delivery, automation activation, workflow gates, final certification, GitHub Release requirements, deployment contracts, or human approval requirements.
+- Changed: Tightened Release Orchestrator JSON schemas so required safety evidence arrays such as approvals, preconditions, post-action verification, rollback/stop paths, gate results, allowed actions, forbidden actions, and audit entries cannot be empty where policy requires evidence.
+- Changed: Aligned Release Orchestrator JSON schemas with the repository's locally available AJV draft support for schema compile validation.
+- Source evidence: `.ai/brain/release_orchestrator/README.md`.
+- Source evidence: `.ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.md`.
+- Source evidence: `.ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml`.
+- Source evidence: `.ai/brain/release_orchestrator/contracts/`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/`.
+- Source evidence: `.ai/brain/release_orchestrator/gates/`.
+- Source evidence: `.ai/brain/release_orchestrator/loops/`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/`.
+- Source evidence: `.ai/brain/release_orchestrator/examples/`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Files or areas: Release Orchestrator local contracts, AI Brain memory, AI Brain index.
+- Validation: JSON parse for `.ai/brain/release_orchestrator/contracts/*.schema.json` and `.ai/brain/release_orchestrator/evidence/*.schema.json`: PASS during implementation.
+- Validation: AJV schema compile for `.ai/brain/release_orchestrator/contracts/*.schema.json` and `.ai/brain/release_orchestrator/evidence/*.schema.json`: PASS after schema draft alignment.
+- Validation: YAML parse for `.ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml`: PASS during implementation.
+- Validation: `npm run brain:index`: PASS after adding Release Orchestrator Phase 01 contracts.
+- Validation: `npm run brain:health`: PASS after adding Release Orchestrator Phase 01 contracts.
+- Validation: `git diff --check`: PASS after adding Release Orchestrator Phase 01 contracts.
+- Review: Contracts are local governance artifacts only and do not execute release actions, push, open PRs, merge, deploy, create GitHub Releases, run release workflows, access secrets, activate scheduled/background automation, create worktrees, or introduce remote/API/MCP/embedding/vector behavior.
+- Review: Local validation and future release candidate packets remain evidence only; they do not prove production, native, public, merge, final certification, deployment, or GitHub Release readiness.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: Future planning should use `MIP-RELEASE-ORCHESTRATOR-PHASE-01-CHECKER` before treating these contracts as accepted. Later implementation phases must define concrete approval profiles and remote action execution separately before any remote action can occur.
+
+## 2026-07-04: Release Orchestrator Phase 02 Local Preflight
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase02-preflight`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added local-only release candidate preflight policy, report schema, script, example, npm entrypoint, and Phase 02 validation report for Release Orchestrator.
+- Changed: The preflight script reads local epic workspace docs and phase certificates, supports fractional phases such as `phase-05-5` and `phase-05-6`, separates local, PR, merge, final certification, GitHub Release, and deployment readiness, and always reports `remote_actions_performed=false`.
+- Changed: Missing `final-release-certificate.json` is reported as `not_created_expected_post_merge_final_gate`, not a local preflight blocker.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_candidate_preflight_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/release_candidate_preflight_report.schema.json`.
+- Source evidence: `scripts/check-release-candidate-preflight.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/examples/release_candidate_preflight_example.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/phase02_release_candidate_preflight_report.md`.
+- Validation: `node --check scripts/check-release-candidate-preflight.mjs`: PASS during implementation.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS during implementation with 8 expected phases, 8 certificates, fractional phases detected, 0 blockers, and `remote_actions_performed=false`.
+- Validation: additional AI Brain and diff hygiene validation is recorded in the Phase 02 validation report.
+- Review: Phase 02 checker required next; current implementation remains local-only and report-only until checker acceptance.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run `MIP-RELEASE-ORCHESTRATOR-PHASE-02-CHECKER`.
+
+## 2026-07-04: Release Orchestrator Phase 03 Candidate Packet Builder
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase03-candidate-packet`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added a local Release Candidate Packet Builder that consumes Phase 02 preflight JSON and summarizes local epic release notes, rollback notes, risk register, phase certificate matrix, readiness boundaries, approval requirements, and remote-action prohibitions.
+- Changed: Updated `release_candidate_packet.schema.json` to the Phase 03 packet contract with RAL, source inputs, preflight summary, certificate matrix, local validation summary, document summaries, readiness boundaries, workflow authority notes, blockers, warnings, approval requirements, and metadata fields.
+- Changed: Added `release:candidate` npm script and a template example for packet output.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/release_candidate_packet.schema.json`.
+- Source evidence: `scripts/build-release-candidate-packet.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/examples/release_candidate_packet_example.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/phase03_release_candidate_packet_report.md`.
+- Validation: pending during initial entry; final command results are recorded in the Phase 03 validation report.
+- Review: Phase 03 checker required next; current implementation remains local-only and report-only until checker acceptance.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run `MIP-RELEASE-ORCHESTRATOR-PHASE-03-CHECKER`.
+
+## 2026-07-04: Release Orchestrator Phase 04 RAL-3 PR Lifecycle Dry-Run
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase04-ral3-pr-lifecycle`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added RAL-3 Autonomous PR Lifecycle policy, PR lifecycle gate, autonomous PR loop, CI repair loop, PR lifecycle plan schema, dry-run planner script, npm entrypoint, example, and Phase 04 validation report.
+- Changed: The dry-run planner consumes the Phase 03 Release Candidate Packet and emits planned PR lifecycle actions only, with push, PR open/update, CI monitoring, and scoped CI repair marked as future planned actions and merge, final certification, GitHub Release, deployment, native release, production actions, branch protection changes, and secret access marked forbidden.
+- Source evidence: `.ai/brain/release_orchestrator/policies/ral3_autonomous_pr_lifecycle_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/gates/ral3_pr_lifecycle_gate.md`.
+- Source evidence: `.ai/brain/release_orchestrator/loops/ral3_autonomous_pr_lifecycle_loop.md`.
+- Source evidence: `.ai/brain/release_orchestrator/loops/ral3_ci_repair_loop.md`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/pr_lifecycle_plan.schema.json`.
+- Source evidence: `scripts/plan-ral3-pr-lifecycle.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/examples/ral3_autonomous_pr_lifecycle_example.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/phase04_ral3_pr_lifecycle_report.md`.
+- Validation: `node --check scripts/plan-ral3-pr-lifecycle.mjs`: PASS during implementation.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS during implementation with `RAL-3`, dry-run mode, 0 blockers, planned PR lifecycle actions, forbidden merge/release/deploy actions, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: `pr_lifecycle_plan.schema.json` parse, AJV compile, and current plan validation: PASS during implementation.
+- Validation: `npm run brain:health`: PASS after adding Phase 04 artifacts.
+- Validation: `npm run brain:index`: PASS after adding Phase 04 artifacts.
+- Validation: `git diff --check`: PASS after adding Phase 04 artifacts.
+- Review: Phase 04 checker required next; current implementation remains policy-only and dry-run-only until checker acceptance.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run `MIP-RELEASE-ORCHESTRATOR-PHASE-04-CHECKER`.
+
+## 2026-07-04: Release Orchestrator Phase 05 Final Local Certification
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase05-final-local-certification`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added final local Release Orchestrator certification report and Epic 4 release-prep handoff.
+- Changed: Validated Release Orchestrator Phases 01 through 04 as locally complete for controlled release-prep handoff while preserving boundaries that block push, PR update, merge, final certification, GitHub Release, deployment, native release, production actions, and secret access.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md`.
+- Source evidence: `scripts/check-release-candidate-preflight.mjs`.
+- Source evidence: `scripts/build-release-candidate-packet.mjs`.
+- Source evidence: `scripts/plan-ral3-pr-lifecycle.mjs`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS during implementation with 8 expected phases, 8 certificates, 0 blockers, 2 warnings, and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS during implementation with `RAL-1`, 0 blockers, 2 warnings, and `remote_actions_allowed=0`.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS during implementation with `RAL-3`, `dry_run=true`, 0 blockers, 3 warnings, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: final AI Brain, index, diff hygiene, and diff-gate results are recorded in the final local certification report.
+- Review: Final checker required next; this is local certification and release-prep handoff only, not final release readiness.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run `MIP-RELEASE-ORCHESTRATOR-FINAL-CHECKER`.

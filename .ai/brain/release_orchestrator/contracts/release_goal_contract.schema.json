@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://makdolan.local/ai/brain/release_orchestrator/contracts/release_goal_contract.schema.json",
+  "title": "Makdolan Release Goal Contract",
+  "description": "Local schema for a policy-bounded release goal. This schema does not execute release actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "release_goal_id",
+    "epic_id",
+    "objective",
+    "requested_autonomy_level",
+    "autonomy_profile_id",
+    "allowed_actions",
+    "forbidden_actions",
+    "required_gates",
+    "source_files_required",
+    "validation_commands",
+    "remote_action_policy_ref",
+    "approval_profile_ref",
+    "emergency_stop_ref",
+    "rollback_policy_ref",
+    "audit_log_path",
+    "human_approvals",
+    "readiness_boundaries",
+    "stop_conditions"
+  ],
+  "properties": {
+    "release_goal_id": { "type": "string", "minLength": 1 },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1 },
+    "requested_autonomy_level": { "type": "integer", "minimum": 0, "maximum": 7 },
+    "autonomy_profile_id": { "type": "string", "minLength": 1 },
+    "allowed_actions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/action" },
+      "minItems": 1
+    },
+    "forbidden_actions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/action" },
+      "minItems": 1
+    },
+    "required_gates": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/gate" },
+      "minItems": 1
+    },
+    "source_files_required": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "validation_commands": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "remote_action_policy_ref": { "type": "string", "minLength": 1 },
+    "approval_profile_ref": { "type": "string", "minLength": 1 },
+    "emergency_stop_ref": { "type": "string", "minLength": 1 },
+    "rollback_policy_ref": { "type": "string", "minLength": 1 },
+    "audit_log_path": { "type": "string", "minLength": 1 },
+    "human_approvals": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/approval" },
+      "minItems": 1
+    },
+    "readiness_boundaries": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    }
+  },
+  "definitions": {
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "scope", "requires_gate"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1 },
+        "requires_gate": { "type": "string", "minLength": 1 }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required_result"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "required_result": { "type": "string", "enum": ["PASS", "APPROVED", "GREEN"] }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner_role", "approval_scope", "required_before"],
+      "properties": {
+        "owner_role": { "type": "string", "minLength": 1 },
+        "approval_scope": { "type": "string", "minLength": 1 },
+        "required_before": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

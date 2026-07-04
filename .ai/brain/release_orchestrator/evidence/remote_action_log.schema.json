@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://makdolan.local/ai/brain/release_orchestrator/evidence/remote_action_log.schema.json",
+  "title": "Remote Action Log",
+  "description": "Required log shape for any future remote release action. Logs must not contain secrets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action_log_id",
+    "release_goal_id",
+    "autonomy_profile_id",
+    "autonomy_level",
+    "action",
+    "actor",
+    "preconditions",
+    "gate_result",
+    "command_or_surface",
+    "result",
+    "post_action_verification",
+    "rollback_or_stop_path",
+    "timestamp",
+    "blockers"
+  ],
+  "properties": {
+    "action_log_id": { "type": "string", "minLength": 1 },
+    "release_goal_id": { "type": "string", "minLength": 1 },
+    "autonomy_profile_id": { "type": "string", "minLength": 1 },
+    "autonomy_level": { "type": "integer", "minimum": 0, "maximum": 7 },
+    "action": { "type": "string", "minLength": 1 },
+    "actor": { "type": "string", "minLength": 1 },
+    "preconditions": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "gate_result": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED"] },
+    "command_or_surface": { "type": "string", "minLength": 1 },
+    "result": { "type": "string", "enum": ["NOT_RUN", "PASS", "FAIL", "BLOCKED"] },
+    "post_action_verification": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "rollback_or_stop_path": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "timestamp": { "type": "string", "minLength": 10 },
+    "blockers": { "type": "array", "items": { "type": "string" } }
+  }
+}

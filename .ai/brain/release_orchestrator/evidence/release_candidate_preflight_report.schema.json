@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://makdolan.local/ai/brain/release_orchestrator/evidence/release_candidate_preflight_report.schema.json",
+  "title": "Release Candidate Preflight Report",
+  "description": "Local-only dry-run report for release candidate evidence. It does not approve push, PR update, merge, final certification, GitHub Release creation, deployment, or production release.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_id",
+    "generated_at",
+    "epic_id",
+    "branch",
+    "target_branch",
+    "target_version",
+    "ral",
+    "expected_phases",
+    "certificate_matrix",
+    "docs_status",
+    "local_validation_status",
+    "readiness_boundaries",
+    "blockers",
+    "warnings",
+    "final_certificate_status",
+    "workflow_authority_notes",
+    "remote_actions_performed",
+    "suggested_next_actions",
+    "metadata_missing"
+  ],
+  "properties": {
+    "report_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "branch": { "type": ["string", "null"] },
+    "target_branch": { "type": "string", "minLength": 1 },
+    "target_version": { "type": "string", "minLength": 1 },
+    "ral": { "type": "string", "enum": ["RAL-0", "RAL-1", "RAL-2", "RAL-3"] },
+    "expected_phases": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^phase-[0-9][0-9](-[0-9]+)?$" },
+      "minItems": 1
+    },
+    "certificate_matrix": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/certificateMatrixEntry" },
+      "minItems": 1
+    },
+    "docs_status": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/docStatus" },
+      "minItems": 1
+    },
+    "local_validation_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "checks", "notes"],
+      "properties": {
+        "status": { "type": "string", "enum": ["pass", "pass_with_warnings", "blocked"] },
+        "checks": { "type": "array", "items": { "$ref": "#/definitions/localCheck" }, "minItems": 1 },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "readiness_boundaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_readiness",
+        "pr_readiness",
+        "merge_readiness",
+        "final_certification_readiness",
+        "github_release_readiness",
+        "deployment_readiness"
+      ],
+      "properties": {
+        "local_readiness": { "$ref": "#/definitions/localReadinessStatus" },
+        "pr_readiness": { "$ref": "#/definitions/gatedReadinessStatus" },
+        "merge_readiness": { "$ref": "#/definitions/gatedReadinessStatus" },
+        "final_certification_readiness": { "$ref": "#/definitions/gatedReadinessStatus" },
+        "github_release_readiness": { "$ref": "#/definitions/gatedReadinessStatus" },
+        "deployment_readiness": { "$ref": "#/definitions/gatedReadinessStatus" }
+      }
+    },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "final_certificate_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "status", "is_blocker", "notes"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["not_created_expected_post_merge_final_gate", "present_requires_authoritative_main_validation"]
+        },
+        "is_blocker": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "workflow_authority_notes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "remote_actions_performed": { "type": "boolean", "const": false },
+    "suggested_next_actions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "metadata_missing": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "definitions": {
+    "certificateMatrixEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "certificate_path", "status", "verdict", "push_allowed", "head_sha", "notes"],
+      "properties": {
+        "phase": { "type": "string", "pattern": "^phase-[0-9][0-9](-[0-9]+)?$" },
+        "certificate_path": { "type": ["string", "null"] },
+        "status": { "type": "string", "enum": ["pass", "blocked", "missing"] },
+        "verdict": { "type": ["string", "null"] },
+        "push_allowed": { "type": ["boolean", "null"] },
+        "head_sha": { "type": ["string", "null"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "docStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "status", "notes"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["present", "missing", "empty", "placeholder"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "localCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "evidence"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["pass", "warning", "blocked", "not_run"] },
+        "evidence": { "type": "string", "minLength": 1 }
+      }
+    },
+    "localReadinessStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "authority", "notes"],
+      "properties": {
+        "status": { "type": "string", "enum": ["ready", "ready_with_warnings", "not_ready", "blocked", "not_assessed"] },
+        "authority": { "type": "string", "minLength": 1 },
+        "notes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "gatedReadinessStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "authority", "notes"],
+      "properties": {
+        "status": { "type": "string", "enum": ["not_ready", "blocked", "not_assessed"] },
+        "authority": { "type": "string", "minLength": 1 },
+        "notes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    }
+  }
+}
