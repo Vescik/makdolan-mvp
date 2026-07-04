@@ -1,0 +1,45 @@
+{
+  "certificate_type": "local_phase_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-4",
+  "phase": "phase-05",
+  "branch": "epic/epic-4-agent-harness",
+  "head_sha": "3d819fcc9b93a06756e63e632c1d3c2e1716e460",
+  "base_branch": "main",
+  "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
+  "created_at": "2026-07-04T17:34:20Z",
+  "summary": "Reviewed Epic 4 Phase 05 Escalation, Stop Conditions, and Orchestration Readiness. Required stop-condition, escalation, non-executing orchestration readiness, Epic 5 handoff requirement, automation boundary, and risk-register contracts are present and preserve local-only readiness boundaries.",
+  "tests_run": [
+    "Phase 05 required file audit: PASS; all required escalation, orchestration, and Agent Harness risk register files exist.",
+    "Phase 05 escalation/orchestration audit: PASS; stop, escalation, security, secrets, production, automation, non-executing readiness, Epic 5 handoff, and risk terms are present.",
+    "Phase 05 future/scope audit: PASS; no Epic 5 automation, remote services, MCP, embeddings, vector DB, app runtime, dependency, workflow, deployment, release, or PR behavior changed.",
+    "npm run brain:index: PASS; refreshed AI Brain index.",
+    "npm run brain:health: PASS; 0 errors and 0 warnings.",
+    "git diff --check: PASS.",
+    "bash scripts/diff-gate.sh: PASS; diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed."
+  ],
+  "files_reviewed": [
+    "AGENTS.md",
+    ".ai/brain/agent_harness/escalation/README.md",
+    ".ai/brain/agent_harness/escalation/stop_conditions.md",
+    ".ai/brain/agent_harness/escalation/escalation_matrix.md",
+    ".ai/brain/agent_harness/orchestration/README.md",
+    ".ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md",
+    ".ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md",
+    ".ai/brain/agent_harness/orchestration/automation_boundary.md",
+    ".ai/brain/agent_harness/risk_register.md",
+    ".ai/brain/governance/security-preflight.md",
+    ".ai/brain/governance/build-loop-subagent-policy.md",
+    "docs/epics/epic-4/EPIC.md",
+    "docs/epics/epic-4/PHASES.md",
+    "docs/epics/epic-4/ACCEPTANCE.md",
+    "docs/epics/epic-4/RISK_REGISTER.md"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "This local phase certificate is advisory publication evidence only. It does not replace GitHub Actions, remote Codex review, branch protection, human review, merge gates, final release certification, or GitHub Release gates.",
+    "Phase 05 defines non-executing readiness only. It does not activate orchestration or automation.",
+    "No Epic 5 automation, scheduled/background agents, worktree orchestration, automatic PR creation, remote services, MCP, embeddings, vector DB, deployment, release, publication, or app runtime behavior is introduced."
+  ],
+  "push_allowed": true
+}

@@ -1,0 +1,44 @@
+{
+  "certificate_type": "local_phase_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-4",
+  "phase": "phase-02",
+  "branch": "epic/epic-4-agent-harness",
+  "head_sha": "3d819fcc9b93a06756e63e632c1d3c2e1716e460",
+  "base_branch": "main",
+  "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
+  "created_at": "2026-07-04T17:34:20Z",
+  "summary": "Reviewed Epic 4 Phase 02 Goal Contracts and Epic 3 Context Intake. Required goal contract, schema, context intake contract, intake checklist, and examples are present; direct source inspection, generated/advisory handling, validation, stop/review, memory, handoff, contradiction, and gap rules are preserved.",
+  "tests_run": [
+    "JSON parse for .ai/brain/agent_harness/contracts/goal_contract.schema.json: PASS.",
+    "Phase 02 goal/context audit: PASS; objective, task type, scope, source reads, validation, stop conditions, human review, memory, handoff, safe_to_proceed, and human_review_required terms are present.",
+    "Epic 3 schema parse audit: PASS; context_packet.schema.json, retrieval_record.schema.json, and impact_report.schema.json parsed.",
+    "npm run brain:index: PASS; refreshed AI Brain index.",
+    "npm run brain:health: PASS; 0 errors and 0 warnings.",
+    "git diff --check: PASS.",
+    "bash scripts/diff-gate.sh: PASS; diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed."
+  ],
+  "files_reviewed": [
+    "AGENTS.md",
+    ".ai/brain/agent_harness/contracts/goal_contract.md",
+    ".ai/brain/agent_harness/contracts/goal_contract.schema.json",
+    ".ai/brain/agent_harness/contracts/context_intake_contract.md",
+    ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
+    ".ai/brain/agent_harness/examples/goal_contract_example.md",
+    ".ai/brain/agent_harness/examples/context_intake_example.md",
+    ".ai/brain/intelligence/handoff/epic_4_handoff_packet.md",
+    ".ai/brain/intelligence/context/context_packet.schema.json",
+    ".ai/brain/intelligence/retrieval/retrieval_record.schema.json",
+    ".ai/brain/intelligence/impact/impact_report.schema.json",
+    "docs/epics/epic-4/EPIC.md",
+    "docs/epics/epic-4/PHASES.md",
+    "docs/epics/epic-4/ACCEPTANCE.md"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "This local phase certificate is advisory publication evidence only. It does not replace GitHub Actions, remote Codex review, branch protection, human review, merge gates, final release certification, or GitHub Release gates.",
+    "Generated Epic 3 outputs remain advisory/generated and do not replace direct source inspection.",
+    "No Epic 5 automation, scheduled/background agents, worktree orchestration, automatic PR creation, remote services, MCP, embeddings, vector DB, deployment, release, publication, or app runtime behavior is introduced."
+  ],
+  "push_allowed": true
+}
