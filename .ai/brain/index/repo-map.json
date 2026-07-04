@@ -49,6 +49,7 @@
     "smoke:web-export": "node scripts/smoke-web-export.mjs",
     "smoke:a11y-static": "node scripts/smoke-accessibility-static.mjs",
     "epic:preflight": "node scripts/check-epic-publication-readiness.mjs",
+    "epic:release-readiness": "node scripts/aggregate-epic-release-readiness.mjs",
     "brain:context": "node .ai/brain/scripts/create-context-pack.mjs",
     "brain:index": "node .ai/brain/scripts/create-repo-index.mjs",
     "brain:search": "node .ai/brain/scripts/search-brain.mjs",
@@ -3301,7 +3302,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 266140,
+      "sizeBytes": 269553,
       "categories": [
         "important",
         "doc"
@@ -4153,7 +4154,7 @@
     },
     {
       "path": ".github/workflows/final-epic-certification.yml",
-      "sizeBytes": 20426,
+      "sizeBytes": 21783,
       "categories": [
         "config"
       ],
@@ -4782,6 +4783,15 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/epic-4/certificates/release-readiness-aggregation-report.md",
+      "sizeBytes": 2380,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/epic-4/EPIC.md",
       "sizeBytes": 8072,
       "categories": [
@@ -4801,7 +4811,7 @@
     },
     {
       "path": "docs/epics/epic-4/RELEASE_NOTES.md",
-      "sizeBytes": 18455,
+      "sizeBytes": 19147,
       "categories": [
         "important",
         "doc"
@@ -4828,7 +4838,7 @@
     },
     {
       "path": "docs/epics/README.md",
-      "sizeBytes": 2476,
+      "sizeBytes": 3297,
       "categories": [
         "important",
         "doc",
@@ -4865,7 +4875,7 @@
     },
     {
       "path": "docs/local-phase-certification.md",
-      "sizeBytes": 8979,
+      "sizeBytes": 10192,
       "categories": [
         "important",
         "doc"
@@ -5093,7 +5103,7 @@
     },
     {
       "path": "package.json",
-      "sizeBytes": 2227,
+      "sizeBytes": 2310,
       "categories": [
         "important",
         "config"
@@ -5193,6 +5203,14 @@
         "config"
       ],
       "module": "README.md"
+    },
+    {
+      "path": "scripts/aggregate-epic-release-readiness.mjs",
+      "sizeBytes": 14099,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
     },
     {
       "path": "scripts/check-epic-publication-readiness.mjs",
@@ -6955,6 +6973,7 @@
         "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
         "docs/epics/epic-4/certificates/phase-05-certificate.json",
         "docs/epics/epic-4/certificates/phase-06-certificate.json",
+        "docs/epics/epic-4/certificates/release-readiness-aggregation-report.md",
         "docs/epics/epic-4/EPIC.md",
         "docs/epics/epic-4/PHASES.md",
         "docs/epics/epic-4/RELEASE_NOTES.md",
@@ -6985,6 +7004,7 @@
         "docs/epics/epic-3/RISK_REGISTER.md",
         "docs/epics/epic-3/ROLLBACK.md",
         "docs/epics/epic-4/ACCEPTANCE.md",
+        "docs/epics/epic-4/certificates/release-readiness-aggregation-report.md",
         "docs/epics/epic-4/EPIC.md",
         "docs/epics/epic-4/PHASES.md",
         "docs/epics/epic-4/RELEASE_NOTES.md",
@@ -7257,6 +7277,7 @@
     {
       "name": "scripts",
       "files": [
+        "scripts/aggregate-epic-release-readiness.mjs",
         "scripts/check-epic-publication-readiness.mjs",
         "scripts/check-phase-certificate.sh",
         "scripts/codex-loop.sh",
@@ -7271,6 +7292,7 @@
         "scripts/verify-local.sh"
       ],
       "sourceFiles": [
+        "scripts/aggregate-epic-release-readiness.mjs",
         "scripts/check-epic-publication-readiness.mjs",
         "scripts/lint-workflows.mjs",
         "scripts/smoke-accessibility-static.mjs",

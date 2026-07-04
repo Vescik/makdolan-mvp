@@ -17,6 +17,7 @@
     "smoke:web-export": "node scripts/smoke-web-export.mjs",
     "smoke:a11y-static": "node scripts/smoke-accessibility-static.mjs",
     "epic:preflight": "node scripts/check-epic-publication-readiness.mjs",
+    "epic:release-readiness": "node scripts/aggregate-epic-release-readiness.mjs",
     "brain:context": "node .ai/brain/scripts/create-context-pack.mjs",
     "brain:index": "node .ai/brain/scripts/create-repo-index.mjs",
     "brain:search": "node .ai/brain/scripts/search-brain.mjs",

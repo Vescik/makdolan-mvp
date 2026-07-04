@@ -123,19 +123,43 @@ jobs:
             }
           }
 
-          const certFiles = fs.readdirSync(certDir)
-            .filter((name) => /^phase-\d+-certificate\.json$/.test(name))
-            .sort()
-            .map((name) => path.join(certDir, name));
+          const phasesPath = path.join(epicDir, "PHASES.md");
+          const phasesText = fs.readFileSync(phasesPath, "utf8");
+          const expectedPhases = [
+            ...new Set(
+              [...phasesText.matchAll(/^\| `(phase-[0-9][0-9](?:-[0-9]+)?)` \|/gm)].map(
+                (match) => match[1],
+              ),
+            ),
+          ];
 
-          if (certFiles.length === 0) {
-            fail(`No phase certificates found in ${certDir}`);
+          if (expectedPhases.length === 0) {
+            fail(`No expected phases found in ${phasesPath}`);
+          }
+
+          const certFiles = expectedPhases.map((phase) =>
+            path.join(certDir, `${phase}-certificate.json`),
+          );
+
+          const discoveredCerts = fs.readdirSync(certDir)
+            .filter((name) => /^phase-[0-9][0-9](?:-[0-9]+)?-certificate\.json$/.test(name))
+            .sort();
+
+          const expectedCertNames = new Set(expectedPhases.map((phase) => `${phase}-certificate.json`));
+          const unexpectedCerts = discoveredCerts.filter((name) => !expectedCertNames.has(name));
+          if (unexpectedCerts.length > 0) {
+            fail(`Phase certificate files exist without matching PHASES.md rows: ${unexpectedCerts.join(", ")}`);
           }
 
           const reviewed = [];
 
           for (const filePath of certFiles) {
+            if (!fs.existsSync(filePath)) {
+              fail(`Expected phase certificate is missing: ${filePath}`);
+            }
+
             const cert = readJson(filePath);
+            const expectedPhase = path.basename(filePath).replace(/-certificate\.json$/, "");
 
             if (cert.certificate_type !== "local_phase_certificate") {
               fail(`${filePath}: certificate_type must be local_phase_certificate.`);
@@ -143,6 +167,10 @@ jobs:
 
             if (cert.epic_id !== epicId) {
               fail(`${filePath}: epic_id ${cert.epic_id} does not match input ${epicId}.`);
+            }
+
+            if (cert.phase !== expectedPhase) {
+              fail(`${filePath}: phase ${cert.phase} does not match expected ${expectedPhase}.`);
             }
 
             if (cert.verdict !== "PASS") {
@@ -179,6 +207,8 @@ jobs:
             `Target branch: ${targetBranch}`,
             `Target SHA: ${targetSha}`,
             `Epic branch: ${epicBranch || "not provided"}`,
+            `Expected phases reviewed: ${expectedPhases.length}`,
+            ...expectedPhases.map((phase) => `- ${phase}`),
             `Phase certificates reviewed: ${reviewed.length}`,
             ...reviewed.map((filePath) => `- ${filePath}`),
           ].join("\n");

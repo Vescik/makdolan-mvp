@@ -143,6 +143,25 @@ Any other uncommitted change blocks push readiness.
 
 The checker does not create certificates, run tests, call external APIs, push to GitHub, open a PR, merge a PR, create a GitHub Release, or bypass branch protection.
 
+## Release-Readiness Aggregation
+
+Before release preparation, aggregate the active epic's expected phases and local phase certificates:
+
+```bash
+npm run epic:release-readiness -- --epic-id <epic-id>
+```
+
+The aggregation helper:
+
+- Discovers expected phase IDs from `docs/epics/<epic-id>/PHASES.md`.
+- Supports integer and fractional phase IDs such as `phase-01`, `phase-05-5`, and `phase-05-6`.
+- Requires every expected phase to map to `docs/epics/<epic-id>/certificates/<phase>-certificate.json`.
+- Validates local certificate schema, verdict, blocker, branch, and SHA evidence where possible.
+- Writes `docs/epics/<epic-id>/certificates/release-readiness-aggregation-report.md`.
+- Reports every missing, stale, invalid, or extra certificate as a blocker or warning.
+
+The aggregation report is local pre-release evidence only. It does not push, open PRs, merge, deploy, create a final release certificate, create tags, create a GitHub Release, or bypass branch protection. It also does not prove production, native, public, merge, final certification, or GitHub Release readiness.
+
 ## Required Workflow
 
 1. Finish and commit the local phase work.
@@ -158,6 +177,7 @@ The checker does not create certificates, run tests, call external APIs, push to
 ```
 
 8. Push or update the GitHub PR only when the checker passes.
+9. Before release preparation, run `npm run epic:release-readiness -- --epic-id <epic-id>` and resolve any aggregation blockers.
 
 If any new phase-work commit is added after a passing certificate, create a new certificate for the new phase-work `HEAD` before pushing. If a separate certificate-only commit is used, do not mix source changes into that commit.
 

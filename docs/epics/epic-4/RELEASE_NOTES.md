@@ -47,6 +47,7 @@ Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates th
 | Final Agent Harness validation artifacts | Defines final local checklist and validation report for Epic 4 Agent Harness. | `.ai/brain/agent_harness/validation/` |
 | Epic 5 planning handoff | Provides the final local handoff packet for Epic 5 planning without activating automation. | `.ai/brain/agent_harness/handoff/epic5_handoff_packet.md` |
 | Fractional and bundled phase certificate support | Allows local phase certificate tooling and the optional pre-push hook to recognize approved fractional phase slugs such as `phase-05-5`; allows a certificate-only evidence commit to contain multiple phase certificate JSON files for the same epic when fixing several certificate gates together. | `scripts/check-phase-certificate.sh`; `scripts/hooks/pre-push`; `docs/local-phase-certification.md` |
+| Release-readiness aggregation | Adds local pre-release evidence aggregation that discovers expected phases from `PHASES.md`, supports fractional phase certificates, maps every phase to certificate evidence or blockers, and writes a release-readiness aggregation report without performing release actions. | `scripts/aggregate-epic-release-readiness.mjs`; `docs/epics/epic-4/certificates/release-readiness-aggregation-report.md`; `.github/workflows/final-epic-certification.yml` |
 | Epic 4 workspace state | Tracks Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, and Phase 06 local certification state without claiming publication, merge, final release, or GitHub Release readiness. | `docs/epics/epic-4/` |
 
 ## Breaking Changes
@@ -134,6 +135,7 @@ Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates th
 | `./scripts/check-phase-certificate.sh epic-4 phase-05-5` | PASS after bundled certificate evidence fixes. |
 | `./scripts/check-phase-certificate.sh epic-4 phase-05-6` | PASS after bundled certificate evidence fixes. |
 | `./scripts/check-phase-certificate.sh epic-4 phase-06` | PASS after bundled certificate evidence fixes. |
+| `npm run epic:release-readiness -- --epic-id epic-4` | PASS; discovered 8 expected phases, mapped 8 certificates, detected fractional phases `phase-05-5` and `phase-05-6`, and wrote the aggregation report. |
 
 ## Release Readiness
 

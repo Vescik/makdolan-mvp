@@ -708,10 +708,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 47
+- Files: 48
 - Source: 0
 - Tests: 0
-- Docs: 26
+- Docs: 27
 - Configs: 1
 
 Key files:
@@ -940,13 +940,14 @@ Key files:
 
 ### `scripts`
 
-- Files: 12
-- Source: 4
+- Files: 13
+- Source: 5
 - Tests: 0
 - Docs: 0
 - Configs: 0
 
 Key files:
+- `scripts/aggregate-epic-release-readiness.mjs`
 - `scripts/check-epic-publication-readiness.mjs`
 - `scripts/check-phase-certificate.sh`
 - `scripts/codex-loop.sh`
@@ -958,7 +959,6 @@ Key files:
 - `scripts/smoke-accessibility-static.mjs`
 - `scripts/smoke-web-export.mjs`
 - `scripts/start-epic.sh`
-- `scripts/verify-local.sh`
 
 ### `src/domain/recommendations`
 

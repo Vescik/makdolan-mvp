@@ -2836,3 +2836,37 @@ Each entry should include:
 - Supersedes: Final acceptance report state that returned `NOT CERTIFIED` due missing Phase 01, Phase 02, Phase 04, and Phase 05 certificates, stale Phase 03 certificate, and stale active Epic 4 workspace state.
 - Superseded by: none.
 - Memory note: Epic 4 is locally certified for Epic 5 planning readiness only. Epic 5 implementation and automation activation still require a separate approved Epic 5 goal, readiness checks, first-run review, and explicit approval record.
+
+## 2026-07-04: Epic 4 Pre-Release Evidence Aggregation Hardening
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-pre-release-evidence-aggregation-hardening`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added a local release-readiness aggregation helper that discovers expected phases from `PHASES.md`, including fractional phases, and maps each expected phase to a certificate or explicit blocker.
+- Changed: Generated the Epic 4 release-readiness aggregation report showing 8 expected phases, 8 mapped certificates, fractional phases `phase-05-5` and `phase-05-6`, 0 blockers, and 0 warnings.
+- Changed: Updated final epic certification workflow preflight so it discovers expected phases from `PHASES.md` and accepts fractional certificate filenames instead of scanning only integer phase certificates.
+- Changed: Documented the aggregation step in local phase certification and epic workspace docs, and added the release-process improvement to Epic 4 release notes.
+- Source evidence: `scripts/aggregate-epic-release-readiness.mjs`.
+- Source evidence: `package.json`.
+- Source evidence: `.github/workflows/final-epic-certification.yml`.
+- Source evidence: `docs/local-phase-certification.md`.
+- Source evidence: `docs/epics/README.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/certificates/release-readiness-aggregation-report.md`.
+- Files or areas: release/certification helper scripts, final certification workflow preflight, Epic documentation, Epic 4 release evidence, AI Brain memory, AI Brain index.
+- Validation: `npm run epic:release-readiness -- --epic-id epic-4`: PASS; expected phases=8, mapped certificates=8, fractional phases discovered.
+- Validation: `node --check scripts/aggregate-epic-release-readiness.mjs`: PASS.
+- Validation: `node --check scripts/check-epic-publication-readiness.mjs`: PASS.
+- Validation: `bash -n scripts/check-phase-certificate.sh`: PASS.
+- Validation: `npm run lint:workflows`: PASS with pinned node-actionlint fallback.
+- Validation: `npm run brain:index`: PASS after release-process hardening changes.
+- Validation: `npm run brain:health`: PASS after release-process hardening changes.
+- Validation: `git diff --check`: PASS after release-process hardening changes.
+- Validation: `bash scripts/diff-gate.sh`: PASS after release-process hardening changes.
+- Review: The aggregation report is local pre-release evidence only and does not prove production, native, public, merge, final certification, or GitHub Release readiness.
+- Review: This hardening does not perform release execution, push, open PRs, merge, deploy, create final release certificates, create tags, create GitHub Releases, activate scheduled agents, activate background scans, create worktrees, implement Epic 5 automation, add remote services, add MCP, add embeddings, or add vector DB behavior.
+- Supersedes: Release-process checker blockers that the aggregation report was missing and `.github/workflows/final-epic-certification.yml` silently ignored fractional phase certificates.
+- Superseded by: none.
+- Memory note: Before Epic 4 release preparation, run `npm run epic:release-readiness -- --epic-id epic-4` and resolve any aggregation blockers. Final release certification and GitHub Release creation remain separate manual workflow gates after merge to `main`.

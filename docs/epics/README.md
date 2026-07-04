@@ -16,6 +16,9 @@ docs/epics/<epic-id>/
   RISK_REGISTER.md
   certificates/
     .gitkeep
+    phase-NN-certificate.json
+    phase-NN-S-certificate.json
+    release-readiness-aggregation-report.md
 ```
 
 ## Create A New Epic Workspace
@@ -45,6 +48,20 @@ cp -R docs/epics/_template docs/epics/<epic-id>
 docs/epics/<epic-id>/certificates/
 ```
 
+6. Before release preparation, aggregate local phase evidence:
+
+```bash
+npm run epic:release-readiness -- --epic-id <epic-id>
+```
+
+The aggregation report discovers phases from `PHASES.md`, including fractional phases such as `phase-05-5`, maps each phase to a certificate or blocker, and writes:
+
+```text
+docs/epics/<epic-id>/certificates/release-readiness-aggregation-report.md
+```
+
+This report is local evidence only. It does not push, open PRs, merge, deploy, create final release certificates, or create GitHub Releases.
+
 ## Source-Of-Truth Rules
 
 - `EPIC.md` is the local source of truth for epic identity, goal, scope, owner, target release, and branch.
@@ -54,6 +71,7 @@ docs/epics/<epic-id>/certificates/
 - `ROLLBACK.md` is the rollback/recovery draft for final epic certification.
 - `RISK_REGISTER.md` is the active epic risk log.
 - `certificates/` stores local phase certificates and the final release certificate.
+- `certificates/release-readiness-aggregation-report.md` is generated local pre-release evidence that maps expected phases to phase certificates and preserves release-readiness boundaries.
 
 AI Brain remains the repository-local SDLC intelligence layer. Epic workspaces should reference AI Brain validation, source-of-truth, and memory rules instead of duplicating them.
 
