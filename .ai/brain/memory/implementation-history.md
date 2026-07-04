@@ -3006,3 +3006,25 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
 - Follow-ups: Run `MIP-RELEASE-ORCHESTRATOR-FINAL-CHECKER`.
+
+## 2026-07-04: Release Orchestrator Final Acceptance
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-final-acceptance`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added final acceptance evidence for the Release Orchestrator track as a local policy and tooling layer for future policy-bounded RAL-3 Autonomous PR Lifecycle activation.
+- Changed: Certified with warnings that the local preflight, release candidate packet, RAL-3 dry-run planner, contracts, policies, gates, loops, schemas, examples, and validation reports are complete while preserving release boundaries.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md`.
+- Source evidence: `scripts/check-release-candidate-preflight.mjs`.
+- Source evidence: `scripts/build-release-candidate-packet.mjs`.
+- Source evidence: `scripts/plan-ral3-pr-lifecycle.mjs`.
+- Validation: final acceptance commands are recorded in the final acceptance report and current Codex turn.
+- Review: Final acceptance is complete for local release-prep readiness only; future RAL-3 execution still requires a separate explicit approval profile and gate pass.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Use this evidence only for Epic 4 release-prep planning; do not treat it as merge, final certification, GitHub Release, deployment, native release, production release, or RAL-3 execution approval.
