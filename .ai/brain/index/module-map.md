@@ -284,13 +284,14 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 46
+- Files: 47
 - Source: 0
 - Tests: 0
-- Docs: 39
+- Docs: 40
 - Configs: 2
 
 Key files:
+- `.ai/brain/release_orchestrator/activation/epic4_release_prep_report.md`
 - `.ai/brain/release_orchestrator/contracts/deployment_contract.md`
 - `.ai/brain/release_orchestrator/contracts/release_goal_contract.md`
 - `.ai/brain/release_orchestrator/contracts/release_goal_contract.schema.json`
@@ -302,7 +303,6 @@ Key files:
 - `.ai/brain/release_orchestrator/evidence/remote_action_log.schema.json`
 - `.ai/brain/release_orchestrator/examples/blocked_release_example.md`
 - `.ai/brain/release_orchestrator/examples/ral3_autonomous_pr_lifecycle_example.md`
-- `.ai/brain/release_orchestrator/examples/release_candidate_packet_example.md`
 
 ### `.ai/brain/reviews`
 

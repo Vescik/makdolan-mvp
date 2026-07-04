@@ -129,6 +129,7 @@
     ".ai/brain/memory/sprint-summaries",
     ".ai/brain/planning",
     ".ai/brain/release_orchestrator",
+    ".ai/brain/release_orchestrator/activation",
     ".ai/brain/release_orchestrator/contracts",
     ".ai/brain/release_orchestrator/evidence",
     ".ai/brain/release_orchestrator/examples",
@@ -3313,7 +3314,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 287103,
+      "sizeBytes": 289440,
       "categories": [
         "important",
         "doc"
@@ -3593,6 +3594,15 @@
         "config"
       ],
       "module": ".ai/brain/README.md"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
+      "sizeBytes": 9606,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
     },
     {
       "path": ".ai/brain/release_orchestrator/contracts/deployment_contract.md",
@@ -6844,6 +6854,7 @@
     {
       "name": ".ai/brain/release_orchestrator",
       "files": [
+        ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
         ".ai/brain/release_orchestrator/contracts/deployment_contract.md",
         ".ai/brain/release_orchestrator/contracts/release_goal_contract.md",
         ".ai/brain/release_orchestrator/contracts/release_goal_contract.schema.json",
@@ -6894,6 +6905,7 @@
       "sourceFiles": [],
       "testFiles": [],
       "docs": [
+        ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
         ".ai/brain/release_orchestrator/contracts/deployment_contract.md",
         ".ai/brain/release_orchestrator/contracts/release_goal_contract.md",
         ".ai/brain/release_orchestrator/contracts/remote_action_contract.md",

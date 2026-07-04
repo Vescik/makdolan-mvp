@@ -3048,3 +3048,25 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No final release certificate was created. No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
 - Follow-ups: Run the required safe checks and keep expected warnings visible during Epic 4 release prep.
+
+## 2026-07-05: Epic 4 Release Prep Evidence
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-release-prep-evidence`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added local Epic 4 release-prep report using Release Orchestrator evidence.
+- Changed: Recorded local preflight, release candidate packet, RAL-3 dry-run, validation results, certificate matrix, readiness boundaries, expected warnings, and final certificate status.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_release_prep_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_certification_report.md`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with expected final-certificate warning and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with expected final-certificate warning and `remote_actions_allowed=0`.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with dry-run status, 0 blockers, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: `npm run brain:health`, `npm run brain:index`, `git diff --check`, and `bash scripts/diff-gate.sh`: PASS during local release-prep validation.
+- Review: Release prep is local only. Manual PR publication or RAL-3 activation profile drafting still requires explicit maintainer approval and must not be confused with merge, final certification, GitHub Release, deployment, native release, production release, or RAL-3 remote execution approval.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No final release certificate was created. No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Refresh Epic 4 phase certificates in a certificate-only evidence commit, then proceed only with explicit publication or RAL-3 profile approval.
