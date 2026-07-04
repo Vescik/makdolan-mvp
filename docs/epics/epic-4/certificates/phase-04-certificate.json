@@ -4,10 +4,10 @@
   "epic_id": "epic-4",
   "phase": "phase-04",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "5c5e1323fedcac85b0bbe7ab79478e0162b8f1ca",
+  "head_sha": "c2722a02d0a75babc43bc136cc2c9de72b94b0b0",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-04T17:37:37Z",
+  "created_at": "2026-07-04T18:05:28Z",
   "summary": "Reviewed Epic 4 Phase 04 Maker/Checker loops, handoff packet contract/schema, validation loop, acceptance gate, and examples. Required local loop states, handoff evidence fields, validation rules, blocker/warning handling, stale evidence handling, and readiness language boundaries are present.",
   "tests_run": [
     "JSON parse for .ai/brain/agent_harness/loops/handoff_packet.schema.json: PASS.",
@@ -18,7 +18,11 @@
     "npm run brain:index: PASS; refreshed AI Brain index.",
     "npm run brain:health: PASS; 0 errors and 0 warnings.",
     "git diff --check: PASS.",
-    "bash scripts/diff-gate.sh: PASS; diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed."
+    "bash scripts/diff-gate.sh: PASS; diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed.",
+    "Release-readiness aggregation review: PASS; expected phases discovered from PHASES.md include phase-05-5 and phase-05-6, 8 phase certificates mapped, 0 blockers, and 0 warnings.",
+    "node --check scripts/aggregate-epic-release-readiness.mjs: PASS.",
+    "npm run epic:release-readiness -- --epic-id epic-4: PASS; generated local release-readiness aggregation report.",
+    "npm run lint:workflows: PASS with pinned node-actionlint fallback for final certification workflow changes."
   ],
   "files_reviewed": [
     "AGENTS.md",
@@ -33,13 +37,21 @@
     ".ai/brain/governance/validation-profiles.md",
     "docs/epics/epic-4/EPIC.md",
     "docs/epics/epic-4/PHASES.md",
-    "docs/epics/epic-4/ACCEPTANCE.md"
+    "docs/epics/epic-4/ACCEPTANCE.md",
+    "scripts/aggregate-epic-release-readiness.mjs",
+    ".github/workflows/final-epic-certification.yml",
+    "docs/local-phase-certification.md",
+    "docs/epics/README.md",
+    "docs/epics/epic-4/RELEASE_NOTES.md",
+    "docs/epics/epic-4/certificates/release-readiness-aggregation-report.md"
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
     "This local phase certificate is advisory publication evidence only. It does not replace GitHub Actions, remote Codex review, branch protection, human review, merge gates, final release certification, or GitHub Release gates.",
     "Phase 04 separates local task, checker, phase, publication, merge, release, and GitHub Release readiness and does not overclaim release authority.",
-    "No Epic 5 automation, scheduled/background agents, worktree orchestration, automatic PR creation, remote services, MCP, embeddings, vector DB, deployment, release, publication, or app runtime behavior is introduced."
+    "No Epic 5 automation, scheduled/background agents, worktree orchestration, automatic PR creation, remote services, MCP, embeddings, vector DB, deployment, release, publication, or app runtime behavior is introduced.",
+    "This certificate was refreshed after local release-process hardening. The phase artifacts remain unchanged; the current source commit adds local pre-release evidence aggregation, fractional phase discovery, and final-certification preflight hardening without release execution.",
+    "Release-readiness aggregation is local pre-release evidence only and does not prove production, native, public, merge, final certification, or GitHub Release readiness."
   ],
   "push_allowed": true
 }

@@ -4,10 +4,10 @@
   "epic_id": "epic-4",
   "phase": "phase-06",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "5c5e1323fedcac85b0bbe7ab79478e0162b8f1ca",
+  "head_sha": "c2722a02d0a75babc43bc136cc2c9de72b94b0b0",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-04T17:37:37Z",
+  "created_at": "2026-07-04T18:05:28Z",
   "summary": "Reviewed Epic 4 Phase 06 Examples, Final Validation, and Epic 5 Handoff through the certified phase-work commit. Required task-mode examples, final validation checklist, final validation report, final local certification report, and Epic 5 planning handoff packet are present.",
   "tests_run": [
     "Phase 06 required file audit: PASS; required examples, validation files, certification report, and handoff packet exist.",
@@ -18,7 +18,11 @@
     "npm run brain:index: PASS; refreshed AI Brain index.",
     "npm run brain:health: PASS; 0 errors and 0 warnings.",
     "git diff --check: PASS.",
-    "bash scripts/diff-gate.sh: PASS; diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed."
+    "bash scripts/diff-gate.sh: PASS; diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed.",
+    "Release-readiness aggregation review: PASS; expected phases discovered from PHASES.md include phase-05-5 and phase-05-6, 8 phase certificates mapped, 0 blockers, and 0 warnings.",
+    "node --check scripts/aggregate-epic-release-readiness.mjs: PASS.",
+    "npm run epic:release-readiness -- --epic-id epic-4: PASS; generated local release-readiness aggregation report.",
+    "npm run lint:workflows: PASS with pinned node-actionlint fallback for final certification workflow changes."
   ],
   "files_reviewed": [
     "AGENTS.md",
@@ -52,7 +56,11 @@
     "docs/epics/epic-4/RISK_REGISTER.md",
     "docs/epics/epic-4/ROLLBACK.md",
     "docs/local-phase-certification.md",
-    "scripts/check-phase-certificate.sh"
+    "scripts/check-phase-certificate.sh",
+    "scripts/aggregate-epic-release-readiness.mjs",
+    ".github/workflows/final-epic-certification.yml",
+    "docs/epics/README.md",
+    "docs/epics/epic-4/certificates/release-readiness-aggregation-report.md"
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
@@ -60,7 +68,9 @@
     "No native iOS or Android production readiness is claimed; no runtime app behavior changed.",
     "Phase 06 validates and hands off local Agent Harness contracts for Epic 5 planning only. It does not activate Epic 5 automation, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, MCP, embeddings, vector DB, deployment, release, publication, or app runtime behavior.",
     "Final release certification and GitHub Release readiness remain separate post-merge/release-governance gates.",
-    "This certificate is intended for a certificate-only evidence commit that contains only phase certificate JSON files for Epic 4."
+    "This certificate is intended for a certificate-only evidence commit that contains only phase certificate JSON files for Epic 4.",
+    "This certificate was refreshed after local release-process hardening. The phase artifacts remain unchanged; the current source commit adds local pre-release evidence aggregation, fractional phase discovery, and final-certification preflight hardening without release execution.",
+    "Release-readiness aggregation is local pre-release evidence only and does not prove production, native, public, merge, final certification, or GitHub Release readiness."
   ],
   "push_allowed": true
 }
