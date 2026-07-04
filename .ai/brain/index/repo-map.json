@@ -4720,7 +4720,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
-      "sizeBytes": 2768,
+      "sizeBytes": 3973,
       "categories": [
         "important"
       ],
@@ -4728,7 +4728,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
-      "sizeBytes": 2904,
+      "sizeBytes": 4151,
       "categories": [
         "important"
       ],
@@ -4736,7 +4736,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
-      "sizeBytes": 2884,
+      "sizeBytes": 4131,
       "categories": [
         "important"
       ],
@@ -4744,7 +4744,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
-      "sizeBytes": 2710,
+      "sizeBytes": 3957,
       "categories": [
         "important"
       ],
@@ -4752,7 +4752,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 3730,
+      "sizeBytes": 4977,
       "categories": [
         "important"
       ],
@@ -4760,7 +4760,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
-      "sizeBytes": 3645,
+      "sizeBytes": 4892,
       "categories": [
         "important"
       ],
@@ -4768,7 +4768,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
-      "sizeBytes": 2953,
+      "sizeBytes": 4200,
       "categories": [
         "important"
       ],
@@ -4776,7 +4776,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
-      "sizeBytes": 4502,
+      "sizeBytes": 5666,
       "categories": [
         "important"
       ],
@@ -5206,7 +5206,7 @@
     },
     {
       "path": "scripts/aggregate-epic-release-readiness.mjs",
-      "sizeBytes": 14099,
+      "sizeBytes": 14044,
       "categories": [
         "source"
       ],

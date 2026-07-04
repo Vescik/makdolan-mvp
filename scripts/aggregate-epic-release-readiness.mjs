@@ -264,7 +264,6 @@ function buildReport(summary) {
 | epic_id | ${summary.epicId} |
 | generated_at | ${summary.generatedAt} |
 | current_branch | ${summary.currentBranch || "detached"} |
-| current_head | ${summary.currentHead || "unknown"} |
 | report_scope | Local pre-release evidence aggregation only |
 
 ## Summary

@@ -8,7 +8,6 @@
 | epic_id | epic-4 |
 | generated_at | 2026-07-04 |
 | current_branch | epic/epic-4-agent-harness |
-| current_head | e91ab7bba509e245b1fc25f945301c21babbe139 |
 | report_scope | Local pre-release evidence aggregation only |
 
 ## Summary
