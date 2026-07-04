@@ -4,10 +4,10 @@
   "epic_id": "epic-4",
   "phase": "phase-03",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "3d819fcc9b93a06756e63e632c1d3c2e1716e460",
+  "head_sha": "5c5e1323fedcac85b0bbe7ab79478e0162b8f1ca",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-04T17:34:20Z",
+  "created_at": "2026-07-04T17:37:37Z",
   "summary": "Reviewed Epic 4 Phase 03 Agent Role Contracts and Tool-Use Permissions through the certified phase-work commit. Required Maker, Checker, Maintainer, Planner, Reviewer, Orchestrator placeholder, permission matrix, and subagent usage rules are present; source-of-truth protections and hard tool-use limits remain intact.",
   "tests_run": [
     "Phase 03 role/tool audit: PASS; Maker, Checker, Maintainer, Planner, Reviewer, Orchestrator, permission, restricted, forbidden, secrets, release, and automation terms are present.",

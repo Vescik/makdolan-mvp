@@ -4,10 +4,10 @@
   "epic_id": "epic-4",
   "phase": "phase-02",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "3d819fcc9b93a06756e63e632c1d3c2e1716e460",
+  "head_sha": "5c5e1323fedcac85b0bbe7ab79478e0162b8f1ca",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-04T17:34:20Z",
+  "created_at": "2026-07-04T17:37:37Z",
   "summary": "Reviewed Epic 4 Phase 02 Goal Contracts and Epic 3 Context Intake. Required goal contract, schema, context intake contract, intake checklist, and examples are present; direct source inspection, generated/advisory handling, validation, stop/review, memory, handoff, contradiction, and gap rules are preserved.",
   "tests_run": [
     "JSON parse for .ai/brain/agent_harness/contracts/goal_contract.schema.json: PASS.",
