@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, "..");
 
 function usage() {
   console.log(`Usage:
-  node scripts/check-epic-publication-readiness.mjs --epic-id <id> --phase <N|NN|phase-NN> [options]
+  node scripts/check-epic-publication-readiness.mjs --epic-id <id> --phase <N|NN|N-S|NN-S|phase-NN|phase-NN-S> [options]
 
 Options:
   --branch <branch>             Epic branch to check. Defaults to current branch.

@@ -8,7 +8,7 @@ Metadata:
 | class | `canonical` |
 | owner | AI Brain maintainers |
 | status | `draft` |
-| authority | Defines local subagent usage rules for Agent Harness roles, aligned with Makdolan build-loop subagent policy. |
+| authority | Defines local subagent usage rules for Agent Harness roles, aligned with Makdolan build-loop subagent policy and Phase 05.5 delegation contracts. |
 | domain | AI Brain agent harness |
 | created | 2026-07-03 |
 | last_reviewed | 2026-07-03 |
@@ -16,7 +16,7 @@ Metadata:
 
 ## Purpose
 
-This contract defines when local subagents may be used by Makdolan Agent Harness roles. It adapts `.ai/brain/governance/build-loop-subagent-policy.md` for Phase 03 role and tool-use work.
+This contract defines when local subagents may be used by Makdolan Agent Harness roles. It adapts `.ai/brain/governance/build-loop-subagent-policy.md` and delegates detailed Phase 05.5 category, capability, packet, output, review, chain, and escalation rules to `.ai/brain/agent_harness/subagents/`.
 
 Subagents are local task assistants. They do not approve scope expansion, start future phases, change product/runtime behavior, publish branches, create releases, alter credentials, override source-of-truth policy, or enable autonomous SDLC behavior.
 
@@ -42,12 +42,31 @@ In `phase-autonomous` mode, local subagents may help with:
 - Security/safety review.
 - Local validation review.
 - Phase acceptance preparation.
+- Bounded implementation slices when the current goal permits implementation and owned files are disjoint.
+- Maintainer hygiene for memory, index, lifecycle metadata, source classification, and epic workspace consistency when explicitly assigned.
 
 Subagents must not implement future phases or change files outside their assigned scope.
 
 ## Full-Gate Behavior
 
 In `full-gate` mode, local verifier, checker, and release-readiness subagents may gather evidence and review risks. Full-gate subagents still cannot publish, release, deploy, change credentials, push branches, open PRs, merge, bypass certificates, or treat local validation as release readiness.
+
+## Phase 05.5 Delegation Contracts
+
+Phase 05.5 expands subagent usage through these contracts:
+
+| Contract | Purpose |
+| --- | --- |
+| `.ai/brain/agent_harness/subagents/subagent_registry.md` | Defines local subagent categories. |
+| `.ai/brain/agent_harness/subagents/subagent_capability_matrix.md` | Defines capability levels `L0` through `L6`. |
+| `.ai/brain/agent_harness/subagents/delegation_contract.md` | Defines required delegation packet and lifecycle. |
+| `.ai/brain/agent_harness/subagents/delegation_packet.schema.json` | Provides machine-readable delegation packet validation. |
+| `.ai/brain/agent_harness/subagents/subagent_output_contract.md` | Defines required subagent output sections. |
+| `.ai/brain/agent_harness/subagents/subagent_review_levels.md` | Defines review levels `R0` through `R5`. |
+| `.ai/brain/agent_harness/subagents/subagent_chain_policy.md` | Prohibits autonomous subagent chaining. |
+| `.ai/brain/agent_harness/subagents/subagent_escalation_rules.md` | Maps subagent findings to stop conditions. |
+
+If this file conflicts with Phase 05.5 contracts, apply the stricter rule.
 
 ## Reporting Requirements
 
@@ -70,9 +89,11 @@ Subagent output is advisory unless accepted by the main agent through direct sou
 
 Subagents must preserve contradictions, gaps, stale evidence, weak evidence, blocked evidence, low confidence, missing metadata, `safe_to_proceed`, and `human_review_required`.
 
-## Current Phase Scope Limits
+## Phase Scope Limits
 
-For Epic 4 Phase 03, subagents may review or help create only role contracts and tool-use permission documents approved by the Phase 03 prompt. They must not create Maker/Checker loop contracts, handoff packet schemas, validation loop documents, acceptance gates, escalation matrices, orchestration readiness contracts, automation readiness records, final certification artifacts, final handoff packets, or Epic 5 automation behavior.
+Subagents may work only inside the current approved phase, goal, and gate. Phase-specific prompts decide the allowed file set. A prior phase's permission does not authorize later-phase work, and a later phase's permission does not retroactively certify earlier work.
+
+Phase 05.5 allows subagent contract and delegation-policy artifacts only. It does not authorize Phase 06 final validation, final certification, final handoff packets, Epic 5 automation behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, MCP, embeddings, vector DB, deployment, release, or autonomous SDLC behavior.
 
 ## Hard Limits
 

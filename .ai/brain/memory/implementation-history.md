@@ -2493,3 +2493,180 @@ Each entry should include:
 - Supersedes: Phase 02 and planning-era documentation that treated role/tool-use contracts as future Phase 03 work.
 - Superseded by: none.
 - Memory note: Phase 03 role/tool-use contracts are draft canonical harness contracts pending Phase 03 checker/certification. They provide local SDLC guidance only and do not grant execution authority for publication, deployment, release, orchestration, automation, or future Epic 5 behavior.
+
+## 2026-07-03: Epic 4 Phase 04 Maker/Checker Loop, Handoff, And Validation Gates
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-04-maker-checker-loop-handoff-validation-gates`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added Phase 04 Agent Harness loop contracts for Maker/Checker states, handoff packets, validation evidence, and acceptance gates.
+- Changed: Added the handoff packet JSON schema with required Phase 04 fields and local-only authority boundaries.
+- Changed: Added Phase 04 examples for Maker/Checker usage and handoff packet shape as template/example-only artifacts.
+- Changed: Updated the Epic 4 workspace to track Phase 04 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, native readiness, final release readiness, or GitHub Release readiness.
+- Changed: Updated release notes, rollback notes, acceptance status, and risk tracking so Phase 04 is represented as local SDLC contract work only.
+- Source evidence: `.ai/brain/agent_harness/loops/README.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/maker_checker_loop.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/handoff_packet_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/handoff_packet.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/loops/validation_loop.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/acceptance_gate.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/maker_checker_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/handoff_packet_example.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/retrieval-contracts.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md`.
+- Source evidence: `.ai/brain/domains/knowledge_gap_report.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/loops/`, `.ai/brain/agent_harness/examples/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: JSON parse for `.ai/brain/agent_harness/loops/handoff_packet.schema.json`: PASS.
+- Validation: Phase 04 required state audit: PASS; Maker/Checker loop contains all required state names.
+- Validation: Phase 04 handoff schema required-field audit: PASS; schema requires all prompt-required fields.
+- Validation: Phase 04 handoff example JSON parse: PASS.
+- Validation: `npm run brain:context:validate`: PASS; 5 context packet validation cases passed.
+- Validation: `npm run brain:impact:validate`: PASS; 10 impact analysis validation cases passed.
+- Validation: `npm run brain:health`: PASS; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 560 files across 103 directories and refreshed `.ai/brain/index/`.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Validation: Scope audit: PASS; Phase 04 changed intended loop/example/workspace/memory/index files only, no app runtime, package/dependency, script/tooling, workflow, domain, intelligence, deployment, or release behavior changed, and no Phase 05/06/Epic 5 automation artifacts were introduced.
+- Review: Phase 04 only. It does not implement Phase 05 escalation/orchestration readiness, Phase 06 final validation/final certification/final handoff artifacts, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, new dependencies, CI, release behavior, publication, merge, deploy, or app behavior.
+- Review: No subagents were invoked during implementation because the Phase 04 work was bounded to local documentation/schema changes and local validation by the main agent was sufficient.
+- Supersedes: Phase 03 and planning-era documentation that treated Maker/Checker loops, handoff packets, validation loops, and acceptance gates as future Phase 04 work.
+- Superseded by: none.
+- Memory note: Phase 04 loop/gate contracts are draft canonical harness contracts pending Phase 04 checker/certification. They provide local SDLC guidance only and do not grant execution authority for certification, publication, merge, deployment, release, orchestration, automation, or future Epic 5 behavior.
+
+## 2026-07-04: Epic 4 Phase 05 Escalation, Stop Conditions, And Orchestration Readiness
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-05-escalation-stop-conditions-orchestration-readiness`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added Phase 05 Agent Harness escalation contracts for hard stops, soft stops, human review triggers, source-of-truth conflict stops, contradiction/gap stops, stale/weak evidence stops, missing owner stops, security/privacy/secrets/private data stops, production data stops, payment/auth stops, destructive operation stops, dependency change stops, CI/release/deployment stops, remote/MCP/embedding/vector stops, automation/scheduling/worktree/PR stops, future phase/epic scope stops, failed validation stops, stale certificate stops, and local-readiness overclaim stops.
+- Changed: Added the escalation matrix with required trigger, severity, response, owner/reviewer role, unblock evidence, temporary action, prohibited action, handoff notation, and memory/update requirement fields.
+- Changed: Added non-executing orchestration readiness contracts for future scheduled agents, background scans, worktree orchestration, automatic PR creation, and automation gates while preserving Epic 5 ownership of autonomous SDLC automation and Epic 7 ownership of scale infrastructure.
+- Changed: Added Epic 5 handoff requirements for Phase 06 without creating the final Epic 5 handoff packet.
+- Changed: Added the automation boundary and Agent Harness risk register to prevent Phase 05 readiness language from being mistaken for automation activation, release authority, or production readiness.
+- Changed: Updated the Epic 4 workspace to track Phase 05 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, native readiness, final release readiness, or GitHub Release readiness.
+- Source evidence: `.ai/brain/agent_harness/escalation/README.md`.
+- Source evidence: `.ai/brain/agent_harness/escalation/stop_conditions.md`.
+- Source evidence: `.ai/brain/agent_harness/escalation/escalation_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/README.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/automation_boundary.md`.
+- Source evidence: `.ai/brain/agent_harness/risk_register.md`.
+- Source evidence: `.ai/brain/agent_harness/source_boundaries.md`.
+- Source evidence: `.ai/brain/agent_harness/contracts/context_intake_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/acceptance_gate.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/retrieval-contracts.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md`.
+- Source evidence: `.ai/brain/domains/knowledge_gap_report.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/escalation/`, `.ai/brain/agent_harness/orchestration/`, `.ai/brain/agent_harness/risk_register.md`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: Phase 05 required file audit: PASS; all required escalation, orchestration, and Agent Harness risk register files exist.
+- Validation: Phase 05 future artifact audit: PASS; no Phase 06 final handoff, final validation, final certification, or final example artifacts were created.
+- Validation: Phase 05 scope audit: PASS; no app runtime, package/dependency, script/tooling, workflow, domain, intelligence, deployment, release, remote, MCP, embedding, vector DB, scheduled/background, worktree orchestration, or automatic PR behavior changed.
+- Validation: `npm run brain:health`: PASS; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 568 files across 105 directories and refreshed `.ai/brain/index/`.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Validation: `npm run brain:automation:check`: skipped because Phase 05 created no automation activation record or activation example.
+- Review: Phase 05 only. It does not implement Phase 06 final examples/final validation/final certification/final handoff artifacts, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, new dependencies, CI, release behavior, publication, merge, deploy, or app behavior.
+- Review: Read-only verifier subagent `019f2d0f-ba2d-7ba1-9b87-79edbe6c7a20` reviewed Phase 05 escalation/orchestration/risk/workspace/memory scope. It found no evidence of active Phase 06 artifacts, Epic 5 automation, scheduled/background jobs, worktree/auto-PR behavior, remote services, MCP, embeddings, vector DB, dependency changes, CI/release/deployment changes, or app behavior in the reviewed Phase 05 paths.
+- Review: Verifier warning noted existing uncommitted worktree files outside the narrow Phase 05 review scope, including `.ai/brain/index/*` and untracked Phase 04 loop/example files. These pre-existing Phase 04/index files remain part of the active epic worktree and should be handled explicitly by the Phase 05 checker/certification flow.
+- Review: Verifier noted Phase 05 is not certification/publication ready because `Phase 05 local certificate has PASS` remains unchecked. This is expected for implementation scope; Phase 05 checker/certification is the next step before any publication claim.
+- Supersedes: Phase 04 and planning-era documentation that treated escalation, stop conditions, orchestration readiness, and automation boundary as future Phase 05 work.
+- Superseded by: none.
+- Memory note: Phase 05 escalation/orchestration readiness contracts are draft canonical harness contracts pending Phase 05 checker/certification. They provide local SDLC readiness guidance only and do not grant execution authority for certification, publication, merge, deployment, release, orchestration, automation, or future Epic 5 behavior.
+
+## 2026-07-04: Epic 4 Phase 05.5 Subagent Capability And Delegation Contracts
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-05-5-subagent-capability-delegation-contracts`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added Phase 05.5 Agent Harness subagent contracts for local subagent categories, bounded capability levels, delegation lifecycle, delegation packet schema, output requirements, review levels, chain-of-delegation policy, and subagent-specific escalation rules.
+- Changed: Expanded local subagent usage guidance so future build-loop, checker-gate, validation-gate, and full-gate work can use subagents more effectively while preserving main-agent ownership, phase scope, source-of-truth protections, contradiction/gap visibility, and hard stop conditions.
+- Changed: Updated Phase 03 tool-use references and role navigation to point to Phase 05.5 delegation contracts without weakening existing hard limits.
+- Changed: Updated the Epic 4 workspace to track Phase 05.5 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, native readiness, final release readiness, or GitHub Release readiness.
+- Source evidence: `.ai/brain/agent_harness/subagents/README.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_capability_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/delegation_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/delegation_packet.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_review_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_chain_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_escalation_rules.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_examples.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/subagent_usage_rules.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/permission_matrix.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/subagents/`, `.ai/brain/agent_harness/tool_use/`, `.ai/brain/agent_harness/roles/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: JSON parse for `.ai/brain/agent_harness/subagents/delegation_packet.schema.json`: PASS.
+- Validation: Phase 05.5 required file audit: PASS; all ten required subagent contract files exist.
+- Validation: Phase 05.5 future/scope audit: PASS; no Phase 06 final artifacts, Epic 5 automation, remote services, MCP, embeddings, vector DB, app runtime, dependency, script, workflow, deployment, release, or PR behavior changed.
+- Validation: `npm run brain:index`: PASS, indexed 578 files across 106 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Review: Phase 05.5 only. It does not implement Phase 06 final examples/final validation/final certification/final handoff artifacts, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, new dependencies, CI, release behavior, publication, merge, deploy, or app behavior.
+- Review: No subagents were invoked during Phase 05.5 implementation because the current task could be completed through local source inspection and validation by the main agent, and no explicit user request authorized subagent spawning for this implementation step.
+- Supersedes: Phase 05 and planning-era documentation that treated expanded subagent capability and delegation contracts as future Phase 05.5 work.
+- Superseded by: none.
+- Memory note: Phase 05.5 subagent contracts are draft canonical harness contracts pending Phase 05.5 checker/certification. They provide local delegation guidance only and do not grant execution authority for certification, publication, merge, deployment, release, orchestration, automation, or future Epic 5 behavior.
+
+## 2026-07-04: Epic 4 Phase 05.5 Checker-Finding Fixes
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-05-5-checker-finding-fixes`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Updated `scripts/check-phase-certificate.sh` to accept approved fractional phase slugs such as `05-5` and `phase-05-5` while preserving existing `N`, `NN`, and `phase-NN` behavior.
+- Changed: Updated `scripts/hooks/pre-push` to discover `phase-NN-S-certificate.json` files and choose the latest certificate by numeric phase and subphase order instead of plain lexical sort.
+- Changed: Updated `docs/local-phase-certification.md` and `scripts/check-epic-publication-readiness.mjs` usage text to document fractional phase certificate inputs.
+- Changed: Normalized Phase 05.5 example phase names to `phase-05-5` and removed legacy Phase 03-only wording from the Agent Harness permission matrix.
+- Source evidence: `scripts/check-phase-certificate.sh`.
+- Source evidence: `scripts/hooks/pre-push`.
+- Source evidence: `scripts/check-epic-publication-readiness.mjs`.
+- Source evidence: `docs/local-phase-certification.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/permission_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_examples.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Files or areas: local phase certification tooling, optional pre-push hook, Agent Harness tool-use docs, Phase 05.5 examples, Epic 4 release notes, AI Brain memory.
+- Validation: `bash -n scripts/check-phase-certificate.sh && bash -n scripts/hooks/pre-push && node --check scripts/check-epic-publication-readiness.mjs`: PASS.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 05-5`: expected current-worktree result after fix; parser accepts `05-5` and reports missing `docs/epics/epic-4/certificates/phase-05-5-certificate.json` instead of rejecting the phase-number format.
+- Validation: Temporary clean git fixture for `phase-05-5` certificate support: PASS; direct checker accepted `05-5`, and the pre-push hook selected `phase-05-5-certificate.json` as later than `phase-05-certificate.json`.
+- Validation: `npm run brain:index`: PASS, indexed 578 files across 106 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Review: Fixes are local tooling/docs only. They do not create a Phase 05.5 certificate, stage, commit, push, open a PR, merge, deploy, release, activate automation, add remote services, add MCP, add embeddings, add vector DB, or change app runtime behavior.
+- Supersedes: Phase 05.5 checker findings that blocked fractional phase certificate checking and noted ambiguous Phase 05.5/Phase 03 wording.
+- Superseded by: none.
+- Memory note: Phase 05.5 content can now be checked by local phase certificate tooling after the phase work is committed and a matching certificate file exists. Publication remains blocked until normal certificate and repository gates pass.

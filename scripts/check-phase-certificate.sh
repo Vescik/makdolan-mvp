@@ -10,6 +10,7 @@ Usage:
 Examples:
   ./scripts/check-phase-certificate.sh billing-v2 01
   ./scripts/check-phase-certificate.sh billing-v2 phase-01
+  ./scripts/check-phase-certificate.sh billing-v2 phase-05-5
 
 Checks whether the local phase certificate allows the current epic branch
 HEAD to be pushed or used to update a GitHub PR.
@@ -39,14 +40,18 @@ PHASE_INPUT="$2"
 
 [[ "$EPIC_ID" =~ ^[a-z0-9][a-z0-9-]*$ ]] || fail "epic-id must use lowercase letters, numbers, and hyphens"
 
-if [[ "$PHASE_INPUT" =~ ^phase-[0-9][0-9]$ ]]; then
+if [[ "$PHASE_INPUT" =~ ^phase-[0-9][0-9](-[0-9]+)?$ ]]; then
   PHASE="phase-${PHASE_INPUT#phase-}"
+elif [[ "$PHASE_INPUT" =~ ^[0-9]-[0-9]+$ ]]; then
+  PHASE="phase-0${PHASE_INPUT}"
+elif [[ "$PHASE_INPUT" =~ ^[0-9][0-9]-[0-9]+$ ]]; then
+  PHASE="phase-${PHASE_INPUT}"
 elif [[ "$PHASE_INPUT" =~ ^[0-9][0-9]$ ]]; then
   PHASE="phase-${PHASE_INPUT}"
 elif [[ "$PHASE_INPUT" =~ ^[0-9]$ ]]; then
   PHASE="phase-0${PHASE_INPUT}"
 else
-  fail "phase-number must be N, NN, or phase-NN, for example 1, 01, or phase-01"
+  fail "phase-number must be N, NN, N-S, NN-S, phase-NN, or phase-NN-S, for example 1, 01, 5-5, 05-5, phase-01, or phase-05-5"
 fi
 
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || fail "must be run inside a git repository"

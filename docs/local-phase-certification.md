@@ -10,12 +10,14 @@ Store each certificate under the active epic workspace using this path pattern:
 
 ```text
 docs/epics/<epic-id>/certificates/phase-NN-certificate.json
+docs/epics/<epic-id>/certificates/phase-NN-S-certificate.json
 ```
 
 Example:
 
 ```text
 docs/epics/billing-v2/certificates/phase-01-certificate.json
+docs/epics/billing-v2/certificates/phase-05-5-certificate.json
 ```
 
 ## Certificate JSON Schema
@@ -59,7 +61,7 @@ Field requirements:
 | `certificate_type` | Must be `local_phase_certificate`. |
 | `verdict` | Must be `PASS` or `FAIL`. |
 | `epic_id` | Must match the epic workspace directory. |
-| `phase` | Must match `phase-<number>`, for example `phase-01`. |
+| `phase` | Must match `phase-<number>` or an approved fractional phase slug, for example `phase-01` or `phase-05-5`. |
 | `branch` | Must match the local epic branch being certified. |
 | `head_sha` | Must equal the certified phase-work commit SHA. Before the certificate is committed, this is the current `git rev-parse HEAD`; after a certificate-only commit, this is the parent of current `HEAD`. |
 | `base_branch` | Must be `main` unless repository policy changes. |
@@ -114,6 +116,7 @@ Examples:
 ```bash
 ./scripts/check-phase-certificate.sh billing-v2 01
 ./scripts/check-phase-certificate.sh billing-v2 phase-01
+./scripts/check-phase-certificate.sh billing-v2 phase-05-5
 ```
 
 The checker verifies:
@@ -180,7 +183,7 @@ For `epic/*` branches, the hook:
 
 - Detects the current branch.
 - Infers the epic ID by first checking `git config makdolan.epicId`, then matching the branch slug against existing directories under `docs/epics/`.
-- Finds the latest `phase-NN-certificate.json` under the matching epic workspace's `certificates/` directory.
+- Finds the latest `phase-NN-certificate.json` or `phase-NN-S-certificate.json` under the matching epic workspace's `certificates/` directory.
 - Calls `./scripts/check-phase-certificate.sh <epic-id> <phase-number>`.
 - Blocks push when the latest certificate is missing, stale, not `PASS`, has `push_allowed` other than `true`, or has blocking findings.
 

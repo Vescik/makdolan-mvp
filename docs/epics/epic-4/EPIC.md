@@ -22,8 +22,9 @@ Create the local AI Brain Agent Harness layer so future agents can use Epic 3 in
 | Agent Harness foundation | Create `.ai/brain/agent_harness/` foundation docs and schema for local SDLC source contracts. | AI Brain maintainers | `implemented-pending-checker` |
 | Goal and context contracts | Define goal contract and Epic 3 context intake rules. | AI Brain maintainers | `implemented-pending-checker` |
 | Agent role contracts | Define Maker, Checker, Maintainer, Planner, Reviewer, and related tool-use boundaries. | AI Brain maintainers | `implemented-pending-checker` |
-| Maker/Checker loops and handoffs | Define local review loops, handoff packet expectations, and validation gate contracts. | AI Brain maintainers | `planned` |
-| Escalation and orchestration readiness | Define stop conditions, escalation, and Epic 5 readiness boundaries without automation. | AI Brain maintainers | `planned` |
+| Maker/Checker loops and handoffs | Define local review loops, handoff packet expectations, and validation gate contracts. | AI Brain maintainers | `implemented-pending-checker` |
+| Escalation and orchestration readiness | Define stop conditions, escalation, and Epic 5 readiness boundaries without automation. | AI Brain maintainers | `implemented-pending-checker` |
+| Subagent capability and delegation contracts | Define expanded but bounded local subagent categories, capability levels, delegation packets, output contracts, review levels, chain policy, and escalation rules. | AI Brain maintainers | `implemented-pending-checker` |
 
 ## Non-Goals
 
@@ -43,6 +44,9 @@ Create the local AI Brain Agent Harness layer so future agents can use Epic 3 in
 | Source authority preserved | Harness docs distinguish canonical, generated, advisory, memory, template, adapter, and archive artifacts. | `.ai/brain/agent_harness/source_boundaries.md` |
 | Epic 3 boundaries preserved | Harness docs preserve Epic 3 metadata, contradictions, gaps, safety flags, and advisory/generated boundaries. | `.ai/brain/agent_harness/README.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.md`; `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`; `.ai/brain/agent_harness/source_boundaries.md` |
 | Phase 03 role/tool contracts exist | Maker, Checker, Maintainer, Planner, Reviewer, Orchestrator placeholder, permission matrix, and subagent usage rules exist without enabling automation. | `.ai/brain/agent_harness/roles/`; `.ai/brain/agent_harness/tool_use/` |
+| Phase 04 loop/handoff/gate contracts exist | Maker/Checker loop, handoff packet contract and schema, validation loop, acceptance gate, and examples exist without enabling automation or overclaiming release readiness. | `.ai/brain/agent_harness/loops/`; `.ai/brain/agent_harness/examples/maker_checker_example.md`; `.ai/brain/agent_harness/examples/handoff_packet_example.md` |
+| Phase 05 escalation/readiness contracts exist | Stop conditions, escalation matrix, non-executing orchestration readiness, Epic 5 handoff requirements, automation boundary, and Agent Harness risk register exist without enabling automation. | `.ai/brain/agent_harness/escalation/`; `.ai/brain/agent_harness/orchestration/`; `.ai/brain/agent_harness/risk_register.md` |
+| Phase 05.5 subagent delegation contracts exist | Subagent categories, capability levels, delegation packet schema, output contract, review levels, chain policy, escalation rules, and examples exist without enabling automation. | `.ai/brain/agent_harness/subagents/` |
 | Local validation passes | AI Brain health, index, diff hygiene, and full local diff gate pass before phase certification. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` |
 
 ## Source Links
@@ -64,12 +68,13 @@ Create the local AI Brain Agent Harness layer so future agents can use Epic 3 in
 | Field | Value |
 | --- | --- |
 | Status | `active` |
-| Current phase | `phase-03-agent-role-contracts` |
-| Last updated | `2026-07-03` |
-| Last reviewed by | `Codex checker gate` |
+| Current phase | `phase-05-5-subagent-capability-delegation` |
+| Last updated | `2026-07-04` |
+| Last reviewed by | `Codex implementation` |
 
 ## Notes
 
 - Epic 3 is certified and approved as the source of local intelligence outputs for Epic 4 intake.
-- Phase 01, Phase 02, and Phase 03 are implemented locally and remain pending checker/certification before publication.
+- Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, and Phase 05.5 are implemented locally and remain pending checker/certification before publication.
+- Phase 05 defines non-executing readiness only. Phase 05.5 expands local subagent contract guidance only. Neither phase activates Epic 5 automation, Epic 7 scale infrastructure, publication behavior, deployment behavior, or release behavior.
 - No branch push, PR, merge, deployment, final certificate, or GitHub Release is allowed until the applicable local and remote gates pass.

@@ -39,3 +39,5 @@ All roles must:
 - Preserve source class, authority, confidence, freshness, domain, owner role, validation status, lifecycle status, generation metadata, contradictions, gaps, `TBD`, stale, weak, blocked, and unknown markers.
 - Keep local validation separate from PR, merge, native, production, public, final release, and GitHub Release readiness.
 - Preserve Epic 5 automation and Epic 7 scale-feature deferrals.
+
+When roles use local subagents, they must follow `.ai/brain/agent_harness/subagents/` contracts. Subagent output remains advisory until the responsible Maker, Checker, Maintainer, Planner, or Reviewer inspects direct source evidence and accepts the finding inside the current phase or gate.

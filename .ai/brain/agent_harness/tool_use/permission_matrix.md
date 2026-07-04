@@ -25,7 +25,7 @@ This matrix defines which operation categories are allowed, caution, restricted,
 | `allowed` | May be used within the approved goal, source boundaries, and local sandbox. |
 | `caution` | May be used when relevant, but must be recorded with source evidence, scope, and validation. |
 | `restricted` | Requires explicit user/owner approval and applicable repository gates before action. |
-| `forbidden` | Not allowed in Epic 4 Phase 03. Must be deferred or rejected. |
+| `forbidden` | Not allowed in the current approved Epic 4 phase. Must be deferred or rejected. |
 
 ## Operation Categories
 
@@ -41,13 +41,13 @@ This matrix defines which operation categories are allowed, caution, restricted,
 | Modify dependencies | `restricted` | Explicit approval with justification. | Package manager validation, lockfile review, typecheck, lint, tests, build, security notes. | Maker when approved |
 | Git operations: inspect status/diff/log | `allowed` | None. | Report relevant status and avoid reverting unrelated work. | Maker, Checker, Maintainer, Planner, Reviewer |
 | Git operations: stage/commit local work | `restricted` | Explicit user request or approved publication/certification workflow. | Clean diff review and applicable validation. | Maker, Maintainer when approved |
-| Git operations: push, PR, merge, rebase shared history | `restricted` | Explicit user approval plus phase certificate and publication gates. | `check-phase-certificate`, preflight, GitHub checks, remote review as applicable. | None by default in Phase 03 |
-| Subagent usage | `caution` | Allowed in phase-autonomous/full-gate mode within current phase scope. | Report purpose, inputs, findings, blockers/warnings, and integration. | Maker, Checker, Maintainer, Planner, Reviewer |
-| Network or remote calls | `restricted` | Explicit approval and security/release review. | Command/result record; data exposure review. | None by default in Phase 03 |
-| Secrets, credentials, private data | `forbidden` | Not allowed in Phase 03. | Stop and use security preflight if exposure occurs. | None |
-| Deployment or release | `restricted` | Explicit release-owner/user approval and release gates. | Release certification, remote checks, branch protection, human review. | None by default in Phase 03 |
-| Destructive operations | `restricted` | Explicit approval and rollback plan. | Pre/post status, affected paths, recovery validation. | None by default in Phase 03 |
-| Automation, scheduling, worktrees, automatic PRs | `forbidden` | Deferred to Epic 5; not allowed in Phase 03. | Not applicable. | None |
+| Git operations: push, PR, merge, rebase shared history | `restricted` | Explicit user approval plus phase certificate and publication gates. | `check-phase-certificate`, preflight, GitHub checks, remote review as applicable. | None by default in Epic 4 local phases |
+| Subagent usage | `caution` | Allowed in phase-autonomous/full-gate mode within current phase scope and Phase 05.5 delegation contracts. | Delegation packet when material; report purpose, category, capability level, inputs, findings, blockers/warnings, review level, and integration. | Maker, Checker, Maintainer, Planner, Reviewer |
+| Network or remote calls | `restricted` | Explicit approval and security/release review. | Command/result record; data exposure review. | None by default in Epic 4 local phases |
+| Secrets, credentials, private data | `forbidden` | Not allowed in Epic 4 local phases. | Stop and use security preflight if exposure occurs. | None |
+| Deployment or release | `restricted` | Explicit release-owner/user approval and release gates. | Release certification, remote checks, branch protection, human review. | None by default in Epic 4 local phases |
+| Destructive operations | `restricted` | Explicit approval and rollback plan. | Pre/post status, affected paths, recovery validation. | None by default in Epic 4 local phases |
+| Automation, scheduling, worktrees, automatic PRs | `forbidden` | Deferred to Epic 5; not allowed in Epic 4 local phases. | Not applicable. | None |
 | MCP, embeddings, vector DB, remote retrieval | `forbidden` | Deferred to Epic 7 or later explicit approval. | Not applicable. | None |
 
 ## Role-Specific Notes
@@ -60,6 +60,8 @@ This matrix defines which operation categories are allowed, caution, restricted,
 | Planner | Read-only and advisory by default. Produces plans, not implementation. |
 | Reviewer | Read-only and advisory by default. Produces findings, not approval gates. |
 | Orchestrator placeholder | No tool-use authority in Epic 4. |
+
+Subagent capability levels and review levels are defined under `.ai/brain/agent_harness/subagents/`. Those contracts expand local delegation mechanics but do not expand runtime, publication, release, automation, remote, MCP, embedding, vector DB, or secret-access authority.
 
 ## Source-Of-Truth Protections
 

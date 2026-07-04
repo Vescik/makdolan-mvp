@@ -58,25 +58,25 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 20
+- Files: 46
 - Source: 0
 - Tests: 0
-- Docs: 18
-- Configs: 4
+- Docs: 42
+- Configs: 8
 
 Key files:
 - `.ai/brain/agent_harness/contracts/context_intake_contract.md`
 - `.ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md`
 - `.ai/brain/agent_harness/contracts/goal_contract.md`
 - `.ai/brain/agent_harness/contracts/goal_contract.schema.json`
+- `.ai/brain/agent_harness/escalation/escalation_matrix.md`
+- `.ai/brain/agent_harness/escalation/README.md`
+- `.ai/brain/agent_harness/escalation/stop_conditions.md`
 - `.ai/brain/agent_harness/examples/context_intake_example.md`
 - `.ai/brain/agent_harness/examples/goal_contract_example.md`
+- `.ai/brain/agent_harness/examples/handoff_packet_example.md`
+- `.ai/brain/agent_harness/examples/maker_checker_example.md`
 - `.ai/brain/agent_harness/HARNESS_SCHEMA.md`
-- `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`
-- `.ai/brain/agent_harness/README.md`
-- `.ai/brain/agent_harness/roles/checker_agent.md`
-- `.ai/brain/agent_harness/roles/maintainer_agent.md`
-- `.ai/brain/agent_harness/roles/maker_agent.md`
 
 ### `.ai/brain/agent-start.md`
 
@@ -708,7 +708,7 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 39
+- Files: 40
 - Source: 0
 - Tests: 0
 - Docs: 26

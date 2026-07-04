@@ -25,7 +25,9 @@ These documents do not implement tools, automation, remote services, MCP, embedd
 | Document | Purpose |
 | --- | --- |
 | `permission_matrix.md` | Defines allowed, caution, restricted, and forbidden operation categories by role. |
-| `subagent_usage_rules.md` | Defines local subagent usage rules aligned with the Makdolan build-loop subagent policy. |
+| `subagent_usage_rules.md` | Defines local subagent usage rules aligned with the Makdolan build-loop subagent policy and Phase 05.5 delegation contracts. |
+
+Related Phase 05.5 contracts live under `.ai/brain/agent_harness/subagents/` and define subagent categories, capability levels, delegation packets, output contracts, review levels, chain policy, and escalation rules.
 
 ## Shared Boundary
 

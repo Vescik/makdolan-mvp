@@ -27,7 +27,7 @@ Phase 01 creates the harness foundation only:
 - `HARNESS_SCHEMA.yaml`
 - `source_boundaries.md`
 
-Later Epic 4 phases may add goal contracts, role contracts, Maker/Checker loops, handoff contracts, validation gates, tool-use rules, escalation rules, examples, and Epic 5 readiness documents. Those later contracts are intentionally not implemented in Phase 01.
+Later Epic 4 phases may add goal contracts, role contracts, Maker/Checker loops, handoff contracts, validation gates, tool-use rules, subagent delegation contracts, escalation rules, examples, and Epic 5 readiness documents. Those later contracts are intentionally not implemented in Phase 01.
 
 ## Canonical Inputs
 
@@ -105,6 +105,7 @@ Deferred to later Epic 4 phases:
 - Handoff packet schemas.
 - Validation gate contracts.
 - Tool-use permission matrix.
+- Subagent delegation contracts.
 - Escalation matrix.
 - Examples and final Epic 5 handoff.
 
