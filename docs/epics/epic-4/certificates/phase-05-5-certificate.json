@@ -4,11 +4,11 @@
   "epic_id": "epic-4",
   "phase": "phase-05-5",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "b9aacd55f40af1043ef0bd35302180a2933c9ec7",
+  "head_sha": "452e3c452e925c94a9909d0342953d9c991973db",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-04T13:07:01Z",
-  "summary": "Reviewed Epic 4 Phase 05.5 Subagent Capability Expansion and Delegation Contracts plus checker-finding fixes. Required subagent category, capability, delegation packet, output, review, chain, escalation, and example contracts are present; fractional phase certificate tooling supports phase-05-5; source-of-truth protections, contradiction/gap visibility, hard limits, and Epic 5/Epic 7 deferrals remain intact.",
+  "created_at": "2026-07-04T15:02:26Z",
+  "summary": "Reviewed Epic 4 Phase 05.5 Subagent Capability Expansion and Delegation Contracts plus certificate-gate fixes through the certified phase-work commit. Required subagent category, capability, delegation packet, output, review, chain, escalation, and example contracts are present; fractional and bundled certificate tooling supports phase-05-5; source-of-truth protections, contradiction/gap visibility, hard limits, and Epic 5/Epic 7 deferrals remain intact.",
   "tests_run": [
     "JSON parse for .ai/brain/agent_harness/subagents/delegation_packet.schema.json: PASS.",
     "JSON parse for the JSON example block in .ai/brain/agent_harness/subagents/subagent_examples.md: PASS.",
@@ -66,7 +66,7 @@
     "This local phase certificate is advisory publication evidence only. It does not replace GitHub Actions, remote Codex review, branch protection, human review, merge gates, final release certification, or GitHub Release gates.",
     "No native iOS or Android production readiness is claimed; no runtime app behavior changed.",
     "Phase 05.5 expands local subagent contract guidance only. It does not activate Epic 5 automation, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, MCP, embeddings, vector DB, deployment, release, publication, or autonomous SDLC behavior.",
-    "The certificate file is currently uncommitted local evidence for phase-work commit b9aacd55f40af1043ef0bd35302180a2933c9ec7. If included in PR evidence, commit only this certificate file in a certificate-only commit."
+    "This certificate is committed as part of a certificate-only evidence commit that contains only phase certificate JSON files for Epic 4."
   ],
   "push_allowed": true
 }
