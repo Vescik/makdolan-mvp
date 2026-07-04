@@ -43,3 +43,5 @@ An approval profile is the human-approved permission envelope for a release goal
 Any action not explicitly allowed is forbidden.
 
 Merge, final certification dispatch, final certificate storage, GitHub Release, deployment, native release, production actions, branch protection, and secret access are disabled unless explicitly allowed by the approval profile and the corresponding gate passes.
+
+RAL-3 design availability does not activate RAL-3 execution. A future RAL-3 run requires a separate approved release goal contract, a human-approved RAL-3 approval profile, final local preflight, a current gate pass, clean publication state, explicit execution prompt, and remote action logging. The approval profile must name allowed actions by exact operation; broad phrases such as "release prep approved" or "ready for release prep" are insufficient.

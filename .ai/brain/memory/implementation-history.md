@@ -3028,3 +3028,23 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
 - Follow-ups: Use this evidence only for Epic 4 release-prep planning; do not treat it as merge, final certification, GitHub Release, deployment, native release, production release, or RAL-3 execution approval.
+
+## 2026-07-04: Release Orchestrator Warning Hardening
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-warning-hardening`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Classified Release Orchestrator final acceptance warnings as expected pre-release limitations, gated future steps, or wording-only hardening items before Epic 4 release prep.
+- Changed: Hardened final certificate, RAL-3 activation, remote check, and `.env.local`/`OPENAI_API_KEY` variable-name-only warning language without creating release evidence or changing release behavior.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_warning_hardening_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/remote_action_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/gates/github_release_gate.md`.
+- Validation: pending during initial entry; final command results are recorded in the warning hardening report and current Codex turn.
+- Review: Warning hardening is complete for local release-prep clarity only; it is not PR, merge, final certification, GitHub Release, deployment, native release, production release, or RAL-3 execution approval.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No final release certificate was created. No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run the required safe checks and keep expected warnings visible during Epic 4 release prep.

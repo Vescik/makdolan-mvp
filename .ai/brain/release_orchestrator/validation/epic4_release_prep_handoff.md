@@ -29,9 +29,9 @@ Metadata:
 ## What Remains Blocked
 
 - Push, PR open/update, merge, deployment, final certification, final certificate storage, GitHub Release, native release, production release, branch protection changes, and secret access remain blocked.
-- `final-release-certificate.json` is not created yet and must remain absent until the post-merge final certification/storage path.
-- RAL-3 remote execution is not active.
-- Remote PR checks, remote Codex review, branch protection, and human review have not been run by this local handoff.
+- Expected pre-release limitation: `final-release-certificate.json` is not created yet and must remain absent until the post-merge final certification/storage path.
+- Gated future step: RAL-3 remote execution is not active and requires a separate release goal contract, explicit RAL-3 autonomy profile, final local preflight, gate pass, clean publication state, explicit execution prompt, and remote action logging.
+- Expected pre-release limitation: remote PR checks, remote Codex review, branch protection, and human review have not been run by this local handoff and cannot be proven locally.
 - Production/native/public release readiness is not certified.
 
 ## What Can Be Done Next
@@ -72,7 +72,7 @@ Specifically, Phase 05 did not:
 - Run release workflows.
 - Dispatch final certification.
 - Store a final release certificate.
-- Inspect, print, copy, or persist secret values. Existing Expo build behavior inside `bash scripts/diff-gate.sh` reported loading `.env.local` and printing the `OPENAI_API_KEY` variable name only.
+- Inspect, print, copy, or persist secret values. Existing Expo build behavior inside `bash scripts/diff-gate.sh` reported loading `.env.local` and printing the `OPENAI_API_KEY` variable name only; this is not secret-value exposure and must not be copied into release evidence.
 - Call GitHub APIs.
 
 ## Handoff Decision

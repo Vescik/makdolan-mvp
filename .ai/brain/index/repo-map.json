@@ -3313,7 +3313,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 285204,
+      "sizeBytes": 287103,
       "categories": [
         "important",
         "doc"
@@ -3725,7 +3725,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/gates/final_certification_gate.md",
-      "sizeBytes": 1017,
+      "sizeBytes": 1369,
       "categories": [
         "important",
         "doc"
@@ -3734,7 +3734,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/gates/github_release_gate.md",
-      "sizeBytes": 850,
+      "sizeBytes": 1235,
       "categories": [
         "important",
         "doc"
@@ -3833,7 +3833,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/policies/approval_profile_policy.md",
-      "sizeBytes": 1737,
+      "sizeBytes": 2193,
       "categories": [
         "important",
         "doc"
@@ -3860,7 +3860,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/policies/release_autonomy_levels.md",
-      "sizeBytes": 3167,
+      "sizeBytes": 3465,
       "categories": [
         "important",
         "doc"
@@ -3869,7 +3869,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/policies/remote_action_policy.md",
-      "sizeBytes": 1570,
+      "sizeBytes": 2457,
       "categories": [
         "important",
         "doc"
@@ -3915,7 +3915,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md",
-      "sizeBytes": 3668,
+      "sizeBytes": 4054,
       "categories": [
         "important",
         "doc"
@@ -3960,7 +3960,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
-      "sizeBytes": 10034,
+      "sizeBytes": 12652,
       "categories": [
         "important",
         "doc"
@@ -3969,7 +3969,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md",
-      "sizeBytes": 9672,
+      "sizeBytes": 10078,
       "categories": [
         "important",
         "doc"
@@ -3988,6 +3988,15 @@
     {
       "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_validation_checklist.md",
       "sizeBytes": 2087,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_warning_hardening_report.md",
+      "sizeBytes": 11425,
       "categories": [
         "important",
         "doc"
@@ -6879,7 +6888,8 @@
         ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_safety_checklist.md",
-        ".ai/brain/release_orchestrator/validation/release_orchestrator_validation_checklist.md"
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_validation_checklist.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_warning_hardening_report.md"
       ],
       "sourceFiles": [],
       "testFiles": [],
@@ -6921,7 +6931,8 @@
         ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_safety_checklist.md",
-        ".ai/brain/release_orchestrator/validation/release_orchestrator_validation_checklist.md"
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_validation_checklist.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_warning_hardening_report.md"
       ],
       "configs": [
         ".ai/brain/release_orchestrator/README.md",

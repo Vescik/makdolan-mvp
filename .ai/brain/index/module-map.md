@@ -284,10 +284,10 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 45
+- Files: 46
 - Source: 0
 - Tests: 0
-- Docs: 38
+- Docs: 39
 - Configs: 2
 
 Key files:

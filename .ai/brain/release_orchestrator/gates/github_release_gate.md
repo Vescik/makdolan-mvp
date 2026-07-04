@@ -24,6 +24,10 @@ Metadata:
 - Release notes and rollback content are present.
 - Approved Level 5 or higher profile explicitly allows GitHub Release creation.
 
+## Missing Certificate Handling
+
+Missing `docs/epics/<epic-id>/certificates/final-release-certificate.json` is an expected pre-release-prep limitation before post-merge final certification and certificate storage. It is not a local release-prep blocker, but it is a hard blocker for GitHub Release creation. This gate must not create, infer, or repair missing certification evidence.
+
 ## Boundary
 
 GitHub Release creation is not deployment. It must not infer missing certification evidence.

@@ -24,6 +24,10 @@ Metadata:
 - `OPENAI_API_KEY` availability is checked by the workflow, not by local docs.
 - Approved Level 5 or higher autonomy profile explicitly allows dispatch or acceptance.
 
+## Expected Pre-Dispatch State
+
+Before this gate is run, a missing local `final-release-certificate.json` is expected and must not be filled by local release-prep tooling. The certificate is produced by the final certification path and then stored through the certificate-storage path; local Release Orchestrator evidence must not invent or infer it.
+
 ## Boundary
 
 Final certification does not create a GitHub Release, deploy, merge, or store the final certificate on `main` by itself.

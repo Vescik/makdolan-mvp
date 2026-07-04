@@ -5,9 +5,13 @@
 | Field | Value |
 | --- | --- |
 | id | `release-orchestrator-final-acceptance-report` |
+| class | `generated` |
 | status | `CERTIFIED WITH WARNINGS` |
 | date | 2026-07-04 |
-| authority | Final local acceptance evidence for the Release Orchestrator track. |
+| generated_by | Codex |
+| source_prompt | `MIP-RELEASE-ORCHESTRATOR-FINAL-ACCEPTANCE` |
+| baseline_commit | `3a57d13a6925` |
+| authority | Final local acceptance evidence only; does not override canonical release policy, workflow gates, branch protection, or human approvals. |
 | domain | AI Brain release orchestration |
 
 ## Final Status
@@ -75,9 +79,18 @@ The dirty-worktree warnings above came from creating this final acceptance repor
 
 - RAL terminology is defined in `release_autonomy_levels.md`.
 - RAL-3 is bounded to future PR lifecycle actions only: branch publication, PR open/update, CI monitoring, and scoped CI repair.
-- RAL-3 remains dry-run-only in the current implementation.
+- RAL-3 design exists, but RAL-3 remote execution is not activated by this report, by the dry-run planner, or by local release-prep evidence.
 - RAL-3 does not allow merge, final certification dispatch, final certificate storage, GitHub Release creation, deployment, native release, production release, branch protection changes, repository settings changes, workflow dispatch, force-push, or secret access.
-- Future RAL-3 execution requires a separate human-approved approval profile, approved release goal contract, current packet with no blockers, current gate pass, clean publication state, and remote action logging.
+- Future RAL-3 execution requires a separate approved release goal contract, human-approved RAL-3 autonomy profile, final local preflight, current packet with no blockers, current gate pass, clean publication state, explicit execution prompt, and remote action logging.
+
+## Warning Classification
+
+| Warning | Classification | Release-prep handling |
+| --- | --- | --- |
+| `final-release-certificate.json` is absent. | `expected_pre_release_limitation`; `blocker_if_release_execution_requested` | Expected before post-merge final certification and storage. Do not create or infer it during local release prep. GitHub Release readiness remains blocked until the certificate exists on `main`. |
+| Future RAL-3 execution requires a release goal contract, approval profile, gate pass, clean publication state, and remote action logging. | `gated_future_step`; `blocker_if_release_execution_requested` | RAL-3 design is available for review, but execution remains inactive until a separate approved execution prompt and profile exist. |
+| Remote PR checks, branch protection, human review, final certification, GitHub Release, deployment, and production/native release have not run. | `expected_pre_release_limitation`; `gated_future_step` | These cannot be proven by local validation. They become authoritative only after PR publication or later release gates. |
+| `diff-gate` may mention `.env.local` and the `OPENAI_API_KEY` variable name during the existing Expo web build. | `expected_pre_release_limitation`; `actionable_now` for wording only | Release Orchestrator scripts do not read `.env.local`, do not use environment variables, and do not print secret values. Existing tooling may log variable names only; secret values must never be printed or persisted. |
 
 ## Seven-Risk Mitigation Report
 
@@ -87,7 +100,7 @@ The dirty-worktree warnings above came from creating this final acceptance repor
 | Readiness overclaim | Local, PR, merge, final certification, GitHub Release, deployment, native, production, and public readiness remain separate. | mitigated |
 | Invented final certificate | Missing `final-release-certificate.json` is expected and classified as a post-merge/final-gate artifact. It was not created or inferred. | mitigated |
 | Premature RAL-3 activation | RAL-3 output is a dry-run plan only and requires future approval before execution. | mitigated |
-| Secret exposure | Release Orchestrator scripts do not read `.env.local` or use environment variables. Existing Expo build behavior in `diff-gate` may report the `OPENAI_API_KEY` variable name, but no value is printed or persisted. | mitigated with warning |
+| Secret exposure | Release Orchestrator scripts do not read `.env.local` or use environment variables. Existing Expo build behavior in `diff-gate` may report loading `.env.local` and may print the `OPENAI_API_KEY` variable name only. This is variable-name-only output from existing build tooling, not secret-value exposure. Secret values must never be printed, copied, summarized, or persisted. | mitigated with expected warning |
 | CI repair scope creep or gate weakening | RAL-3 CI repair loop forbids disabling checks, weakening gates, branch protection changes, release/deploy actions, and out-of-scope runtime changes. | mitigated |
 | Source-of-truth drift | Release Orchestrator remains a local AI Brain contract/evidence layer and does not override AGENTS, epic branch policy, local phase certification, workflows, branch protection, final certification, or human approvals. | mitigated |
 
@@ -121,11 +134,12 @@ None.
 
 ## Warnings
 
-- `final-release-certificate.json` is absent, as expected before the post-merge final certification and certificate-storage gate.
-- Future RAL-3 execution requires a separate explicit approval profile, approved release goal contract, current gate pass, clean publication state, and remote action logging.
-- Remote PR checks, branch protection, required human review, final certification, final certificate storage, GitHub Release, deployment, native release, and production release have not run.
-- Existing Expo build behavior during `diff-gate` may load `.env.local` and print the `OPENAI_API_KEY` variable name. No secret value is printed or persisted by the Release Orchestrator scripts or reports.
+- `[expected_pre_release_limitation]` `final-release-certificate.json` is absent as expected before post-merge final certification and certificate storage. This is not a local Release Orchestrator acceptance blocker, but it blocks GitHub Release creation or release execution.
+- `[gated_future_step]` RAL-3 remains dry-run only. Future RAL-3 PR lifecycle execution requires a separate human-approved approval profile, approved release goal contract, current packet with no blockers, current gate pass, clean publication state, explicit execution prompt, and remote action logging.
+- `[gated_future_step]` Remote PR checks, branch protection, remote Codex review, required human review, final certification, final certificate storage, and GitHub Release gates have not run.
+- `[deferred_to_deployment_track]` Deployment, native iOS/Android release, production release, store submission/signing readiness, and public release readiness are not certified by this local acceptance report.
+- `[expected_pre_release_limitation]` Release Orchestrator scripts do not read `.env.local` or secret values. Full local validation may invoke Expo web build behavior that loads local env files and can print environment variable names; secret values must remain uninspected and unreported.
 
 ## Final Decision
 
-`READY FOR EPIC 4 RELEASE PREP WITH RAL-3 DESIGN AVAILABLE`
+`LOCAL-ONLY READY FOR EPIC 4 RELEASE PREP PLANNING; RAL-3 DESIGN IS DRY-RUN ONLY`

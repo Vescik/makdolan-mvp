@@ -37,6 +37,8 @@ These levels are separate from Agent Harness subagent capability levels. In this
 
 The first recommended target is Level 3: Autonomous PR lifecycle.
 
+Having Level 3 policy and dry-run planning available does not activate Level 3. Activation requires a separate approved release goal contract, explicit RAL-3 autonomy profile, final local preflight, current gate pass, clean publication state, explicit execution prompt, and remote action logging.
+
 Level 3 may eventually allow:
 
 - Aggregate phase certificates.

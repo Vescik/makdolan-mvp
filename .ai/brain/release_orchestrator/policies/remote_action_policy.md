@@ -27,6 +27,8 @@ Remote actions are forbidden unless all of these are true:
 7. Rollback or stop path is defined.
 8. No hard stop is active.
 
+Local warning hardening does not grant remote action authority. Warnings classified as `expected_pre_release_limitation`, `gated_future_step`, or `deferred_to_deployment_track` may support release-prep planning, but they remain blockers if the requested action would publish, open or update a PR, merge, dispatch final certification, store a final certificate, create a GitHub Release, deploy, access secrets, or otherwise exceed the approved autonomy profile.
+
 ## Remote Actions
 
 | Remote action | Minimum level | Required gate |
@@ -45,3 +47,7 @@ Remote actions are forbidden unless all of these are true:
 Phase 01 does not execute any remote action.
 
 Remote services, external APIs, MCP, embeddings, vector databases, scheduled agents, background scans, worktrees, production data, and secrets are out of scope.
+
+## Secret and Environment Boundary
+
+Release Orchestrator local scripts must not read `.env.local`, print secret values, summarize secret values, or persist secret-derived content. Existing build tooling may report environment variable names such as `OPENAI_API_KEY` while running local validation; variable-name-only output is not release evidence and must not be treated as authorization to read or disclose secret values.

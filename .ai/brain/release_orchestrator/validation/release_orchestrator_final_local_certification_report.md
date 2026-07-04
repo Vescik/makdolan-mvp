@@ -104,10 +104,10 @@ None for local Release Orchestrator Phase 05 certification.
 
 ## Remaining Warnings
 
-- `final-release-certificate.json` is absent, expected before post-merge final certification and storage.
-- Future RAL-3 execution requires a separate explicit approval profile and gate pass.
-- Remote PR checks, branch protection, remote Codex review, and human review have not run in this local certification.
-- `bash scripts/diff-gate.sh` runs `npm run build:web`; Expo reported loading `.env.local` and exporting the `OPENAI_API_KEY` variable name. No secret value was printed, copied, or persisted in generated reports.
+- Expected pre-release limitation: `final-release-certificate.json` is absent before post-merge final certification and storage. Do not create or infer it during local certification or release prep.
+- Gated future step: RAL-3 remote execution requires a separate explicit approval profile, release goal contract, final local preflight, current gate pass, clean publication state, explicit execution prompt, and remote action logging.
+- Expected pre-release limitation: remote PR checks, branch protection, remote Codex review, and human review have not run in this local certification and cannot be proven locally.
+- Expected variable-name-only build warning: `bash scripts/diff-gate.sh` runs `npm run build:web`; Expo reported loading `.env.local` and exporting the `OPENAI_API_KEY` variable name. Release Orchestrator scripts do not read `.env.local`, and no secret value was printed, copied, or persisted in generated reports.
 
 ## Resolved Cleanup Items
 
