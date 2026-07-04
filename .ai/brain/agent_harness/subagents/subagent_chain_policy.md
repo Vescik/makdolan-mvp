@@ -22,6 +22,8 @@ Subagents must not spawn, command, schedule, continue, or coordinate other subag
 
 In Epic 4, only the main agent may initiate a subagent delegation, and every delegation must be explicit, local, bounded, phase-scoped, and reported.
 
+Phase 05.6 dynamic subagent creation does not weaken this rule. A dynamic profile may be proposed only by the main agent during discovery or discovery follow-up. Dynamic profiles must not create child profiles, spawn other subagents, continue loops, maintain queues, or coordinate follow-up work.
+
 ## Allowed Follow-Up Recommendation
 
 A subagent may recommend follow-up delegation when:
@@ -37,6 +39,7 @@ The recommendation is advisory only. The main agent must decide whether to creat
 Subagents must not:
 
 - Create child agents.
+- Create child dynamic profiles.
 - Assign work to another subagent.
 - Continue a loop without main-agent review.
 - Maintain queues.

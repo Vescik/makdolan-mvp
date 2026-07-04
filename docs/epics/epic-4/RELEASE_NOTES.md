@@ -4,13 +4,13 @@ Use this file as the draft source for final GitHub Release notes only after Epic
 
 ## Summary
 
-Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates the foundation and source-boundary contract, Phase 02 adds goal/context intake contracts, Phase 03 adds role contracts and tool-use boundaries, Phase 04 adds Maker/Checker loops, handoff packet contracts, validation loop rules, acceptance gates, and examples, Phase 05 adds stop conditions, escalation, non-executing orchestration readiness, Epic 5 handoff requirements, automation boundaries, and an Agent Harness risk register, and Phase 05.5 adds expanded but bounded local subagent capability and delegation contracts. Final certification and the final Epic 5 handoff packet remain deferred to later approved phases.
+Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates the foundation and source-boundary contract, Phase 02 adds goal/context intake contracts, Phase 03 adds role contracts and tool-use boundaries, Phase 04 adds Maker/Checker loops, handoff packet contracts, validation loop rules, acceptance gates, and examples, Phase 05 adds stop conditions, escalation, non-executing orchestration readiness, Epic 5 handoff requirements, automation boundaries, and an Agent Harness risk register, Phase 05.5 adds expanded but bounded local subagent capability and delegation contracts, Phase 05.6 adds temporary phase-local dynamic subagent creation policy, and Phase 06 adds final task-mode examples, local validation artifacts, and an Epic 5 planning handoff packet. Final certification and release execution remain separate gates.
 
 ## User-Facing Changes
 
 | Change | Impact | Notes |
 | --- | --- | --- |
-| None | No product UI or runtime behavior changed. | Phase 01 through Phase 05.5 are local AI Brain documentation/schema/contract work only. |
+| None | No product UI or runtime behavior changed. | Phase 01 through Phase 06 are local AI Brain documentation/schema/contract work only. |
 
 ## Developer-Facing Changes
 
@@ -40,8 +40,14 @@ Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates th
 | Delegation contract and packet schema | Defines main-agent owned delegation packet requirements, lifecycle, source rules, validation permissions, and local-only readiness boundaries. | `.ai/brain/agent_harness/subagents/delegation_contract.md`; `.ai/brain/agent_harness/subagents/delegation_packet.schema.json` |
 | Subagent output, review, chain, and escalation contracts | Defines required subagent output sections, R0-R5 review levels, no chain delegation, and subagent-specific escalation rules. | `.ai/brain/agent_harness/subagents/subagent_output_contract.md`; `.ai/brain/agent_harness/subagents/subagent_review_levels.md`; `.ai/brain/agent_harness/subagents/subagent_chain_policy.md`; `.ai/brain/agent_harness/subagents/subagent_escalation_rules.md` |
 | Phase 05.5 examples | Demonstrates local delegation packet, bounded-write output, and stop output shapes without defining current project state or activation evidence. | `.ai/brain/agent_harness/subagents/subagent_examples.md` |
+| Dynamic subagent creation policy | Defines proposal-gated, temporary, phase-local dynamic subagent profiles for real capability gaps, including expiry, Checker review, promotion path, source protections, and automation hard limits. | `.ai/brain/agent_harness/subagents/dynamic_subagent_policy.md` |
+| Dynamic subagent proposal schema | Defines required machine-readable fields for dynamic profile proposals. | `.ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json` |
+| Dynamic subagent examples | Demonstrates safe and invalid dynamic profile scenarios without defining current project state or activation evidence. | `.ai/brain/agent_harness/subagents/dynamic_subagent_examples.md` |
+| Final task-mode examples | Demonstrates planning-only, Maker, Checker, validation-gate, and restricted task behavior without defining current project state or approval evidence. | `.ai/brain/agent_harness/examples/planning_only_example.md`; `.ai/brain/agent_harness/examples/maker_task_example.md`; `.ai/brain/agent_harness/examples/checker_review_example.md`; `.ai/brain/agent_harness/examples/validation_gate_example.md`; `.ai/brain/agent_harness/examples/restricted_task_example.md` |
+| Final Agent Harness validation artifacts | Defines final local checklist and validation report for Epic 4 Agent Harness. | `.ai/brain/agent_harness/validation/` |
+| Epic 5 planning handoff | Provides the final local handoff packet for Epic 5 planning without activating automation. | `.ai/brain/agent_harness/handoff/epic5_handoff_packet.md` |
 | Fractional phase certificate support | Allows local phase certificate tooling and the optional pre-push hook to recognize approved fractional phase slugs such as `phase-05-5`. | `scripts/check-phase-certificate.sh`; `scripts/hooks/pre-push`; `docs/local-phase-certification.md` |
-| Epic 4 workspace state | Tracks Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, and Phase 05.5 implementation state without claiming certification or release readiness. | `docs/epics/epic-4/` |
+| Epic 4 workspace state | Tracks Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, and Phase 06 implementation state without claiming certification or release readiness. | `docs/epics/epic-4/` |
 
 ## Breaking Changes
 
@@ -59,8 +65,8 @@ Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates th
 
 | Limitation | Impact | Follow-up |
 | --- | --- | --- |
-| Phase 05.5 implementation scope | Phase 05.5 defines local subagent delegation contracts only. It does not include Phase 06 final examples, final validation, final certification, final Epic 5 handoff packet, Epic 5 automation activation, or GitHub Release readiness. | Continue with Phase 05.5 checker, then Phase 06 only after explicit approval. |
-| Prior phases remain certificate-gated | Phase 01 through Phase 05.5 local implementation state does not by itself certify the phase, approve publication, or prove release readiness. | Run the relevant checker/certificate path before publication. |
+| Phase 06 implementation scope | Phase 06 defines final examples, local validation artifacts, and an Epic 5 planning handoff only. It does not include final release certification, persistent agents, runtime agents, Epic 5 automation activation, or GitHub Release readiness. | Continue with Phase 06 checker before any local certification or publication claim. |
+| Prior phases remain certificate-gated | Phase 01 through Phase 06 local implementation state does not by itself certify the phase, approve publication, or prove release readiness. | Run the relevant checker/certificate path before publication. |
 | No automation | Epic 5 automation, scheduled/background agents, automatic PR creation, and worktree orchestration remain deferred. | Epic 5 only after explicit approval and certification. |
 | No scale integrations | MCP, embeddings, vector databases, remote retrieval, and enterprise integrations remain deferred. | Epic 7 or later explicit approval. |
 
@@ -110,6 +116,21 @@ Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates th
 | `bash scripts/diff-gate.sh` | PASS after Phase 05.5 changes, including typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke. |
 | `bash -n scripts/check-phase-certificate.sh && bash -n scripts/hooks/pre-push && node --check scripts/check-epic-publication-readiness.mjs` | PASS after Phase 05.5 checker-finding fixes. |
 | Temporary clean git fixture for `phase-05-5` certificate support | PASS; direct certificate checker accepted `05-5`, and the pre-push hook selected `phase-05-5-certificate.json` as later than `phase-05-certificate.json`. |
+| JSON parse for `.ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json` | PASS after Phase 05.6 changes. |
+| JSON parse for JSON examples in `.ai/brain/agent_harness/subagents/dynamic_subagent_examples.md` | PASS after Phase 05.6 changes; one JSON example block parsed. |
+| Phase 05.6 required file audit | PASS; all three required dynamic subagent files exist. |
+| Phase 05.6 future/scope audit | PASS; no Phase 06 final artifacts, Epic 5 automation, remote services, MCP, embeddings, vector DB, app runtime, dependency, workflow, deployment, release, or PR behavior changed. |
+| `npm run brain:health` | PASS after Phase 05.6 changes, 0 errors and 0 warnings. |
+| `npm run brain:index` | PASS after Phase 05.6 changes. |
+| `git diff --check` | PASS after Phase 05.6 changes. |
+| `bash scripts/diff-gate.sh` | PASS after Phase 05.6 changes, including typecheck, lint, tests, web build, web export smoke, and static accessibility smoke. |
+| Phase 06 required file audit | PASS; required examples, validation files, and handoff packet exist. |
+| Phase 06 example coverage audit | PASS; all five examples cover required task modes and safety topics without product/domain facts. |
+| Phase 06 future/scope audit | PASS; no forbidden app runtime, package, script, workflow, native, Epic 2, or Epic 3 source-of-truth changes detected. |
+| `npm run brain:health` | PASS after Phase 06 changes, 0 errors and 0 warnings. |
+| `npm run brain:index` | PASS after Phase 06 changes. |
+| `git diff --check` | PASS after Phase 06 changes. |
+| `bash scripts/diff-gate.sh` | PASS after Phase 06 changes, including typecheck, lint, tests, web build, web export smoke, and static accessibility smoke. |
 
 ## Release Readiness
 
@@ -117,4 +138,4 @@ Epic 4 adds the local AI Brain Agent Harness contract layer. Phase 01 creates th
 | --- | --- |
 | Final certificate path | `certificates/final-release-certificate.json` |
 | GitHub Release allowed? | `no` |
-| Reason | `Final release certificate has not passed and Phase 01/Phase 02/Phase 03/Phase 04/Phase 05/Phase 05.5 are not locally certified yet.` |
+| Reason | `Final release certificate has not passed and Phase 01/Phase 02/Phase 03/Phase 04/Phase 05/Phase 05.5/Phase 05.6/Phase 06 are not locally certified yet.` |

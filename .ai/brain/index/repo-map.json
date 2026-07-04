@@ -92,11 +92,13 @@
     ".ai/brain/agent_harness/contracts",
     ".ai/brain/agent_harness/escalation",
     ".ai/brain/agent_harness/examples",
+    ".ai/brain/agent_harness/handoff",
     ".ai/brain/agent_harness/loops",
     ".ai/brain/agent_harness/orchestration",
     ".ai/brain/agent_harness/roles",
     ".ai/brain/agent_harness/subagents",
     ".ai/brain/agent_harness/tool_use",
+    ".ai/brain/agent_harness/validation",
     ".ai/brain/certification",
     ".ai/brain/context-packs",
     ".ai/brain/domains",
@@ -424,6 +426,15 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/examples/checker_review_example.md",
+      "sizeBytes": 3168,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/examples/context_intake_example.md",
       "sizeBytes": 3763,
       "categories": [
@@ -456,6 +467,61 @@
       "categories": [
         "important",
         "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/maker_task_example.md",
+      "sizeBytes": 3725,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/planning_only_example.md",
+      "sizeBytes": 3512,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/restricted_task_example.md",
+      "sizeBytes": 3219,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/validation_gate_example.md",
+      "sizeBytes": 3235,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/handoff/epic5_handoff_packet.md",
+      "sizeBytes": 14493,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/handoff/README.md",
+      "sizeBytes": 880,
+      "categories": [
+        "important",
+        "doc",
+        "config"
       ],
       "module": ".ai/brain/agent_harness"
     },
@@ -570,7 +636,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/README.md",
-      "sizeBytes": 5961,
+      "sizeBytes": 6147,
       "categories": [
         "important",
         "doc",
@@ -662,7 +728,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/subagents/delegation_contract.md",
-      "sizeBytes": 5489,
+      "sizeBytes": 6291,
       "categories": [
         "important",
         "doc"
@@ -678,8 +744,34 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/subagents/dynamic_subagent_examples.md",
+      "sizeBytes": 6195,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/dynamic_subagent_policy.md",
+      "sizeBytes": 11908,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json",
+      "sizeBytes": 6622,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/subagents/README.md",
-      "sizeBytes": 3266,
+      "sizeBytes": 4040,
       "categories": [
         "important",
         "doc",
@@ -689,7 +781,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/subagents/subagent_capability_matrix.md",
-      "sizeBytes": 3845,
+      "sizeBytes": 4919,
       "categories": [
         "important",
         "doc"
@@ -698,7 +790,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/subagents/subagent_chain_policy.md",
-      "sizeBytes": 2172,
+      "sizeBytes": 2503,
       "categories": [
         "important",
         "doc"
@@ -707,7 +799,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/subagents/subagent_escalation_rules.md",
-      "sizeBytes": 3169,
+      "sizeBytes": 3848,
       "categories": [
         "important",
         "doc"
@@ -734,7 +826,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/subagents/subagent_registry.md",
-      "sizeBytes": 4124,
+      "sizeBytes": 4987,
       "categories": [
         "important",
         "doc"
@@ -775,6 +867,34 @@
       "categories": [
         "important",
         "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
+      "sizeBytes": 7972,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
+      "sizeBytes": 7682,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/README.md",
+      "sizeBytes": 1195,
+      "categories": [
+        "important",
+        "doc",
+        "config"
       ],
       "module": ".ai/brain/agent_harness"
     },
@@ -3172,7 +3292,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 247507,
+      "sizeBytes": 259077,
       "categories": [
         "important",
         "doc"
@@ -4573,7 +4693,7 @@
     },
     {
       "path": "docs/epics/epic-4/ACCEPTANCE.md",
-      "sizeBytes": 5024,
+      "sizeBytes": 5187,
       "categories": [
         "important",
         "doc"
@@ -4597,8 +4717,16 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
+      "sizeBytes": 5057,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/epic-4/EPIC.md",
-      "sizeBytes": 6702,
+      "sizeBytes": 8111,
       "categories": [
         "important",
         "doc"
@@ -4607,7 +4735,7 @@
     },
     {
       "path": "docs/epics/epic-4/PHASES.md",
-      "sizeBytes": 40809,
+      "sizeBytes": 55647,
       "categories": [
         "important",
         "doc"
@@ -4616,7 +4744,7 @@
     },
     {
       "path": "docs/epics/epic-4/RELEASE_NOTES.md",
-      "sizeBytes": 14343,
+      "sizeBytes": 17784,
       "categories": [
         "important",
         "doc"
@@ -4625,7 +4753,7 @@
     },
     {
       "path": "docs/epics/epic-4/RISK_REGISTER.md",
-      "sizeBytes": 5019,
+      "sizeBytes": 6140,
       "categories": [
         "important",
         "doc"
@@ -4634,7 +4762,7 @@
     },
     {
       "path": "docs/epics/epic-4/ROLLBACK.md",
-      "sizeBytes": 5353,
+      "sizeBytes": 6620,
       "categories": [
         "important",
         "doc"
@@ -5365,10 +5493,17 @@
         ".ai/brain/agent_harness/escalation/escalation_matrix.md",
         ".ai/brain/agent_harness/escalation/README.md",
         ".ai/brain/agent_harness/escalation/stop_conditions.md",
+        ".ai/brain/agent_harness/examples/checker_review_example.md",
         ".ai/brain/agent_harness/examples/context_intake_example.md",
         ".ai/brain/agent_harness/examples/goal_contract_example.md",
         ".ai/brain/agent_harness/examples/handoff_packet_example.md",
         ".ai/brain/agent_harness/examples/maker_checker_example.md",
+        ".ai/brain/agent_harness/examples/maker_task_example.md",
+        ".ai/brain/agent_harness/examples/planning_only_example.md",
+        ".ai/brain/agent_harness/examples/restricted_task_example.md",
+        ".ai/brain/agent_harness/examples/validation_gate_example.md",
+        ".ai/brain/agent_harness/handoff/epic5_handoff_packet.md",
+        ".ai/brain/agent_harness/handoff/README.md",
         ".ai/brain/agent_harness/HARNESS_SCHEMA.md",
         ".ai/brain/agent_harness/HARNESS_SCHEMA.yaml",
         ".ai/brain/agent_harness/loops/acceptance_gate.md",
@@ -5393,6 +5528,9 @@
         ".ai/brain/agent_harness/source_boundaries.md",
         ".ai/brain/agent_harness/subagents/delegation_contract.md",
         ".ai/brain/agent_harness/subagents/delegation_packet.schema.json",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_examples.md",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_policy.md",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json",
         ".ai/brain/agent_harness/subagents/README.md",
         ".ai/brain/agent_harness/subagents/subagent_capability_matrix.md",
         ".ai/brain/agent_harness/subagents/subagent_chain_policy.md",
@@ -5403,7 +5541,10 @@
         ".ai/brain/agent_harness/subagents/subagent_review_levels.md",
         ".ai/brain/agent_harness/tool_use/permission_matrix.md",
         ".ai/brain/agent_harness/tool_use/README.md",
-        ".ai/brain/agent_harness/tool_use/subagent_usage_rules.md"
+        ".ai/brain/agent_harness/tool_use/subagent_usage_rules.md",
+        ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
+        ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
+        ".ai/brain/agent_harness/validation/README.md"
       ],
       "sourceFiles": [],
       "testFiles": [],
@@ -5414,10 +5555,17 @@
         ".ai/brain/agent_harness/escalation/escalation_matrix.md",
         ".ai/brain/agent_harness/escalation/README.md",
         ".ai/brain/agent_harness/escalation/stop_conditions.md",
+        ".ai/brain/agent_harness/examples/checker_review_example.md",
         ".ai/brain/agent_harness/examples/context_intake_example.md",
         ".ai/brain/agent_harness/examples/goal_contract_example.md",
         ".ai/brain/agent_harness/examples/handoff_packet_example.md",
         ".ai/brain/agent_harness/examples/maker_checker_example.md",
+        ".ai/brain/agent_harness/examples/maker_task_example.md",
+        ".ai/brain/agent_harness/examples/planning_only_example.md",
+        ".ai/brain/agent_harness/examples/restricted_task_example.md",
+        ".ai/brain/agent_harness/examples/validation_gate_example.md",
+        ".ai/brain/agent_harness/handoff/epic5_handoff_packet.md",
+        ".ai/brain/agent_harness/handoff/README.md",
         ".ai/brain/agent_harness/HARNESS_SCHEMA.md",
         ".ai/brain/agent_harness/loops/acceptance_gate.md",
         ".ai/brain/agent_harness/loops/handoff_packet_contract.md",
@@ -5439,6 +5587,8 @@
         ".ai/brain/agent_harness/roles/reviewer_agent.md",
         ".ai/brain/agent_harness/source_boundaries.md",
         ".ai/brain/agent_harness/subagents/delegation_contract.md",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_examples.md",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_policy.md",
         ".ai/brain/agent_harness/subagents/README.md",
         ".ai/brain/agent_harness/subagents/subagent_capability_matrix.md",
         ".ai/brain/agent_harness/subagents/subagent_chain_policy.md",
@@ -5449,17 +5599,22 @@
         ".ai/brain/agent_harness/subagents/subagent_review_levels.md",
         ".ai/brain/agent_harness/tool_use/permission_matrix.md",
         ".ai/brain/agent_harness/tool_use/README.md",
-        ".ai/brain/agent_harness/tool_use/subagent_usage_rules.md"
+        ".ai/brain/agent_harness/tool_use/subagent_usage_rules.md",
+        ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
+        ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
+        ".ai/brain/agent_harness/validation/README.md"
       ],
       "configs": [
         ".ai/brain/agent_harness/escalation/README.md",
+        ".ai/brain/agent_harness/handoff/README.md",
         ".ai/brain/agent_harness/HARNESS_SCHEMA.yaml",
         ".ai/brain/agent_harness/loops/README.md",
         ".ai/brain/agent_harness/orchestration/README.md",
         ".ai/brain/agent_harness/README.md",
         ".ai/brain/agent_harness/roles/README.md",
         ".ai/brain/agent_harness/subagents/README.md",
-        ".ai/brain/agent_harness/tool_use/README.md"
+        ".ai/brain/agent_harness/tool_use/README.md",
+        ".ai/brain/agent_harness/validation/README.md"
       ]
     },
     {
@@ -6734,6 +6889,7 @@
         "docs/epics/epic-4/ACCEPTANCE.md",
         "docs/epics/epic-4/certificates/.gitkeep",
         "docs/epics/epic-4/certificates/phase-03-certificate.json",
+        "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
         "docs/epics/epic-4/EPIC.md",
         "docs/epics/epic-4/PHASES.md",
         "docs/epics/epic-4/RELEASE_NOTES.md",

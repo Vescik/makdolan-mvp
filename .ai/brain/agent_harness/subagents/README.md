@@ -31,6 +31,9 @@ These contracts improve local delegation. They do not create autonomous SDLC beh
 | `subagent_chain_policy.md` | Defines the no-autonomous-chain rule and main-agent-controlled follow-up delegation. |
 | `subagent_escalation_rules.md` | Maps subagent findings to Phase 05 stop conditions and escalation behavior. |
 | `subagent_examples.md` | Provides inactive local examples of valid delegation packets and outputs. |
+| `dynamic_subagent_policy.md` | Defines temporary phase-local dynamic subagent profile creation for real capability gaps. |
+| `dynamic_subagent_proposal.schema.json` | Machine-readable schema for dynamic subagent profile proposals. |
+| `dynamic_subagent_examples.md` | Provides inactive examples of safe and forbidden dynamic subagent proposals. |
 
 ## Shared Rules
 
@@ -42,6 +45,7 @@ These contracts improve local delegation. They do not create autonomous SDLC beh
 - Local validation does not prove PR, merge, production, public, native, final release, or GitHub Release readiness.
 - Epic 5 owns future autonomous SDLC automation.
 - Epic 7 owns MCP, embeddings, vector databases, remote integrations, and scale infrastructure.
+- Dynamic subagent profiles are temporary, phase-local, proposal-gated, Checker-reviewed, and expire by default at the end of the current phase.
 
 ## Relationship To Existing Contracts
 
@@ -57,3 +61,5 @@ Phase 05.5 extends:
 - `.ai/brain/agent_harness/orchestration/automation_boundary.md`
 
 If these contracts conflict, the stricter stop condition or hard limit wins.
+
+Phase 05.6 adds dynamic subagent creation policy on top of Phase 05.5. Dynamic profiles do not become registered categories or permanent agents unless Checker review and Maintainer/Governance acceptance explicitly promote them through the registry and matching contract updates.

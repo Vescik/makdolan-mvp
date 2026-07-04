@@ -31,6 +31,9 @@ This file applies Phase 05 stop conditions and escalation categories to subagent
 | Scheduled agent, background scan, worktree orchestration, automatic PR, autonomous SDLC | P0 | Stop and defer to Epic 5. | Epic 5 owner plus security/release owner. | Approved Epic 5 scope and automation readiness evidence. |
 | Failed required validation | P1 | Stop acceptance; fix or record blocker. | Checker. | Passing rerun or owner-accepted limitation. |
 | Local validation overclaimed as release readiness | P1 | Correct readiness language. | Checker or release owner. | Updated local-only wording. |
+| Dynamic profile lacks proposal, expiry, or Checker review | P1 | Reject profile and stop dependent use. | Checker plus Maintainer when durable. | Completed proposal, expiry, and review requirement, or accepted rejection. |
+| Dynamic profile tries to become permanent without promotion acceptance | P1 | Stop registry or contract changes. | Checker plus Maintainer/Governance. | Accepted promotion review and matching contract updates. |
+| Dynamic profile starts future phase, future epic, or automation behavior | P0 | Stop and defer to approved future scope. | Human owner plus Maintainer/Governance. | Approved future goal and automation/readiness evidence outside Epic 4. |
 
 ## Subagent Stop Report
 

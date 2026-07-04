@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/agent-harness/subagents/dynamic-subagent-proposal.schema.json",
+  "title": "Agent Harness Dynamic Subagent Proposal",
+  "description": "Local-only proposal for a temporary, phase-local dynamic subagent profile. It does not authorize automation, runtime agents, future phases, publication, release, remote services, MCP, embeddings, vector DB, or autonomous SDLC behavior.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proposed_subagent_id",
+    "proposed_name",
+    "reason_detected",
+    "capability_gap",
+    "current_epic",
+    "current_phase",
+    "allowed_scope",
+    "forbidden_scope",
+    "required_inputs",
+    "allowed_outputs",
+    "hard_limits",
+    "expected_findings",
+    "validation_method",
+    "expiry",
+    "checker_review_required",
+    "promotion_path",
+    "source_of_truth_constraints",
+    "automation_boundary",
+    "metadata",
+    "created_at",
+    "generated_by"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "proposed_subagent_id": {
+      "type": "string",
+      "pattern": "^dynamic-[a-z0-9][a-z0-9-]*$"
+    },
+    "proposed_name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "reason_detected": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capability_gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "existing_categories_considered", "why_existing_categories_are_insufficient"],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "existing_categories_considered": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "why_existing_categories_are_insufficient": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "current_epic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "allowed_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "forbidden_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "required_inputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "allowed_outputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "hard_limits": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "expected_findings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "validation_method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review_type", "allowed_commands", "evidence_required", "skipped_check_rule"],
+      "properties": {
+        "review_type": {
+          "type": "string",
+          "enum": ["read-only-review", "schema-review", "validation-evidence-review", "policy-review", "safety-review", "source-conflict-review"]
+        },
+        "allowed_commands": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "evidence_required": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "skipped_check_rule": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "expiry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default", "expires_at", "reuse_allowed", "early_expiry_triggers"],
+      "properties": {
+        "default": {
+          "type": "string",
+          "const": "end-of-current-phase"
+        },
+        "expires_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reuse_allowed": {
+          "type": "boolean",
+          "const": false
+        },
+        "early_expiry_triggers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    },
+    "checker_review_required": {
+      "type": "boolean",
+      "const": true
+    },
+    "promotion_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["permanent_by_default", "checker_review", "maintainer_governance_acceptance", "registry_update_required"],
+      "properties": {
+        "permanent_by_default": {
+          "type": "boolean",
+          "const": false
+        },
+        "checker_review": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maintainer_governance_acceptance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry_update_required": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "source_of_truth_constraints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "automation_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["epic5_automation_allowed", "runtime_agent_allowed", "remote_mcp_embedding_vector_allowed", "statement"],
+      "properties": {
+        "epic5_automation_allowed": {
+          "type": "boolean",
+          "const": false
+        },
+        "runtime_agent_allowed": {
+          "type": "boolean",
+          "const": false
+        },
+        "remote_mcp_embedding_vector_allowed": {
+          "type": "boolean",
+          "const": false
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_class", "lifecycle_status", "owner_role", "review_level"],
+      "properties": {
+        "artifact_class": {
+          "type": "string",
+          "enum": ["advisory", "template", "generated"]
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "enum": ["temporary", "expired", "rejected", "promotion-proposed"]
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_level": {
+          "type": "string",
+          "enum": ["R1-main-agent-review", "R2-checker-review", "R3-maintainer-review", "R4-human-or-owner-review", "R5-blocked"]
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 10
+    },
+    "generated_by": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

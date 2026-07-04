@@ -36,6 +36,19 @@ This matrix defines what local subagents may do inside approved Makdolan phase w
 - `L6` is a stop category in Epic 4.
 - If a subagent identifies a need for `L6`, the main agent must stop, record the issue, and request explicit approval or defer to a later epic.
 
+## Dynamic Profile Capability Rules
+
+Dynamic subagent profiles use the same capability levels as registered categories:
+
+- Default to `L1-read-only-advisory`.
+- Use `L2-validation-evidence` only when the proposal lists allowed local commands and evidence requirements.
+- Use `L3-bounded-write` only when the current goal permits implementation, owned files are explicit and disjoint, and Checker review is required before acceptance.
+- Use `L4-advisory-review` only for review, safety, release-language, source-conflict, schema, or governance analysis.
+- Use `L5-maintainer-hygiene` only for explicitly assigned memory/index/workspace hygiene and Maintainer review.
+- Treat any need for `L6-restricted-or-forbidden` as profile rejection and a hard stop.
+
+Dynamic profiles must not claim broader authority than their proposed capability level, registered carrier category, current phase, or current goal allows.
+
 ## Role Fit
 
 | Agent Harness role | Typical maximum level in Epic 4 | Notes |
@@ -46,6 +59,7 @@ This matrix defines what local subagents may do inside approved Makdolan phase w
 | Planner | `L1-read-only-advisory` | Plans only; no edits. |
 | Reviewer | `L4-advisory-review` | Advisory findings only. |
 | Orchestrator placeholder | `L0-none` | No execution authority in Epic 4. |
+| Dynamic profile | Proposal-defined; never `L6` | Temporary and phase-local; must expire unless promoted through Checker and Maintainer/Governance acceptance. |
 
 ## Readiness Boundary
 

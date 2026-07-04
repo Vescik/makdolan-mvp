@@ -20,14 +20,24 @@ Agent Harness is the local AI Brain contract layer for safe agent work. It defin
 
 This folder is for local SDLC support only. It is not a product-facing AI feature, not a runtime app feature, and not an automation runner.
 
-Phase 01 creates the harness foundation only:
+The Agent Harness contract set includes:
 
 - `README.md`
 - `HARNESS_SCHEMA.md`
 - `HARNESS_SCHEMA.yaml`
 - `source_boundaries.md`
+- `contracts/`
+- `roles/`
+- `tool_use/`
+- `loops/`
+- `escalation/`
+- `orchestration/`
+- `subagents/`
+- `examples/`
+- `validation/`
+- `handoff/`
 
-Later Epic 4 phases may add goal contracts, role contracts, Maker/Checker loops, handoff contracts, validation gates, tool-use rules, subagent delegation contracts, escalation rules, examples, and Epic 5 readiness documents. Those later contracts are intentionally not implemented in Phase 01.
+Phase 06 adds final examples, final local validation artifacts, and the Epic 5 handoff packet. These artifacts make Epic 4 ready for local Phase 06 checker review. They do not certify publication, merge, production, public, native, final release, GitHub Release, or Epic 5 automation readiness by themselves.
 
 ## Canonical Inputs
 
@@ -99,15 +109,8 @@ Agents must not resolve contradictions or gaps by choosing the newest, most conv
 
 Deferred to later Epic 4 phases:
 
-- Goal contracts.
-- Role contracts.
-- Maker/Checker loops.
-- Handoff packet schemas.
-- Validation gate contracts.
-- Tool-use permission matrix.
-- Subagent delegation contracts.
-- Escalation matrix.
-- Examples and final Epic 5 handoff.
+- Local phase certification and final release certification through the repository's epic branch policy.
+- Publication, merge, deployment, release, and GitHub Release gates.
 
 Deferred to Epic 5:
 
@@ -129,7 +132,7 @@ Deferred to Epic 7 or later explicit approval:
 
 ## Validation Expectations
 
-Phase 01 changes are documentation and schema foundation changes. Validate with:
+Agent Harness governance changes are documentation, schema, workflow-contract, validation, and handoff changes. Validate with:
 
 ```bash
 npm run brain:health
@@ -137,7 +140,7 @@ npm run brain:index
 git diff --check
 ```
 
-Run `bash scripts/diff-gate.sh` only when a Phase 01 change modifies canonical governance, executable validation behavior, scripts, release-sensitive policy, security policy, or automation policy.
+Run `bash scripts/diff-gate.sh` when a change modifies canonical governance, executable validation behavior, scripts, release-sensitive policy, security policy, automation policy, broad workflow contracts, or final validation/handoff evidence.
 
 For later phases, use `.ai/brain/governance/validation-profiles.md` to choose the smallest profile that fully covers the change, then escalate when the profile requires it.
 

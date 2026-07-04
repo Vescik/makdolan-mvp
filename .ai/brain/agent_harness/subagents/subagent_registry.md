@@ -38,6 +38,14 @@ This registry defines local subagent categories and default responsibilities. It
 - Capability level may be broader than the default only when explicitly allowed by the current phase, goal, and delegation packet.
 - Any recommendation to exceed the current phase scope is a hard stop.
 
+## Dynamic Profile Relationship
+
+Phase 05.6 dynamic subagent profiles are temporary profiles, not registered categories. They may be proposed only through `dynamic_subagent_policy.md` and `dynamic_subagent_proposal.schema.json` when discovery identifies a real current-phase capability gap.
+
+When a concrete tool role or existing delegation packet requires a registered category, the main agent must choose the closest safe registered carrier category and keep the dynamic profile ID, scope, expiry, hard limits, and Checker review requirement in the dynamic proposal and final report. The carrier category does not make the dynamic profile permanent.
+
+Permanent promotion into this registry requires Checker review and Maintainer/Governance acceptance. Promotion must update this file and any affected schema or contract in the same reviewed governance change.
+
 ## Forbidden Category Behavior
 
 No category may:

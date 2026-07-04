@@ -29,6 +29,8 @@ Delegation is allowed only when all conditions are true:
 5. The task excludes secrets, `.env.local`, credentials, private data, payment data, production data, destructive operations, remote services, external APIs, MCP, embeddings, vector DB, deployment, release, publication, worktree orchestration, automatic PRs, scheduled agents, background scans, and autonomous SDLC behavior.
 6. The main agent remains accountable for source inspection, result integration, validation, reporting, and final decision.
 
+For Phase 05.6 dynamic subagent profiles, a valid dynamic proposal must exist before the main agent creates any concrete delegation packet or prompt. The proposal controls the temporary profile ID, capability gap, scope, hard limits, expiry, review requirement, and promotion path.
+
 ## Required Delegation Packet
 
 Before delegating, the main agent must define:
@@ -55,6 +57,8 @@ Before delegating, the main agent must define:
 - Expiration or completion condition.
 
 The JSON shape is defined in `delegation_packet.schema.json`.
+
+Dynamic profiles do not change the registered category enum in `delegation_packet.schema.json` by themselves. When a callable tool or delegation packet requires a registered category, the main agent must use the closest safe carrier category and preserve the dynamic profile proposal as the controlling evidence. Permanent category additions require Checker review and Maintainer/Governance acceptance.
 
 ## Delegation Lifecycle
 
@@ -115,6 +119,7 @@ Do not delegate:
 - Dependency, CI, migration, destructive, or credential changes.
 - Autonomous workflows, scheduled agents, background scans, worktree orchestration, automatic PRs, remote services, external APIs, MCP, embeddings, vector DB, or Epic 5 automation.
 - Resolution of source-of-truth contradictions without owner evidence.
+- Dynamic profile use without a completed proposal, expiry, Checker review requirement, and inherited hard limits.
 
 ## Readiness Boundary
 

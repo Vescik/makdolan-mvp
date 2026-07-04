@@ -30,10 +30,10 @@ The epic is done only when every applicable item below is complete and supported
 
 | Check | Required? | Evidence |
 | --- | --- | --- |
-| Security preflight reviewed | yes for AI Brain governance/workflow work | `AGENTS.md`; `.ai/brain/governance/security-preflight.md`; Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, and Phase 05.5 docs preserve local-only boundaries. |
+| Security preflight reviewed | yes for AI Brain governance/workflow work | `AGENTS.md`; `.ai/brain/governance/security-preflight.md`; Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, and Phase 06 docs preserve local-only boundaries. |
 | No secrets committed | yes | `npm run brain:health` generated text secret scan; `bash scripts/diff-gate.sh` untracked hygiene. |
 | Generated text secret scan | when AI Brain/docs/generated artifacts changed | `npm run brain:health`. |
-| Auth/payment/database/release risk reviewed | when applicable | Not applicable to Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, or Phase 05.5; no app runtime, auth, payment, database, deployment, or release behavior changed. |
+| Auth/payment/database/release risk reviewed | when applicable | Not applicable to Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, or Phase 06; no app runtime, auth, payment, database, deployment, or release behavior changed. |
 | Rollback/recovery reviewed | yes | `ROLLBACK.md`. |
 
 ## Required Documentation
@@ -41,7 +41,7 @@ The epic is done only when every applicable item below is complete and supported
 | Document | Required? | Status | Notes |
 | --- | --- | --- | --- |
 | `EPIC.md` | yes | `active` | Defines Epic 4 scope, non-goals, status, and source links. |
-| `PHASES.md` | yes | `active` | Tracks Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, and Phase 05.5 local implementation state and later-phase deferrals. |
+| `PHASES.md` | yes | `active` | Tracks Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, and Phase 06 local implementation state and later-phase deferrals. |
 | `ACCEPTANCE.md` | yes | `active` | Tracks epic acceptance gates without claiming final completion. |
 | `RELEASE_NOTES.md` | yes | `draft` | Draft notes for local documentation/schema changes only. |
 | `ROLLBACK.md` | yes | `active` | Documents docs-only rollback path. |
@@ -66,7 +66,8 @@ The epic is done only when every applicable item below is complete and supported
 | `phase-04` | `implemented-pending-checker` | `not-certified` | `not-ready` |
 | `phase-05` | `implemented-pending-checker` | `not-certified` | `not-ready` |
 | `phase-05-5` | `implemented-pending-checker` | `not-certified` | `not-ready` |
-| `phase-06` | `not-started` | `not-certified` | `not-ready` |
+| `phase-05-6` | `implemented-pending-checker` | `not-certified` | `not-ready` |
+| `phase-06` | `implemented-pending-checker` | `not-certified` | `not-ready` |
 
 ## Required Rollback Notes
 

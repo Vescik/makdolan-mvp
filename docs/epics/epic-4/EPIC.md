@@ -25,6 +25,8 @@ Create the local AI Brain Agent Harness layer so future agents can use Epic 3 in
 | Maker/Checker loops and handoffs | Define local review loops, handoff packet expectations, and validation gate contracts. | AI Brain maintainers | `implemented-pending-checker` |
 | Escalation and orchestration readiness | Define stop conditions, escalation, and Epic 5 readiness boundaries without automation. | AI Brain maintainers | `implemented-pending-checker` |
 | Subagent capability and delegation contracts | Define expanded but bounded local subagent categories, capability levels, delegation packets, output contracts, review levels, chain policy, and escalation rules. | AI Brain maintainers | `implemented-pending-checker` |
+| Dynamic subagent creation policy | Define temporary phase-local dynamic subagent profile creation for real capability gaps, including proposal schema, expiry, Checker review, promotion path, and hard limits. | AI Brain maintainers | `implemented-pending-checker` |
+| Final examples, validation, and Epic 5 handoff | Add final task-mode examples, Epic 4 validation checklist/report, and Epic 5 planning handoff packet without automation activation. | AI Brain maintainers | `implemented-pending-checker` |
 
 ## Non-Goals
 
@@ -47,6 +49,8 @@ Create the local AI Brain Agent Harness layer so future agents can use Epic 3 in
 | Phase 04 loop/handoff/gate contracts exist | Maker/Checker loop, handoff packet contract and schema, validation loop, acceptance gate, and examples exist without enabling automation or overclaiming release readiness. | `.ai/brain/agent_harness/loops/`; `.ai/brain/agent_harness/examples/maker_checker_example.md`; `.ai/brain/agent_harness/examples/handoff_packet_example.md` |
 | Phase 05 escalation/readiness contracts exist | Stop conditions, escalation matrix, non-executing orchestration readiness, Epic 5 handoff requirements, automation boundary, and Agent Harness risk register exist without enabling automation. | `.ai/brain/agent_harness/escalation/`; `.ai/brain/agent_harness/orchestration/`; `.ai/brain/agent_harness/risk_register.md` |
 | Phase 05.5 subagent delegation contracts exist | Subagent categories, capability levels, delegation packet schema, output contract, review levels, chain policy, escalation rules, and examples exist without enabling automation. | `.ai/brain/agent_harness/subagents/` |
+| Phase 05.6 dynamic subagent policy exists | Dynamic subagent profiles are proposal-gated, temporary, phase-local, Checker-reviewed, promotion-controlled, and bound by existing hard limits. | `.ai/brain/agent_harness/subagents/dynamic_subagent_policy.md`; `.ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json`; `.ai/brain/agent_harness/subagents/dynamic_subagent_examples.md` |
+| Phase 06 final examples/validation/handoff exist | Task-mode examples, final local validation artifacts, and Epic 5 planning handoff exist without enabling automation or release overclaims. | `.ai/brain/agent_harness/examples/`; `.ai/brain/agent_harness/validation/`; `.ai/brain/agent_harness/handoff/` |
 | Local validation passes | AI Brain health, index, diff hygiene, and full local diff gate pass before phase certification. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` |
 
 ## Source Links
@@ -68,13 +72,13 @@ Create the local AI Brain Agent Harness layer so future agents can use Epic 3 in
 | Field | Value |
 | --- | --- |
 | Status | `active` |
-| Current phase | `phase-05-5-subagent-capability-delegation` |
+| Current phase | `phase-06-examples-final-validation-handoff` |
 | Last updated | `2026-07-04` |
 | Last reviewed by | `Codex implementation` |
 
 ## Notes
 
 - Epic 3 is certified and approved as the source of local intelligence outputs for Epic 4 intake.
-- Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, and Phase 05.5 are implemented locally and remain pending checker/certification before publication.
-- Phase 05 defines non-executing readiness only. Phase 05.5 expands local subagent contract guidance only. Neither phase activates Epic 5 automation, Epic 7 scale infrastructure, publication behavior, deployment behavior, or release behavior.
+- Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, and Phase 06 are implemented locally and remain pending checker/certification before publication.
+- Phase 05 defines non-executing readiness only. Phase 05.5 expands local subagent contract guidance only. Phase 05.6 defines temporary phase-local dynamic subagent profiles only. Phase 06 adds examples, final local validation artifacts, and an Epic 5 planning handoff only. These phases do not activate Epic 5 automation, Epic 7 scale infrastructure, publication behavior, deployment behavior, or release behavior.
 - No branch push, PR, merge, deployment, final certificate, or GitHub Release is allowed until the applicable local and remote gates pass.

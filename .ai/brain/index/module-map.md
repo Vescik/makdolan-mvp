@@ -58,11 +58,11 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 46
+- Files: 59
 - Source: 0
 - Tests: 0
-- Docs: 42
-- Configs: 8
+- Docs: 54
+- Configs: 10
 
 Key files:
 - `.ai/brain/agent_harness/contracts/context_intake_contract.md`
@@ -72,11 +72,11 @@ Key files:
 - `.ai/brain/agent_harness/escalation/escalation_matrix.md`
 - `.ai/brain/agent_harness/escalation/README.md`
 - `.ai/brain/agent_harness/escalation/stop_conditions.md`
+- `.ai/brain/agent_harness/examples/checker_review_example.md`
 - `.ai/brain/agent_harness/examples/context_intake_example.md`
 - `.ai/brain/agent_harness/examples/goal_contract_example.md`
 - `.ai/brain/agent_harness/examples/handoff_packet_example.md`
 - `.ai/brain/agent_harness/examples/maker_checker_example.md`
-- `.ai/brain/agent_harness/HARNESS_SCHEMA.md`
 
 ### `.ai/brain/agent-start.md`
 
@@ -708,7 +708,7 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 40
+- Files: 41
 - Source: 0
 - Tests: 0
 - Docs: 26
