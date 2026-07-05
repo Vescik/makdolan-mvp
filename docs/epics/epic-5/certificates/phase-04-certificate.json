@@ -1,0 +1,27 @@
+{
+  "certificate_type": "local_phase_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-5",
+  "phase": "phase-04",
+  "branch": "epic/epic-5-agent-orchestration",
+  "head_sha": "bd203b63f8945178519dd1a46d017c134c083212",
+  "base_branch": "main",
+  "base_sha": "d508cff0301c0cff9b26ad4f89da9208074f300f",
+  "created_at": "2026-07-05T22:13:40Z",
+  "summary": "Certified Epic 5 dry-run-only automation design for the selected safest first candidate.",
+  "tests_run": [
+    "npm run brain:health: PASS, 0 errors and 0 warnings",
+    "npm run brain:index: PASS, indexed 728 files across 119 directories",
+    "git diff --check: PASS"
+  ],
+  "files_reviewed": [
+    ".ai/brain/agent_harness/orchestration/epic5_dry_run_design.md",
+    ".ai/brain/agent_harness/validation/epic5_checker_gate_b_dry_run_review_report.md",
+    ".ai/brain/agent_harness/validation/epic5_certification_report.md"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Dry-run design remains design-only, local-only, report-only, and non-executing."
+  ],
+  "push_allowed": true
+}
