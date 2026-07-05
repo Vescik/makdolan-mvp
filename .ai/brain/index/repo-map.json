@@ -96,6 +96,7 @@
     ".ai/brain",
     ".ai/brain/adapters",
     ".ai/brain/agent_harness",
+    ".ai/brain/agent_harness/autonomy",
     ".ai/brain/agent_harness/contracts",
     ".ai/brain/agent_harness/escalation",
     ".ai/brain/agent_harness/examples",
@@ -172,6 +173,8 @@
     "docs/epics/epic-4/certificates",
     "docs/epics/epic-5",
     "docs/epics/epic-5/certificates",
+    "docs/epics/epic-6",
+    "docs/epics/epic-6/certificates",
     "docs/product",
     "docs/project",
     "docs/reviews",
@@ -379,6 +382,33 @@
         "config"
       ],
       "module": ".ai/brain/adapters"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
+      "sizeBytes": 3521,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
+      "sizeBytes": 4673,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
+      "sizeBytes": 4039,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
     },
     {
       "path": ".ai/brain/agent_harness/contracts/context_intake_contract.md",
@@ -3499,7 +3529,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 327507,
+      "sizeBytes": 330784,
       "categories": [
         "important",
         "doc"
@@ -3754,6 +3784,15 @@
     {
       "path": ".ai/brain/planning/MIP_E5_PLANNING_AUTONOMOUS_SDLC_ORCHESTRATION.md",
       "sizeBytes": 17705,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/planning"
+    },
+    {
+      "path": ".ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md",
+      "sizeBytes": 20718,
       "categories": [
         "important",
         "doc"
@@ -5877,6 +5916,102 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/epic-5/certificates/final-release-certificate.json",
+      "sizeBytes": 4064,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-00-certificate.json",
+      "sizeBytes": 1188,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-01-certificate.json",
+      "sizeBytes": 1214,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-02-certificate.json",
+      "sizeBytes": 1103,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-03-certificate.json",
+      "sizeBytes": 1125,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-04-certificate.json",
+      "sizeBytes": 1060,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-05-certificate.json",
+      "sizeBytes": 1111,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-06-certificate.json",
+      "sizeBytes": 1153,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-07-certificate.json",
+      "sizeBytes": 1284,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-08-certificate.json",
+      "sizeBytes": 1121,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-09-certificate.json",
+      "sizeBytes": 1151,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/phase-10-certificate.json",
+      "sizeBytes": 1491,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/epic-5/EPIC.md",
       "sizeBytes": 6188,
       "categories": [
@@ -5915,6 +6050,68 @@
     {
       "path": "docs/epics/epic-5/ROLLBACK.md",
       "sizeBytes": 2978,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-6/ACCEPTANCE.md",
+      "sizeBytes": 4732,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-6/certificates/.gitkeep",
+      "sizeBytes": 1,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-6/EPIC.md",
+      "sizeBytes": 6311,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-6/PHASES.md",
+      "sizeBytes": 8369,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-6/RELEASE_NOTES.md",
+      "sizeBytes": 2731,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-6/RISK_REGISTER.md",
+      "sizeBytes": 4720,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-6/ROLLBACK.md",
+      "sizeBytes": 3950,
       "categories": [
         "important",
         "doc"
@@ -6702,6 +6899,9 @@
     {
       "name": ".ai/brain/agent_harness",
       "files": [
+        ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
+        ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
+        ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
         ".ai/brain/agent_harness/contracts/context_intake_contract.md",
         ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
         ".ai/brain/agent_harness/contracts/goal_contract.md",
@@ -6786,6 +6986,9 @@
       "sourceFiles": [],
       "testFiles": [],
       "docs": [
+        ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
+        ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
+        ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
         ".ai/brain/agent_harness/contracts/context_intake_contract.md",
         ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
         ".ai/brain/agent_harness/contracts/goal_contract.md",
@@ -7531,6 +7734,7 @@
         ".ai/brain/planning/EPIC2_READINESS_REPORT.md",
         ".ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md",
         ".ai/brain/planning/MIP_E5_PLANNING_AUTONOMOUS_SDLC_ORCHESTRATION.md",
+        ".ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md",
         ".ai/brain/planning/MKD_VALIDATE_001_EPIC_RELEASE_INFRASTRUCTURE_REPORT.md",
         ".ai/brain/planning/README.md"
       ],
@@ -7559,6 +7763,7 @@
         ".ai/brain/planning/EPIC2_READINESS_REPORT.md",
         ".ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md",
         ".ai/brain/planning/MIP_E5_PLANNING_AUTONOMOUS_SDLC_ORCHESTRATION.md",
+        ".ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md",
         ".ai/brain/planning/MKD_VALIDATE_001_EPIC_RELEASE_INFRASTRUCTURE_REPORT.md",
         ".ai/brain/planning/README.md"
       ],
@@ -8348,11 +8553,30 @@
         "docs/epics/epic-4/ROLLBACK.md",
         "docs/epics/epic-5/ACCEPTANCE.md",
         "docs/epics/epic-5/certificates/.gitkeep",
+        "docs/epics/epic-5/certificates/final-release-certificate.json",
+        "docs/epics/epic-5/certificates/phase-00-certificate.json",
+        "docs/epics/epic-5/certificates/phase-01-certificate.json",
+        "docs/epics/epic-5/certificates/phase-02-certificate.json",
+        "docs/epics/epic-5/certificates/phase-03-certificate.json",
+        "docs/epics/epic-5/certificates/phase-04-certificate.json",
+        "docs/epics/epic-5/certificates/phase-05-certificate.json",
+        "docs/epics/epic-5/certificates/phase-06-certificate.json",
+        "docs/epics/epic-5/certificates/phase-07-certificate.json",
+        "docs/epics/epic-5/certificates/phase-08-certificate.json",
+        "docs/epics/epic-5/certificates/phase-09-certificate.json",
+        "docs/epics/epic-5/certificates/phase-10-certificate.json",
         "docs/epics/epic-5/EPIC.md",
         "docs/epics/epic-5/PHASES.md",
         "docs/epics/epic-5/RELEASE_NOTES.md",
         "docs/epics/epic-5/RISK_REGISTER.md",
         "docs/epics/epic-5/ROLLBACK.md",
+        "docs/epics/epic-6/ACCEPTANCE.md",
+        "docs/epics/epic-6/certificates/.gitkeep",
+        "docs/epics/epic-6/EPIC.md",
+        "docs/epics/epic-6/PHASES.md",
+        "docs/epics/epic-6/RELEASE_NOTES.md",
+        "docs/epics/epic-6/RISK_REGISTER.md",
+        "docs/epics/epic-6/ROLLBACK.md",
         "docs/epics/README.md"
       ],
       "sourceFiles": [],
@@ -8390,6 +8614,12 @@
         "docs/epics/epic-5/RELEASE_NOTES.md",
         "docs/epics/epic-5/RISK_REGISTER.md",
         "docs/epics/epic-5/ROLLBACK.md",
+        "docs/epics/epic-6/ACCEPTANCE.md",
+        "docs/epics/epic-6/EPIC.md",
+        "docs/epics/epic-6/PHASES.md",
+        "docs/epics/epic-6/RELEASE_NOTES.md",
+        "docs/epics/epic-6/RISK_REGISTER.md",
+        "docs/epics/epic-6/ROLLBACK.md",
         "docs/epics/README.md"
       ],
       "configs": [

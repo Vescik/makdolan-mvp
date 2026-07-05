@@ -58,13 +58,16 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 80
+- Files: 83
 - Source: 0
 - Tests: 0
-- Docs: 75
+- Docs: 78
 - Configs: 10
 
 Key files:
+- `.ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md`
+- `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`
+- `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`
 - `.ai/brain/agent_harness/contracts/context_intake_contract.md`
 - `.ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md`
 - `.ai/brain/agent_harness/contracts/goal_contract.md`
@@ -74,9 +77,6 @@ Key files:
 - `.ai/brain/agent_harness/escalation/stop_conditions.md`
 - `.ai/brain/agent_harness/examples/checker_review_example.md`
 - `.ai/brain/agent_harness/examples/context_intake_example.md`
-- `.ai/brain/agent_harness/examples/goal_contract_example.md`
-- `.ai/brain/agent_harness/examples/handoff_packet_example.md`
-- `.ai/brain/agent_harness/examples/maker_checker_example.md`
 
 ### `.ai/brain/agent-start.md`
 
@@ -251,10 +251,10 @@ Key files:
 
 ### `.ai/brain/planning`
 
-- Files: 24
+- Files: 25
 - Source: 0
 - Tests: 0
-- Docs: 24
+- Docs: 25
 - Configs: 1
 
 Key files:
@@ -730,10 +730,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 56
+- Files: 75
 - Source: 0
 - Tests: 0
-- Docs: 33
+- Docs: 39
 - Configs: 1
 
 Key files:

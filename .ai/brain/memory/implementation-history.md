@@ -3436,3 +3436,31 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No non-expected unresolved warning was found. No automation implementation, automation activation, dry-run implementation, dry-run execution, approval creation, subagent invocation, workflow modification, PR/worktree behavior, deployment, release, publication, merge, GitHub Release, network use, secret access, external API, remote service, MCP, embeddings, vector DB, remote retrieval, connector use, multi-repository write, or `.env.local` read occurred.
 - Follow-ups: Run the recommended final Checker prompt before treating Epic 5 as reviewed for closure or starting Epic 6 work.
+
+## 2026-07-06: Epic 6 Aggressive Autonomy Plan Started
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-aggressive-autonomy-plan-started`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Started local Epic 6 branch `epic/epic-6-autonomous-ai-brain` from `main` with target version `v0.6.0`.
+- Changed: Created the official aggressive Epic 6 AI Brain plan for Autonomous AI Brain Expansion and Enterprise Agentic Execution Infrastructure.
+- Changed: Added Epic 6 autonomy support artifacts for the start record, authority levels, and autonomy constitution.
+- Changed: Updated `docs/epics/epic-6/` workspace files to reflect the new aggressive gated autonomy scope, phases, acceptance criteria, risks, release notes, and rollback model.
+- Why it matters: Epic 6 supersedes the earlier controlled-only start direction. It promotes MCP, embeddings, vector DB, remote retrieval, remote services, external APIs, enterprise workflow infrastructure, multi-repo infrastructure, deployment readiness, production/native release readiness, secrets broker, knowledge loop, Developer/Creator agents, broad subagent execution, main-agent-created subagents, bounded recursive child subagents, and autonomous SDLC loop v1 into gated implementation tracks.
+- Source evidence: `.ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`.
+- Source evidence: `docs/epics/epic-6/EPIC.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 751 files across 122 directories.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-MEMORY-BRAIN-OVERVIEW-AGGRESSIVE-AUTONOMY-001`, Epic 5 certification, Epic 6 handoff, Epic 5 readiness contract, risk register, stop conditions, activation gate, delegation readiness, and subagent reliability plan.
+- Supersedes: `memory-implementation-2026-07-05-epic6-focus-autonomous-delegation-infrastructure` in part, by replacing controlled/future-gated-only treatment with aggressive gated implementation tracks for Epic 6.
+- Superseded by: None.
+- Scope notes: No runtime subagent invocation, autonomous SDLC loop, MCP use, external API call, remote service use, vector DB, embedding generation, remote retrieval, secret access, secret broker implementation, multi-repository write, workflow modification, deployment, production/native release execution, protected-branch merge, PR creation/update, push, or GitHub Release was performed. `bash scripts/diff-gate.sh` ran the normal web export path, which reported environment variable names but did not print or persist secret values.
+- Follow-ups: Create Phase 01 local certificate before any push/PR. Recommended next prompt is `MIP-E6-PHASE01-AGGRESSIVE-AUTONOMY-START-001`.

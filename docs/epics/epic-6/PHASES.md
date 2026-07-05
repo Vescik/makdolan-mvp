@@ -1,66 +1,56 @@
-# Epic Phases
+# Epic 6 Phases
 
-Use this file to track phase planning, local certification status, and GitHub PR status.
+Use this file to track Epic 6 aggressive autonomy phases, Checker gates, local certification status, and GitHub PR status.
 
 ## Phase Index
 
 | Phase number | Phase name | Goal | Expected files/components | Acceptance criteria | Required tests | Local certificate status | GitHub PR status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `phase-01` | `autonomous-ai-brain` | `<goal>` | `<files-or-components>` | `<acceptance-summary>` | `<commands-or-checks>` | `not-started` | `not-opened` |
+| `phase-01` | `aggressive-autonomy-start` | Intake Epic 5 certification, create Epic 6 aggressive autonomy plan, authority docs, and workspace. | `MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md`; `epic6_aggressive_autonomy_start_record.md`; `epic6_authority_levels.md`; `epic6_autonomy_constitution.md`; `docs/epics/epic-6/*` | Epic 6 starts as gated implementation epic; high-risk capabilities are promoted into gated scope; no runtime activation occurs. | `npm run brain:health`; `npm run brain:index`; `git diff --check` | `certificate-required` | `not-opened` |
+| `phase-02` | `autonomy-constitution-authority-model` | Convert authority levels into approval record schema, stop-condition map, and gate checklist. | Authority records, approval templates, Checker packet. | Authority model blocks missing, ambiguous, expired, or broad approvals. | AI Brain Governance profile. | `not-started` | `not-opened` |
+| `phase-03` | `broad-subagent-execution-layer` | Define registry, capability map, routing model, output contracts, audit log, and permission model. | Subagent registry v1, capability map v1, routing policy. | Main-agent selection and task-specific subagent creation are defined with bounded permissions. | AI Brain Governance / Scripts as approved. | `not-started` | `not-opened` |
+| `phase-04` | `developer-creator-agents-v1` | Define Developer and Creator agents as proposal-first, then gated local-write candidates. | Developer/Creator agent specs and output schemas. | Proposal mode is usable; local writes remain approval-gated. | AI Brain Governance / targeted implementation checks when approved. | `not-started` | `not-opened` |
+| `checker-a` | `autonomy-subagent-authority-audit` | Audit Phases 02-04 for authority, subagent, Developer/Creator, recursion, and stop-condition coverage. | Checker Gate A report. | Gate A passes or blocks higher-risk implementation. | `npm run brain:health`; `git diff --check` | `checker-report-required` | `not-opened` |
+| `phase-05` | `knowledge-update-loop` | Define and implement gated knowledge/memory update loop. | Knowledge loop policy, memory output contract, review model. | Memory writes require source evidence, no secrets/private data, review, and rollback. | AI Brain Governance / memory validation. | `not-started` | `not-opened` |
+| `phase-06` | `embeddings-vector-db-retrieval-memory` | Define indexing policy, data classification, retention, vector DB posture, and retrieval audit. | Indexing policy, retrieval memory model, fixtures if approved. | No indexing of secrets/private data; vector memory is policy-gated. | AI Brain Governance / approved retrieval checks. | `not-started` | `not-opened` |
+| `phase-07` | `mcp-gateway-external-api-layer` | Define MCP/API connector policy, network posture, tool permissions, and audit model. | Connector policy, MCP gateway design, API layer design. | No connector use without approved policy and network approval. | AI Brain Governance / connector validation when approved. | `not-started` | `not-opened` |
+| `phase-08` | `secrets-access-broker` | Define broker contract for least-privilege secret access, redaction, audit, and revocation. | Secrets broker design, approval model, incident path. | No raw secrets in logs; secret-capable agents default to zero. | Security/Privacy profile when implementation approved. | `not-started` | `not-opened` |
+| `checker-b` | `retrieval-mcp-api-secrets-audit` | Audit Phases 05-08 for knowledge, retrieval, MCP/API, remote service, and secrets broker controls. | Checker Gate B report. | Gate B passes or blocks connector/retrieval/secret use. | `npm run brain:health`; `git diff --check` | `checker-report-required` | `not-opened` |
+| `phase-09` | `multi-repo-enterprise-workflow-infrastructure` | Define repository allowlists, cross-repo permissions, enterprise audit, and workflow governance. | Multi-repo policy, enterprise workflow model. | Cross-repo writes and workflow changes remain approval-gated. | AI Brain Governance / release-sensitive when workflows touched. | `not-started` | `not-opened` |
+| `phase-10` | `autonomous-sdlc-loop-v1` | Define bounded autonomous SDLC loop with max steps, agents, writes, reviews, and stops. | Loop contract, audit schema, stop-condition rehearsal plan. | Loop cannot self-authorize higher authority or release execution. | Full Confidence profile when implemented. | `not-started` | `not-opened` |
+| `phase-11` | `deployment-production-native-release-readiness` | Prepare deployment and production/native release readiness without executing release. | Release readiness model, native readiness checklist, rollback model. | Execution remains release-approval gated. | Release-Sensitive profile. | `not-started` | `not-opened` |
+| `checker-c` | `multi-repo-sdlc-deployment-release-audit` | Audit Phases 09-11. | Checker Gate C report. | Gate C passes or blocks final hardening. | `npm run brain:health`; `git diff --check`; broader checks as needed. | `checker-report-required` | `not-opened` |
+| `phase-12` | `autonomy-hardening-red-team` | Red-team abuse cases, permission escapes, recursion limits, connector misuse, secret exposure, and release boundary confusion. | Red-team report, denial fixtures, remediation plan. | No P0/P1 autonomy or security gaps remain open without accepted owner decision. | Full Confidence / Security profile. | `not-started` | `not-opened` |
+| `checker-d` | `red-team-abuse-case-validation` | Audit red-team outcomes and hardening evidence. | Checker Gate D report. | Gate D passes or blocks final certification. | Full Confidence profile. | `checker-report-required` | `not-opened` |
+| `phase-13` | `final-certification-epic-7-handoff` | Finalize Epic 6 certification and prepare Epic 7 handoff. | Final validation summary, Epic 7 handoff, certificates. | All required phases and gates summarized; no unauthorized release/deployment execution. | Full Confidence and release readiness checks. | `not-started` | `not-opened` |
+| `final-checker` | `epic-6-certification` | Certify Epic 6 scope completion and release readiness. | Final Checker report. | Epic 6 certified, certified with warnings, or failed. | Final certification workflow when release path begins. | `final-certificate-required` | `not-opened` |
 
-## Phase Template
+## Current Gate Summary
 
-### phase-01-autonomous-ai-brain
-
-| Field | Value |
-| --- | --- |
-| Phase number | `phase-01` |
-| Phase name | `autonomous-ai-brain` |
-| Goal | `<goal>` |
-| Owner | `<owner>` |
-| Status | `planned` |
-| Local certificate path | `certificates/phase-01-certificate.json` |
-| GitHub PR URL | `<url-or-not-opened>` |
-
-#### Expected Files Or Components
-
-| Path or component | Expected change | Notes |
+| Gate | Result | Notes |
 | --- | --- | --- |
-| `<path-or-component>` | `<expected-change>` | `<notes>` |
+| Epic 5 certification intake | `complete-with-warnings` | Epic 5 certified with warnings; final release certificate for `v0.5.0` is `PASS`. |
+| Epic 6 branch/workspace start | `complete-local` | Branch `epic/epic-6-autonomous-ai-brain`; workspace `docs/epics/epic-6/`. |
+| Phase 01 planning artifacts | `in-progress` | Must be validated and certified before publication. |
 
-#### Acceptance Criteria
+## Active Blockers
 
-- [ ] `<criterion>`
+| Blocker | Impact | Resolution path |
+| --- | --- | --- |
+| No Phase 01 certificate | Blocks push/PR publication readiness. | Validate Phase 01 and create `certificates/phase-01-certificate.json`. |
+| No authority-level approvals beyond planning | Blocks runtime invocation, connectors, secrets, local writes, remote retrieval, and release execution. | Create named approval records per capability and authority level. |
+| No connector policy approved | Blocks MCP/API/remote service use. | Complete Phase 07 and Checker Gate B. |
+| No indexing policy approved | Blocks embeddings/vector DB/retrieval memory implementation. | Complete Phase 06 and Checker Gate B. |
+| No secrets broker approved | Blocks any secret access. | Complete Phase 08 and security review. |
+| No release approval | Blocks deployment, production/native release execution, protected branch merge, and GitHub Release creation. | Complete release readiness and repository release policy gates. |
 
-#### Required Tests
-
-| Command or check | Required? | Expected result | Evidence |
-| --- | --- | --- | --- |
-| `npm run typecheck` | yes | `PASS` | `<evidence>` |
-| `npm run lint` | yes | `PASS` | `<evidence>` |
-| `npm run test` | yes | `PASS` | `<evidence>` |
-| `npm run build:web` | when app/build behavior changed | `PASS` | `<evidence>` |
-| `npm run brain:health` | when AI Brain, governance, memory, or generated artifacts changed | `PASS` | `<evidence>` |
-
-#### Local Certificate Status
-
-| Field | Value |
-| --- | --- |
-| Status | `not-started` |
-| Certificate path | `certificates/phase-01-certificate.json` |
-| Certified HEAD SHA | `<sha-or-none>` |
-| Verdict | `not-certified` |
-| Certified at | `<timestamp-or-none>` |
-
-#### GitHub PR Status
+## Certification Status
 
 | Field | Value |
 | --- | --- |
-| PR URL | `<url-or-not-opened>` |
-| CI status | `not-run` |
-| Remote Codex review | `not-run` |
-| Merge status | `not-ready` |
-
-#### Phase Notes
-
-- `<note>`
+| Workspace status | `active-draft` |
+| Current phase | `phase-01-aggressive-autonomy-start` |
+| Phase certificates | `required-before-publication` |
+| Final release certificate | `not-created` |
+| Publication readiness | `blocked` |
+| Release readiness | `blocked` |
