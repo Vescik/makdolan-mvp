@@ -1,0 +1,141 @@
+schema_version: "1.0"
+schema_id: ai-brain-release-orchestrator-schema
+schema_status: draft
+schema_owner_role: AI Brain maintainers
+schema_last_updated: "2026-07-04"
+schema_review_cycle: monthly
+schema_description: >
+  Shared metadata, evidence, authority, and safety expectations for local
+  Release Orchestrator contracts. Phase 01 defines contracts only and does not
+  execute release actions or activate automation.
+
+document_metadata:
+  id:
+    type: string
+    required: true
+  class:
+    type: enum
+    required: true
+    allowed_values:
+      - canonical
+      - generated
+      - advisory
+      - memory
+      - template
+      - archive
+      - adapter
+      - TBD
+  owner:
+    type: string
+    required: true
+  status:
+    type: enum
+    required: true
+    allowed_values:
+      - draft
+      - active
+      - needs-review
+      - superseded
+      - archived
+  authority:
+    type: string
+    required: true
+  domain:
+    type: string
+    required: true
+  created:
+    type: date
+    required: true
+  last_reviewed:
+    type: date
+    required: true
+  review_after:
+    type: date
+    required: true
+
+release_evidence:
+  epic_id:
+    type: string
+    required: true
+  release_goal_id:
+    type: string
+    required: true
+  autonomy_profile_id:
+    type: string
+    required: true
+  autonomy_level:
+    type: integer
+    required: true
+    minimum: 0
+    maximum: 7
+  target_branch:
+    type: string
+    required: true
+  source_branch:
+    type: string_or_null
+    required: false
+  target_sha:
+    type: string_or_null
+    required: false
+  preconditions:
+    type: array
+    required: true
+  gate_results:
+    type: array
+    required: true
+  actions_requested:
+    type: array
+    required: true
+  actions_allowed:
+    type: array
+    required: true
+  actions_forbidden:
+    type: array
+    required: true
+  post_action_verification:
+    type: array
+    required: true
+  rollback_or_stop_path:
+    type: array
+    required: true
+  audit_log_ref:
+    type: string
+    required: true
+  source_evidence:
+    type: array
+    required: true
+  readiness_boundaries:
+    type: array
+    required: true
+
+remote_action_invariant:
+  - Approved release goal contract.
+  - Approved autonomy profile.
+  - Explicitly allowed action for the current autonomy level.
+  - Preconditions satisfied.
+  - Required gate result present.
+  - Action log entry prepared.
+  - Post-action verification defined.
+  - Rollback, disable, or emergency stop path defined.
+  - Direct source evidence inspected.
+  - No active hard stop.
+
+source_protection_rules:
+  - Prefer canonical files over generated, advisory, memory, archive, template, and example files.
+  - Use active epic workspace files for active epic state.
+  - Treat release candidate packets, action logs, audit logs, and aggregation reports as evidence, not authority.
+  - Preserve contradictions, gaps, stale evidence, weak evidence, blocked evidence, unknowns, missing owners, and missing metadata.
+  - Require direct source inspection before publication, merge, final certification, GitHub Release, deployment, or source-of-truth claims.
+  - Stop when two active canonical sources conflict and the correct answer is not obvious.
+
+readiness_boundary:
+  local_validation_does_not_prove:
+    - PR readiness
+    - merge readiness
+    - final release readiness
+    - GitHub Release readiness
+    - deployment readiness
+    - production readiness
+    - native release readiness
+    - branch protection approval
+    - secret access approval

@@ -56,6 +56,28 @@ Key files:
 - `.ai/brain/adapters/generic-agent.md`
 - `.ai/brain/adapters/README.md`
 
+### `.ai/brain/agent_harness`
+
+- Files: 60
+- Source: 0
+- Tests: 0
+- Docs: 55
+- Configs: 10
+
+Key files:
+- `.ai/brain/agent_harness/contracts/context_intake_contract.md`
+- `.ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md`
+- `.ai/brain/agent_harness/contracts/goal_contract.md`
+- `.ai/brain/agent_harness/contracts/goal_contract.schema.json`
+- `.ai/brain/agent_harness/escalation/escalation_matrix.md`
+- `.ai/brain/agent_harness/escalation/README.md`
+- `.ai/brain/agent_harness/escalation/stop_conditions.md`
+- `.ai/brain/agent_harness/examples/checker_review_example.md`
+- `.ai/brain/agent_harness/examples/context_intake_example.md`
+- `.ai/brain/agent_harness/examples/goal_contract_example.md`
+- `.ai/brain/agent_harness/examples/handoff_packet_example.md`
+- `.ai/brain/agent_harness/examples/maker_checker_example.md`
+
 ### `.ai/brain/agent-start.md`
 
 - Files: 1
@@ -150,10 +172,10 @@ Key files:
 
 ### `.ai/brain/intelligence`
 
-- Files: 27
+- Files: 28
 - Source: 0
 - Tests: 0
-- Docs: 20
+- Docs: 21
 - Configs: 4
 
 Key files:
@@ -229,10 +251,10 @@ Key files:
 
 ### `.ai/brain/planning`
 
-- Files: 22
+- Files: 23
 - Source: 0
 - Tests: 0
-- Docs: 22
+- Docs: 23
 - Configs: 1
 
 Key files:
@@ -259,6 +281,28 @@ Key files:
 
 Key files:
 - `.ai/brain/README.md`
+
+### `.ai/brain/release_orchestrator`
+
+- Files: 91
+- Source: 0
+- Tests: 0
+- Docs: 79
+- Configs: 2
+
+Key files:
+- `.ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_github_only_ral5_autonomy_profile.md`
+- `.ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_github_release_execution_readiness_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_github_release_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md`
 
 ### `.ai/brain/reviews`
 
@@ -686,10 +730,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 31
+- Files: 48
 - Source: 0
 - Tests: 0
-- Docs: 20
+- Docs: 27
 - Configs: 1
 
 Key files:
@@ -918,25 +962,25 @@ Key files:
 
 ### `scripts`
 
-- Files: 12
-- Source: 4
+- Files: 20
+- Source: 12
 - Tests: 0
 - Docs: 0
 - Configs: 0
 
 Key files:
+- `scripts/aggregate-epic-release-readiness.mjs`
+- `scripts/build-release-candidate-packet.mjs`
 - `scripts/check-epic-publication-readiness.mjs`
+- `scripts/check-github-only-release-command-policy.mjs`
 - `scripts/check-phase-certificate.sh`
+- `scripts/check-ral4-merge-eligibility.mjs`
+- `scripts/check-ral6-deployment-readiness.mjs`
+- `scripts/check-release-candidate-preflight.mjs`
+- `scripts/check-release-command-policy.mjs`
 - `scripts/codex-loop.sh`
 - `scripts/collect-context.sh`
 - `scripts/diff-gate.sh`
-- `scripts/hooks/pre-push`
-- `scripts/install-hooks.sh`
-- `scripts/lint-workflows.mjs`
-- `scripts/smoke-accessibility-static.mjs`
-- `scripts/smoke-web-export.mjs`
-- `scripts/start-epic.sh`
-- `scripts/verify-local.sh`
 
 ### `src/domain/recommendations`
 

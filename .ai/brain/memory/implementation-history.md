@@ -2327,3 +2327,1036 @@ Each entry should include:
 - Supersedes: stale Phase 06 checker evidence that treated committed no-result tokens as reusable no-result proof and conflated canonical hand-authored records with generated advisory outputs.
 - Superseded by: none.
 - Memory note: Requires Phase 06 recertification after validation.
+
+## 2026-07-03: Epic 4 Agent Harness Planning Package
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-agent-harness-planning-package`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added an advisory Epic 4 planning package for Agent Harness and Orchestration.
+- Changed: Defined a six-phase execution plan covering harness foundations, goal/context intake contracts, role/tool contracts, Maker/Checker loops, escalation/orchestration readiness, examples, validation, and Epic 5 handoff.
+- Changed: Proposed the future `.ai/brain/agent_harness/` file structure and documented that planning is ready for Phase 01 after a real Epic 4 branch/workspace is started through the epic policy.
+- Source evidence: `.ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md`.
+- Source evidence: `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_certification_report.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Files or areas: `.ai/brain/planning/`, `.ai/brain/memory/implementation-history.md`.
+- Validation: `npm run brain:index`: PASS; indexed 523 files across 95 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS; typecheck, lint, 28 Vitest tests, web export, web export smoke, and static accessibility smoke passed.
+- Review: Planning-only artifact. It does not implement Epic 4 feature code, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, MCP, embeddings, vector DB, or app behavior.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: Keep the planning artifact advisory unless a future approved Epic 4 phase accepts or promotes parts of it into canonical harness contracts.
+
+## 2026-07-03: Epic 4 Phase 01 Agent Harness Foundation
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-01-agent-harness-foundation`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Started the local Epic 4 branch and workspace with `./scripts/start-epic.sh epic-4 agent-harness v0.1.0`, creating branch `epic/epic-4-agent-harness` and `docs/epics/epic-4/`.
+- Changed: Added the Phase 01 Agent Harness foundation under `.ai/brain/agent_harness/`.
+- Changed: Defined Agent Harness purpose, local SDLC support boundary, shared harness metadata expectations, source-of-truth protections, Epic 3 intake boundaries, contradiction and gap handling, Epic 5 deferrals, Epic 7 deferrals, and validation expectations for later phases.
+- Changed: Applied Phase 01 checker-blocker fixes by explicitly documenting adapter artifact behavior, Epic 3 `safe_to_proceed=false` and `human_review_required=true` handling, and current Epic 4 workspace state.
+- Source evidence: `.ai/brain/agent_harness/README.md`.
+- Source evidence: `.ai/brain/agent_harness/HARNESS_SCHEMA.md`.
+- Source evidence: `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`.
+- Source evidence: `.ai/brain/agent_harness/source_boundaries.md`.
+- Source evidence: `docs/epics/epic-4/EPIC.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Files or areas: `.ai/brain/agent_harness/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: `npm run brain:index`: PASS, indexed 535 files across 98 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `ruby -e 'require "yaml"; YAML.load_file(".ai/brain/agent_harness/HARNESS_SCHEMA.yaml"); puts "HARNESS_SCHEMA.yaml OK"'`: PASS.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS during Phase 01 checker-blocker remediation; diff hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed.
+- Review: Phase 01 only. It does not implement Phase 02 goal contracts, Phase 03 role contracts or tool-use matrix, Phase 04 Maker/Checker loops or handoff schemas, Phase 05 escalation/orchestration readiness, Phase 06 examples/final certification, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, CI, release behavior, or app behavior.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: The prior planning package remains advisory; these Phase 01 files are draft canonical harness foundation documents pending Phase 01 checker/certification.
+
+## 2026-07-03: Epic 4 Phase 02 Goal Contracts And Context Intake
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-02-goal-contracts-context-intake`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added Phase 02 Agent Harness contracts for non-trivial task goal contracts and safe Epic 3 context intake.
+- Changed: Added the goal contract JSON schema and Phase 02 examples for goal contract and context intake usage.
+- Changed: Updated the Epic 4 workspace to track Phase 02 implementation state without claiming certification, PR readiness, merge readiness, production readiness, or release readiness.
+- Changed: Resolved Phase 02 verifier blockers by adding `schema_version` to the prose goal contract field list, requiring preserved Epic 3 safety/evidence fields in `goal_contract.schema.json`, and aligning active Epic 4 workspace phase status.
+- Source evidence: `.ai/brain/agent_harness/contracts/goal_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/contracts/goal_contract.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/contracts/context_intake_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/goal_contract_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/context_intake_example.md`.
+- Source evidence: `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`.
+- Source evidence: `.ai/brain/governance/retrieval-contracts.md`.
+- Files or areas: `.ai/brain/agent_harness/contracts/`, `.ai/brain/agent_harness/examples/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: JSON parse for `.ai/brain/agent_harness/contracts/goal_contract.schema.json`: PASS.
+- Validation: `npm --silent run brain:search -- "Epic 4 Agent Harness goal contract" --json`: PASS after blocker fixes; summarized output reported 8 results, 2 warnings, 5 contradictions, 5 gaps, and generated/advisory warning coverage.
+- Validation: `npm --silent run brain:context -- "Epic 4 Agent Harness context intake" --json --mode=maker --intent=planning --limit=5`: PASS after blocker fixes; summarized output reported 7 required reads, `safe_to_proceed=false`, `human_review_required=true`, 6 stop conditions, 5 warnings, 5 contradictions, and 5 gaps.
+- Validation: `npm run brain:index`: PASS, indexed 541 files across 100 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS after blocker fixes, run conservatively because Phase 02 adds draft canonical workflow contracts; diff hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke passed.
+- Review: Phase 02 only. It does not implement Phase 03 agent role contracts or tool-use matrix, Phase 04 Maker/Checker loops or handoff schemas, Phase 05 escalation/orchestration readiness or Epic 5 handoff, Phase 06 final certification artifacts beyond the two Phase 02 examples, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, CI, release behavior, or app behavior.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: Phase 02 contracts are draft canonical harness contracts pending Phase 02 checker/certification; examples are template-class examples and not current project state.
+
+## 2026-07-03: Epic 4 Phase 02 Checker Blocker Remediation
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-02-checker-blocker-remediation`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Resolved Phase 02 checker blockers by expanding the goal contract schema with required goal metadata fields, current epic/phase fields, alias-compatible validation/context/memory/handoff fields, approval requirements, disallowed assumptions, security/privacy constraints, platform impact, source metadata, contradictions, gaps, freshness, confidence, and validation status.
+- Changed: Expanded `epic3_context_intake.preserved_fields` in the schema so the full Epic 3 metadata set is required, including source path, source ID, source class, authority, confidence, freshness, domain, owner role, validation status, contradictions, gaps, open questions, metadata missing, lifecycle status, generated-at/generated-by, warnings, stop conditions, `safe_to_proceed`, and `human_review_required`.
+- Changed: Updated the goal contract and context intake examples so they demonstrate full required fields and full Epic 3 metadata carry-forward.
+- Changed: Resolved checker warnings by aligning `HARNESS_SCHEMA.yaml` class values with the broader harness evidence source classes and clarifying the stale Phase 01 checklist wording now that Phase 02 artifacts exist separately.
+- Source evidence: `.ai/brain/agent_harness/contracts/goal_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/contracts/goal_contract.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/examples/goal_contract_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/context_intake_example.md`.
+- Source evidence: `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/contracts/`, `.ai/brain/agent_harness/examples/`, `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: JSON parse for `.ai/brain/agent_harness/contracts/goal_contract.schema.json`: PASS.
+- Validation: YAML parse for `.ai/brain/agent_harness/HARNESS_SCHEMA.yaml`: PASS.
+- Validation: Schema coverage audit: PASS; no missing checker-required top-level fields, no missing required fields, no missing full Epic 3 preserved metadata fields, and no missing local `$ref` targets.
+- Validation: `npm --silent run brain:search -- "Epic 4 Agent Harness goal contract" --json`: PASS; summarized output reported 8 results, 2 warnings, 5 contradictions, and 5 gaps.
+- Validation: `npm --silent run brain:context -- "Epic 4 Agent Harness context intake" --json --mode=maker --intent=planning --limit=5`: PASS; summarized output reported 7 required reads, `safe_to_proceed=false`, `human_review_required=true`, 6 stop conditions, 5 warnings, 5 contradictions, and 5 gaps.
+- Validation: `npm --silent run brain:context -- "Epic 4 Phase 02 checker goal contracts context intake" --json --mode=checker --intent=review --limit=5`: PASS; summarized output reported 7 required reads, `safe_to_proceed=false`, `human_review_required=true`, 6 stop conditions, 6 warnings, 5 contradictions, and 5 gaps.
+- Validation: `npm --silent run brain:impact -- "Epic 4 Phase 02 goal and context intake contracts" --json`: PASS; summarized output reported an advisory impact report with 16 direct impacts, 16 indirect impacts, 3 risks, 15 blockers, 8 gaps, 8 contradictions, and 45 validation requirements preserved for review.
+- Validation: `git diff --check`: PASS.
+- Review: Phase 02 blocker remediation only. It does not implement Phase 03 role/tool contracts, Phase 04 loops/handoffs/validation gates, Phase 05 escalation/orchestration readiness, Phase 06 final examples/certification, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, CI, release behavior, or app behavior.
+- Supersedes: Phase 02 checker FAIL evidence for incomplete schema field coverage, incomplete Epic 3 metadata preservation, incomplete examples, narrow harness class wording, and stale Phase 01 checklist wording.
+- Superseded by: none.
+- Memory note: These fixes prepare Phase 02 for checker rerun and certification, but do not create a local phase certificate or publication readiness claim.
+
+## 2026-07-03: Epic 4 Phase 03 Agent Role Contracts And Tool-Use Permissions
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-03-agent-role-contracts-tool-use-permissions`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added Phase 03 Agent Harness role contracts for Maker, Checker, Maintainer, Planner, Reviewer, and a non-executing future Orchestrator placeholder.
+- Changed: Added Phase 03 tool-use permission contracts with conservative local-first operation categories, restricted/forbidden actions, role-specific notes, and subagent usage rules aligned with the Makdolan build-loop subagent policy.
+- Changed: Updated the Epic 4 workspace to track Phase 03 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, final release readiness, or GitHub Release readiness.
+- Changed: Updated acceptance, release notes, rollback notes, and risk tracking so Phase 03 is represented as local SDLC contract work only.
+- Source evidence: `.ai/brain/agent_harness/roles/README.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/maker_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/checker_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/maintainer_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/planner_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/reviewer_agent.md`.
+- Source evidence: `.ai/brain/agent_harness/roles/orchestrator_placeholder.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/permission_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/subagent_usage_rules.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/retrieval-contracts.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md`.
+- Source evidence: `.ai/brain/domains/knowledge_gap_report.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/roles/`, `.ai/brain/agent_harness/tool_use/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: `npm --silent run brain:search -- "Epic 4 Agent Harness role contracts tool permissions" --json`: PASS; summarized output reported 8 results, 2 warnings, 5 contradictions, and 5 gaps. Generated output remains advisory.
+- Validation: `npm --silent run brain:context -- "Epic 4 Agent Harness role contracts" --json --mode=maker --intent=planning --limit=5`: PASS; summarized output reported 5 source records, 7 required reads, `safe_to_proceed=false`, `human_review_required=true`, 6 stop conditions, 5 warnings, 5 contradictions, and 5 gaps. These flags were preserved as review/stop-condition evidence and followed by direct source inspection.
+- Validation: Scope audit: PASS; `.ai/brain/agent_harness/` contains the intended Phase 01, Phase 02, and Phase 03 files only, no app/package/script/workflow/domain/intelligence/build-artifact changes were detected, and no Phase 04+ artifact filenames were introduced.
+- Validation: `npm run brain:index`: PASS, indexed 551 files across 102 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS, metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Review: Phase 03 only. It does not implement Phase 04 Maker/Checker loops, handoff schemas, validation loop documents, acceptance gates, Phase 05 escalation/orchestration readiness, Phase 06 final examples/certification/handoff artifacts, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, CI, release behavior, or app behavior.
+- Review: No subagents were invoked during implementation because the available multi-agent tool requires explicit user authorization for delegation; equivalent local fallback validation was performed by the main agent.
+- Supersedes: Phase 02 and planning-era documentation that treated role/tool-use contracts as future Phase 03 work.
+- Superseded by: none.
+- Memory note: Phase 03 role/tool-use contracts are draft canonical harness contracts pending Phase 03 checker/certification. They provide local SDLC guidance only and do not grant execution authority for publication, deployment, release, orchestration, automation, or future Epic 5 behavior.
+
+## 2026-07-03: Epic 4 Phase 04 Maker/Checker Loop, Handoff, And Validation Gates
+
+- Memory ID: `memory-implementation-2026-07-03-epic-4-phase-04-maker-checker-loop-handoff-validation-gates`.
+- Status: `active`.
+- Created: 2026-07-03.
+- Last reviewed: 2026-07-03.
+- Review after: 2026-08-03.
+- Changed: Added Phase 04 Agent Harness loop contracts for Maker/Checker states, handoff packets, validation evidence, and acceptance gates.
+- Changed: Added the handoff packet JSON schema with required Phase 04 fields and local-only authority boundaries.
+- Changed: Added Phase 04 examples for Maker/Checker usage and handoff packet shape as template/example-only artifacts.
+- Changed: Updated the Epic 4 workspace to track Phase 04 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, native readiness, final release readiness, or GitHub Release readiness.
+- Changed: Updated release notes, rollback notes, acceptance status, and risk tracking so Phase 04 is represented as local SDLC contract work only.
+- Source evidence: `.ai/brain/agent_harness/loops/README.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/maker_checker_loop.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/handoff_packet_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/handoff_packet.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/loops/validation_loop.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/acceptance_gate.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/maker_checker_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/handoff_packet_example.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/retrieval-contracts.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md`.
+- Source evidence: `.ai/brain/domains/knowledge_gap_report.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/loops/`, `.ai/brain/agent_harness/examples/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: JSON parse for `.ai/brain/agent_harness/loops/handoff_packet.schema.json`: PASS.
+- Validation: Phase 04 required state audit: PASS; Maker/Checker loop contains all required state names.
+- Validation: Phase 04 handoff schema required-field audit: PASS; schema requires all prompt-required fields.
+- Validation: Phase 04 handoff example JSON parse: PASS.
+- Validation: `npm run brain:context:validate`: PASS; 5 context packet validation cases passed.
+- Validation: `npm run brain:impact:validate`: PASS; 10 impact analysis validation cases passed.
+- Validation: `npm run brain:health`: PASS; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 560 files across 103 directories and refreshed `.ai/brain/index/`.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Validation: Scope audit: PASS; Phase 04 changed intended loop/example/workspace/memory/index files only, no app runtime, package/dependency, script/tooling, workflow, domain, intelligence, deployment, or release behavior changed, and no Phase 05/06/Epic 5 automation artifacts were introduced.
+- Review: Phase 04 only. It does not implement Phase 05 escalation/orchestration readiness, Phase 06 final validation/final certification/final handoff artifacts, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, new dependencies, CI, release behavior, publication, merge, deploy, or app behavior.
+- Review: No subagents were invoked during implementation because the Phase 04 work was bounded to local documentation/schema changes and local validation by the main agent was sufficient.
+- Supersedes: Phase 03 and planning-era documentation that treated Maker/Checker loops, handoff packets, validation loops, and acceptance gates as future Phase 04 work.
+- Superseded by: none.
+- Memory note: Phase 04 loop/gate contracts are draft canonical harness contracts pending Phase 04 checker/certification. They provide local SDLC guidance only and do not grant execution authority for certification, publication, merge, deployment, release, orchestration, automation, or future Epic 5 behavior.
+
+## 2026-07-04: Epic 4 Phase 05 Escalation, Stop Conditions, And Orchestration Readiness
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-05-escalation-stop-conditions-orchestration-readiness`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added Phase 05 Agent Harness escalation contracts for hard stops, soft stops, human review triggers, source-of-truth conflict stops, contradiction/gap stops, stale/weak evidence stops, missing owner stops, security/privacy/secrets/private data stops, production data stops, payment/auth stops, destructive operation stops, dependency change stops, CI/release/deployment stops, remote/MCP/embedding/vector stops, automation/scheduling/worktree/PR stops, future phase/epic scope stops, failed validation stops, stale certificate stops, and local-readiness overclaim stops.
+- Changed: Added the escalation matrix with required trigger, severity, response, owner/reviewer role, unblock evidence, temporary action, prohibited action, handoff notation, and memory/update requirement fields.
+- Changed: Added non-executing orchestration readiness contracts for future scheduled agents, background scans, worktree orchestration, automatic PR creation, and automation gates while preserving Epic 5 ownership of autonomous SDLC automation and Epic 7 ownership of scale infrastructure.
+- Changed: Added Epic 5 handoff requirements for Phase 06 without creating the final Epic 5 handoff packet.
+- Changed: Added the automation boundary and Agent Harness risk register to prevent Phase 05 readiness language from being mistaken for automation activation, release authority, or production readiness.
+- Changed: Updated the Epic 4 workspace to track Phase 05 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, native readiness, final release readiness, or GitHub Release readiness.
+- Source evidence: `.ai/brain/agent_harness/escalation/README.md`.
+- Source evidence: `.ai/brain/agent_harness/escalation/stop_conditions.md`.
+- Source evidence: `.ai/brain/agent_harness/escalation/escalation_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/README.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/automation_boundary.md`.
+- Source evidence: `.ai/brain/agent_harness/risk_register.md`.
+- Source evidence: `.ai/brain/agent_harness/source_boundaries.md`.
+- Source evidence: `.ai/brain/agent_harness/contracts/context_intake_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/loops/acceptance_gate.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/retrieval-contracts.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md`.
+- Source evidence: `.ai/brain/domains/knowledge_gap_report.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/escalation/`, `.ai/brain/agent_harness/orchestration/`, `.ai/brain/agent_harness/risk_register.md`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: Phase 05 required file audit: PASS; all required escalation, orchestration, and Agent Harness risk register files exist.
+- Validation: Phase 05 future artifact audit: PASS; no Phase 06 final handoff, final validation, final certification, or final example artifacts were created.
+- Validation: Phase 05 scope audit: PASS; no app runtime, package/dependency, script/tooling, workflow, domain, intelligence, deployment, release, remote, MCP, embedding, vector DB, scheduled/background, worktree orchestration, or automatic PR behavior changed.
+- Validation: `npm run brain:health`: PASS; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 568 files across 105 directories and refreshed `.ai/brain/index/`.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Validation: `npm run brain:automation:check`: skipped because Phase 05 created no automation activation record or activation example.
+- Review: Phase 05 only. It does not implement Phase 06 final examples/final validation/final certification/final handoff artifacts, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, new dependencies, CI, release behavior, publication, merge, deploy, or app behavior.
+- Review: Read-only verifier subagent `019f2d0f-ba2d-7ba1-9b87-79edbe6c7a20` reviewed Phase 05 escalation/orchestration/risk/workspace/memory scope. It found no evidence of active Phase 06 artifacts, Epic 5 automation, scheduled/background jobs, worktree/auto-PR behavior, remote services, MCP, embeddings, vector DB, dependency changes, CI/release/deployment changes, or app behavior in the reviewed Phase 05 paths.
+- Review: Verifier warning noted existing uncommitted worktree files outside the narrow Phase 05 review scope, including `.ai/brain/index/*` and untracked Phase 04 loop/example files. These pre-existing Phase 04/index files remain part of the active epic worktree and should be handled explicitly by the Phase 05 checker/certification flow.
+- Review: Verifier noted Phase 05 is not certification/publication ready because `Phase 05 local certificate has PASS` remains unchecked. This is expected for implementation scope; Phase 05 checker/certification is the next step before any publication claim.
+- Supersedes: Phase 04 and planning-era documentation that treated escalation, stop conditions, orchestration readiness, and automation boundary as future Phase 05 work.
+- Superseded by: none.
+- Memory note: Phase 05 escalation/orchestration readiness contracts are draft canonical harness contracts pending Phase 05 checker/certification. They provide local SDLC readiness guidance only and do not grant execution authority for certification, publication, merge, deployment, release, orchestration, automation, or future Epic 5 behavior.
+
+## 2026-07-04: Epic 4 Phase 05.5 Subagent Capability And Delegation Contracts
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-05-5-subagent-capability-delegation-contracts`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added Phase 05.5 Agent Harness subagent contracts for local subagent categories, bounded capability levels, delegation lifecycle, delegation packet schema, output requirements, review levels, chain-of-delegation policy, and subagent-specific escalation rules.
+- Changed: Expanded local subagent usage guidance so future build-loop, checker-gate, validation-gate, and full-gate work can use subagents more effectively while preserving main-agent ownership, phase scope, source-of-truth protections, contradiction/gap visibility, and hard stop conditions.
+- Changed: Updated Phase 03 tool-use references and role navigation to point to Phase 05.5 delegation contracts without weakening existing hard limits.
+- Changed: Updated the Epic 4 workspace to track Phase 05.5 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, native readiness, final release readiness, or GitHub Release readiness.
+- Source evidence: `.ai/brain/agent_harness/subagents/README.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_capability_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/delegation_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/delegation_packet.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_review_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_chain_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_escalation_rules.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_examples.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/subagent_usage_rules.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/permission_matrix.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/subagents/`, `.ai/brain/agent_harness/tool_use/`, `.ai/brain/agent_harness/roles/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: JSON parse for `.ai/brain/agent_harness/subagents/delegation_packet.schema.json`: PASS.
+- Validation: Phase 05.5 required file audit: PASS; all ten required subagent contract files exist.
+- Validation: Phase 05.5 future/scope audit: PASS; no Phase 06 final artifacts, Epic 5 automation, remote services, MCP, embeddings, vector DB, app runtime, dependency, script, workflow, deployment, release, or PR behavior changed.
+- Validation: `npm run brain:index`: PASS, indexed 578 files across 106 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Review: Phase 05.5 only. It does not implement Phase 06 final examples/final validation/final certification/final handoff artifacts, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, new dependencies, CI, release behavior, publication, merge, deploy, or app behavior.
+- Review: No subagents were invoked during Phase 05.5 implementation because the current task could be completed through local source inspection and validation by the main agent, and no explicit user request authorized subagent spawning for this implementation step.
+- Supersedes: Phase 05 and planning-era documentation that treated expanded subagent capability and delegation contracts as future Phase 05.5 work.
+- Superseded by: none.
+- Memory note: Phase 05.5 subagent contracts are draft canonical harness contracts pending Phase 05.5 checker/certification. They provide local delegation guidance only and do not grant execution authority for certification, publication, merge, deployment, release, orchestration, automation, or future Epic 5 behavior.
+
+## 2026-07-04: Epic 4 Phase 05.5 Checker-Finding Fixes
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-05-5-checker-finding-fixes`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Updated `scripts/check-phase-certificate.sh` to accept approved fractional phase slugs such as `05-5` and `phase-05-5` while preserving existing `N`, `NN`, and `phase-NN` behavior.
+- Changed: Updated `scripts/hooks/pre-push` to discover `phase-NN-S-certificate.json` files and choose the latest certificate by numeric phase and subphase order instead of plain lexical sort.
+- Changed: Updated `docs/local-phase-certification.md` and `scripts/check-epic-publication-readiness.mjs` usage text to document fractional phase certificate inputs.
+- Changed: Normalized Phase 05.5 example phase names to `phase-05-5` and removed legacy Phase 03-only wording from the Agent Harness permission matrix.
+- Source evidence: `scripts/check-phase-certificate.sh`.
+- Source evidence: `scripts/hooks/pre-push`.
+- Source evidence: `scripts/check-epic-publication-readiness.mjs`.
+- Source evidence: `docs/local-phase-certification.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/permission_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_examples.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Files or areas: local phase certification tooling, optional pre-push hook, Agent Harness tool-use docs, Phase 05.5 examples, Epic 4 release notes, AI Brain memory.
+- Validation: `bash -n scripts/check-phase-certificate.sh && bash -n scripts/hooks/pre-push && node --check scripts/check-epic-publication-readiness.mjs`: PASS.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 05-5`: expected current-worktree result after fix; parser accepts `05-5` and reports missing `docs/epics/epic-4/certificates/phase-05-5-certificate.json` instead of rejecting the phase-number format.
+- Validation: Temporary clean git fixture for `phase-05-5` certificate support: PASS; direct checker accepted `05-5`, and the pre-push hook selected `phase-05-5-certificate.json` as later than `phase-05-certificate.json`.
+- Validation: `npm run brain:index`: PASS, indexed 578 files across 106 directories and refreshed `.ai/brain/index/`.
+- Validation: `npm run brain:health`: PASS; metadata, template metadata, review finding registry, memory integrity, generated artifact freshness, local references, and generated text secret scan all passed with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, 28 Vitest tests, web build, web export smoke, and static accessibility smoke.
+- Review: Fixes are local tooling/docs only. They do not create a Phase 05.5 certificate, stage, commit, push, open a PR, merge, deploy, release, activate automation, add remote services, add MCP, add embeddings, add vector DB, or change app runtime behavior.
+- Supersedes: Phase 05.5 checker findings that blocked fractional phase certificate checking and noted ambiguous Phase 05.5/Phase 03 wording.
+- Superseded by: none.
+- Memory note: Phase 05.5 content can now be checked by local phase certificate tooling after the phase work is committed and a matching certificate file exists. Publication remains blocked until normal certificate and repository gates pass.
+
+## 2026-07-04: Epic 4 Phase 05.6 Dynamic Subagent Creation Policy
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-05-6-dynamic-subagent-creation-policy`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added Phase 05.6 dynamic subagent creation policy for temporary, phase-local dynamic subagent profiles when discovery finds a real capability gap that is not safely covered by the existing Phase 05.5 registered categories.
+- Changed: Added a dynamic proposal schema requiring proposed profile identity, reason detected, capability gap, current epic and phase, allowed and forbidden scope, required inputs, allowed outputs, hard limits, expected findings, validation method, expiry, Checker review, promotion path, source-of-truth constraints, automation boundary, metadata, creation timestamp, and generator identity.
+- Changed: Added inactive dynamic subagent examples covering a safe phase-local profile, schema drift reviewer, automation boundary reviewer, release-language safety reviewer, source conflict reviewer, and invalid profiles that try to start Phase 06, activate Epic 5 automation, access secrets, or use remote services.
+- Changed: Updated subagent README, registry, capability, delegation, chain, and escalation contracts to reference Phase 05.6 without weakening existing hard limits or changing the closed delegation packet category model by default.
+- Changed: Updated the Epic 4 workspace to track Phase 05.6 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, native readiness, final release readiness, or GitHub Release readiness.
+- Source evidence: `.ai/brain/agent_harness/subagents/dynamic_subagent_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/dynamic_subagent_examples.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/README.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_capability_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/delegation_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_chain_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/subagent_escalation_rules.md`.
+- Source evidence: `.ai/brain/governance/build-loop-subagent-policy.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/permission_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/tool_use/subagent_usage_rules.md`.
+- Source evidence: `.ai/brain/agent_harness/escalation/stop_conditions.md`.
+- Source evidence: `.ai/brain/agent_harness/escalation/escalation_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/automation_boundary.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/subagents/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: JSON parse for `.ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json`: PASS.
+- Validation: JSON parse for JSON examples in `.ai/brain/agent_harness/subagents/dynamic_subagent_examples.md`: PASS; one JSON example block parsed.
+- Validation: Phase 05.6 required file audit: PASS; all three required dynamic subagent policy files exist.
+- Validation: Phase 05.6 future/scope audit: PASS; intended subagent governance and Epic 4 workspace files only, with no Phase 06 final artifacts, Epic 5 automation, remote services, MCP, embeddings, vector DB, app runtime, dependency, workflow, deployment, release, or PR behavior changed.
+- Validation: `npm run brain:index`: PASS after Phase 05.6 changes.
+- Validation: `npm run brain:health`: PASS after Phase 05.6 changes.
+- Validation: `git diff --check`: PASS after Phase 05.6 changes.
+- Validation: `bash scripts/diff-gate.sh`: PASS after Phase 05.6 changes, including typecheck, lint, tests, web build, web export smoke, and static accessibility smoke.
+- Review: Phase 05.6 only. It does not implement Phase 06 final examples/final validation/final certification/final handoff artifacts, Epic 5 automation, autonomous SDLC behavior, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, new dependencies, CI, release behavior, publication, merge, deploy, or app behavior.
+- Review: Read-only verifier subagent `019f2d40-1ec5-74c0-978a-74d43c727e0b` reviewed Phase 05.6 constraints and flagged the need to preserve local-only boundaries, main-agent accountability, no chain delegation, bounded capabilities, source-of-truth protections, and the closed delegation packet category model. The implementation uses proposal-governed temporary profiles plus existing carrier categories where a concrete tool requires a registered category.
+- Supersedes: Phase 05.5 and planning-era documentation that treated dynamic subagent creation as future policy work.
+- Superseded by: none.
+- Memory note: Phase 05.6 dynamic subagent policy is a draft canonical harness contract pending Phase 05.6 checker/certification. It provides local temporary profile guidance only and does not grant execution authority for certification, publication, merge, deployment, release, orchestration, automation, remote services, MCP, embeddings, vector DB, or future Epic 5 behavior.
+
+## 2026-07-04: Epic 4 Phase 06 Examples, Final Validation, and Epic 5 Handoff
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-06-examples-final-validation-handoff`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added Phase 06 Agent Harness task-mode examples for planning-only, Maker task, Checker review, validation gate, and restricted/security-sensitive scenarios.
+- Changed: Added final local Epic 4 validation checklist and final validation report covering Phase 01 through Phase 06, source-of-truth protections, generated/advisory boundaries, contradiction and knowledge-gap visibility, Epic 5 automation deferral, Epic 7 scale deferral, and local-readiness limits.
+- Changed: Added an Epic 5 planning handoff packet that lists completed Agent Harness contracts, validation evidence, role/tool/goal/context/handoff/validation/acceptance models, escalation and stop-condition inheritance, automation-boundary requirements, deferred capabilities, unresolved risks, and required Epic 5 approvals.
+- Changed: Updated Agent Harness navigation and the Epic 4 workspace to track Phase 06 implementation state without claiming local certification, PR readiness, merge readiness, production readiness, public readiness, native readiness, final release readiness, or GitHub Release readiness.
+- Source evidence: `.ai/brain/agent_harness/examples/planning_only_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/maker_task_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/checker_review_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/validation_gate_example.md`.
+- Source evidence: `.ai/brain/agent_harness/examples/restricted_task_example.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_validation_checklist.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_final_validation_report.md`.
+- Source evidence: `.ai/brain/agent_harness/handoff/epic5_handoff_packet.md`.
+- Source evidence: `.ai/brain/agent_harness/README.md`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Source evidence: `.ai/brain/governance/retrieval-contracts.md`.
+- Source evidence: `.ai/brain/governance/security-preflight.md`.
+- Source evidence: `.ai/brain/governance/validation-profiles.md`.
+- Source evidence: `.ai/brain/domains/contradiction_report.md`.
+- Source evidence: `.ai/brain/domains/knowledge_gap_report.md`.
+- Source evidence: `.ai/brain/intelligence/handoff/epic_4_handoff_packet.md`.
+- Source evidence: `.ai/brain/intelligence/validation/epic_3_certification_report.md`.
+- Source evidence: `.ai/brain/intelligence/validation/intelligence_capability_matrix.md`.
+- Source evidence: `docs/epics/epic-4/EPIC.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/ROLLBACK.md`.
+- Source evidence: `docs/epics/epic-4/RISK_REGISTER.md`.
+- Files or areas: `.ai/brain/agent_harness/examples/`, `.ai/brain/agent_harness/validation/`, `.ai/brain/agent_harness/handoff/`, `.ai/brain/agent_harness/README.md`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: Phase 06 required file audit: PASS; required examples, validation files, and handoff packet exist.
+- Validation: Phase 06 example coverage audit: PASS; all five examples include goal contract, context intake, direct source inspection, validation evidence, handoff, stop conditions, contradiction/knowledge gap handling, and local validation boundary sections, and do not include product/domain facts.
+- Validation: Phase 06 future/scope audit: PASS; no forbidden app runtime, package, script, workflow, native, Epic 2, or Epic 3 source-of-truth changes detected.
+- Validation: `npm run brain:index`: PASS after Phase 06 changes.
+- Validation: `npm run brain:health`: PASS after Phase 06 changes, 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS after Phase 06 changes.
+- Validation: `bash scripts/diff-gate.sh`: PASS after Phase 06 changes, including diff hygiene, staged diff hygiene, untracked hygiene, typecheck, lint, tests, web build, web export smoke, and static accessibility smoke.
+- Review: Read-only verifier subagent `019f2d50-a4b5-7f12-b5a0-b20efff9bed3` reviewed Phase 06 readiness early in the implementation and correctly flagged missing Phase 06 artifacts and workspace state before the final files were created. The main implementation remediated those findings by adding the required examples, validation artifacts, handoff packet, workspace updates, and local validation evidence.
+- Review: Phase 06 only. It does not create a local phase certificate, final release certificate, GitHub Release, PR, merge, deployment, or publication approval.
+- Review: Phase 06 does not implement Epic 5 automation, autonomous runtime agents, scheduled agents, background scans, worktree orchestration, automatic PR creation, remote services, external APIs, MCP, embeddings, vector DB, new dependencies, CI changes, release behavior, or app runtime behavior.
+- Supersedes: Phase 05 and Phase 05.6 handoff requirements that treated final examples, final local validation artifacts, and the Epic 5 handoff packet as future Phase 06 work.
+- Superseded by: none.
+- Memory note: Phase 06 provides local Agent Harness handoff evidence for future Epic 5 planning only. Epic 5 must still define and approve its own goal, scope, owners, review requirements, security posture, validation plan, stop conditions, rollback path, first-run review, and explicit automation approvals before any automation can run.
+
+## 2026-07-04: Epic 4 Phase 05.5-06 Certificate Gate Fixes
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-phase-05-5-06-certificate-gate-fixes`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Updated local phase certificate checking so a committed certificate-only evidence commit may contain multiple phase certificate JSON files for the same epic when several certificate gates are being fixed together.
+- Changed: Preserved the publication hard limit that certificate evidence commits must contain only phase certificate JSON files, not source, workspace, index, script, configuration, generated build output, release, deployment, or runtime changes.
+- Changed: Updated local phase certification documentation and Epic 4 workspace status so Phase 05.5, Phase 05.6, and Phase 06 can be checked as local certificate PASS evidence while final release and remote gates remain separate.
+- Source evidence: `scripts/check-phase-certificate.sh`.
+- Source evidence: `docs/local-phase-certification.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/EPIC.md`.
+- Files or areas: local phase certification tooling, Epic 4 workspace state, release notes, AI Brain memory, AI Brain index.
+- Validation: `bash -n scripts/check-phase-certificate.sh`: PASS.
+- Validation: `git diff --check`: PASS after the tooling and workspace patch.
+- Validation: `npm run brain:index`: PASS after the tooling and workspace patch.
+- Validation: `npm run brain:health`: PASS after the tooling and workspace patch.
+- Validation: `bash scripts/diff-gate.sh`: PASS after the tooling and workspace patch.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05-5`: PASS after the certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05-6`: PASS after the certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-06`: PASS after the certificate-only evidence commit.
+- Review: This fix does not weaken source-of-truth protections, phase scope, remote gate requirements, PR requirements, branch protection, human review, final release certification, or GitHub Release rules.
+- Review: This fix does not implement Epic 5 automation, scheduled agents, background scans, worktree orchestration, automatic PR behavior, remote services, external APIs, MCP, embeddings, vector DB, deployment, release, publication, or app runtime behavior.
+- Supersedes: Phase 06 checker findings that Phase 05.5 was stale and Phase 05.6/Phase 06 certificate files were missing for local certificate checks.
+- Superseded by: none.
+- Memory note: Phase 05.5, Phase 05.6, and Phase 06 local certificate PASS evidence supports local gate cleanliness only. It does not make earlier phases, final release, PR, merge, production, public, native, or GitHub Release readiness complete.
+
+## 2026-07-04: Epic 4 Final Local Agent Harness Certification
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-final-local-agent-harness-certification`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Resolved final acceptance blockers by updating the active Epic 4 workspace from stale `implemented-pending-checker` and `not-certified` state to local-certified state for Phase 01, Phase 02, Phase 03, Phase 04, Phase 05, Phase 05.5, Phase 05.6, and Phase 06.
+- Changed: Added the final local Epic 4 Agent Harness certification report with verdict `CERTIFIED`, `READY FOR EPIC 5 PLANNING`, no local certification blockers, and explicit warnings that publication, merge, final release, native, production, public, and GitHub Release readiness remain separate gates.
+- Changed: Prepared the certificate evidence path so all Epic 4 local phase certificates can be regenerated together as a certificate-only evidence commit that points at the certified phase-work parent commit.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_certification_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_final_validation_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_validation_checklist.md`.
+- Source evidence: `docs/epics/epic-4/EPIC.md`.
+- Source evidence: `docs/epics/epic-4/PHASES.md`.
+- Source evidence: `docs/epics/epic-4/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/certificates/`.
+- Files or areas: `.ai/brain/agent_harness/validation/`, `docs/epics/epic-4/`, `.ai/brain/memory/implementation-history.md`, `.ai/brain/index/`.
+- Validation: `npm run brain:index`: PASS after final certification report and workspace updates.
+- Validation: `npm run brain:health`: PASS after final certification report and workspace updates.
+- Validation: `git diff --check`: PASS after final certification report and workspace updates.
+- Validation: `bash scripts/diff-gate.sh`: PASS after final certification report and workspace updates.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-01`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-02`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-03`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-04`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05-5`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-05-6`: PASS after certificate-only evidence commit.
+- Validation: `./scripts/check-phase-certificate.sh epic-4 phase-06`: PASS after certificate-only evidence commit.
+- Review: Final acceptance sidecar verifier findings were accepted as blockers and then remediated by adding or refreshing phase certificate evidence and removing stale workspace status language.
+- Review: This certification remains local SDLC governance only. It does not implement Epic 5 automation, scheduled agents, background scans, worktree orchestration, automatic PR behavior, remote services, external APIs, MCP, embeddings, vector DB, deployment, release, publication, or app runtime behavior.
+- Supersedes: Final acceptance report state that returned `NOT CERTIFIED` due missing Phase 01, Phase 02, Phase 04, and Phase 05 certificates, stale Phase 03 certificate, and stale active Epic 4 workspace state.
+- Superseded by: none.
+- Memory note: Epic 4 is locally certified for Epic 5 planning readiness only. Epic 5 implementation and automation activation still require a separate approved Epic 5 goal, readiness checks, first-run review, and explicit approval record.
+
+## 2026-07-04: Epic 4 Pre-Release Evidence Aggregation Hardening
+
+- Memory ID: `memory-implementation-2026-07-04-epic-4-pre-release-evidence-aggregation-hardening`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added a local release-readiness aggregation helper that discovers expected phases from `PHASES.md`, including fractional phases, and maps each expected phase to a certificate or explicit blocker.
+- Changed: Generated the Epic 4 release-readiness aggregation report showing 8 expected phases, 8 mapped certificates, fractional phases `phase-05-5` and `phase-05-6`, 0 blockers, and 0 warnings.
+- Changed: Updated final epic certification workflow preflight so it discovers expected phases from `PHASES.md` and accepts fractional certificate filenames instead of scanning only integer phase certificates.
+- Changed: Documented the aggregation step in local phase certification and epic workspace docs, and added the release-process improvement to Epic 4 release notes.
+- Source evidence: `scripts/aggregate-epic-release-readiness.mjs`.
+- Source evidence: `package.json`.
+- Source evidence: `.github/workflows/final-epic-certification.yml`.
+- Source evidence: `docs/local-phase-certification.md`.
+- Source evidence: `docs/epics/README.md`.
+- Source evidence: `docs/epics/epic-4/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-4/certificates/release-readiness-aggregation-report.md`.
+- Files or areas: release/certification helper scripts, final certification workflow preflight, Epic documentation, Epic 4 release evidence, AI Brain memory, AI Brain index.
+- Validation: `npm run epic:release-readiness -- --epic-id epic-4`: PASS; expected phases=8, mapped certificates=8, fractional phases discovered.
+- Validation: `node --check scripts/aggregate-epic-release-readiness.mjs`: PASS.
+- Validation: `node --check scripts/check-epic-publication-readiness.mjs`: PASS.
+- Validation: `bash -n scripts/check-phase-certificate.sh`: PASS.
+- Validation: `npm run lint:workflows`: PASS with pinned node-actionlint fallback.
+- Validation: `npm run brain:index`: PASS after release-process hardening changes.
+- Validation: `npm run brain:health`: PASS after release-process hardening changes.
+- Validation: `git diff --check`: PASS after release-process hardening changes.
+- Validation: `bash scripts/diff-gate.sh`: PASS after release-process hardening changes.
+- Review: The aggregation report is local pre-release evidence only and does not prove production, native, public, merge, final certification, or GitHub Release readiness.
+- Review: This hardening does not perform release execution, push, open PRs, merge, deploy, create final release certificates, create tags, create GitHub Releases, activate scheduled agents, activate background scans, create worktrees, implement Epic 5 automation, add remote services, add MCP, add embeddings, or add vector DB behavior.
+- Supersedes: Release-process checker blockers that the aggregation report was missing and `.github/workflows/final-epic-certification.yml` silently ignored fractional phase certificates.
+- Superseded by: none.
+- Memory note: Before Epic 4 release preparation, run `npm run epic:release-readiness -- --epic-id epic-4` and resolve any aggregation blockers. Final release certification and GitHub Release creation remain separate manual workflow gates after merge to `main`.
+
+## 2026-07-04: Release Orchestrator Phase 01 Contracts And Autonomy Profiles
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase-01-contracts`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added `.ai/brain/release_orchestrator/` as the local contract surface for future policy-bounded autonomous release orchestration.
+- Changed: Added release goal, remote action, and deployment contracts, plus release autonomy levels 0 through 7.
+- Changed: Marked Level 3, autonomous PR lifecycle, as the first recommended future target while keeping merge, final certification, GitHub Release, deployment, native release, production actions, branch protection changes, and secret access disabled unless a later approved autonomy profile explicitly allows them.
+- Changed: Added remote action, approval profile, emergency stop, rollback, gate matrix, PR, merge, final certification, GitHub Release, deployment, release loop, CI repair loop, rollback loop, post-release learning, evidence schema, example, and validation checklist artifacts.
+- Changed: Registered Release Orchestrator in the AI Brain source-of-truth map as a local contract authority that does not override epic branch delivery, automation activation, workflow gates, final certification, GitHub Release requirements, deployment contracts, or human approval requirements.
+- Changed: Tightened Release Orchestrator JSON schemas so required safety evidence arrays such as approvals, preconditions, post-action verification, rollback/stop paths, gate results, allowed actions, forbidden actions, and audit entries cannot be empty where policy requires evidence.
+- Changed: Aligned Release Orchestrator JSON schemas with the repository's locally available AJV draft support for schema compile validation.
+- Source evidence: `.ai/brain/release_orchestrator/README.md`.
+- Source evidence: `.ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.md`.
+- Source evidence: `.ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml`.
+- Source evidence: `.ai/brain/release_orchestrator/contracts/`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/`.
+- Source evidence: `.ai/brain/release_orchestrator/gates/`.
+- Source evidence: `.ai/brain/release_orchestrator/loops/`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/`.
+- Source evidence: `.ai/brain/release_orchestrator/examples/`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/`.
+- Source evidence: `.ai/brain/governance/source-of-truth-map.md`.
+- Files or areas: Release Orchestrator local contracts, AI Brain memory, AI Brain index.
+- Validation: JSON parse for `.ai/brain/release_orchestrator/contracts/*.schema.json` and `.ai/brain/release_orchestrator/evidence/*.schema.json`: PASS during implementation.
+- Validation: AJV schema compile for `.ai/brain/release_orchestrator/contracts/*.schema.json` and `.ai/brain/release_orchestrator/evidence/*.schema.json`: PASS after schema draft alignment.
+- Validation: YAML parse for `.ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml`: PASS during implementation.
+- Validation: `npm run brain:index`: PASS after adding Release Orchestrator Phase 01 contracts.
+- Validation: `npm run brain:health`: PASS after adding Release Orchestrator Phase 01 contracts.
+- Validation: `git diff --check`: PASS after adding Release Orchestrator Phase 01 contracts.
+- Review: Contracts are local governance artifacts only and do not execute release actions, push, open PRs, merge, deploy, create GitHub Releases, run release workflows, access secrets, activate scheduled/background automation, create worktrees, or introduce remote/API/MCP/embedding/vector behavior.
+- Review: Local validation and future release candidate packets remain evidence only; they do not prove production, native, public, merge, final certification, deployment, or GitHub Release readiness.
+- Supersedes: none.
+- Superseded by: none.
+- Memory note: Future planning should use `MIP-RELEASE-ORCHESTRATOR-PHASE-01-CHECKER` before treating these contracts as accepted. Later implementation phases must define concrete approval profiles and remote action execution separately before any remote action can occur.
+
+## 2026-07-04: Release Orchestrator Phase 02 Local Preflight
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase02-preflight`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added local-only release candidate preflight policy, report schema, script, example, npm entrypoint, and Phase 02 validation report for Release Orchestrator.
+- Changed: The preflight script reads local epic workspace docs and phase certificates, supports fractional phases such as `phase-05-5` and `phase-05-6`, separates local, PR, merge, final certification, GitHub Release, and deployment readiness, and always reports `remote_actions_performed=false`.
+- Changed: Missing `final-release-certificate.json` is reported as `not_created_expected_post_merge_final_gate`, not a local preflight blocker.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_candidate_preflight_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/release_candidate_preflight_report.schema.json`.
+- Source evidence: `scripts/check-release-candidate-preflight.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/examples/release_candidate_preflight_example.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/phase02_release_candidate_preflight_report.md`.
+- Validation: `node --check scripts/check-release-candidate-preflight.mjs`: PASS during implementation.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS during implementation with 8 expected phases, 8 certificates, fractional phases detected, 0 blockers, and `remote_actions_performed=false`.
+- Validation: additional AI Brain and diff hygiene validation is recorded in the Phase 02 validation report.
+- Review: Phase 02 checker required next; current implementation remains local-only and report-only until checker acceptance.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run `MIP-RELEASE-ORCHESTRATOR-PHASE-02-CHECKER`.
+
+## 2026-07-04: Release Orchestrator Phase 03 Candidate Packet Builder
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase03-candidate-packet`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added a local Release Candidate Packet Builder that consumes Phase 02 preflight JSON and summarizes local epic release notes, rollback notes, risk register, phase certificate matrix, readiness boundaries, approval requirements, and remote-action prohibitions.
+- Changed: Updated `release_candidate_packet.schema.json` to the Phase 03 packet contract with RAL, source inputs, preflight summary, certificate matrix, local validation summary, document summaries, readiness boundaries, workflow authority notes, blockers, warnings, approval requirements, and metadata fields.
+- Changed: Added `release:candidate` npm script and a template example for packet output.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/release_candidate_packet.schema.json`.
+- Source evidence: `scripts/build-release-candidate-packet.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/examples/release_candidate_packet_example.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/phase03_release_candidate_packet_report.md`.
+- Validation: pending during initial entry; final command results are recorded in the Phase 03 validation report.
+- Review: Phase 03 checker required next; current implementation remains local-only and report-only until checker acceptance.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run `MIP-RELEASE-ORCHESTRATOR-PHASE-03-CHECKER`.
+
+## 2026-07-04: Release Orchestrator Phase 04 RAL-3 PR Lifecycle Dry-Run
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase04-ral3-pr-lifecycle`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added RAL-3 Autonomous PR Lifecycle policy, PR lifecycle gate, autonomous PR loop, CI repair loop, PR lifecycle plan schema, dry-run planner script, npm entrypoint, example, and Phase 04 validation report.
+- Changed: The dry-run planner consumes the Phase 03 Release Candidate Packet and emits planned PR lifecycle actions only, with push, PR open/update, CI monitoring, and scoped CI repair marked as future planned actions and merge, final certification, GitHub Release, deployment, native release, production actions, branch protection changes, and secret access marked forbidden.
+- Source evidence: `.ai/brain/release_orchestrator/policies/ral3_autonomous_pr_lifecycle_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/gates/ral3_pr_lifecycle_gate.md`.
+- Source evidence: `.ai/brain/release_orchestrator/loops/ral3_autonomous_pr_lifecycle_loop.md`.
+- Source evidence: `.ai/brain/release_orchestrator/loops/ral3_ci_repair_loop.md`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/pr_lifecycle_plan.schema.json`.
+- Source evidence: `scripts/plan-ral3-pr-lifecycle.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/examples/ral3_autonomous_pr_lifecycle_example.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/phase04_ral3_pr_lifecycle_report.md`.
+- Validation: `node --check scripts/plan-ral3-pr-lifecycle.mjs`: PASS during implementation.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS during implementation with `RAL-3`, dry-run mode, 0 blockers, planned PR lifecycle actions, forbidden merge/release/deploy actions, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: `pr_lifecycle_plan.schema.json` parse, AJV compile, and current plan validation: PASS during implementation.
+- Validation: `npm run brain:health`: PASS after adding Phase 04 artifacts.
+- Validation: `npm run brain:index`: PASS after adding Phase 04 artifacts.
+- Validation: `git diff --check`: PASS after adding Phase 04 artifacts.
+- Review: Phase 04 checker required next; current implementation remains policy-only and dry-run-only until checker acceptance.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run `MIP-RELEASE-ORCHESTRATOR-PHASE-04-CHECKER`.
+
+## 2026-07-04: Release Orchestrator Phase 05 Final Local Certification
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-phase05-final-local-certification`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added final local Release Orchestrator certification report and Epic 4 release-prep handoff.
+- Changed: Validated Release Orchestrator Phases 01 through 04 as locally complete for controlled release-prep handoff while preserving boundaries that block push, PR update, merge, final certification, GitHub Release, deployment, native release, production actions, and secret access.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md`.
+- Source evidence: `scripts/check-release-candidate-preflight.mjs`.
+- Source evidence: `scripts/build-release-candidate-packet.mjs`.
+- Source evidence: `scripts/plan-ral3-pr-lifecycle.mjs`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS during implementation with 8 expected phases, 8 certificates, 0 blockers, 2 warnings, and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS during implementation with `RAL-1`, 0 blockers, 2 warnings, and `remote_actions_allowed=0`.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS during implementation with `RAL-3`, `dry_run=true`, 0 blockers, 3 warnings, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: final AI Brain, index, diff hygiene, and diff-gate results are recorded in the final local certification report.
+- Review: Final checker required next; this is local certification and release-prep handoff only, not final release readiness.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run `MIP-RELEASE-ORCHESTRATOR-FINAL-CHECKER`.
+
+## 2026-07-04: Release Orchestrator Final Acceptance
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-final-acceptance`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Added final acceptance evidence for the Release Orchestrator track as a local policy and tooling layer for future policy-bounded RAL-3 Autonomous PR Lifecycle activation.
+- Changed: Certified with warnings that the local preflight, release candidate packet, RAL-3 dry-run planner, contracts, policies, gates, loops, schemas, examples, and validation reports are complete while preserving release boundaries.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md`.
+- Source evidence: `scripts/check-release-candidate-preflight.mjs`.
+- Source evidence: `scripts/build-release-candidate-packet.mjs`.
+- Source evidence: `scripts/plan-ral3-pr-lifecycle.mjs`.
+- Validation: final acceptance commands are recorded in the final acceptance report and current Codex turn.
+- Review: Final acceptance is complete for local release-prep readiness only; future RAL-3 execution still requires a separate explicit approval profile and gate pass.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, secret access, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Use this evidence only for Epic 4 release-prep planning; do not treat it as merge, final certification, GitHub Release, deployment, native release, production release, or RAL-3 execution approval.
+
+## 2026-07-04: Release Orchestrator Warning Hardening
+
+- Memory ID: `memory-implementation-2026-07-04-release-orchestrator-warning-hardening`.
+- Status: `active`.
+- Created: 2026-07-04.
+- Last reviewed: 2026-07-04.
+- Review after: 2026-08-04.
+- Changed: Classified Release Orchestrator final acceptance warnings as expected pre-release limitations, gated future steps, or wording-only hardening items before Epic 4 release prep.
+- Changed: Hardened final certificate, RAL-3 activation, remote check, and `.env.local`/`OPENAI_API_KEY` variable-name-only warning language without creating release evidence or changing release behavior.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_warning_hardening_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/remote_action_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/gates/github_release_gate.md`.
+- Validation: pending during initial entry; final command results are recorded in the warning hardening report and current Codex turn.
+- Review: Warning hardening is complete for local release-prep clarity only; it is not PR, merge, final certification, GitHub Release, deployment, native release, production release, or RAL-3 execution approval.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No final release certificate was created. No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Run the required safe checks and keep expected warnings visible during Epic 4 release prep.
+
+## 2026-07-05: Epic 4 Release Prep Evidence
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-release-prep-evidence`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added local Epic 4 release-prep report using Release Orchestrator evidence.
+- Changed: Recorded local preflight, release candidate packet, RAL-3 dry-run, validation results, certificate matrix, readiness boundaries, expected warnings, and final certificate status.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_release_prep_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic4_certification_report.md`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with expected final-certificate warning and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with expected final-certificate warning and `remote_actions_allowed=0`.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with dry-run status, 0 blockers, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: `npm run brain:health`, `npm run brain:index`, `git diff --check`, and `bash scripts/diff-gate.sh`: PASS during local release-prep validation.
+- Review: Release prep is local only. Manual PR publication or RAL-3 activation profile drafting still requires explicit maintainer approval and must not be confused with merge, final certification, GitHub Release, deployment, native release, production release, or RAL-3 remote execution approval.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No final release certificate was created. No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
+- Follow-ups: Refresh Epic 4 phase certificates in a certificate-only evidence commit, then proceed only with explicit publication or RAL-3 profile approval.
+
+## 2026-07-05: Epic 4 RAL-3 Activation Phase 01 Setup
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-ral3-activation-phase01`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added Epic 4 RAL-3 release goal, autonomy profile, stop conditions, approval record, and Phase 01 validation report under Release Orchestrator activation artifacts.
+- Changed: Updated Release Orchestrator navigation to include activation artifacts.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/ral3_activation_phase01_report.md`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with warnings during implementation; 8 expected phases, 8 certificates, 0 blockers, dirty-worktree warning expected before commit, final certificate absent as expected, and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with warnings during implementation; `RAL-1`, 10 source inputs, 8 phase certificates, 0 blockers, dirty-worktree warning expected before commit, final certificate absent as expected, and `remote_actions_allowed=0`.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with warnings during implementation; `RAL-3`, `dry_run=true`, 0 blockers, future approval-profile warning, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: `npm run brain:health`, `npm run brain:index`, `git diff --check`, and `bash scripts/diff-gate.sh`: PASS during implementation.
+- Review: Phase 01 only prepares the RAL-3 activation profile. Future RAL-3 remote execution still requires final local preflight, checker PASS, explicit execution prompt, clean worktree, current evidence, no active stop condition, and remote action logging.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external service behavior, app runtime behavior, dependencies, or git history were changed.
+- Follow-ups: Run `MIP-RO-RAL3-ACTIVATION-PHASE-01-CHECKER`.
+
+## 2026-07-05: Epic 4 RAL-3 Activation Phase 02 Final Local Preflight
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-ral3-activation-phase02-final-local-preflight`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added final local preflight report for Epic 4 RAL-3 Autonomous PR Lifecycle preparation.
+- Changed: Recorded release preflight, candidate packet, RAL-3 dry-run plan, local validation, diff-gate, stop condition review, blockers, warnings, remote action status, and readiness decision.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with warnings; 8 expected phases, 8 certificates, 0 blockers, related dirty-worktree warning, expected final certificate warning, and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with warnings; `RAL-1`, 10 source inputs, 8 phase certificates, 0 blockers, related dirty-worktree warning, expected final certificate warning, and `remote_actions_allowed=0`.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with warnings; `RAL-3`, `dry_run=true`, `dry_run_pass`, 0 blockers, related dirty-worktree warning, expected final certificate warning, future approval-profile warning, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: `npm run brain:health`, `npm run brain:index`, `git diff --check`, and `bash scripts/diff-gate.sh`: PASS during implementation.
+- Review: Final local preflight is ready with warnings for a later RAL-3 PR execution prompt. Related local artifacts remain uncommitted and must be resolved before any actual remote action.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external service behavior, app runtime behavior, dependencies, or git history were changed.
+- Follow-ups: Run `MIP-RO-RAL3-ACTIVATION-PHASE-02-CHECKER`.
+
+## 2026-07-05: Epic 4 Blocked Release Learning Packet
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-blocked-release-learning-packet`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added an Epic 4 Release Orchestrator learning packet that records the actual blocked release path instead of claiming post-release completion.
+- Changed: Captured that RAL-3 remote write was blocked by the local execution environment, RAL-4 merge was blocked because no PR/check/review evidence existed, final certification/storage were blocked by missing merge/artifact evidence, and GitHub Release was blocked by the missing final certificate on `main`.
+- Why it matters: Future release automation and Epic 5 planning must treat this as blocked-release learning, not as a completed post-release retrospective.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_github_release_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral4_merge_execution_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl`.
+- Validation: `git diff --check`: PASS during learning packet task.
+- Validation: `npm run brain:health`: PASS during learning packet task, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS during learning packet task, indexed 676 files across 117 directories.
+- Review: learning-only update; no separate checker run yet.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No GitHub Release was created, no tag was created, no deployment occurred, no production/native release occurred, no final certificate or `certification_run_id` was invented, no certificate storage branch or PR was created, no workflow was dispatched, no secrets were accessed, and no app runtime behavior changed.
+- Follow-ups: Resolve RAL-3 PR lifecycle publication first, then proceed through RAL-4 merge, final certification, certificate storage, GitHub Release, and true post-release learning only when each gate passes.
+
+## 2026-07-05: RAL-6 Deployment Track Phase 01
+
+- Memory ID: `memory-implementation-2026-07-05-ral6-deployment-track-phase01`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added RAL-6 deployment track policy, Epic 4 deployment autonomy profile, environment inventory, deployment readiness schema, dry-run readiness checker, example output, and validation report.
+- Changed: Expanded deployment contract, deployment gate, and release autonomy levels with RAL-6 deployment sublevels while keeping execution blocked.
+- Why it matters: Future deployment automation now has a bounded local-only planning foundation that records missing preview, staging, production, monitoring, rollback, incident, and native-release evidence without enabling deployment.
+- Source evidence: `.ai/brain/release_orchestrator/policies/ral6_deployment_track_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/deployment_readiness_report.schema.json`.
+- Source evidence: `scripts/check-ral6-deployment-readiness.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/ral6_deployment_track_phase01_report.md`.
+- Validation: `node --check scripts/check-ral6-deployment-readiness.mjs`: PASS.
+- Validation: `node scripts/check-ral6-deployment-readiness.mjs --epic epic-4 --json`: PASS with `RAL-6-D0`, `dry_run=true`, `deployment_ready=false`, `remote_actions_performed=false`, `secrets_accessed=false`, and 17 blockers.
+- Validation: `npm run release:deployment-readiness -- --epic epic-4 --json`: PASS with the same blocked local dry-run report.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 683 files across 117 directories.
+- Validation: `git diff --check`: PASS.
+- Review: Phase 01 checker required next; current work is local policy/tooling only and does not authorize deployment.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No deployment, production/native release, provider config, workflow dispatch, GitHub Release, tag creation, final certificate storage, secret access, `.env.local` read, push, PR update, merge, branch protection change, dependency change, app runtime behavior, or production data action occurred.
+- Follow-ups: Run `MIP-RO-RAL6-DEPLOYMENT-TRACK-PHASE-01-CHECKER`.
+
+## 2026-07-05: Epic 4 RAL-3 Remote Write Environment Diagnosis
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-ral3-remote-write-environment-diagnosis`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added the Epic 4 RAL-3 remote write environment report.
+- Changed: Classified the prior `git push -u origin epic/epic-4-agent-harness` failure as an `environment_policy_blocker` caused by a command-runner approval prompt under `AskApproval=Never`.
+- Changed: Documented the exact external runtime requirements for bounded RAL-3 PR lifecycle remote writes without weakening the repository-wide `git push` prompt rule.
+- Why it matters: The target RAL-3 flow remains autonomous PR lifecycle, not manual publication, but the runtime must explicitly permit the exact pre-authorized RAL-3 commands while keeping merge, release, deployment, secrets, branch protection, and RAL-4+ actions blocked.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_write_environment_report.md`.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/ral3_unattended_remote_write_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with warnings; 8 expected phases, 8 certificates, 0 blockers, dirty-worktree warning from local report artifacts, final certificate absent as expected, and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with warnings; packet built from current local evidence, 0 blockers, dirty-worktree warning, and no remote actions allowed.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with warnings; `dry_run=true`, `dry_run_pass`, 0 blockers, dirty-worktree warning, and `remote_actions_executed=false`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 687 files across 117 directories; generated index changes were not promoted as release evidence because they included pre-existing untracked manual bridge artifacts.
+- Validation: `git diff --check`: PASS.
+- Review: Environment diagnosis only; separate checker should review before another RAL-3 remote execution attempt.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, GitHub Release, deployment, production/native release, branch protection change, RAL-4/RAL-5/RAL-6 action, or `.env.local` read occurred.
+- Follow-ups: Configure a bounded runtime command-policy allowlist, then rerun `MIP-RO-RAL3-UNATTENDED-PR-EXECUTE-001`.
+
+## 2026-07-05: GitHub-Only RAL-5 Autonomous Release Allowlist
+
+- Memory ID: `memory-implementation-2026-07-05-github-only-ral5-autonomous-release-allowlist`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added a GitHub-only RAL-5 command-policy allowlist for Epic 4 release orchestration.
+- Changed: Added a static command-policy checker and npm script to validate required allow rules, command-policy safeguards, and deployment/native command blocks.
+- Changed: Added the Epic 4 RAL-5 GitHub-only autonomy profile plus command-policy, execution, and checker evidence reports.
+- Why it matters: The previous RAL-3 execution was blocked by a broad `git push` prompt under `AskApproval=Never`; the new policy creates a bounded route for GitHub-only autonomous release while keeping deployment/native release blocked.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral5_github_only_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_release_checker_report.md`.
+- Validation: `node --check scripts/check-github-only-release-command-policy.mjs`: PASS.
+- Validation: `node scripts/check-github-only-release-command-policy.mjs --json`: PASS with warnings; all required allow/prompt rules present, no deployment/native command allows, no remote actions, no secrets.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 690 files across 117 directories.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with warnings; 0 blockers, dirty-worktree warning from implementation files, final certificate absent as expected.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with warnings; 0 blockers, no remote actions allowed.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with warnings; dry-run pass, 0 blockers, no remote actions executed.
+- Validation: `gh auth status -h github.com`: PASS; GitHub CLI authenticated and printed only masked token output.
+- Validation: `git push --dry-run -u origin epic/epic-4-agent-harness`: BLOCKED before process start by current command runner approval policy, so this session has not loaded/honored the new allowlist.
+- Validation: `gh pr view epic/epic-4-agent-harness --repo Vescik/makdolan-mvp --json ...`: PASS with expected `no pull requests found` result.
+- Review: GitHub-only RAL-5 policy/tooling only; actual remote execution still requires runtime command-rule proof, local gates, remote action logging, and staged checker acceptance.
+- Supersedes: `memory-implementation-2026-07-05-epic4-ral3-remote-write-environment-diagnosis` in part, by adding a bounded repo-side allowlist.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, or `.env.local` read occurred.
+- Follow-ups: Run the GitHub-only RAL-5 checker, prove runtime command-rule loading with non-mutating commands, then rerun RAL-3 unattended PR execution if gates pass.
+
+## 2026-07-05: Cross-Epic Autonomous Release Stop Condition Hardening
+
+- Memory ID: `memory-implementation-2026-07-05-cross-epic-autonomous-release-stop-hardening`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Hardened shared Release Orchestrator policy so unproven command-runner allow-rule precedence is a hard stop with decision `ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION`.
+- Changed: Clarified that autonomous GitHub release actions may apply to future epics only after development is complete, required phases are certified, local release-readiness gates have no blockers, maintainer and Codex explicitly confirm together that release execution is proceeding, a per-epic autonomy profile exists, and exact command-rule precedence is safely proven.
+- Changed: Updated the command-policy checker to emit machine-readable `runtime_precedence_proof`, `if_unproven_decision`, `stop_required_if_unproven`, `alternate_mechanisms_allowed_if_unproven=false`, and `autonomous_release_policy.applies_to=all_epics`.
+- Why it matters: The release path can be autonomous after explicit release confirmation and gates, but the agent must stop instead of bypassing the command runner when the active runtime has not proven it honors exact per-epic allow rules.
+- Source evidence: `docs/epic-branch-policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/remote_action_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/release_autonomy_levels.md`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `.codex/rules/default.rules`.
+- Validation: `node --check scripts/check-github-only-release-command-policy.mjs`: PASS.
+- Validation: `npm run release:command-policy -- --json`: PASS with warnings; emitted `ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION` as the stop decision if runtime precedence is unproven, `remote_execution_allowed_by_static_checker=false`, and `generic_epic_wildcards_allowed=false`.
+- Review: Policy/tooling hardening only. No remote release step is authorized or executed by this memory entry.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
+- Follow-ups: Run full local validation, commit policy hardening, and refresh Epic 4 phase certificates if this change is included in the publishable Epic 4 branch.
+
+## 2026-07-05: Codex Autonomous Release Rule Conflict Fix
+
+- Memory ID: `memory-implementation-2026-07-05-codex-autonomous-release-rule-conflict-fix`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Removed broad project-local prompt rules for `git push`, `gh pr merge`, and `gh workflow run` because Codex applies the most restrictive matching rule and those prompts override exact Epic 4 release allow rules.
+- Changed: Kept force-push, direct `gh release`, direct `gh api`, Fastlane, deployment/native release, and other release boundary safeguards prompted or blocked.
+- Changed: Set project Codex config to `approval_policy = "never"` and `sandbox_workspace_write.network_access = true` so a trusted reloaded runtime can perform GitHub-only autonomous release operations after gates pass.
+- Changed: Updated the command-policy checker to require the conflicting broad prompt rules to be absent and to report their absence explicitly.
+- Why it matters: User-side `codex execpolicy check` proved that the exact Epic 4 push allow was being overridden by the broad `git push` prompt. Removing the conflict is required before safe non-mutating runtime proof can pass.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `.codex/config.toml`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md`.
+- Validation: `node --check scripts/check-github-only-release-command-policy.mjs`: PASS.
+- Validation: `npm run release:command-policy -- --json`: PASS with warnings; `intentionally_absent_broad_prompts` reports `git push`, `gh pr merge`, and `gh workflow run` as absent while force-push/direct release/deploy safeguards remain present.
+- Validation: `codex execpolicy check -- ... git push --dry-run -u origin epic/epic-4-agent-harness`: `allow`.
+- Validation: `codex execpolicy check -- ... git push -u origin epic/epic-4-agent-harness`: `allow`.
+- Validation: `codex execpolicy check -- ... git push --force origin epic/epic-4-agent-harness`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh pr merge --repo Vescik/makdolan-mvp`: `allow`.
+- Validation: `codex execpolicy check -- ... gh workflow run final-epic-certification.yml --repo Vescik/makdolan-mvp`: `allow`.
+- Validation: `codex execpolicy check -- ... gh release create v0.1.0`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh api repos/Vescik/makdolan-mvp`: `prompt`.
+- Validation: `codex execpolicy check -- ... fastlane deliver`: `prompt`.
+- Validation: `git push --dry-run -u origin epic/epic-4-agent-harness`: BLOCKED by the current already-running command runner approval policy; restart/reload is still required even though static execpolicy now returns `allow`.
+- Review: Config/rule-policy change only. Runtime proof still requires a fresh/reloaded Codex session and non-mutating `git push --dry-run` before any real remote write.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
+- Follow-ups: Restart Codex, rerun `codex execpolicy check` for exact push/merge/workflow commands, then run `git push --dry-run -u origin epic/epic-4-agent-harness` as the runtime proof. If proof fails, stop with `ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION`.
+
+## 2026-07-05: GitHub-Only RAL-5 Fix Batch 01 Command Policy Narrowing
+
+- Memory ID: `memory-implementation-2026-07-05-github-only-ral5-fix-batch-01-command-policy-narrowing`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added canonical GitHub-only RAL-5 policy, Epic 4 autonomy profile, release gate, command-policy report schema, release execution report schema, and implementation report paths.
+- Changed: Added `scripts/check-release-command-policy.mjs` as the canonical command-policy entrypoint and updated `release:command-policy` to use it.
+- Changed: Narrowed `.codex/rules/default.rules` so broad PR edit and broad PR merge are prompted instead of allowed.
+- Changed: Added explicit prompt rules for representable unsafe remote-write, arbitrary workflow, deployment, native release, and store automation commands.
+- Changed: Updated the command-policy checker to flag broad PR edit/merge allows, unapproved workflow allows, and unsafe command simulations.
+- Why it matters: The previous GitHub-only RAL-5 checker found that PR edit/merge rules were too broad and canonical checker paths were missing. This fix keeps exact Epic 4 branch publication possible while blocking arbitrary PR edit/merge and documenting prefix-rule limitations.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `scripts/check-release-command-policy.mjs`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/github_only_ral5_release_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_github_only_ral5_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/gates/github_only_ral5_release_gate.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md`.
+- Validation: `node --check scripts/check-release-command-policy.mjs`: PASS.
+- Validation: `node scripts/check-release-command-policy.mjs --json`: PASS with warnings; no blockers, exact Epic 4 push allows present, broad PR edit/merge prompt, known arbitrary workflow prompt, deployment/native prompts present, and runtime precedence remains not proven by static checker.
+- Validation: `codex execpolicy check -- ... git push -u origin epic/epic-4-agent-harness`: `allow`.
+- Validation: `codex execpolicy check -- ... git push origin other-branch`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh pr edit --repo Vescik/makdolan-mvp 123 --body test`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh pr merge --repo Vescik/makdolan-mvp 123 --merge`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh workflow run arbitrary.yml --repo Vescik/makdolan-mvp`: `prompt`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 697 files across 117 directories.
+- Validation: `git diff --check`: PASS.
+- Validation: Release preflight, candidate packet, and RAL-3 plan scripts passed with implementation-time warnings only and 0 blockers.
+- Validation: RAL-4 merge eligibility script passed as a command and correctly reported not eligible because no PR/check evidence exists.
+- Review: Fix implementation only; final checker still required before any staged remote execution.
+- Supersedes: `memory-implementation-2026-07-05-codex-autonomous-release-rule-conflict-fix` in part, by replacing broad PR edit/merge allows with prompt defaults.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
+- Follow-ups: Run a second diagnostic/fix batch or checker focused on remaining prefix-rule limitations and runtime precedence proof before RAL-3 execution.
+
+## 2026-07-05: GitHub-Only RAL-5 Command Policy Hardening
+
+- Memory ID: `memory-implementation-2026-07-05-github-only-ral5-command-policy-hardening`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added explicit prompt rules for additional unsafe PR creation variants, deployment/native commands, hosted deployment commands, and infrastructure mutation commands.
+- Changed: Extended the command-policy checker output with `broad_blocks_or_prompts`, `unmatched_dangerous_cases`, `broad_allows`, `precedence_risks`, `runtime_precedence`, and `execution_requirement`.
+- Changed: Classified unrepresentable broad command families as `ENVIRONMENT_LIMITATION` instead of treating unmatched commands as safe.
+- Why it matters: The GitHub-only autonomous release path needs exact staged command shapes, explicit negative coverage, and honest runtime limitation reporting before any RAL-3/RAL-4/RAL-5 execution prompt can be considered.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `scripts/check-release-command-policy.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/command_policy_allowlist_report.schema.json`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md`.
+- Validation: `node --check scripts/check-release-command-policy.mjs`: PASS.
+- Validation: `node scripts/check-release-command-policy.mjs --json`: PASS with warnings; 0 blockers, broad allows 0, runtime precedence not proven, unmatched dangerous cases classified as environment limitations.
+- Validation: `node --check scripts/check-github-only-release-command-policy.mjs`: PASS.
+- Validation: JSON parse for command-policy and GitHub-only release execution schemas: PASS.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with implementation-time warnings; 0 blockers.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with implementation-time warnings; 0 blockers.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS dry-run with implementation-time warnings; 0 blockers.
+- Validation: `node scripts/check-ral4-merge-eligibility.mjs --epic epic-4 --json`: PASS command; expected `not_eligible` because no PR/check evidence exists.
+- Validation: `node scripts/check-ral6-deployment-readiness.mjs --epic epic-4 --json`: PASS command; expected blocked RAL-6 deployment readiness.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 697 files across 117 directories.
+- Validation: `git diff --check`: PASS.
+- Review: Hardening implementation only; final checker still required before remote execution.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No push, PR create/edit, merge, workflow dispatch, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
+- Follow-ups: Run full safe validation and commit this hardening, then run the GitHub-only RAL-5 command-policy checker/diagnostic before any RAL-3 staged execution.

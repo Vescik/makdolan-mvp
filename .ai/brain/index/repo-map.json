@@ -49,6 +49,13 @@
     "smoke:web-export": "node scripts/smoke-web-export.mjs",
     "smoke:a11y-static": "node scripts/smoke-accessibility-static.mjs",
     "epic:preflight": "node scripts/check-epic-publication-readiness.mjs",
+    "epic:release-readiness": "node scripts/aggregate-epic-release-readiness.mjs",
+    "release:preflight": "node scripts/check-release-candidate-preflight.mjs",
+    "release:candidate": "node scripts/build-release-candidate-packet.mjs",
+    "release:pr-plan": "node scripts/plan-ral3-pr-lifecycle.mjs",
+    "release:merge-eligibility": "node scripts/check-ral4-merge-eligibility.mjs",
+    "release:deployment-readiness": "node scripts/check-ral6-deployment-readiness.mjs",
+    "release:command-policy": "node scripts/check-release-command-policy.mjs",
     "brain:context": "node .ai/brain/scripts/create-context-pack.mjs",
     "brain:index": "node .ai/brain/scripts/create-repo-index.mjs",
     "brain:search": "node .ai/brain/scripts/search-brain.mjs",
@@ -88,6 +95,17 @@
     ".ai",
     ".ai/brain",
     ".ai/brain/adapters",
+    ".ai/brain/agent_harness",
+    ".ai/brain/agent_harness/contracts",
+    ".ai/brain/agent_harness/escalation",
+    ".ai/brain/agent_harness/examples",
+    ".ai/brain/agent_harness/handoff",
+    ".ai/brain/agent_harness/loops",
+    ".ai/brain/agent_harness/orchestration",
+    ".ai/brain/agent_harness/roles",
+    ".ai/brain/agent_harness/subagents",
+    ".ai/brain/agent_harness/tool_use",
+    ".ai/brain/agent_harness/validation",
     ".ai/brain/certification",
     ".ai/brain/context-packs",
     ".ai/brain/domains",
@@ -113,6 +131,15 @@
     ".ai/brain/memory",
     ".ai/brain/memory/sprint-summaries",
     ".ai/brain/planning",
+    ".ai/brain/release_orchestrator",
+    ".ai/brain/release_orchestrator/activation",
+    ".ai/brain/release_orchestrator/contracts",
+    ".ai/brain/release_orchestrator/evidence",
+    ".ai/brain/release_orchestrator/examples",
+    ".ai/brain/release_orchestrator/gates",
+    ".ai/brain/release_orchestrator/loops",
+    ".ai/brain/release_orchestrator/policies",
+    ".ai/brain/release_orchestrator/validation",
     ".ai/brain/reviews",
     ".ai/brain/scripts",
     ".ai/brain/templates",
@@ -141,6 +168,8 @@
     "docs/epics/epic-2/certificates",
     "docs/epics/epic-3",
     "docs/epics/epic-3/certificates",
+    "docs/epics/epic-4",
+    "docs/epics/epic-4/certificates",
     "docs/product",
     "docs/project",
     "docs/reviews",
@@ -348,6 +377,551 @@
         "config"
       ],
       "module": ".ai/brain/adapters"
+    },
+    {
+      "path": ".ai/brain/agent_harness/contracts/context_intake_contract.md",
+      "sizeBytes": 6579,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
+      "sizeBytes": 4843,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/contracts/goal_contract.md",
+      "sizeBytes": 11820,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/contracts/goal_contract.schema.json",
+      "sizeBytes": 23560,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/escalation/escalation_matrix.md",
+      "sizeBytes": 11107,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/escalation/README.md",
+      "sizeBytes": 1825,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/escalation/stop_conditions.md",
+      "sizeBytes": 10350,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/checker_review_example.md",
+      "sizeBytes": 3168,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/context_intake_example.md",
+      "sizeBytes": 3763,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/goal_contract_example.md",
+      "sizeBytes": 6291,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/handoff_packet_example.md",
+      "sizeBytes": 6298,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/maker_checker_example.md",
+      "sizeBytes": 4179,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/maker_task_example.md",
+      "sizeBytes": 3725,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/planning_only_example.md",
+      "sizeBytes": 3512,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/restricted_task_example.md",
+      "sizeBytes": 3219,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/examples/validation_gate_example.md",
+      "sizeBytes": 3235,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/handoff/epic5_handoff_packet.md",
+      "sizeBytes": 14493,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/handoff/README.md",
+      "sizeBytes": 880,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/HARNESS_SCHEMA.md",
+      "sizeBytes": 4978,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/HARNESS_SCHEMA.yaml",
+      "sizeBytes": 5094,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/loops/acceptance_gate.md",
+      "sizeBytes": 8795,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/loops/handoff_packet_contract.md",
+      "sizeBytes": 7703,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/loops/handoff_packet.schema.json",
+      "sizeBytes": 17449,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/loops/maker_checker_loop.md",
+      "sizeBytes": 12868,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/loops/README.md",
+      "sizeBytes": 2488,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/loops/validation_loop.md",
+      "sizeBytes": 9435,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/automation_boundary.md",
+      "sizeBytes": 4205,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md",
+      "sizeBytes": 4949,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md",
+      "sizeBytes": 6293,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/README.md",
+      "sizeBytes": 1232,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/README.md",
+      "sizeBytes": 6147,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/risk_register.md",
+      "sizeBytes": 6129,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/roles/checker_agent.md",
+      "sizeBytes": 5660,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/roles/maintainer_agent.md",
+      "sizeBytes": 4564,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/roles/maker_agent.md",
+      "sizeBytes": 7989,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/roles/orchestrator_placeholder.md",
+      "sizeBytes": 2699,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/roles/planner_agent.md",
+      "sizeBytes": 4509,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/roles/README.md",
+      "sizeBytes": 2623,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/roles/reviewer_agent.md",
+      "sizeBytes": 4025,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/source_boundaries.md",
+      "sizeBytes": 9611,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/delegation_contract.md",
+      "sizeBytes": 6291,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/delegation_packet.schema.json",
+      "sizeBytes": 4744,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/dynamic_subagent_examples.md",
+      "sizeBytes": 6195,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/dynamic_subagent_policy.md",
+      "sizeBytes": 11908,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json",
+      "sizeBytes": 6622,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/README.md",
+      "sizeBytes": 4040,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/subagent_capability_matrix.md",
+      "sizeBytes": 4919,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/subagent_chain_policy.md",
+      "sizeBytes": 2503,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/subagent_escalation_rules.md",
+      "sizeBytes": 3848,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/subagent_examples.md",
+      "sizeBytes": 4237,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/subagent_output_contract.md",
+      "sizeBytes": 3229,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/subagent_registry.md",
+      "sizeBytes": 4987,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/subagent_review_levels.md",
+      "sizeBytes": 2921,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/tool_use/permission_matrix.md",
+      "sizeBytes": 6322,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/tool_use/README.md",
+      "sizeBytes": 1568,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/tool_use/subagent_usage_rules.md",
+      "sizeBytes": 6796,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic4_certification_report.md",
+      "sizeBytes": 14711,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
+      "sizeBytes": 8265,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
+      "sizeBytes": 7629,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/README.md",
+      "sizeBytes": 1195,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/agent_harness"
     },
     {
       "path": ".ai/brain/agent-start.md",
@@ -2285,7 +2859,7 @@
     },
     {
       "path": ".ai/brain/governance/source-of-truth-map.md",
-      "sizeBytes": 15375,
+      "sizeBytes": 16284,
       "categories": [
         "important",
         "doc"
@@ -2491,6 +3065,15 @@
     {
       "path": ".ai/brain/intelligence/validation/epic_3_acceptance_report.md",
       "sizeBytes": 5639,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/intelligence"
+    },
+    {
+      "path": ".ai/brain/intelligence/validation/epic_3_certification_report.md",
+      "sizeBytes": 14946,
       "categories": [
         "important",
         "doc"
@@ -2734,7 +3317,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 208135,
+      "sizeBytes": 319655,
       "categories": [
         "important",
         "doc"
@@ -2978,6 +3561,15 @@
       "module": ".ai/brain/planning"
     },
     {
+      "path": ".ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md",
+      "sizeBytes": 34750,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/planning"
+    },
+    {
       "path": ".ai/brain/planning/MKD_VALIDATE_001_EPIC_RELEASE_INFRASTRUCTURE_REPORT.md",
       "sizeBytes": 6276,
       "categories": [
@@ -3005,6 +3597,815 @@
         "config"
       ],
       "module": ".ai/brain/README.md"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md",
+      "sizeBytes": 3886,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md",
+      "sizeBytes": 3498,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_github_only_ral5_autonomy_profile.md",
+      "sizeBytes": 2497,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md",
+      "sizeBytes": 2858,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_github_release_execution_readiness_report.md",
+      "sizeBytes": 7538,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_github_release_report.md",
+      "sizeBytes": 2930,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md",
+      "sizeBytes": 6244,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md",
+      "sizeBytes": 4200,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md",
+      "sizeBytes": 7558,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md",
+      "sizeBytes": 7107,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md",
+      "sizeBytes": 4023,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md",
+      "sizeBytes": 5280,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md",
+      "sizeBytes": 7523,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl",
+      "sizeBytes": 13017,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_write_environment_report.md",
+      "sizeBytes": 8470,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md",
+      "sizeBytes": 4502,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_unattended_pr_execution_report.md",
+      "sizeBytes": 5058,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_autonomy_profile.md",
+      "sizeBytes": 4128,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_execution_report.md",
+      "sizeBytes": 2846,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral5_github_only_autonomy_profile.md",
+      "sizeBytes": 5927,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md",
+      "sizeBytes": 2105,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md",
+      "sizeBytes": 2686,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
+      "sizeBytes": 9605,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/contracts/deployment_contract.md",
+      "sizeBytes": 5271,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/contracts/release_goal_contract.md",
+      "sizeBytes": 2808,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/contracts/release_goal_contract.schema.json",
+      "sizeBytes": 3582,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/contracts/remote_action_contract.md",
+      "sizeBytes": 2270,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/evidence/command_policy_allowlist_report.schema.json",
+      "sizeBytes": 1727,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/evidence/deployment_readiness_report.schema.json",
+      "sizeBytes": 3783,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/evidence/github_only_release_execution_report.schema.json",
+      "sizeBytes": 1473,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/evidence/merge_eligibility_report.schema.json",
+      "sizeBytes": 5962,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/evidence/pr_lifecycle_plan.schema.json",
+      "sizeBytes": 7096,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/evidence/release_audit_log.schema.json",
+      "sizeBytes": 1824,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/evidence/release_candidate_packet.schema.json",
+      "sizeBytes": 10115,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/evidence/release_candidate_preflight_report.schema.json",
+      "sizeBytes": 7812,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/evidence/remote_action_log.schema.json",
+      "sizeBytes": 1686,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/examples/blocked_release_example.md",
+      "sizeBytes": 1084,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/examples/ral3_autonomous_pr_lifecycle_example.md",
+      "sizeBytes": 2826,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/examples/ral4_merge_eligibility_example.md",
+      "sizeBytes": 1836,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/examples/ral6_deployment_readiness_example.md",
+      "sizeBytes": 1197,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/examples/release_candidate_packet_example.md",
+      "sizeBytes": 4104,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/examples/release_candidate_preflight_example.md",
+      "sizeBytes": 5152,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/examples/safe_autonomous_pr_lifecycle_example.md",
+      "sizeBytes": 1199,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/gates/deployment_gate.md",
+      "sizeBytes": 2122,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/gates/final_certification_gate.md",
+      "sizeBytes": 1820,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/gates/github_only_ral5_release_gate.md",
+      "sizeBytes": 2628,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/gates/github_release_gate.md",
+      "sizeBytes": 1719,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/gates/merge_gate.md",
+      "sizeBytes": 914,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/gates/pr_gate.md",
+      "sizeBytes": 1183,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/gates/ral3_pr_lifecycle_gate.md",
+      "sizeBytes": 3506,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/gates/ral4_merge_gate.md",
+      "sizeBytes": 2342,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/gates/release_gate_matrix.md",
+      "sizeBytes": 1883,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/loops/autonomous_release_loop.md",
+      "sizeBytes": 1112,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/loops/ci_repair_loop.md",
+      "sizeBytes": 1033,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/loops/post_release_learning_loop.md",
+      "sizeBytes": 866,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/loops/ral3_autonomous_pr_lifecycle_loop.md",
+      "sizeBytes": 2472,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/loops/ral3_ci_repair_loop.md",
+      "sizeBytes": 2923,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/loops/rollback_loop.md",
+      "sizeBytes": 832,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/approval_profile_policy.md",
+      "sizeBytes": 3912,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/emergency_stop_policy.md",
+      "sizeBytes": 1466,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/github_only_ral5_release_policy.md",
+      "sizeBytes": 3347,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/ral3_autonomous_pr_lifecycle_policy.md",
+      "sizeBytes": 8174,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/ral3_unattended_remote_write_policy.md",
+      "sizeBytes": 7643,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/ral6_deployment_track_policy.md",
+      "sizeBytes": 3960,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/release_artifact_lifecycle_policy.md",
+      "sizeBytes": 10580,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/release_autonomy_levels.md",
+      "sizeBytes": 5997,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/remote_action_policy.md",
+      "sizeBytes": 7194,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/policies/rollback_policy.md",
+      "sizeBytes": 1594,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/README.md",
+      "sizeBytes": 7753,
+      "categories": [
+        "important",
+        "doc",
+        "config"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.md",
+      "sizeBytes": 4229,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml",
+      "sizeBytes": 3477,
+      "categories": [
+        "important",
+        "config"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md",
+      "sizeBytes": 4054,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md",
+      "sizeBytes": 8141,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/github_only_release_checker_report.md",
+      "sizeBytes": 5970,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md",
+      "sizeBytes": 6877,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/phase02_release_candidate_preflight_report.md",
+      "sizeBytes": 4222,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/phase03_release_candidate_packet_report.md",
+      "sizeBytes": 3714,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/phase04_ral3_pr_lifecycle_report.md",
+      "sizeBytes": 3653,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/ral3_activation_phase01_report.md",
+      "sizeBytes": 4988,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/ral3_publication_state_correction_report.md",
+      "sizeBytes": 5982,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/ral3_unattended_remote_write_policy_report.md",
+      "sizeBytes": 4823,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/ral4_merge_gate_phase01_report.md",
+      "sizeBytes": 3866,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/ral6_deployment_track_phase01_report.md",
+      "sizeBytes": 5301,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/release_artifact_lifecycle_classification_report.md",
+      "sizeBytes": 9032,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/release_candidate_preflight_policy.md",
+      "sizeBytes": 8211,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/release_improvement_final_certification_report.md",
+      "sizeBytes": 15702,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
+      "sizeBytes": 12652,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md",
+      "sizeBytes": 10078,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_safety_checklist.md",
+      "sizeBytes": 1436,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_validation_checklist.md",
+      "sizeBytes": 2087,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_warning_hardening_report.md",
+      "sizeBytes": 11425,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
     },
     {
       "path": ".ai/brain/reviews/agent-review.md",
@@ -3488,7 +4889,7 @@
     },
     {
       "path": ".codex/rules/default.rules",
-      "sizeBytes": 632,
+      "sizeBytes": 8820,
       "categories": [
         "config"
       ],
@@ -3577,7 +4978,7 @@
     },
     {
       "path": ".github/workflows/final-epic-certification.yml",
-      "sizeBytes": 20426,
+      "sizeBytes": 21783,
       "categories": [
         "config"
       ],
@@ -3850,7 +5251,7 @@
     },
     {
       "path": "docs/epic-branch-policy.md",
-      "sizeBytes": 17799,
+      "sizeBytes": 19577,
       "categories": [
         "important",
         "doc"
@@ -4024,6 +5425,14 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/epic-3/certificates/final-release-certificate.json",
+      "sizeBytes": 3063,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/epic-3/certificates/phase-01-certificate.json",
       "sizeBytes": 3802,
       "categories": [
@@ -4065,7 +5474,7 @@
     },
     {
       "path": "docs/epics/epic-3/certificates/phase-06-certificate.json",
-      "sizeBytes": 6193,
+      "sizeBytes": 5712,
       "categories": [
         "important"
       ],
@@ -4117,8 +5526,143 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/epic-4/ACCEPTANCE.md",
+      "sizeBytes": 5808,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/.gitkeep",
+      "sizeBytes": 1,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
+      "sizeBytes": 2409,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
+      "sizeBytes": 2409,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
+      "sizeBytes": 2409,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
+      "sizeBytes": 2409,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
+      "sizeBytes": 2413,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
+      "sizeBytes": 2413,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
+      "sizeBytes": 2409,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
+      "sizeBytes": 2409,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/certificates/release-readiness-aggregation-report.md",
+      "sizeBytes": 2320,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/EPIC.md",
+      "sizeBytes": 8072,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/PHASES.md",
+      "sizeBytes": 56453,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/RELEASE_NOTES.md",
+      "sizeBytes": 19147,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/RISK_REGISTER.md",
+      "sizeBytes": 6140,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-4/ROLLBACK.md",
+      "sizeBytes": 6620,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/README.md",
-      "sizeBytes": 2476,
+      "sizeBytes": 3297,
       "categories": [
         "important",
         "doc",
@@ -4155,7 +5699,7 @@
     },
     {
       "path": "docs/local-phase-certification.md",
-      "sizeBytes": 8080,
+      "sizeBytes": 10192,
       "categories": [
         "important",
         "doc"
@@ -4383,7 +5927,7 @@
     },
     {
       "path": "package.json",
-      "sizeBytes": 2227,
+      "sizeBytes": 2780,
       "categories": [
         "important",
         "config"
@@ -4485,8 +6029,32 @@
       "module": "README.md"
     },
     {
+      "path": "scripts/aggregate-epic-release-readiness.mjs",
+      "sizeBytes": 14044,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
+    },
+    {
+      "path": "scripts/build-release-candidate-packet.mjs",
+      "sizeBytes": 21071,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
+    },
+    {
       "path": "scripts/check-epic-publication-readiness.mjs",
-      "sizeBytes": 4109,
+      "sizeBytes": 4130,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
+    },
+    {
+      "path": "scripts/check-github-only-release-command-policy.mjs",
+      "sizeBytes": 18762,
       "categories": [
         "source"
       ],
@@ -4494,9 +6062,41 @@
     },
     {
       "path": "scripts/check-phase-certificate.sh",
-      "sizeBytes": 5843,
+      "sizeBytes": 6671,
       "categories": [
         "other"
+      ],
+      "module": "scripts"
+    },
+    {
+      "path": "scripts/check-ral4-merge-eligibility.mjs",
+      "sizeBytes": 23439,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
+    },
+    {
+      "path": "scripts/check-ral6-deployment-readiness.mjs",
+      "sizeBytes": 14149,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
+    },
+    {
+      "path": "scripts/check-release-candidate-preflight.mjs",
+      "sizeBytes": 24022,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
+    },
+    {
+      "path": "scripts/check-release-command-policy.mjs",
+      "sizeBytes": 77,
+      "categories": [
+        "source"
       ],
       "module": "scripts"
     },
@@ -4526,7 +6126,7 @@
     },
     {
       "path": "scripts/hooks/pre-push",
-      "sizeBytes": 2716,
+      "sizeBytes": 3486,
       "categories": [
         "other"
       ],
@@ -4543,6 +6143,14 @@
     {
       "path": "scripts/lint-workflows.mjs",
       "sizeBytes": 1444,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
+    },
+    {
+      "path": "scripts/plan-ral3-pr-lifecycle.mjs",
+      "sizeBytes": 18057,
       "categories": [
         "source"
       ],
@@ -4828,6 +6436,142 @@
       ],
       "configs": [
         ".ai/brain/adapters/README.md"
+      ]
+    },
+    {
+      "name": ".ai/brain/agent_harness",
+      "files": [
+        ".ai/brain/agent_harness/contracts/context_intake_contract.md",
+        ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
+        ".ai/brain/agent_harness/contracts/goal_contract.md",
+        ".ai/brain/agent_harness/contracts/goal_contract.schema.json",
+        ".ai/brain/agent_harness/escalation/escalation_matrix.md",
+        ".ai/brain/agent_harness/escalation/README.md",
+        ".ai/brain/agent_harness/escalation/stop_conditions.md",
+        ".ai/brain/agent_harness/examples/checker_review_example.md",
+        ".ai/brain/agent_harness/examples/context_intake_example.md",
+        ".ai/brain/agent_harness/examples/goal_contract_example.md",
+        ".ai/brain/agent_harness/examples/handoff_packet_example.md",
+        ".ai/brain/agent_harness/examples/maker_checker_example.md",
+        ".ai/brain/agent_harness/examples/maker_task_example.md",
+        ".ai/brain/agent_harness/examples/planning_only_example.md",
+        ".ai/brain/agent_harness/examples/restricted_task_example.md",
+        ".ai/brain/agent_harness/examples/validation_gate_example.md",
+        ".ai/brain/agent_harness/handoff/epic5_handoff_packet.md",
+        ".ai/brain/agent_harness/handoff/README.md",
+        ".ai/brain/agent_harness/HARNESS_SCHEMA.md",
+        ".ai/brain/agent_harness/HARNESS_SCHEMA.yaml",
+        ".ai/brain/agent_harness/loops/acceptance_gate.md",
+        ".ai/brain/agent_harness/loops/handoff_packet_contract.md",
+        ".ai/brain/agent_harness/loops/handoff_packet.schema.json",
+        ".ai/brain/agent_harness/loops/maker_checker_loop.md",
+        ".ai/brain/agent_harness/loops/README.md",
+        ".ai/brain/agent_harness/loops/validation_loop.md",
+        ".ai/brain/agent_harness/orchestration/automation_boundary.md",
+        ".ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md",
+        ".ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md",
+        ".ai/brain/agent_harness/orchestration/README.md",
+        ".ai/brain/agent_harness/README.md",
+        ".ai/brain/agent_harness/risk_register.md",
+        ".ai/brain/agent_harness/roles/checker_agent.md",
+        ".ai/brain/agent_harness/roles/maintainer_agent.md",
+        ".ai/brain/agent_harness/roles/maker_agent.md",
+        ".ai/brain/agent_harness/roles/orchestrator_placeholder.md",
+        ".ai/brain/agent_harness/roles/planner_agent.md",
+        ".ai/brain/agent_harness/roles/README.md",
+        ".ai/brain/agent_harness/roles/reviewer_agent.md",
+        ".ai/brain/agent_harness/source_boundaries.md",
+        ".ai/brain/agent_harness/subagents/delegation_contract.md",
+        ".ai/brain/agent_harness/subagents/delegation_packet.schema.json",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_examples.md",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_policy.md",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json",
+        ".ai/brain/agent_harness/subagents/README.md",
+        ".ai/brain/agent_harness/subagents/subagent_capability_matrix.md",
+        ".ai/brain/agent_harness/subagents/subagent_chain_policy.md",
+        ".ai/brain/agent_harness/subagents/subagent_escalation_rules.md",
+        ".ai/brain/agent_harness/subagents/subagent_examples.md",
+        ".ai/brain/agent_harness/subagents/subagent_output_contract.md",
+        ".ai/brain/agent_harness/subagents/subagent_registry.md",
+        ".ai/brain/agent_harness/subagents/subagent_review_levels.md",
+        ".ai/brain/agent_harness/tool_use/permission_matrix.md",
+        ".ai/brain/agent_harness/tool_use/README.md",
+        ".ai/brain/agent_harness/tool_use/subagent_usage_rules.md",
+        ".ai/brain/agent_harness/validation/epic4_certification_report.md",
+        ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
+        ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
+        ".ai/brain/agent_harness/validation/README.md"
+      ],
+      "sourceFiles": [],
+      "testFiles": [],
+      "docs": [
+        ".ai/brain/agent_harness/contracts/context_intake_contract.md",
+        ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
+        ".ai/brain/agent_harness/contracts/goal_contract.md",
+        ".ai/brain/agent_harness/escalation/escalation_matrix.md",
+        ".ai/brain/agent_harness/escalation/README.md",
+        ".ai/brain/agent_harness/escalation/stop_conditions.md",
+        ".ai/brain/agent_harness/examples/checker_review_example.md",
+        ".ai/brain/agent_harness/examples/context_intake_example.md",
+        ".ai/brain/agent_harness/examples/goal_contract_example.md",
+        ".ai/brain/agent_harness/examples/handoff_packet_example.md",
+        ".ai/brain/agent_harness/examples/maker_checker_example.md",
+        ".ai/brain/agent_harness/examples/maker_task_example.md",
+        ".ai/brain/agent_harness/examples/planning_only_example.md",
+        ".ai/brain/agent_harness/examples/restricted_task_example.md",
+        ".ai/brain/agent_harness/examples/validation_gate_example.md",
+        ".ai/brain/agent_harness/handoff/epic5_handoff_packet.md",
+        ".ai/brain/agent_harness/handoff/README.md",
+        ".ai/brain/agent_harness/HARNESS_SCHEMA.md",
+        ".ai/brain/agent_harness/loops/acceptance_gate.md",
+        ".ai/brain/agent_harness/loops/handoff_packet_contract.md",
+        ".ai/brain/agent_harness/loops/maker_checker_loop.md",
+        ".ai/brain/agent_harness/loops/README.md",
+        ".ai/brain/agent_harness/loops/validation_loop.md",
+        ".ai/brain/agent_harness/orchestration/automation_boundary.md",
+        ".ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md",
+        ".ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md",
+        ".ai/brain/agent_harness/orchestration/README.md",
+        ".ai/brain/agent_harness/README.md",
+        ".ai/brain/agent_harness/risk_register.md",
+        ".ai/brain/agent_harness/roles/checker_agent.md",
+        ".ai/brain/agent_harness/roles/maintainer_agent.md",
+        ".ai/brain/agent_harness/roles/maker_agent.md",
+        ".ai/brain/agent_harness/roles/orchestrator_placeholder.md",
+        ".ai/brain/agent_harness/roles/planner_agent.md",
+        ".ai/brain/agent_harness/roles/README.md",
+        ".ai/brain/agent_harness/roles/reviewer_agent.md",
+        ".ai/brain/agent_harness/source_boundaries.md",
+        ".ai/brain/agent_harness/subagents/delegation_contract.md",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_examples.md",
+        ".ai/brain/agent_harness/subagents/dynamic_subagent_policy.md",
+        ".ai/brain/agent_harness/subagents/README.md",
+        ".ai/brain/agent_harness/subagents/subagent_capability_matrix.md",
+        ".ai/brain/agent_harness/subagents/subagent_chain_policy.md",
+        ".ai/brain/agent_harness/subagents/subagent_escalation_rules.md",
+        ".ai/brain/agent_harness/subagents/subagent_examples.md",
+        ".ai/brain/agent_harness/subagents/subagent_output_contract.md",
+        ".ai/brain/agent_harness/subagents/subagent_registry.md",
+        ".ai/brain/agent_harness/subagents/subagent_review_levels.md",
+        ".ai/brain/agent_harness/tool_use/permission_matrix.md",
+        ".ai/brain/agent_harness/tool_use/README.md",
+        ".ai/brain/agent_harness/tool_use/subagent_usage_rules.md",
+        ".ai/brain/agent_harness/validation/epic4_certification_report.md",
+        ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
+        ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
+        ".ai/brain/agent_harness/validation/README.md"
+      ],
+      "configs": [
+        ".ai/brain/agent_harness/escalation/README.md",
+        ".ai/brain/agent_harness/handoff/README.md",
+        ".ai/brain/agent_harness/HARNESS_SCHEMA.yaml",
+        ".ai/brain/agent_harness/loops/README.md",
+        ".ai/brain/agent_harness/orchestration/README.md",
+        ".ai/brain/agent_harness/README.md",
+        ".ai/brain/agent_harness/roles/README.md",
+        ".ai/brain/agent_harness/subagents/README.md",
+        ".ai/brain/agent_harness/tool_use/README.md",
+        ".ai/brain/agent_harness/validation/README.md"
       ]
     },
     {
@@ -5332,6 +7076,7 @@
         ".ai/brain/intelligence/search_evolution/synonym_map.yaml",
         ".ai/brain/intelligence/validation/context_packet_validation_report.md",
         ".ai/brain/intelligence/validation/epic_3_acceptance_report.md",
+        ".ai/brain/intelligence/validation/epic_3_certification_report.md",
         ".ai/brain/intelligence/validation/epic_3_final_validation_report.md",
         ".ai/brain/intelligence/validation/impact_analysis_validation_report.md",
         ".ai/brain/intelligence/validation/intelligence_capability_matrix.md",
@@ -5356,6 +7101,7 @@
         ".ai/brain/intelligence/search_evolution/search_evolution_backlog.md",
         ".ai/brain/intelligence/validation/context_packet_validation_report.md",
         ".ai/brain/intelligence/validation/epic_3_acceptance_report.md",
+        ".ai/brain/intelligence/validation/epic_3_certification_report.md",
         ".ai/brain/intelligence/validation/epic_3_final_validation_report.md",
         ".ai/brain/intelligence/validation/impact_analysis_validation_report.md",
         ".ai/brain/intelligence/validation/intelligence_capability_matrix.md",
@@ -5482,6 +7228,7 @@
         ".ai/brain/planning/EPIC2_KNOWLEDGE_DISCOVERY_RECHECK.md",
         ".ai/brain/planning/EPIC2_KNOWLEDGE_DISCOVERY_REPORT.md",
         ".ai/brain/planning/EPIC2_READINESS_REPORT.md",
+        ".ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md",
         ".ai/brain/planning/MKD_VALIDATE_001_EPIC_RELEASE_INFRASTRUCTURE_REPORT.md",
         ".ai/brain/planning/README.md"
       ],
@@ -5508,6 +7255,7 @@
         ".ai/brain/planning/EPIC2_KNOWLEDGE_DISCOVERY_RECHECK.md",
         ".ai/brain/planning/EPIC2_KNOWLEDGE_DISCOVERY_REPORT.md",
         ".ai/brain/planning/EPIC2_READINESS_REPORT.md",
+        ".ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md",
         ".ai/brain/planning/MKD_VALIDATE_001_EPIC_RELEASE_INFRASTRUCTURE_REPORT.md",
         ".ai/brain/planning/README.md"
       ],
@@ -5527,6 +7275,189 @@
       ],
       "configs": [
         ".ai/brain/README.md"
+      ]
+    },
+    {
+      "name": ".ai/brain/release_orchestrator",
+      "files": [
+        ".ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_only_ral5_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_release_execution_readiness_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_release_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_write_environment_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_unattended_pr_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral5_github_only_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md",
+        ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
+        ".ai/brain/release_orchestrator/contracts/deployment_contract.md",
+        ".ai/brain/release_orchestrator/contracts/release_goal_contract.md",
+        ".ai/brain/release_orchestrator/contracts/release_goal_contract.schema.json",
+        ".ai/brain/release_orchestrator/contracts/remote_action_contract.md",
+        ".ai/brain/release_orchestrator/evidence/command_policy_allowlist_report.schema.json",
+        ".ai/brain/release_orchestrator/evidence/deployment_readiness_report.schema.json",
+        ".ai/brain/release_orchestrator/evidence/github_only_release_execution_report.schema.json",
+        ".ai/brain/release_orchestrator/evidence/merge_eligibility_report.schema.json",
+        ".ai/brain/release_orchestrator/evidence/pr_lifecycle_plan.schema.json",
+        ".ai/brain/release_orchestrator/evidence/release_audit_log.schema.json",
+        ".ai/brain/release_orchestrator/evidence/release_candidate_packet.schema.json",
+        ".ai/brain/release_orchestrator/evidence/release_candidate_preflight_report.schema.json",
+        ".ai/brain/release_orchestrator/evidence/remote_action_log.schema.json",
+        ".ai/brain/release_orchestrator/examples/blocked_release_example.md",
+        ".ai/brain/release_orchestrator/examples/ral3_autonomous_pr_lifecycle_example.md",
+        ".ai/brain/release_orchestrator/examples/ral4_merge_eligibility_example.md",
+        ".ai/brain/release_orchestrator/examples/ral6_deployment_readiness_example.md",
+        ".ai/brain/release_orchestrator/examples/release_candidate_packet_example.md",
+        ".ai/brain/release_orchestrator/examples/release_candidate_preflight_example.md",
+        ".ai/brain/release_orchestrator/examples/safe_autonomous_pr_lifecycle_example.md",
+        ".ai/brain/release_orchestrator/gates/deployment_gate.md",
+        ".ai/brain/release_orchestrator/gates/final_certification_gate.md",
+        ".ai/brain/release_orchestrator/gates/github_only_ral5_release_gate.md",
+        ".ai/brain/release_orchestrator/gates/github_release_gate.md",
+        ".ai/brain/release_orchestrator/gates/merge_gate.md",
+        ".ai/brain/release_orchestrator/gates/pr_gate.md",
+        ".ai/brain/release_orchestrator/gates/ral3_pr_lifecycle_gate.md",
+        ".ai/brain/release_orchestrator/gates/ral4_merge_gate.md",
+        ".ai/brain/release_orchestrator/gates/release_gate_matrix.md",
+        ".ai/brain/release_orchestrator/loops/autonomous_release_loop.md",
+        ".ai/brain/release_orchestrator/loops/ci_repair_loop.md",
+        ".ai/brain/release_orchestrator/loops/post_release_learning_loop.md",
+        ".ai/brain/release_orchestrator/loops/ral3_autonomous_pr_lifecycle_loop.md",
+        ".ai/brain/release_orchestrator/loops/ral3_ci_repair_loop.md",
+        ".ai/brain/release_orchestrator/loops/rollback_loop.md",
+        ".ai/brain/release_orchestrator/policies/approval_profile_policy.md",
+        ".ai/brain/release_orchestrator/policies/emergency_stop_policy.md",
+        ".ai/brain/release_orchestrator/policies/github_only_ral5_release_policy.md",
+        ".ai/brain/release_orchestrator/policies/ral3_autonomous_pr_lifecycle_policy.md",
+        ".ai/brain/release_orchestrator/policies/ral3_unattended_remote_write_policy.md",
+        ".ai/brain/release_orchestrator/policies/ral6_deployment_track_policy.md",
+        ".ai/brain/release_orchestrator/policies/release_artifact_lifecycle_policy.md",
+        ".ai/brain/release_orchestrator/policies/release_autonomy_levels.md",
+        ".ai/brain/release_orchestrator/policies/remote_action_policy.md",
+        ".ai/brain/release_orchestrator/policies/rollback_policy.md",
+        ".ai/brain/release_orchestrator/README.md",
+        ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.md",
+        ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml",
+        ".ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md",
+        ".ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md",
+        ".ai/brain/release_orchestrator/validation/github_only_release_checker_report.md",
+        ".ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md",
+        ".ai/brain/release_orchestrator/validation/phase02_release_candidate_preflight_report.md",
+        ".ai/brain/release_orchestrator/validation/phase03_release_candidate_packet_report.md",
+        ".ai/brain/release_orchestrator/validation/phase04_ral3_pr_lifecycle_report.md",
+        ".ai/brain/release_orchestrator/validation/ral3_activation_phase01_report.md",
+        ".ai/brain/release_orchestrator/validation/ral3_publication_state_correction_report.md",
+        ".ai/brain/release_orchestrator/validation/ral3_unattended_remote_write_policy_report.md",
+        ".ai/brain/release_orchestrator/validation/ral4_merge_gate_phase01_report.md",
+        ".ai/brain/release_orchestrator/validation/ral6_deployment_track_phase01_report.md",
+        ".ai/brain/release_orchestrator/validation/release_artifact_lifecycle_classification_report.md",
+        ".ai/brain/release_orchestrator/validation/release_candidate_preflight_policy.md",
+        ".ai/brain/release_orchestrator/validation/release_improvement_final_certification_report.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_safety_checklist.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_validation_checklist.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_warning_hardening_report.md"
+      ],
+      "sourceFiles": [],
+      "testFiles": [],
+      "docs": [
+        ".ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_only_ral5_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_release_execution_readiness_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_release_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_write_environment_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_unattended_pr_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral5_github_only_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md",
+        ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
+        ".ai/brain/release_orchestrator/contracts/deployment_contract.md",
+        ".ai/brain/release_orchestrator/contracts/release_goal_contract.md",
+        ".ai/brain/release_orchestrator/contracts/remote_action_contract.md",
+        ".ai/brain/release_orchestrator/examples/blocked_release_example.md",
+        ".ai/brain/release_orchestrator/examples/ral3_autonomous_pr_lifecycle_example.md",
+        ".ai/brain/release_orchestrator/examples/ral4_merge_eligibility_example.md",
+        ".ai/brain/release_orchestrator/examples/ral6_deployment_readiness_example.md",
+        ".ai/brain/release_orchestrator/examples/release_candidate_packet_example.md",
+        ".ai/brain/release_orchestrator/examples/release_candidate_preflight_example.md",
+        ".ai/brain/release_orchestrator/examples/safe_autonomous_pr_lifecycle_example.md",
+        ".ai/brain/release_orchestrator/gates/deployment_gate.md",
+        ".ai/brain/release_orchestrator/gates/final_certification_gate.md",
+        ".ai/brain/release_orchestrator/gates/github_only_ral5_release_gate.md",
+        ".ai/brain/release_orchestrator/gates/github_release_gate.md",
+        ".ai/brain/release_orchestrator/gates/merge_gate.md",
+        ".ai/brain/release_orchestrator/gates/pr_gate.md",
+        ".ai/brain/release_orchestrator/gates/ral3_pr_lifecycle_gate.md",
+        ".ai/brain/release_orchestrator/gates/ral4_merge_gate.md",
+        ".ai/brain/release_orchestrator/gates/release_gate_matrix.md",
+        ".ai/brain/release_orchestrator/loops/autonomous_release_loop.md",
+        ".ai/brain/release_orchestrator/loops/ci_repair_loop.md",
+        ".ai/brain/release_orchestrator/loops/post_release_learning_loop.md",
+        ".ai/brain/release_orchestrator/loops/ral3_autonomous_pr_lifecycle_loop.md",
+        ".ai/brain/release_orchestrator/loops/ral3_ci_repair_loop.md",
+        ".ai/brain/release_orchestrator/loops/rollback_loop.md",
+        ".ai/brain/release_orchestrator/policies/approval_profile_policy.md",
+        ".ai/brain/release_orchestrator/policies/emergency_stop_policy.md",
+        ".ai/brain/release_orchestrator/policies/github_only_ral5_release_policy.md",
+        ".ai/brain/release_orchestrator/policies/ral3_autonomous_pr_lifecycle_policy.md",
+        ".ai/brain/release_orchestrator/policies/ral3_unattended_remote_write_policy.md",
+        ".ai/brain/release_orchestrator/policies/ral6_deployment_track_policy.md",
+        ".ai/brain/release_orchestrator/policies/release_artifact_lifecycle_policy.md",
+        ".ai/brain/release_orchestrator/policies/release_autonomy_levels.md",
+        ".ai/brain/release_orchestrator/policies/remote_action_policy.md",
+        ".ai/brain/release_orchestrator/policies/rollback_policy.md",
+        ".ai/brain/release_orchestrator/README.md",
+        ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.md",
+        ".ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md",
+        ".ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md",
+        ".ai/brain/release_orchestrator/validation/github_only_release_checker_report.md",
+        ".ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md",
+        ".ai/brain/release_orchestrator/validation/phase02_release_candidate_preflight_report.md",
+        ".ai/brain/release_orchestrator/validation/phase03_release_candidate_packet_report.md",
+        ".ai/brain/release_orchestrator/validation/phase04_ral3_pr_lifecycle_report.md",
+        ".ai/brain/release_orchestrator/validation/ral3_activation_phase01_report.md",
+        ".ai/brain/release_orchestrator/validation/ral3_publication_state_correction_report.md",
+        ".ai/brain/release_orchestrator/validation/ral3_unattended_remote_write_policy_report.md",
+        ".ai/brain/release_orchestrator/validation/ral4_merge_gate_phase01_report.md",
+        ".ai/brain/release_orchestrator/validation/ral6_deployment_track_phase01_report.md",
+        ".ai/brain/release_orchestrator/validation/release_artifact_lifecycle_classification_report.md",
+        ".ai/brain/release_orchestrator/validation/release_candidate_preflight_policy.md",
+        ".ai/brain/release_orchestrator/validation/release_improvement_final_certification_report.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_safety_checklist.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_validation_checklist.md",
+        ".ai/brain/release_orchestrator/validation/release_orchestrator_warning_hardening_report.md"
+      ],
+      "configs": [
+        ".ai/brain/release_orchestrator/README.md",
+        ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml"
       ]
     },
     {
@@ -6083,6 +8014,7 @@
         "docs/epics/epic-2/ROLLBACK.md",
         "docs/epics/epic-3/ACCEPTANCE.md",
         "docs/epics/epic-3/certificates/.gitkeep",
+        "docs/epics/epic-3/certificates/final-release-certificate.json",
         "docs/epics/epic-3/certificates/phase-01-certificate.json",
         "docs/epics/epic-3/certificates/phase-02-certificate.json",
         "docs/epics/epic-3/certificates/phase-03-certificate.json",
@@ -6094,6 +8026,22 @@
         "docs/epics/epic-3/RELEASE_NOTES.md",
         "docs/epics/epic-3/RISK_REGISTER.md",
         "docs/epics/epic-3/ROLLBACK.md",
+        "docs/epics/epic-4/ACCEPTANCE.md",
+        "docs/epics/epic-4/certificates/.gitkeep",
+        "docs/epics/epic-4/certificates/phase-01-certificate.json",
+        "docs/epics/epic-4/certificates/phase-02-certificate.json",
+        "docs/epics/epic-4/certificates/phase-03-certificate.json",
+        "docs/epics/epic-4/certificates/phase-04-certificate.json",
+        "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
+        "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
+        "docs/epics/epic-4/certificates/phase-05-certificate.json",
+        "docs/epics/epic-4/certificates/phase-06-certificate.json",
+        "docs/epics/epic-4/certificates/release-readiness-aggregation-report.md",
+        "docs/epics/epic-4/EPIC.md",
+        "docs/epics/epic-4/PHASES.md",
+        "docs/epics/epic-4/RELEASE_NOTES.md",
+        "docs/epics/epic-4/RISK_REGISTER.md",
+        "docs/epics/epic-4/ROLLBACK.md",
         "docs/epics/README.md"
       ],
       "sourceFiles": [],
@@ -6118,6 +8066,13 @@
         "docs/epics/epic-3/RELEASE_NOTES.md",
         "docs/epics/epic-3/RISK_REGISTER.md",
         "docs/epics/epic-3/ROLLBACK.md",
+        "docs/epics/epic-4/ACCEPTANCE.md",
+        "docs/epics/epic-4/certificates/release-readiness-aggregation-report.md",
+        "docs/epics/epic-4/EPIC.md",
+        "docs/epics/epic-4/PHASES.md",
+        "docs/epics/epic-4/RELEASE_NOTES.md",
+        "docs/epics/epic-4/RISK_REGISTER.md",
+        "docs/epics/epic-4/ROLLBACK.md",
         "docs/epics/README.md"
       ],
       "configs": [
@@ -6385,22 +8340,38 @@
     {
       "name": "scripts",
       "files": [
+        "scripts/aggregate-epic-release-readiness.mjs",
+        "scripts/build-release-candidate-packet.mjs",
         "scripts/check-epic-publication-readiness.mjs",
+        "scripts/check-github-only-release-command-policy.mjs",
         "scripts/check-phase-certificate.sh",
+        "scripts/check-ral4-merge-eligibility.mjs",
+        "scripts/check-ral6-deployment-readiness.mjs",
+        "scripts/check-release-candidate-preflight.mjs",
+        "scripts/check-release-command-policy.mjs",
         "scripts/codex-loop.sh",
         "scripts/collect-context.sh",
         "scripts/diff-gate.sh",
         "scripts/hooks/pre-push",
         "scripts/install-hooks.sh",
         "scripts/lint-workflows.mjs",
+        "scripts/plan-ral3-pr-lifecycle.mjs",
         "scripts/smoke-accessibility-static.mjs",
         "scripts/smoke-web-export.mjs",
         "scripts/start-epic.sh",
         "scripts/verify-local.sh"
       ],
       "sourceFiles": [
+        "scripts/aggregate-epic-release-readiness.mjs",
+        "scripts/build-release-candidate-packet.mjs",
         "scripts/check-epic-publication-readiness.mjs",
+        "scripts/check-github-only-release-command-policy.mjs",
+        "scripts/check-ral4-merge-eligibility.mjs",
+        "scripts/check-ral6-deployment-readiness.mjs",
+        "scripts/check-release-candidate-preflight.mjs",
+        "scripts/check-release-command-policy.mjs",
         "scripts/lint-workflows.mjs",
+        "scripts/plan-ral3-pr-lifecycle.mjs",
         "scripts/smoke-accessibility-static.mjs",
         "scripts/smoke-web-export.mjs"
       ],

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/agent-harness/subagents/delegation-packet.schema.json",
+  "title": "Agent Harness Delegation Packet",
+  "description": "Local-only delegation packet for bounded Makdolan subagent work. It does not authorize automation, publication, release, remote services, MCP, embeddings, vector DB, or autonomous SDLC behavior.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "delegation_id",
+    "created",
+    "current_epic",
+    "current_phase",
+    "build_loop_mode",
+    "delegating_role",
+    "subagent_category",
+    "capability_level",
+    "objective",
+    "allowed_scope",
+    "forbidden_scope",
+    "owned_files",
+    "forbidden_files",
+    "required_source_reads",
+    "source_of_truth_rules",
+    "stop_conditions",
+    "expected_output",
+    "review_level",
+    "validation_permissions",
+    "chain_policy",
+    "security_privacy_constraints",
+    "readiness_boundary",
+    "expiration"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "delegation_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "created": {
+      "type": "string",
+      "minLength": 10
+    },
+    "current_epic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "build_loop_mode": {
+      "type": "string",
+      "enum": ["manual", "phase-autonomous", "full-gate", "restricted"]
+    },
+    "delegating_role": {
+      "type": "string",
+      "enum": ["maker", "checker", "maintainer", "planner", "reviewer", "main-agent"]
+    },
+    "subagent_category": {
+      "type": "string",
+      "enum": ["discovery", "planner", "executor", "verifier", "checker", "maintainer", "release-readiness", "security-safety", "governance"]
+    },
+    "capability_level": {
+      "type": "string",
+      "enum": ["L0-none", "L1-read-only-advisory", "L2-validation-evidence", "L3-bounded-write", "L4-advisory-review", "L5-maintainer-hygiene", "L6-restricted-or-forbidden"]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "allowed_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "forbidden_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "owned_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "forbidden_files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "required_source_reads": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "source_of_truth_rules": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "expected_output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "required_sections"],
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["markdown", "json", "patch-summary", "command-report"]
+        },
+        "required_sections": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    },
+    "review_level": {
+      "type": "string",
+      "enum": ["R0-no-review", "R1-main-agent-review", "R2-checker-review", "R3-maintainer-review", "R4-human-or-owner-review", "R5-blocked"]
+    },
+    "validation_permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["may_run_commands", "allowed_commands", "must_not_run"],
+      "properties": {
+        "may_run_commands": { "type": "boolean" },
+        "allowed_commands": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "must_not_run": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    },
+    "chain_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["may_spawn_or_direct_subagents", "may_recommend_follow_up_delegation"],
+      "properties": {
+        "may_spawn_or_direct_subagents": { "type": "boolean", "const": false },
+        "may_recommend_follow_up_delegation": { "type": "boolean" }
+      }
+    },
+    "security_privacy_constraints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "readiness_boundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expiration": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

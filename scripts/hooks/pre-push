@@ -14,7 +14,7 @@ To fix:
   3. Create or update the latest local phase certificate for the certified phase-work commit.
      If committing the certificate, keep it as a certificate-only commit.
   4. Re-run:
-       ./scripts/check-phase-certificate.sh <epic-id> <phase-number>
+      ./scripts/check-phase-certificate.sh <epic-id> <phase-number>
 
 For details, read docs/local-phase-certification.md.
 HELP
@@ -75,9 +75,33 @@ CERT_DIR="docs/epics/${EPIC_ID}/certificates"
 [[ -d "$CERT_DIR" ]] || fail "missing certificate directory: $CERT_DIR"
 
 LATEST_CERT="$(
-  find "$CERT_DIR" -maxdepth 1 -type f -name 'phase-[0-9][0-9]-certificate.json' -print |
-    sort |
-    tail -n 1
+  node - "$CERT_DIR" <<'NODE'
+const fs = require("node:fs");
+const path = require("node:path");
+
+const certDir = process.argv[2];
+const files = fs.readdirSync(certDir)
+  .filter((name) => /^phase-[0-9][0-9](?:-[0-9]+)?-certificate\.json$/.test(name))
+  .map((name) => path.join(certDir, name));
+
+const parsePhase = (file) => {
+  const name = file.split("/").pop();
+  const match = /^phase-([0-9][0-9])(?:-([0-9]+))?-certificate\.json$/.exec(name);
+  if (!match) return null;
+  return [Number(match[1]), Number(match[2] || 0), name];
+};
+
+files.sort((a, b) => {
+  const phaseA = parsePhase(a);
+  const phaseB = parsePhase(b);
+  if (!phaseA && !phaseB) return a.localeCompare(b);
+  if (!phaseA) return -1;
+  if (!phaseB) return 1;
+  return phaseA[0] - phaseB[0] || phaseA[1] - phaseB[1] || phaseA[2].localeCompare(phaseB[2]);
+});
+
+process.stdout.write(files[files.length - 1] || "");
+NODE
 )"
 
 [[ -n "$LATEST_CERT" ]] || fail "no phase certificate found in $CERT_DIR"

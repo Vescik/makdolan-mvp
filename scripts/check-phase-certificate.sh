@@ -10,6 +10,7 @@ Usage:
 Examples:
   ./scripts/check-phase-certificate.sh billing-v2 01
   ./scripts/check-phase-certificate.sh billing-v2 phase-01
+  ./scripts/check-phase-certificate.sh billing-v2 phase-05-5
 
 Checks whether the local phase certificate allows the current epic branch
 HEAD to be pushed or used to update a GitHub PR.
@@ -39,14 +40,18 @@ PHASE_INPUT="$2"
 
 [[ "$EPIC_ID" =~ ^[a-z0-9][a-z0-9-]*$ ]] || fail "epic-id must use lowercase letters, numbers, and hyphens"
 
-if [[ "$PHASE_INPUT" =~ ^phase-[0-9][0-9]$ ]]; then
+if [[ "$PHASE_INPUT" =~ ^phase-[0-9][0-9](-[0-9]+)?$ ]]; then
   PHASE="phase-${PHASE_INPUT#phase-}"
+elif [[ "$PHASE_INPUT" =~ ^[0-9]-[0-9]+$ ]]; then
+  PHASE="phase-0${PHASE_INPUT}"
+elif [[ "$PHASE_INPUT" =~ ^[0-9][0-9]-[0-9]+$ ]]; then
+  PHASE="phase-${PHASE_INPUT}"
 elif [[ "$PHASE_INPUT" =~ ^[0-9][0-9]$ ]]; then
   PHASE="phase-${PHASE_INPUT}"
 elif [[ "$PHASE_INPUT" =~ ^[0-9]$ ]]; then
   PHASE="phase-0${PHASE_INPUT}"
 else
-  fail "phase-number must be N, NN, or phase-NN, for example 1, 01, or phase-01"
+  fail "phase-number must be N, NN, N-S, NN-S, phase-NN, or phase-NN-S, for example 1, 01, 5-5, 05-5, phase-01, or phase-05-5"
 fi
 
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || fail "must be run inside a git repository"
@@ -58,6 +63,12 @@ CURRENT_BRANCH="$(git branch --show-current)"
 
 CERT_PATH="docs/epics/${EPIC_ID}/certificates/${PHASE}-certificate.json"
 [[ -f "$CERT_PATH" ]] || fail "missing certificate file: $CERT_PATH"
+CERT_DIR="docs/epics/${EPIC_ID}/certificates"
+
+is_phase_certificate_path() {
+  local path="$1"
+  [[ "$path" =~ ^${CERT_DIR}/phase-[0-9][0-9](-[0-9]+)?-certificate\.json$ ]]
+}
 
 DIRTY_OUTSIDE_CERT=()
 CERT_DIRTY="false"
@@ -65,7 +76,9 @@ while IFS= read -r status_line; do
   [[ -n "$status_line" ]] || continue
   status_path="${status_line:3}"
   if [[ "$status_path" != "$CERT_PATH" ]]; then
-    DIRTY_OUTSIDE_CERT+=("$status_line")
+    if ! is_phase_certificate_path "$status_path"; then
+      DIRTY_OUTSIDE_CERT+=("$status_line")
+    fi
   else
     CERT_DIRTY="true"
   fi
@@ -179,7 +192,15 @@ const isCertificateOnlyCommit = () => {
   if (cert.head_sha !== parent) return false;
 
   const files = changedFiles(parent, expectedHead);
-  return files.length === 1 && files[0] === certPath;
+  const certDir = `docs/epics/${expectedEpicId}/certificates/`;
+  const isPhaseCertificate = (file) => {
+    if (!file.startsWith(certDir)) return false;
+    return /^phase-[0-9][0-9](-[0-9]+)?-certificate\.json$/.test(
+      file.slice(certDir.length),
+    );
+  };
+
+  return files.length > 0 && files.includes(certPath) && files.every(isPhaseCertificate);
 };
 
 if (certDirty === "true") {

@@ -1,0 +1,202 @@
+schema_version: "1.0"
+schema_id: ai-brain-agent-harness-schema
+schema_status: draft
+schema_owner_role: AI Brain maintainers
+schema_last_updated: "2026-07-03"
+schema_review_cycle: monthly
+schema_description: >
+  Shared metadata expectations for Epic 4 Agent Harness documents and future
+  contract artifacts. Phase 01 defines only the harness foundation. Goal
+  contracts, role contracts, Maker/Checker loops, handoff schemas, validation
+  gates, tool-use matrices, escalation matrices, orchestration readiness records,
+  and Epic 5 automation are not implemented by this schema.
+
+document_metadata:
+  id:
+    type: string
+    required: true
+    description: Stable lowercase identifier for the harness artifact.
+  class:
+    type: enum
+    required: true
+    allowed_values:
+      - canonical
+      - source_code
+      - test
+      - config
+      - adapter
+      - generated
+      - advisory
+      - memory
+      - archive
+      - template
+      - TBD
+    description: Harness artifact or evidence file class from AI Brain source-of-truth governance.
+  owner:
+    type: string
+    required: true
+    description: Role accountable for review and maintenance.
+  status:
+    type: enum
+    required: true
+    allowed_values:
+      - draft
+      - active
+      - needs-review
+      - superseded
+      - archived
+    description: Lifecycle status of the harness artifact.
+  authority:
+    type: string
+    required: true
+    description: What the artifact is allowed to decide.
+  domain:
+    type: string
+    required: true
+    description: Knowledge or workflow domain.
+  created:
+    type: date
+    required: true
+  last_reviewed:
+    type: date
+    required: true
+  review_after:
+    type: date
+    required: true
+  supersedes:
+    type: string_or_null
+    required: false
+  superseded_by:
+    type: string_or_null
+    required: false
+
+evidence_metadata:
+  source_path:
+    type: string
+    required: true
+    source: .ai/brain/intelligence/INTELLIGENCE_SCHEMA.yaml
+  source_id:
+    type: string_or_null
+    required: true
+    source: .ai/brain/intelligence/INTELLIGENCE_SCHEMA.yaml
+  source_class:
+    type: enum
+    required: true
+    allowed_values:
+      - canonical
+      - source_code
+      - test
+      - config
+      - adapter
+      - memory
+      - advisory
+      - generated
+      - template
+      - archive
+      - TBD
+    source: .ai/brain/governance/source-of-truth-map.md
+  authority:
+    type: string
+    required: true
+  confidence:
+    type: enum
+    required: true
+    allowed_values:
+      - High
+      - Medium
+      - Low
+      - TBD
+  freshness:
+    type: object
+    required: true
+    fields:
+      last_reviewed:
+        type: date_or_null_or_TBD
+        required: true
+      review_after:
+        type: date_or_null_or_TBD
+        required: true
+      freshness_label:
+        type: enum
+        required: true
+        allowed_values:
+          - Current
+          - Review soon
+          - Stale
+          - TBD
+      stale:
+        type: boolean_or_TBD
+        required: true
+  domain:
+    type: string_or_array
+    required: true
+  owner_role:
+    type: string
+    required: true
+  validation_status:
+    type: enum
+    required: true
+    allowed_values:
+      - validated
+      - partially_validated
+      - needs-review
+      - blocked
+      - TBD
+  contradictions:
+    type: array
+    required: true
+    description: Known contradiction references or empty array.
+  gaps:
+    type: array
+    required: true
+    description: Known gap references or explicit TBD values.
+  lifecycle_status:
+    type: enum
+    required: true
+    allowed_values:
+      - draft
+      - active
+      - needs-review
+      - superseded
+      - archived
+      - TBD
+  generated_at:
+    type: datetime_or_null
+    required: true
+  generated_by:
+    type: string_or_null
+    required: true
+
+source_protection_rules:
+  - Prefer canonical files over generated, advisory, memory, archive, and template files.
+  - Prefer current source docs, source code, tests, scripts, and active epic workspace files over generated summaries.
+  - Treat context packs, search output, impact reports, indexes, metrics, planning reports, and logs as generated or advisory unless a canonical source says otherwise.
+  - Preserve contradictions, gaps, weak evidence, stale markers, blocked status, and missing metadata.
+  - Require direct source inspection before implementation, approval, publication, or release claims.
+  - Stop when two active canonical sources conflict and the correct answer is not obvious.
+
+deferred_scope:
+  later_epic_4_phases:
+    - goal_contracts
+    - role_contracts
+    - maker_checker_loops
+    - handoff_packet_schemas
+    - validation_gate_contracts
+    - tool_use_permission_matrix
+    - escalation_matrix
+    - examples
+    - final_epic5_handoff
+  epic_5:
+    - autonomous_sdlc_behavior
+    - scheduled_agents
+    - background_scans
+    - worktree_orchestration
+    - automatic_pr_creation
+    - automation_gates
+  epic_7_or_later:
+    - mcp
+    - embeddings
+    - vector_databases
+    - remote_retrieval
+    - multi_repo_scale_infrastructure
+    - enterprise_workflow_integrations

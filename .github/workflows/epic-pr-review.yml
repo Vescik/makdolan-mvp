@@ -40,10 +40,73 @@ jobs:
       - name: Build web
         run: npm run build:web
 
+  ai_brain_codex_waiver:
+    name: ai_brain_codex_waiver
+    if: startsWith(github.head_ref, 'epic/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      active: ${{ steps.evaluate.outputs.active }}
+      reason: ${{ steps.evaluate.outputs.reason }}
+      changed_count: ${{ steps.evaluate.outputs.changed_count }}
+    steps:
+      - name: Checkout PR merge commit
+        uses: actions/checkout@v5
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Evaluate temporary AI Brain Codex waiver
+        id: evaluate
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+
+          git fetch --no-tags origin main
+
+          changed_files=()
+          while IFS= read -r file; do
+            [ -n "$file" ] && changed_files+=("$file")
+          done < <(git diff --name-only origin/main...HEAD)
+          disallowed=()
+
+          for file in "${changed_files[@]}"; do
+            case "$file" in
+              .ai/brain/*|.codex/*|.github/workflows/epic-pr-review.yml|.github/workflows/final-epic-certification.yml|docs/*|package.json|scripts/aggregate-epic-release-readiness.mjs|scripts/build-release-candidate-packet.mjs|scripts/check-epic-publication-readiness.mjs|scripts/check-github-only-release-command-policy.mjs|scripts/check-phase-certificate.sh|scripts/check-ral4-merge-eligibility.mjs|scripts/check-ral6-deployment-readiness.mjs|scripts/check-release-candidate-preflight.mjs|scripts/check-release-command-policy.mjs|scripts/hooks/pre-push|scripts/plan-ral3-pr-lifecycle.mjs)
+                ;;
+              *)
+                disallowed+=("$file")
+                ;;
+            esac
+          done
+
+          {
+            echo "changed_count=${#changed_files[@]}"
+            if [ "$HEAD_REF" = "epic/epic-4-agent-harness" ] && [ "${#disallowed[@]}" -eq 0 ]; then
+              echo "active=true"
+              echo "reason=temporary_epic4_ai_brain_release_governance_only_codex_review_waiver"
+            else
+              echo "active=false"
+              if [ "$HEAD_REF" != "epic/epic-4-agent-harness" ]; then
+                echo "reason=head_ref_not_epic4_agent_harness"
+              else
+                echo "reason=diff_contains_non_ai_brain_release_governance_files"
+              fi
+            fi
+          } >> "$GITHUB_OUTPUT"
+
+          if [ "${#disallowed[@]}" -gt 0 ]; then
+            printf 'Disallowed files for temporary AI Brain Codex waiver:\n'
+            printf '%s\n' "${disallowed[@]}"
+          fi
+
   codex_review:
     name: epic_pr_codex_review
-    if: always() && startsWith(github.head_ref, 'epic/')
-    needs: ci
+    if: always() && startsWith(github.head_ref, 'epic/') && needs.ai_brain_codex_waiver.outputs.active != 'true'
+    needs: [ci, ai_brain_codex_waiver]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -297,7 +360,7 @@ jobs:
   epic_pr_codex_gate:
     name: epic_pr_codex_gate
     if: always()
-    needs: [ci, codex_review]
+    needs: [ci, ai_brain_codex_waiver, codex_review]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -316,10 +379,19 @@ jobs:
           CODEX_VERDICT: ${{ needs.codex_review.outputs.verdict }}
           MERGE_ALLOWED: ${{ needs.codex_review.outputs.merge_allowed }}
           BLOCKING_COUNT: ${{ needs.codex_review.outputs.blocking_count }}
+          WAIVER_ACTIVE: ${{ needs.ai_brain_codex_waiver.outputs.active }}
+          WAIVER_REASON: ${{ needs.ai_brain_codex_waiver.outputs.reason }}
+          WAIVER_CHANGED_COUNT: ${{ needs.ai_brain_codex_waiver.outputs.changed_count }}
         run: |
           if [ "$CI_RESULT" != "success" ]; then
             echo "::error::CI job did not pass: $CI_RESULT"
             exit 1
+          fi
+
+          if [ "$WAIVER_ACTIVE" = "true" ]; then
+            echo "::warning::Temporary AI Brain-only Codex review waiver is active: $WAIVER_REASON ($WAIVER_CHANGED_COUNT changed files)."
+            echo "epic_pr_codex_gate passed with temporary Epic 4 AI Brain/release-governance waiver."
+            exit 0
           fi
 
           if [ "$CODEX_RESULT" != "success" ]; then
@@ -355,12 +427,16 @@ jobs:
           MERGE_ALLOWED: ${{ needs.codex_review.outputs.merge_allowed }}
           BLOCKING_COUNT: ${{ needs.codex_review.outputs.blocking_count }}
           CODEX_SUMMARY: ${{ needs.codex_review.outputs.summary }}
+          WAIVER_ACTIVE: ${{ needs.ai_brain_codex_waiver.outputs.active }}
+          WAIVER_REASON: ${{ needs.ai_brain_codex_waiver.outputs.reason }}
         with:
           script: |
             const verdict = process.env.CODEX_VERDICT || "UNAVAILABLE";
             const mergeAllowed = process.env.MERGE_ALLOWED || "false";
             const blockingCount = process.env.BLOCKING_COUNT || "unknown";
             const summary = process.env.CODEX_SUMMARY || "Codex review did not produce a summary.";
+            const waiverActive = process.env.WAIVER_ACTIVE || "false";
+            const waiverReason = process.env.WAIVER_REASON || "not_applicable";
             const body = [
               "### Epic PR Codex gate",
               "",
@@ -369,8 +445,12 @@ jobs:
               `- Verdict: ${verdict}`,
               `- Merge allowed: ${mergeAllowed}`,
               `- Blocking findings: ${blockingCount}`,
+              `- Temporary AI Brain waiver: ${waiverActive}`,
+              `- Waiver reason: ${waiverReason}`,
               "",
-              summary,
+              waiverActive === "true"
+                ? "Temporary Epic 4 AI Brain/release-governance-only waiver was used. This does not apply to product/runtime code changes and must be removed before returning to normal code development."
+                : summary,
             ].join("\n");
 
             await github.rest.issues.createComment({

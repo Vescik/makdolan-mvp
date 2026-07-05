@@ -10,12 +10,14 @@ Store each certificate under the active epic workspace using this path pattern:
 
 ```text
 docs/epics/<epic-id>/certificates/phase-NN-certificate.json
+docs/epics/<epic-id>/certificates/phase-NN-S-certificate.json
 ```
 
 Example:
 
 ```text
 docs/epics/billing-v2/certificates/phase-01-certificate.json
+docs/epics/billing-v2/certificates/phase-05-5-certificate.json
 ```
 
 ## Certificate JSON Schema
@@ -59,7 +61,7 @@ Field requirements:
 | `certificate_type` | Must be `local_phase_certificate`. |
 | `verdict` | Must be `PASS` or `FAIL`. |
 | `epic_id` | Must match the epic workspace directory. |
-| `phase` | Must match `phase-<number>`, for example `phase-01`. |
+| `phase` | Must match `phase-<number>` or an approved fractional phase slug, for example `phase-01` or `phase-05-5`. |
 | `branch` | Must match the local epic branch being certified. |
 | `head_sha` | Must equal the certified phase-work commit SHA. Before the certificate is committed, this is the current `git rev-parse HEAD`; after a certificate-only commit, this is the parent of current `HEAD`. |
 | `base_branch` | Must be `main` unless repository policy changes. |
@@ -87,7 +89,7 @@ A certificate may return `PASS` only when all of these are true:
 - Rollback notes in `docs/epics/<epic-id>/ROLLBACK.md` are updated when rollback or recovery behavior is relevant.
 - The working tree has no uncommitted changes outside the certificate file being checked.
 - If the certificate is not committed yet, `head_sha` equals current local `HEAD`.
-- If the certificate is committed for PR evidence, current local `HEAD` is a certificate-only commit and `head_sha` equals its parent commit.
+- If the certificate is committed for PR evidence, current local `HEAD` is a certificate-only commit and `head_sha` equals its parent commit. A certificate-only evidence commit may contain one or more phase certificate JSON files under the same epic workspace when multiple phases are being certified together; it must not contain source, workspace, index, script, configuration, or other non-certificate files.
 
 ## FAIL Rules
 
@@ -114,6 +116,7 @@ Examples:
 ```bash
 ./scripts/check-phase-certificate.sh billing-v2 01
 ./scripts/check-phase-certificate.sh billing-v2 phase-01
+./scripts/check-phase-certificate.sh billing-v2 phase-05-5
 ```
 
 The checker verifies:
@@ -128,17 +131,36 @@ The checker verifies:
 - `base_branch` is `main`.
 - `verdict` is `PASS`.
 - `push_allowed` is `true`.
-- `head_sha` equals current `HEAD`, or equals the parent of current `HEAD` when current `HEAD` is a certificate-only commit.
+- `head_sha` equals current `HEAD`, or equals the parent of current `HEAD` when current `HEAD` is a certificate-only commit. A certificate-only commit may include multiple `phase-NN-certificate.json` or `phase-NN-S-certificate.json` files for the same epic, but no non-certificate files.
 - `blocking_findings` is an empty array.
 
 The checker supports two safe states:
 
 - Local pre-publication state: the certificate file may be uncommitted or modified, but it must certify the exact current `HEAD`. This lets Codex check phase work before publication.
-- PR evidence state: the certificate may be committed in a certificate-only commit. In that case, the certificate `head_sha` must equal the parent commit, and the certificate commit must change only that certificate file.
+- PR evidence state: the certificate may be committed in a certificate-only commit. In that case, the certificate `head_sha` must equal the parent commit, and the certificate commit must change only phase certificate JSON files for that epic.
 
 Any other uncommitted change blocks push readiness.
 
 The checker does not create certificates, run tests, call external APIs, push to GitHub, open a PR, merge a PR, create a GitHub Release, or bypass branch protection.
+
+## Release-Readiness Aggregation
+
+Before release preparation, aggregate the active epic's expected phases and local phase certificates:
+
+```bash
+npm run epic:release-readiness -- --epic-id <epic-id>
+```
+
+The aggregation helper:
+
+- Discovers expected phase IDs from `docs/epics/<epic-id>/PHASES.md`.
+- Supports integer and fractional phase IDs such as `phase-01`, `phase-05-5`, and `phase-05-6`.
+- Requires every expected phase to map to `docs/epics/<epic-id>/certificates/<phase>-certificate.json`.
+- Validates local certificate schema, verdict, blocker, branch, and SHA evidence where possible.
+- Writes `docs/epics/<epic-id>/certificates/release-readiness-aggregation-report.md`.
+- Reports every missing, stale, invalid, or extra certificate as a blocker or warning.
+
+The aggregation report is local pre-release evidence only. It does not push, open PRs, merge, deploy, create a final release certificate, create tags, create a GitHub Release, or bypass branch protection. It also does not prove production, native, public, merge, final certification, or GitHub Release readiness.
 
 ## Required Workflow
 
@@ -147,7 +169,7 @@ The checker does not create certificates, run tests, call external APIs, push to
 3. Run the relevant validation profile from `.ai/brain/governance/validation-profiles.md`.
 4. Update phase, release, rollback, and risk notes when relevant.
 5. Create or update the phase certificate for the exact current phase-work `HEAD`.
-6. To include the certificate as PR evidence, commit only the certificate file in a separate certificate commit.
+6. To include the certificate as PR evidence, commit only the certificate file in a separate certificate commit. When multiple phase certificates are being fixed for the same phase-work `HEAD`, one certificate-only evidence commit may contain those phase certificate JSON files together.
 7. Run:
 
 ```bash
@@ -155,6 +177,7 @@ The checker does not create certificates, run tests, call external APIs, push to
 ```
 
 8. Push or update the GitHub PR only when the checker passes.
+9. Before release preparation, run `npm run epic:release-readiness -- --epic-id <epic-id>` and resolve any aggregation blockers.
 
 If any new phase-work commit is added after a passing certificate, create a new certificate for the new phase-work `HEAD` before pushing. If a separate certificate-only commit is used, do not mix source changes into that commit.
 
@@ -180,7 +203,7 @@ For `epic/*` branches, the hook:
 
 - Detects the current branch.
 - Infers the epic ID by first checking `git config makdolan.epicId`, then matching the branch slug against existing directories under `docs/epics/`.
-- Finds the latest `phase-NN-certificate.json` under the matching epic workspace's `certificates/` directory.
+- Finds the latest `phase-NN-certificate.json` or `phase-NN-S-certificate.json` under the matching epic workspace's `certificates/` directory.
 - Calls `./scripts/check-phase-certificate.sh <epic-id> <phase-number>`.
 - Blocks push when the latest certificate is missing, stale, not `PASS`, has `push_allowed` other than `true`, or has blocking findings.
 

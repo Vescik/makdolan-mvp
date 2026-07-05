@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/agent-harness/handoff-packet.schema.json",
+  "title": "Agent Harness Handoff Packet",
+  "description": "Machine-readable schema for local Agent Harness handoff packets. Handoff packets carry local evidence only and do not certify phases, approve publication, approve merge, approve deployment, approve release, or authorize automation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "class",
+    "status",
+    "authority",
+    "owner_role",
+    "created_at",
+    "updated_at",
+    "prompt_id",
+    "task_id",
+    "objective",
+    "epic",
+    "phase",
+    "task_type",
+    "current_state",
+    "source_files_read",
+    "generated_outputs_used",
+    "direct_source_inspection_follow_up",
+    "decisions_made",
+    "assumptions",
+    "assumptions_not_allowed",
+    "files_changed",
+    "commands_run",
+    "validation_evidence",
+    "blockers",
+    "warnings",
+    "unresolved_contradictions",
+    "unresolved_gaps",
+    "weak_evidence",
+    "stale_evidence",
+    "risks",
+    "next_action",
+    "stop_conditions",
+    "human_review_required",
+    "approval_requirements",
+    "handoff_acceptance_status",
+    "metadata_missing"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "class": {
+      "type": "string",
+      "enum": ["handoff_packet"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "accepted", "conditionally_accepted", "superseded", "stale", "blocked"]
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Authority scope and explicit local-only limits. Must not claim certification, publication, merge, deployment, release, production, public, native, or automation authority."
+    },
+    "owner_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 10,
+      "description": "ISO 8601 timestamp or YYYY-MM-DD date."
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 10,
+      "description": "ISO 8601 timestamp or YYYY-MM-DD date."
+    },
+    "prompt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "epic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "planning-only",
+        "implementation",
+        "checker-only",
+        "validation-gate",
+        "release-sensitive",
+        "restricted"
+      ]
+    },
+    "current_state": {
+      "type": "string",
+      "enum": [
+        "goal_defined",
+        "context_intake_complete",
+        "source_inspection_complete",
+        "maker_work_in_progress",
+        "maker_handoff_ready",
+        "checker_review_in_progress",
+        "checker_pass",
+        "checker_conditional_pass",
+        "checker_fail",
+        "maker_rework_required",
+        "maintainer_review_required",
+        "accepted",
+        "blocked"
+      ]
+    },
+    "source_files_read": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceFileRead"
+      }
+    },
+    "generated_outputs_used": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/generatedOutputUsed"
+      }
+    },
+    "direct_source_inspection_follow_up": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/directSourceFollowUp"
+      }
+    },
+    "decisions_made": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assumption"
+      }
+    },
+    "assumptions_not_allowed": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assumptionNotAllowed"
+      }
+    },
+    "files_changed": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/changedFile"
+      }
+    },
+    "commands_run": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/commandRun"
+      }
+    },
+    "validation_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/validationEvidence"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "unresolved_contradictions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceSignal"
+      }
+    },
+    "unresolved_gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceSignal"
+      }
+    },
+    "weak_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceSignal"
+      }
+    },
+    "stale_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceSignal"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/risk"
+      }
+    },
+    "next_action": {
+      "$ref": "#/$defs/nextAction"
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stopCondition"
+      }
+    },
+    "human_review_required": {
+      "$ref": "#/$defs/humanReviewRequired"
+    },
+    "approval_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/approvalRequirement"
+      }
+    },
+    "handoff_acceptance_status": {
+      "type": "string",
+      "enum": [
+        "not_reviewed",
+        "accepted",
+        "conditionally_accepted",
+        "rejected_stale",
+        "rejected_incomplete",
+        "blocked"
+      ]
+    },
+    "metadata_missing": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metadataMissing"
+      }
+    },
+    "forbidden_content_notice": {
+      "type": "string",
+      "description": "Optional reminder that packets must not contain secrets, credentials, authorization headers, private user data, payment data, production data, raw transcripts unless explicitly approved, or unnecessary full source dumps."
+    }
+  },
+  "$defs": {
+    "sourceFileRead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "authority", "reason", "evidence_summary", "last_read_at"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "type": "string",
+          "enum": ["canonical", "source_code", "test", "governance", "epic_workspace", "memory", "generated", "advisory", "template", "adapter", "archive", "unknown"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_read_at": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "generatedOutputUsed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path_or_command", "class", "used_for", "limits", "direct_source_follow_up_required"],
+      "properties": {
+        "path_or_command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "class": {
+          "type": "string",
+          "enum": ["generated", "advisory", "memory", "template", "archive", "unknown"]
+        },
+        "used_for": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direct_source_follow_up_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "directSourceFollowUp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "required", "status", "reason"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "complete", "blocked", "not_applicable"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "owner_role", "source_evidence", "status"],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["accepted_for_task", "deferred", "requires_review", "blocked"]
+        }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assumption", "evidence", "risk", "review_required"],
+      "properties": {
+        "assumption": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "assumptionNotAllowed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assumption", "reason", "owner_role"],
+      "properties": {
+        "assumption": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "changedFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "change_type", "reason", "scope"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "change_type": {
+          "type": "string",
+          "enum": ["added", "modified", "deleted", "renamed", "generated", "unchanged"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "commandRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "result", "key_output", "scope_covered", "follow_up", "timestamp"],
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "SKIPPED", "EXPECTED_FAIL"]
+        },
+        "key_output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_covered": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skipped_reason": {
+          "type": "string"
+        },
+        "expected_failure_reason": {
+          "type": "string"
+        },
+        "follow_up": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "validationEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "command", "result", "key_output", "scope_covered", "follow_up", "owner_role", "timestamp"],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "enum": ["docs-only", "AI Brain governance", "domain logic", "UI/screens", "navigation/routes", "scripts/tooling", "security/privacy", "release-sensitive", "full confidence"]
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "SKIPPED", "EXPECTED_FAIL"]
+        },
+        "key_output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_covered": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skipped_reason": {
+          "type": "string"
+        },
+        "expected_failure_reason": {
+          "type": "string"
+        },
+        "follow_up": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_artifact": {
+          "type": "string"
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "severity", "summary", "source_evidence", "status", "follow_up"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["P0", "P1", "P2", "P3", "info"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "accepted", "deferred", "blocked"]
+        },
+        "follow_up": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidenceSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary", "source_evidence", "impact", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "deferred", "blocked", "not_applicable"]
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary", "severity", "mitigation", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "mitigation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "mitigated", "accepted", "resolved", "blocked"]
+        }
+      }
+    },
+    "nextAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "owner_role", "status"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "complete", "blocked", "not_applicable"]
+        }
+      }
+    },
+    "stopCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["condition", "triggered", "required_action"],
+      "properties": {
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "triggered": {
+          "type": "boolean"
+        },
+        "required_action": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "humanReviewRequired": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "reason", "owner_role"],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "approvalRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approval", "owner_role", "required_before", "status"],
+      "properties": {
+        "approval": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_before": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["not_required", "pending", "approved", "rejected", "blocked"]
+        }
+      }
+    },
+    "metadataMissing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "impact", "follow_up"],
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "follow_up": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

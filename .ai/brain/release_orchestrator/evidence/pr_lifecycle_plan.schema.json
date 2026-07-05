@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://makdolan.local/ai/brain/release_orchestrator/evidence/pr_lifecycle_plan.schema.json",
+  "title": "RAL-3 PR Lifecycle Dry-Run Plan",
+  "description": "Local-only dry-run plan for a future RAL-3 autonomous PR lifecycle. It must not execute remote actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan_id",
+    "generated_at",
+    "epic_id",
+    "lifecycle_stage",
+    "ral",
+    "dry_run",
+    "source_packet",
+    "source_branch",
+    "target_branch",
+    "target_version",
+    "gate_assessment",
+    "planned_actions",
+    "ci_monitoring_plan",
+    "ci_repair_boundaries",
+    "stop_conditions",
+    "remote_action_logging_requirements",
+    "forbidden_actions",
+    "approval_requirements",
+    "readiness_boundaries",
+    "artifact_classifications",
+    "blockers",
+    "warnings",
+    "remote_actions_executed",
+    "secrets_accessed"
+  ],
+  "properties": {
+    "plan_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "lifecycle_stage": { "type": "string", "const": "ral3_pr_lifecycle" },
+    "ral": { "type": "string", "enum": ["RAL-3"] },
+    "dry_run": { "type": "boolean", "const": true },
+    "source_packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["packet_id", "status", "blocker_count", "warning_count", "remote_actions_allowed"],
+      "properties": {
+        "packet_id": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["usable", "blocked", "missing"] },
+        "blocker_count": { "type": "integer", "minimum": 0 },
+        "warning_count": { "type": "integer", "minimum": 0 },
+        "remote_actions_allowed": { "type": "integer", "minimum": 0, "maximum": 0 }
+      }
+    },
+    "source_branch": { "type": ["string", "null"] },
+    "target_branch": { "type": "string", "minLength": 1 },
+    "target_version": { "type": "string", "minLength": 1 },
+    "gate_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "preconditions"],
+      "properties": {
+        "verdict": { "type": "string", "enum": ["dry_run_pass", "dry_run_blocked"] },
+        "preconditions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/precondition" },
+          "minItems": 1
+        }
+      }
+    },
+    "planned_actions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/plannedAction" },
+      "minItems": 1
+    },
+    "ci_monitoring_plan": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/ciCheck" },
+      "minItems": 1
+    },
+    "ci_repair_boundaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "forbidden", "max_attempts_per_failure"],
+      "properties": {
+        "allowed": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "forbidden": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "max_attempts_per_failure": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "stop_conditions": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "remote_action_logging_requirements": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "forbidden_actions": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "approval_requirements": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/approvalRequirement" },
+      "minItems": 1
+    },
+    "readiness_boundaries": {
+      "type": "object",
+      "additionalProperties": true,
+      "minProperties": 1
+    },
+    "artifact_classifications": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/artifactClassification" },
+      "minItems": 1
+    },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "remote_actions_executed": { "type": "boolean", "const": false },
+    "secrets_accessed": { "type": "boolean", "const": false }
+  },
+  "definitions": {
+    "precondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "evidence"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["pass", "warning", "required_before_execution", "blocked"]
+        },
+        "evidence": { "type": "string", "minLength": 1 }
+      }
+    },
+    "plannedAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "status", "executed", "minimum_ral", "notes"],
+      "properties": {
+        "action": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["planned", "required_before_execution", "forbidden", "blocked"]
+        },
+        "executed": { "type": "boolean", "const": false },
+        "minimum_ral": { "type": "string", "minLength": 1 },
+        "notes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "ciCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check_name", "source", "status"],
+      "properties": {
+        "check_name": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["planned", "not_run"] }
+      }
+    },
+    "approvalRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement", "applies_to", "status"],
+      "properties": {
+        "requirement": { "type": "string", "minLength": 1 },
+        "applies_to": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["required_before_action", "required_before_execution", "not_applicable"]
+        }
+      }
+    },
+    "artifactClassification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact",
+        "lifecycle_stage",
+        "classification",
+        "current_status",
+        "is_blocker",
+        "required_at_stage",
+        "notes"
+      ],
+      "properties": {
+        "artifact": { "type": "string", "minLength": 1 },
+        "lifecycle_stage": { "type": "string", "minLength": 1 },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "REQUIRED_NOW",
+            "EXPECTED_FUTURE_ARTIFACT",
+            "POST_MERGE_GATE_ARTIFACT",
+            "NOT_APPLICABLE",
+            "BLOCKER_FOR_CURRENT_STAGE",
+            "BLOCKER_FOR_LATER_STAGE",
+            "UNKNOWN_REQUIRES_REVIEW"
+          ]
+        },
+        "current_status": { "type": "string", "minLength": 1 },
+        "is_blocker": { "type": "boolean" },
+        "required_at_stage": { "type": "string", "minLength": 1 },
+        "notes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    }
+  }
+}

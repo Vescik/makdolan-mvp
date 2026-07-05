@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://makdolan.local/ai/brain/release_orchestrator/evidence/release_audit_log.schema.json",
+  "title": "Release Audit Log",
+  "description": "Audit log for policy-bounded release orchestration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audit_log_id",
+    "release_goal_id",
+    "epic_id",
+    "autonomy_profile_id",
+    "autonomy_level",
+    "entries",
+    "final_status",
+    "readiness_boundaries",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "audit_log_id": { "type": "string", "minLength": 1 },
+    "release_goal_id": { "type": "string", "minLength": 1 },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "autonomy_profile_id": { "type": "string", "minLength": 1 },
+    "autonomy_level": { "type": "integer", "minimum": 0, "maximum": 7 },
+    "entries": { "type": "array", "items": { "$ref": "#/definitions/entry" }, "minItems": 1 },
+    "final_status": { "type": "string", "enum": ["NOT_STARTED", "IN_PROGRESS", "PASS", "FAIL", "BLOCKED", "STOPPED"] },
+    "readiness_boundaries": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "created_at": { "type": "string", "minLength": 10 },
+    "updated_at": { "type": "string", "minLength": 10 }
+  },
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timestamp", "entry_type", "summary", "evidence"],
+      "properties": {
+        "timestamp": { "type": "string", "minLength": 10 },
+        "entry_type": { "type": "string", "enum": ["SOURCE_READ", "GATE", "ACTION", "VERIFY", "STOP", "ROLLBACK", "HANDOFF"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
