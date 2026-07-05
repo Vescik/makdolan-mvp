@@ -4,29 +4,26 @@
   "epic_id": "epic-4",
   "phase": "phase-04",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "45b7218e83eaf7e40f53e1730aed790d667403a2",
+  "head_sha": "8b3028ed3622b1325cceb93888bd574d2f93f61c",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-05T19:50:14Z",
-  "summary": "Recertified phase-04 for Epic 4 after RAL-3 release readiness report and AI Brain index refresh commit 45b7218e83eaf7e40f53e1730aed790d667403a2. The report records READY_FOR_RAL3_PR_EXECUTION because local gates pass and the non-mutating Git push dry-run proof succeeds.",
+  "created_at": "2026-07-05T19:55:30Z",
+  "summary": "Recertified phase-04 for Epic 4 after pre-action RAL-3 PR execution evidence and AI Brain index commit 8b3028ed3622b1325cceb93888bd574d2f93f61c. The branch is ready for RAL-3 push/open-PR execution only; RAL-4/RAL-5/RAL-6 remain blocked.",
   "tests_run": [
-    "git push --dry-run -u origin epic/epic-4-agent-harness: PASS; non-mutating proof shows the branch would be created and upstream set.",
-    "git ls-remote --heads origin epic/epic-4-agent-harness: PASS read-only command; no remote branch ref returned.",
-    "gh pr list --repo Vescik/makdolan-mvp --head epic/epic-4-agent-harness --base main --state open --json ...: PASS read-only command; returned empty list.",
+    "git push --dry-run -u origin epic/epic-4-agent-harness: PASS; non-mutating proof shows branch publication would succeed.",
     "node scripts/check-release-command-policy.mjs --json: PASS with warnings; 0 blockers, 0 broad allows, no remote actions, no secrets.",
     "node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json: PASS with warnings; 0 blockers, 8 expected phases, 8 certificates.",
-    "node scripts/build-release-candidate-packet.mjs --epic epic-4 --json: PASS with warnings; 0 blockers, 8 certificates, no remote actions allowed by packet.",
+    "node scripts/build-release-candidate-packet.mjs --epic epic-4 --json: PASS with warnings; 0 blockers, 8 certificates.",
     "node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json: PASS dry-run with warnings; 0 blockers, no remote actions, no secrets.",
-    "All eight phase certificate checks passed before readiness report update commit.",
     "npm run brain:health: PASS; 0 errors and 0 warnings.",
     "npm run brain:index: PASS; indexed 699 files across 117 directories.",
     "git diff --check: PASS.",
-    "Certificate refresh target HEAD: 45b7218e83eaf7e40f53e1730aed790d667403a2.",
-    "This refresh is certificate-only evidence after the READY_FOR_RAL3_PR_EXECUTION report and AI Brain index refresh; remote RAL-3 execution still requires the next execution prompt and remote action logging."
+    "This refresh is certificate-only evidence after pre-action RAL-3 PR execution evidence; next remote action is branch push under RAL-3 only.",
+    "Certificate refresh target HEAD: 8b3028ed3622b1325cceb93888bd574d2f93f61c."
   ],
   "files_reviewed": [
-    ".ai/brain/release_orchestrator/activation/epic4_github_release_execution_readiness_report.md",
-    ".ai/brain/index/repo-map.json",
+    ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl",
+    ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md",
     ".codex/rules/default.rules",
     "scripts/check-release-command-policy.mjs",
     "scripts/check-release-candidate-preflight.mjs",
@@ -37,13 +34,11 @@
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
-    "Epic 4 local RAL-3 readiness gates pass and the non-mutating Git push dry-run proof now succeeds.",
-    "Remote branch and PR are absent, expected before RAL-3 publication.",
-    "Command policy proof has no blockers and no broad allows; static runtime precedence warning remains documented.",
-    "RAL-4 merge remains blocked until PR exists and checks/reviews/branch protection evidence are proven.",
-    "RAL-5 final certification/storage/GitHub Release remain blocked until merge to main and later lifecycle gates pass.",
-    "RAL-6 deployment/native/production remains blocked and deferred.",
-    "This certificate refresh does not authorize any remote action by itself."
+    "Pre-action RAL-3 remote action log entries are committed before branch publication.",
+    "Remote branch and PR were absent before RAL-3 publication.",
+    "Command policy proof has no blockers and no broad allows; exact approved dry-run push succeeds.",
+    "RAL-4/RAL-5/RAL-6 remain out of scope.",
+    "This certificate refresh does not authorize merge, workflow dispatch, GitHub Release, deployment, or secret access."
   ],
   "push_allowed": true
 }
