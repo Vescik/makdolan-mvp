@@ -4,30 +4,32 @@
   "epic_id": "epic-4",
   "phase": "phase-02",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "ca2ccfbe99fc901fb5e62a685831fc4510b1f674",
+  "head_sha": "0f8f47b7ec89e4f339f7d5e9c152fa0f468dd37b",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-05T20:25:50Z",
-  "summary": "Recertified phase-02 for Epic 4 after temporary Epic 4 AI Brain/release-governance Codex review waiver at ca2ccfbe99fc901fb5e62a685831fc4510b1f674. The waiver preserves the epic_pr_codex_gate check name, applies only to epic/epic-4-agent-harness AI Brain/docs/release-tooling diffs, and does not authorize product/runtime code, merge, final certification, certificate storage, GitHub Release, deployment, or native/production release.",
+  "created_at": "2026-07-05T20:31:46Z",
+  "summary": "Recertified phase-02 for Epic 4 after adding the exact RAL-4 merge command allow at 0f8f47b7ec89e4f339f7d5e9c152fa0f468dd37b. The command-policy checker reports PASS_WITH_WARNINGS with 0 blockers; only PR #17 merge-commit command is allowed and admin/squash/wrong-PR examples remain prompted.",
   "tests_run": [
-    "ruby YAML parse for .github/workflows/epic-pr-review.yml: PASS.",
-    "Temporary waiver local path simulation: PASS; current PR diff has 191 changed files and 0 files outside the AI Brain/docs/release-tooling allowlist.",
+    "node --check scripts/check-github-only-release-command-policy.mjs: PASS.",
+    "node scripts/check-github-only-release-command-policy.mjs --json: PASS_WITH_WARNINGS with 0 blockers and 0 broad allows.",
+    "codex execpolicy check for gh pr merge 17 --repo Vescik/makdolan-mvp --merge --delete-branch=false: allow.",
+    "codex execpolicy check for gh pr merge 17 --repo Vescik/makdolan-mvp --admin: prompt.",
     "git diff --check: PASS.",
     "git diff origin/main --check: PASS.",
     "npm run brain:health: PASS; 0 errors and 0 warnings.",
-    "The waiver is branch-scoped to epic/epic-4-agent-harness and keeps product/runtime changes on the normal remote Codex path.",
-    "Certificate refresh target HEAD: ca2ccfbe99fc901fb5e62a685831fc4510b1f674."
+    "Certificate refresh target HEAD: 0f8f47b7ec89e4f339f7d5e9c152fa0f468dd37b."
   ],
   "files_reviewed": [
-    ".github/workflows/epic-pr-review.yml",
+    ".codex/rules/default.rules",
+    "scripts/check-github-only-release-command-policy.mjs",
     "docs/epics/epic-4/certificates/"
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
-    "Temporary waiver is intentionally narrow and should be removed before returning to normal product code development.",
-    "PR #17 remains open and RAL-3/RAL-4/RAL-5 gates remain separate.",
+    "Exact RAL-4 merge command is local command-policy authorization only; RAL-4 merge still requires current PR eligibility PASS immediately before execution.",
+    "Temporary AI Brain Codex waiver remains scoped to Epic 4 AI Brain/docs/release-governance diffs and should be removed before normal product code development resumes.",
     "final-release-certificate.json is absent as expected before post-merge final certification/storage.",
-    "This certificate refresh does not authorize merge, final certification dispatch, certificate storage, GitHub Release, deployment, native release, production release, secret access, or branch protection changes."
+    "This certificate refresh does not authorize final certification dispatch, certificate storage, GitHub Release, deployment, native release, production release, secret access, or branch protection changes."
   ],
   "push_allowed": true
 }
