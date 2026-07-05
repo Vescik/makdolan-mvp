@@ -3489,3 +3489,30 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No MCP, vector DB, embeddings, remote retrieval, external API, remote service, secrets broker implementation, secret access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, runtime subagent invocation, recursive subagent execution, or workflow modification occurred.
 - Follow-ups: Phase 02 should implement the Autonomy Constitution and Authority Model; create Phase 01 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Phase 02 Autonomy Constitution And Authority Model
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase02-autonomy-constitution-authority-model`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Replaced the coarse Epic 6 authority ladder with explicit `L0` through `L12` authority levels covering observe/read, plan/recommend, local artifact write, local source/test/docs write, local validation execution, local autonomous SDLC loop, remote retrieval/API use, MCP tool use, secrets broker access, multi-repo write coordination, PR creation/update, deployment/release candidate automation, and production/native release execution.
+- Changed: Updated the Epic 6 Autonomy Constitution to define main agent, subagent, Developer agent, Creator agent, retrieval/external tool, secret, child-inheritance, approval, audit, and emergency stop authority.
+- Changed: Added bounded recursive delegation policy with max depth `2`, max total agents `12`, max child agents per parent `4`, max developer agents `4`, max creator agents `2`, max remote-tool-enabled agents `2`, and max secret-capable agents `0` by default.
+- Changed: Added stop and kill switch model covering fake approvals, emergency stop, authority escalation/downgrade, and disable paths for loops, subagents, connectors, MCP, retrieval/vector memory, secrets broker, multi-repo writes, PR automation, and release automation.
+- Why it matters: Epic 6 can now proceed aggressively through gated autonomy levels without silently enabling dangerous capabilities.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 754 files across 122 directories before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS before memory entry.
+- Review: Self-review against `MIP-E6-PHASE02-AUTONOMY-CONSTITUTION-001`.
+- Supersedes: Earlier coarse `L0-L7` authority model in `epic6_authority_levels.md`.
+- Superseded by: None.
+- Scope notes: No runtime execution, MCP use, external API call, remote service use, embeddings, vector DB, remote retrieval, secret access, secrets broker implementation, private/production data access, deployment, release, publication, merge, GitHub Release, PR creation/update, multi-repo write, recursive subagent execution, or workflow modification occurred.
+- Follow-ups: Run Checker Gate A after Phases 03 and 04; recommended next prompt is `MIP-E6-PHASE03-BROAD-SUBAGENT-EXECUTION-LAYER-001`.
