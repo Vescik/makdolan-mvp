@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/schemas/github_only_release_execution_report.schema.json",
+  "title": "GitHub-Only Release Execution Report",
+  "type": "object",
+  "required": [
+    "report_id",
+    "generated_at",
+    "epic_id",
+    "ral_stage",
+    "source_branch",
+    "target_branch",
+    "actions_attempted",
+    "actions_performed",
+    "gate_results",
+    "remote_action_log",
+    "verification_results",
+    "blockers",
+    "warnings",
+    "forbidden_actions_confirmed",
+    "verdict"
+  ],
+  "properties": {
+    "report_id": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "epic_id": { "type": "string" },
+    "ral_stage": { "type": "string" },
+    "source_branch": { "type": "string" },
+    "target_branch": { "type": "string" },
+    "actions_attempted": { "type": "array", "items": { "type": "object" } },
+    "actions_performed": { "type": "array", "items": { "type": "object" } },
+    "gate_results": { "type": "array", "items": { "type": "object" } },
+    "remote_action_log": { "type": "string" },
+    "verification_results": { "type": "array", "items": { "type": "object" } },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "forbidden_actions_confirmed": { "type": "array", "items": { "type": "string" } },
+    "verdict": { "type": "string" }
+  },
+  "additionalProperties": true
+}

@@ -1,5 +1,7 @@
 # GitHub-Only Release Command Policy Allowlist Report
 
+> Superseded note: Fix Batch 01 narrowed PR edit/merge command policy and created canonical RAL-5 artifacts. Use `.ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md` and `scripts/check-release-command-policy.mjs` for current command-policy validation. Historical rows in this report may show earlier broad PR merge/edit behavior.
+
 ## Metadata
 
 | Field | Value |

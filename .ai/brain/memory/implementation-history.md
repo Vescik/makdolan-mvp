@@ -3288,3 +3288,41 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
 - Follow-ups: Restart Codex, rerun `codex execpolicy check` for exact push/merge/workflow commands, then run `git push --dry-run -u origin epic/epic-4-agent-harness` as the runtime proof. If proof fails, stop with `ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION`.
+
+## 2026-07-05: GitHub-Only RAL-5 Fix Batch 01 Command Policy Narrowing
+
+- Memory ID: `memory-implementation-2026-07-05-github-only-ral5-fix-batch-01-command-policy-narrowing`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added canonical GitHub-only RAL-5 policy, Epic 4 autonomy profile, release gate, command-policy report schema, release execution report schema, and implementation report paths.
+- Changed: Added `scripts/check-release-command-policy.mjs` as the canonical command-policy entrypoint and updated `release:command-policy` to use it.
+- Changed: Narrowed `.codex/rules/default.rules` so broad PR edit and broad PR merge are prompted instead of allowed.
+- Changed: Added explicit prompt rules for representable unsafe remote-write, arbitrary workflow, deployment, native release, and store automation commands.
+- Changed: Updated the command-policy checker to flag broad PR edit/merge allows, unapproved workflow allows, and unsafe command simulations.
+- Why it matters: The previous GitHub-only RAL-5 checker found that PR edit/merge rules were too broad and canonical checker paths were missing. This fix keeps exact Epic 4 branch publication possible while blocking arbitrary PR edit/merge and documenting prefix-rule limitations.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `scripts/check-release-command-policy.mjs`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/github_only_ral5_release_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_github_only_ral5_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/gates/github_only_ral5_release_gate.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md`.
+- Validation: `node --check scripts/check-release-command-policy.mjs`: PASS.
+- Validation: `node scripts/check-release-command-policy.mjs --json`: PASS with warnings; no blockers, exact Epic 4 push allows present, broad PR edit/merge prompt, known arbitrary workflow prompt, deployment/native prompts present, and runtime precedence remains not proven by static checker.
+- Validation: `codex execpolicy check -- ... git push -u origin epic/epic-4-agent-harness`: `allow`.
+- Validation: `codex execpolicy check -- ... git push origin other-branch`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh pr edit --repo Vescik/makdolan-mvp 123 --body test`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh pr merge --repo Vescik/makdolan-mvp 123 --merge`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh workflow run arbitrary.yml --repo Vescik/makdolan-mvp`: `prompt`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 697 files across 117 directories.
+- Validation: `git diff --check`: PASS.
+- Validation: Release preflight, candidate packet, and RAL-3 plan scripts passed with implementation-time warnings only and 0 blockers.
+- Validation: RAL-4 merge eligibility script passed as a command and correctly reported not eligible because no PR/check evidence exists.
+- Review: Fix implementation only; final checker still required before any staged remote execution.
+- Supersedes: `memory-implementation-2026-07-05-codex-autonomous-release-rule-conflict-fix` in part, by replacing broad PR edit/merge allows with prompt defaults.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
+- Follow-ups: Run a second diagnostic/fix batch or checker focused on remaining prefix-rule limitations and runtime precedence proof before RAL-3 execution.

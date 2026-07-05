@@ -31,6 +31,36 @@ prefix_rule(
 )
 
 prefix_rule(
+  pattern = ["git", "push", "--all"],
+  decision = "prompt",
+  justification = "Broad branch publication is outside GitHub-only release authority."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "--mirror"],
+  decision = "prompt",
+  justification = "Mirror push is outside GitHub-only release authority."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "--tags"],
+  decision = "prompt",
+  justification = "Tag publication is outside RAL-3/RAL-5 GitHub-only release authority."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "--delete"],
+  decision = "prompt",
+  justification = "Remote branch deletion is outside GitHub-only release authority."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "origin", "other-branch"],
+  decision = "prompt",
+  justification = "Only the exact Epic 4 source branch may be published under this profile."
+)
+
+prefix_rule(
   pattern = ["git", "push", "-u", "origin", "epic/epic-4-agent-harness", "--force"],
   decision = "prompt",
   justification = "Force push is outside RAL-3/RAL-5 GitHub-only release authority."
@@ -73,9 +103,9 @@ prefix_rule(
 )
 
 prefix_rule(
-  pattern = ["gh", "pr", "edit", "--repo", "Vescik/makdolan-mvp"],
-  decision = "allow",
-  justification = "Pre-authorized Epic 4 RAL-3 PR evidence update after matching PR identity is verified."
+  pattern = ["gh", "pr", "edit"],
+  decision = "prompt",
+  justification = "PR edit remains blocked until the exact Epic 4 PR identity is recorded and separately allowlisted."
 )
 
 prefix_rule(
@@ -91,9 +121,9 @@ prefix_rule(
 )
 
 prefix_rule(
-  pattern = ["gh", "pr", "merge", "--repo", "Vescik/makdolan-mvp"],
-  decision = "allow",
-  justification = "Pre-authorized RAL-4 merge mechanism only after merge eligibility checker PASS and remote action logging."
+  pattern = ["gh", "pr", "merge"],
+  decision = "prompt",
+  justification = "PR merge remains blocked until exact PR identity and RAL-4 merge eligibility PASS evidence can be enforced."
 )
 
 prefix_rule(
@@ -115,6 +145,12 @@ prefix_rule(
 )
 
 prefix_rule(
+  pattern = ["gh", "workflow", "run", "arbitrary.yml"],
+  decision = "prompt",
+  justification = "Only the three approved RAL-5 workflows may be dispatched under this profile."
+)
+
+prefix_rule(
   pattern = ["gh", "release"],
   decision = "prompt",
   justification = "Direct GitHub Release CLI commands are not approved; use the gated create-github-release workflow."
@@ -124,6 +160,54 @@ prefix_rule(
   pattern = ["gh", "api"],
   decision = "prompt",
   justification = "Direct GitHub API writes require a separately approved release profile."
+)
+
+prefix_rule(
+  pattern = ["eas", "submit"],
+  decision = "prompt",
+  justification = "Native store submission is RAL-6 and remains blocked."
+)
+
+prefix_rule(
+  pattern = ["eas", "build"],
+  decision = "prompt",
+  justification = "Native release builds are RAL-6 and remain blocked."
+)
+
+prefix_rule(
+  pattern = ["eas", "update"],
+  decision = "prompt",
+  justification = "Over-the-air native updates are RAL-6 and remain blocked."
+)
+
+prefix_rule(
+  pattern = ["expo", "publish"],
+  decision = "prompt",
+  justification = "Publication/deployment commands are outside GitHub-only RAL-5."
+)
+
+prefix_rule(
+  pattern = ["firebase", "deploy"],
+  decision = "prompt",
+  justification = "Production deployment is RAL-6 and remains blocked."
+)
+
+prefix_rule(
+  pattern = ["vercel", "deploy", "--prod"],
+  decision = "prompt",
+  justification = "Production deployment is RAL-6 and remains blocked."
+)
+
+prefix_rule(
+  pattern = ["netlify", "deploy", "--prod"],
+  decision = "prompt",
+  justification = "Production deployment is RAL-6 and remains blocked."
+)
+
+prefix_rule(
+  pattern = ["fastlane"],
+  decision = "prompt",
+  justification = "Native store automation is RAL-6 and remains blocked."
 )
 
 prefix_rule(

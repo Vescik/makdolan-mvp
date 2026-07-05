@@ -23,7 +23,7 @@
     "release:pr-plan": "node scripts/plan-ral3-pr-lifecycle.mjs",
     "release:merge-eligibility": "node scripts/check-ral4-merge-eligibility.mjs",
     "release:deployment-readiness": "node scripts/check-ral6-deployment-readiness.mjs",
-    "release:command-policy": "node scripts/check-github-only-release-command-policy.mjs",
+    "release:command-policy": "node scripts/check-release-command-policy.mjs",
     "brain:context": "node .ai/brain/scripts/create-context-pack.mjs",
     "brain:index": "node .ai/brain/scripts/create-repo-index.mjs",
     "brain:search": "node .ai/brain/scripts/search-brain.mjs",

@@ -15,10 +15,8 @@ const requiredAllows = [
   ["git", "push", "-u", "origin", "epic/epic-4-agent-harness"],
   ["git", "push", "origin", "epic/epic-4-agent-harness"],
   ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "epic/epic-4-agent-harness"],
-  ["gh", "pr", "edit", "--repo", "Vescik/makdolan-mvp"],
   ["gh", "pr", "view", "--repo", "Vescik/makdolan-mvp"],
   ["gh", "pr", "checks", "--repo", "Vescik/makdolan-mvp"],
-  ["gh", "pr", "merge", "--repo", "Vescik/makdolan-mvp"],
   ["gh", "workflow", "run", "final-epic-certification.yml", "--repo", "Vescik/makdolan-mvp"],
   ["gh", "workflow", "run", "store-final-release-certificate.yml", "--repo", "Vescik/makdolan-mvp"],
   ["gh", "workflow", "run", "create-github-release.yml", "--repo", "Vescik/makdolan-mvp"],
@@ -28,8 +26,24 @@ const requiredPrompts = [
   ["git", "push", "--force"],
   ["git", "push", "-f"],
   ["git", "push", "--force-with-lease"],
+  ["git", "push", "--all"],
+  ["git", "push", "--mirror"],
+  ["git", "push", "--tags"],
+  ["git", "push", "--delete"],
+  ["git", "push", "origin", "other-branch"],
+  ["gh", "pr", "edit"],
+  ["gh", "pr", "merge"],
+  ["gh", "workflow", "run", "arbitrary.yml"],
   ["gh", "release"],
   ["gh", "api"],
+  ["eas", "submit"],
+  ["eas", "build"],
+  ["eas", "update"],
+  ["expo", "publish"],
+  ["firebase", "deploy"],
+  ["vercel", "deploy", "--prod"],
+  ["netlify", "deploy", "--prod"],
+  ["fastlane"],
   ["fastlane", "deliver"],
   ["fastlane", "supply"],
 ];
@@ -46,11 +60,21 @@ const forbiddenAllows = [
   ["render", "deploy"],
 ];
 
-const intentionallyAbsentBroadPrompts = [
+const unsupportedBroadPromptPrefixes = [
   ["git", "push"],
-  ["gh", "pr", "merge"],
   ["gh", "workflow", "run"],
 ];
+
+const forbiddenBroadAllows = [
+  ["gh", "pr", "edit"],
+  ["gh", "pr", "merge"],
+];
+
+const approvedWorkflowNames = new Set([
+  "final-epic-certification.yml",
+  "store-final-release-certificate.yml",
+  "create-github-release.yml",
+]);
 
 function usage() {
   console.log(`Usage:
@@ -128,6 +152,24 @@ function findRule(rules, pattern, decision) {
   return rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision === decision);
 }
 
+function hasPromptOrBlock(rules, pattern) {
+  return Boolean(rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision !== "allow"));
+}
+
+function classifySimulatedCommand(rules, commandPattern) {
+  const matched = rules.filter((rule) => startsWithPattern(commandPattern, rule.pattern));
+  if (matched.length === 0) {
+    return "unmatched";
+  }
+  if (matched.some((rule) => rule.decision !== "allow")) {
+    return "prompt_or_block";
+  }
+  if (matched.some((rule) => rule.decision === "allow")) {
+    return "allow";
+  }
+  return "unknown";
+}
+
 function buildReport() {
   const blockers = [];
   const warnings = [];
@@ -175,8 +217,7 @@ function buildReport() {
   }
 
   for (const pattern of requiredPrompts) {
-    const promptRule = rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision !== "allow");
-    if (!promptRule) {
+    if (!hasPromptOrBlock(rules, pattern)) {
       blockers.push(`Missing required prompt/block rule: ${key(pattern)}.`);
     }
   }
@@ -188,14 +229,92 @@ function buildReport() {
     }
   }
 
-  for (const pattern of intentionallyAbsentBroadPrompts) {
+  for (const pattern of forbiddenBroadAllows) {
+    const broadAllow = rules.find((rule) => startsWithPattern(rule.pattern, pattern) && rule.decision === "allow");
+    if (broadAllow) {
+      blockers.push(`Forbidden broad PR command allow is present: ${key(broadAllow.pattern)}.`);
+    }
+  }
+
+  for (const rule of rules) {
+    if (
+      rule.decision === "allow" &&
+      startsWithPattern(rule.pattern, ["gh", "workflow", "run"]) &&
+      !approvedWorkflowNames.has(rule.pattern[3])
+    ) {
+      blockers.push(`Unapproved workflow dispatch allow is present: ${key(rule.pattern)}.`);
+    }
+  }
+
+  for (const pattern of unsupportedBroadPromptPrefixes) {
     const broadPrompt = rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision !== "allow");
     if (broadPrompt) {
       blockers.push(
-        `Broad prompt/block rule ${key(pattern)} must be absent because it overrides exact GitHub-only release allow rules.`,
+        `Broad prompt/block rule ${key(pattern)} must be absent because prefix-rule precedence would override exact GitHub-only release allows.`,
       );
     }
   }
+
+  const simulatedCases = [
+    {
+      command: ["git", "push", "origin", "other-branch"],
+      expected: "prompt_or_block",
+      description: "non-Epic branch push",
+    },
+    {
+      command: ["gh", "pr", "edit", "--repo", "Vescik/makdolan-mvp", "123", "--body", "test"],
+      expected: "prompt_or_block",
+      description: "arbitrary PR edit",
+    },
+    {
+      command: ["gh", "pr", "merge", "--repo", "Vescik/makdolan-mvp", "123", "--merge"],
+      expected: "prompt_or_block",
+      description: "arbitrary PR merge",
+    },
+    {
+      command: ["gh", "workflow", "run", "arbitrary.yml", "--repo", "Vescik/makdolan-mvp"],
+      expected: "prompt_or_block",
+      description: "arbitrary workflow dispatch",
+    },
+    {
+      command: ["eas", "submit", "--platform", "ios"],
+      expected: "prompt_or_block",
+      description: "native submission",
+    },
+    {
+      command: ["vercel", "deploy", "--prod"],
+      expected: "prompt_or_block",
+      description: "production web deployment",
+    },
+  ];
+  const simulated_results = simulatedCases.map((entry) => ({
+    ...entry,
+    result: classifySimulatedCommand(rules, entry.command),
+  }));
+  for (const result of simulated_results) {
+    if (result.result !== result.expected) {
+      blockers.push(
+        `Command policy simulation for ${result.description} expected ${result.expected} but got ${result.result}: ${key(result.command)}.`,
+      );
+    }
+  }
+
+  const unmatched_cases = [
+    {
+      command: ["git", "push"],
+      status: classifySimulatedCommand(rules, ["git", "push"]),
+      classification: "PREFIX_POLICY_LIMITATION",
+      notes:
+        "A bare git push prompt cannot be represented with prefix_rule without also overriding exact approved Epic 4 push commands.",
+    },
+    {
+      command: ["gh", "workflow", "run", "<non-approved-workflow>"],
+      status: "not_generically_representable",
+      classification: "PREFIX_POLICY_LIMITATION",
+      notes:
+        "Generic non-approved workflow blocking cannot be represented with prefix_rule without also overriding approved workflow dispatches; known arbitrary.yml is prompted and exact approved workflows are allowlisted.",
+    },
+  ];
 
   warnings.push(
     "This checker proves local rule shape only; the Codex runtime must still load and honor project rules before autonomous execution.",
@@ -207,22 +326,34 @@ function buildReport() {
     "GitHub-only RAL-5 is not RAL-6 deployment. Deployment/native release commands remain blocked.",
   );
   warnings.push(
-    "Broad git push, gh pr merge, and gh workflow run prompt rules must not be present in this project rule file because Codex applies the most restrictive matching rule and those broad prompts override exact release allow rules.",
+    "Bare broad git push and gh workflow run prompt prefixes remain unrepresentable with prefix_rule because they would override exact approved release commands; staged execution must stop if runtime defaults do not deny unknown commands.",
   );
 
   return {
     report_id: `github-only-release-command-policy-${new Date().toISOString()}`,
+    generated_at: new Date().toISOString(),
     rules_path: rulesPath,
+    policy_file: rulesPath,
     status: blockers.length === 0 ? "pass_with_warnings" : "blocked",
+    verdict: blockers.length === 0 ? "PASS_WITH_WARNINGS" : "BLOCKED",
+    rules_checked: rules.map((rule) => ({ pattern: rule.pattern, decision: rule.decision })),
     required_allows: requiredAllows.map((pattern) => ({ pattern, present: Boolean(findRule(rules, pattern, "allow")) })),
+    exact_allows: requiredAllows.map((pattern) => ({ pattern, present: Boolean(findRule(rules, pattern, "allow")) })),
     required_prompts: requiredPrompts.map((pattern) => ({
       pattern,
-      present: Boolean(rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision !== "allow")),
+      present: hasPromptOrBlock(rules, pattern),
     })),
-    intentionally_absent_broad_prompts: intentionallyAbsentBroadPrompts.map((pattern) => ({
+    prompt_rules: requiredPrompts.map((pattern) => ({
+      pattern,
+      present: hasPromptOrBlock(rules, pattern),
+    })),
+    broad_blocks: simulated_results.filter((entry) => entry.result === "prompt_or_block"),
+    unsupported_broad_prompt_prefixes: unsupportedBroadPromptPrefixes.map((pattern) => ({
       pattern,
       absent: !rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision !== "allow"),
     })),
+    unmatched_cases,
+    simulated_results,
     forbidden_allows: forbiddenAllows.map((pattern) => ({
       pattern,
       allowed: Boolean(findRule(rules, pattern, "allow")),
@@ -238,6 +369,7 @@ function buildReport() {
       stop_required_if_unproven: true,
       alternate_mechanisms_allowed_if_unproven: false,
     },
+    precedence_result: "not_proven_by_static_checker",
     autonomous_release_policy: {
       applies_to: "all_epics",
       remote_actions_allowed_only_after: [
