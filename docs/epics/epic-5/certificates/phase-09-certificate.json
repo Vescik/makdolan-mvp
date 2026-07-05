@@ -1,0 +1,27 @@
+{
+  "certificate_type": "local_phase_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-5",
+  "phase": "phase-09",
+  "branch": "epic/epic-5-agent-orchestration",
+  "head_sha": "bd203b63f8945178519dd1a46d017c134c083212",
+  "base_branch": "main",
+  "base_sha": "d508cff0301c0cff9b26ad4f89da9208074f300f",
+  "created_at": "2026-07-05T22:13:40Z",
+  "summary": "Certified Epic 5 subagent runtime reliability and expansion planning without runtime delegation implementation.",
+  "tests_run": [
+    "npm run brain:health: PASS, 0 errors and 0 warnings",
+    "npm run brain:index: PASS, indexed 728 files across 119 directories",
+    "git diff --check: PASS"
+  ],
+  "files_reviewed": [
+    ".ai/brain/agent_harness/orchestration/epic5_subagent_runtime_reliability_expansion_plan.md",
+    ".ai/brain/agent_harness/validation/epic5_checker_gate_d_subagent_delegation_report.md",
+    ".ai/brain/agent_harness/validation/epic5_certification_report.md"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Automatic invocation, Developer/Creator agents, and release/deployment subagents remain future-gated or deferred."
+  ],
+  "push_allowed": true
+}

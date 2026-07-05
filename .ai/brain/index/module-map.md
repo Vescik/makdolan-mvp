@@ -58,10 +58,10 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 60
+- Files: 80
 - Source: 0
 - Tests: 0
-- Docs: 55
+- Docs: 75
 - Configs: 10
 
 Key files:
@@ -251,10 +251,10 @@ Key files:
 
 ### `.ai/brain/planning`
 
-- Files: 23
+- Files: 24
 - Source: 0
 - Tests: 0
-- Docs: 23
+- Docs: 24
 - Configs: 1
 
 Key files:
@@ -730,10 +730,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 48
+- Files: 56
 - Source: 0
 - Tests: 0
-- Docs: 27
+- Docs: 33
 - Configs: 1
 
 Key files:
