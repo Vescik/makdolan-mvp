@@ -3632,6 +3632,15 @@
       "module": ".ai/brain/release_orchestrator"
     },
     {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md",
+      "sizeBytes": 5180,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
       "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md",
       "sizeBytes": 7520,
       "categories": [
@@ -3642,7 +3651,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl",
-      "sizeBytes": 2182,
+      "sizeBytes": 3713,
       "categories": [
         "important"
       ],
@@ -5221,7 +5230,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
-      "sizeBytes": 4661,
+      "sizeBytes": 4892,
       "categories": [
         "important"
       ],
@@ -5229,7 +5238,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
-      "sizeBytes": 4671,
+      "sizeBytes": 4902,
       "categories": [
         "important"
       ],
@@ -5237,7 +5246,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
-      "sizeBytes": 4666,
+      "sizeBytes": 4897,
       "categories": [
         "important"
       ],
@@ -5245,7 +5254,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
-      "sizeBytes": 4686,
+      "sizeBytes": 4927,
       "categories": [
         "important"
       ],
@@ -5253,7 +5262,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 4679,
+      "sizeBytes": 4910,
       "categories": [
         "important"
       ],
@@ -5261,7 +5270,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
-      "sizeBytes": 4657,
+      "sizeBytes": 4888,
       "categories": [
         "important"
       ],
@@ -5269,7 +5278,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
-      "sizeBytes": 4713,
+      "sizeBytes": 4918,
       "categories": [
         "important"
       ],
@@ -5277,7 +5286,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
-      "sizeBytes": 4676,
+      "sizeBytes": 4907,
       "categories": [
         "important"
       ],
@@ -6929,6 +6938,7 @@
         ".ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md",
@@ -6988,6 +6998,7 @@
         ".ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md",
         ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
