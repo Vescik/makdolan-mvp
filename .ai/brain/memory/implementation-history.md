@@ -3171,3 +3171,30 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No deployment, production/native release, provider config, workflow dispatch, GitHub Release, tag creation, final certificate storage, secret access, `.env.local` read, push, PR update, merge, branch protection change, dependency change, app runtime behavior, or production data action occurred.
 - Follow-ups: Run `MIP-RO-RAL6-DEPLOYMENT-TRACK-PHASE-01-CHECKER`.
+
+## 2026-07-05: Epic 4 RAL-3 Remote Write Environment Diagnosis
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-ral3-remote-write-environment-diagnosis`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added the Epic 4 RAL-3 remote write environment report.
+- Changed: Classified the prior `git push -u origin epic/epic-4-agent-harness` failure as an `environment_policy_blocker` caused by a command-runner approval prompt under `AskApproval=Never`.
+- Changed: Documented the exact external runtime requirements for bounded RAL-3 PR lifecycle remote writes without weakening the repository-wide `git push` prompt rule.
+- Why it matters: The target RAL-3 flow remains autonomous PR lifecycle, not manual publication, but the runtime must explicitly permit the exact pre-authorized RAL-3 commands while keeping merge, release, deployment, secrets, branch protection, and RAL-4+ actions blocked.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_write_environment_report.md`.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/ral3_unattended_remote_write_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with warnings; 8 expected phases, 8 certificates, 0 blockers, dirty-worktree warning from local report artifacts, final certificate absent as expected, and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with warnings; packet built from current local evidence, 0 blockers, dirty-worktree warning, and no remote actions allowed.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with warnings; `dry_run=true`, `dry_run_pass`, 0 blockers, dirty-worktree warning, and `remote_actions_executed=false`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 687 files across 117 directories; generated index changes were not promoted as release evidence because they included pre-existing untracked manual bridge artifacts.
+- Validation: `git diff --check`: PASS.
+- Review: Environment diagnosis only; separate checker should review before another RAL-3 remote execution attempt.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, GitHub Release, deployment, production/native release, branch protection change, RAL-4/RAL-5/RAL-6 action, or `.env.local` read occurred.
+- Follow-ups: Configure a bounded runtime command-policy allowlist, then rerun `MIP-RO-RAL3-UNATTENDED-PR-EXECUTE-001`.
