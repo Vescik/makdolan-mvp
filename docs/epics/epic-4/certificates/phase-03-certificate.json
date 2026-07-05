@@ -4,32 +4,38 @@
   "epic_id": "epic-4",
   "phase": "phase-03",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "bcda8b2169d26433b19dca9f1cff9a9b087976bc",
+  "head_sha": "656e9fbcd9b2d903ed3d36c9368884a9ce20081e",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-05T19:58:44Z",
-  "summary": "Recertified phase-03 for Epic 4 after RAL-3 PR execution evidence and AI Brain index commit bcda8b2169d26433b19dca9f1cff9a9b087976bc. PR #17 is open with checks pending; RAL-4/RAL-5/RAL-6 remain blocked.",
+  "created_at": "2026-07-05T20:12:27Z",
+  "summary": "Recertified phase-03 for Epic 4 after PR gate repair and AI Brain index refresh at 656e9fbcd9b2d903ed3d36c9368884a9ce20081e. The repair restores safe default Codex config posture, removes PR-diff whitespace failure, and keeps RAL-3 PR publication separate from RAL-4/RAL-5/RAL-6 gates.",
   "tests_run": [
-    "git push -u origin epic/epic-4-agent-harness: PASS; remote branch created.",
-    "gh pr create --repo Vescik/makdolan-mvp --base main --head epic/epic-4-agent-harness: PASS; PR #17 created.",
-    "gh pr view/checks 17 --repo Vescik/makdolan-mvp: PASS read-only; checks pending except GitGuardian passed.",
+    "git diff --check: PASS after blocker repair.",
+    "git diff origin/main --check: PASS after blocker repair.",
     "npm run brain:health: PASS; 0 errors and 0 warnings.",
     "npm run brain:index: PASS; indexed 699 files across 117 directories.",
-    "git diff --check: PASS.",
-    "This refresh is certificate-only evidence after RAL-3 PR execution report/log update; next remote action is a scoped branch update to publish this evidence.",
-    "Certificate refresh target HEAD: bcda8b2169d26433b19dca9f1cff9a9b087976bc."
+    "node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json: PASS with expected warnings and 0 blockers.",
+    "node scripts/build-release-candidate-packet.mjs --epic epic-4 --json: PASS with expected warnings and 0 blockers.",
+    "node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json: PASS with expected warnings and 0 blockers.",
+    "Remote Codex blocker P1 for .ai/brain/release_orchestrator/activation/epic4_release_prep_report.md was repaired by removing the PR-diff EOF blank line.",
+    "Remote Codex blocker P1 for .codex/config.toml was repaired by restoring approval_policy=on-request and workspace network_access=false defaults.",
+    "Certificate refresh target HEAD: 656e9fbcd9b2d903ed3d36c9368884a9ce20081e."
   ],
   "files_reviewed": [
-    ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl",
-    ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md",
-    "docs/epics/epic-4/certificates/"
+    ".codex/config.toml",
+    ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
+    ".ai/brain/index/repo-map.json",
+    "docs/epics/epic-4/certificates/",
+    "scripts/check-release-candidate-preflight.mjs",
+    "scripts/build-release-candidate-packet.mjs",
+    "scripts/plan-ral3-pr-lifecycle.mjs"
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
-    "RAL-3 branch publication and PR creation completed; PR #17 checks are pending.",
-    "No CI repair was performed because no failure completed yet.",
-    "RAL-4/RAL-5/RAL-6 remain out of scope.",
-    "This certificate refresh does not authorize merge, workflow dispatch, GitHub Release, deployment, or secret access."
+    "PR #17 remains open and RAL-3 scoped after this repair.",
+    "final-release-certificate.json is absent as expected before post-merge final certification/storage.",
+    "This certificate refresh does not authorize merge, final certification dispatch, certificate storage, GitHub Release, deployment, native release, production release, secret access, or branch protection changes.",
+    "Remote PR gates must rerun and pass before any RAL-4 merge eligibility check can be trusted."
   ],
   "push_allowed": true
 }
