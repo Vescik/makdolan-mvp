@@ -385,7 +385,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
-      "sizeBytes": 3521,
+      "sizeBytes": 7856,
       "categories": [
         "important",
         "doc"
@@ -404,6 +404,15 @@
     {
       "path": ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
       "sizeBytes": 4039,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
+      "sizeBytes": 9384,
       "categories": [
         "important",
         "doc"
@@ -3529,7 +3538,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 330784,
+      "sizeBytes": 332942,
       "categories": [
         "important",
         "doc"
@@ -6902,6 +6911,7 @@
         ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
         ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
         ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
+        ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
         ".ai/brain/agent_harness/contracts/context_intake_contract.md",
         ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
         ".ai/brain/agent_harness/contracts/goal_contract.md",
@@ -6989,6 +6999,7 @@
         ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
         ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
         ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
+        ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
         ".ai/brain/agent_harness/contracts/context_intake_contract.md",
         ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
         ".ai/brain/agent_harness/contracts/goal_contract.md",

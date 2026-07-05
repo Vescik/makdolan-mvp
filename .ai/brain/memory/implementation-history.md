@@ -3464,3 +3464,28 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No runtime subagent invocation, autonomous SDLC loop, MCP use, external API call, remote service use, vector DB, embedding generation, remote retrieval, secret access, secret broker implementation, multi-repository write, workflow modification, deployment, production/native release execution, protected-branch merge, PR creation/update, push, or GitHub Release was performed. `bash scripts/diff-gate.sh` ran the normal web export path, which reported environment variable names but did not print or persist secret values.
 - Follow-ups: Create Phase 01 local certificate before any push/PR. Recommended next prompt is `MIP-E6-PHASE01-AGGRESSIVE-AUTONOMY-START-001`.
+
+## 2026-07-06: Epic 6 Phase 01 Guardrail Intake
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase01-guardrail-intake`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Completed Epic 6 Phase 01 guardrail intake from Epic 5 readiness, risk, stop-condition, activation, delegation, and subagent reliability artifacts.
+- Changed: Updated the Epic 6 aggressive autonomy start record to use the Phase 01 prompt, source intake, promoted capability table, hard boundaries, and immediate next implementation sequence.
+- Changed: Added `.ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md`.
+- Why it matters: Epic 6 is confirmed as an aggressive gated implementation epic, while Epic 5 controls remain active as authority gates rather than being loosened or ignored.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md`.
+- Source evidence: `.ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_certification_report.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 752 files across 122 directories before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS before memory entry.
+- Review: Self-review against `MIP-E6-PHASE01-AGGRESSIVE-AUTONOMY-START-001`.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No MCP, vector DB, embeddings, remote retrieval, external API, remote service, secrets broker implementation, secret access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, runtime subagent invocation, recursive subagent execution, or workflow modification occurred.
+- Follow-ups: Phase 02 should implement the Autonomy Constitution and Authority Model; create Phase 01 local certificate before any push/PR publication.
