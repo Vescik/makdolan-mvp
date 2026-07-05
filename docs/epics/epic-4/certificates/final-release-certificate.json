@@ -1,0 +1,27 @@
+{
+  "certificate_type": "final_epic_release_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-4",
+  "version": "v0.1.0",
+  "target_branch": "main",
+  "target_sha": "7d06ed93249ef2d541714cc203a7deae00157ec6",
+  "created_at": "2026-07-05T20:36:55Z",
+  "phase_certificates_reviewed": [
+    "docs/epics/epic-4/certificates/phase-01-certificate.json",
+    "docs/epics/epic-4/certificates/phase-02-certificate.json",
+    "docs/epics/epic-4/certificates/phase-03-certificate.json",
+    "docs/epics/epic-4/certificates/phase-04-certificate.json",
+    "docs/epics/epic-4/certificates/phase-05-certificate.json",
+    "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
+    "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
+    "docs/epics/epic-4/certificates/phase-06-certificate.json"
+  ],
+  "summary": "Epic 4 final release certification passes for v0.1.0 on main at 7d06ed93249ef2d541714cc203a7deae00157ec6. The checked-out branch is main at the requested target SHA. All 8 expected phase certificates are present, have verdict PASS, push_allowed true, and empty blocking_findings. The certified phase-work SHA 0f8f47b7ec89e4f339f7d5e9c152fa0f468dd37b is an ancestor of the target merge commit; the later certificate evidence commit changes only Epic 4 phase certificate JSON files, so the phase certificate evidence is not stale for final release certification.",
+  "test_summary": "Workflow-provided validation evidence is PASS for phase certificate preflight, npm run typecheck, npm run lint, npm run test, and npm run build:web. Local review also confirmed the release-readiness aggregation report maps 8 expected phases to 8 PASS certificates with 0 blockers and 0 warnings.",
+  "security_summary": "No unresolved security blocker found in the reviewed epic materials. The risk register marks source authority, automation, release-readiness overclaim, remote retrieval, subagent, and Epic 5 handoff risks as mitigated. Phase certificates have no blocking findings, and the epic documents no secrets, auth, payment, private data, production data, deployment, or runtime behavior changes requiring additional security action for this release certificate.",
+  "migration_summary": "No migration blocker found. Epic 4 is documented as local AI Brain documentation, schema, workflow-contract, and release-governance evidence work with no database schema, seed data, persistence, product data, user data, app runtime, native runtime, feature flag, or storage migration. Migration notes explicitly state none known and rollback notes explicitly mark database, data repair, feature flag, web, iOS, and Android rollback as not applicable.",
+  "release_notes_summary": "docs/epics/epic-4/RELEASE_NOTES.md exists and is adequate for v0.1.0. It summarizes the Agent Harness contract layer, user-facing impact as none, developer-facing changes across phases, breaking changes as none known, migration notes as none known, known limitations, and validation evidence.",
+  "rollback_summary": "docs/epics/epic-4/ROLLBACK.md exists and is adequate. It documents rollback strategy for the Agent Harness documentation/schema/contract changes, phase-specific recovery actions, database and data rollback as not applicable, feature flag rollback as not applicable, web/iOS/Android runtime rollback as not applicable, manual recovery steps, and rollback validation.",
+  "blocking_findings": [],
+  "release_allowed": true
+}
