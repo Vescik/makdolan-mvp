@@ -5,10 +5,139 @@ prefix_rule(
   justification = "Recursive deletion needs explicit approval."
 )
 
+# Epic 4 GitHub-only autonomous release allowlist.
+# These rules are intentionally narrow and must remain before the broad
+# git/gh prompt rules below. They do not authorize deployment/native release.
+prefix_rule(
+  pattern = ["git", "push", "--force"],
+  decision = "prompt",
+  justification = "Force push is outside RAL-3/RAL-5 GitHub-only release authority."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "-f"],
+  decision = "prompt",
+  justification = "Force push is outside RAL-3/RAL-5 GitHub-only release authority."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "--force-with-lease"],
+  decision = "prompt",
+  justification = "Force push is outside RAL-3/RAL-5 GitHub-only release authority."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "-u", "origin", "epic/epic-4-agent-harness", "--force"],
+  decision = "prompt",
+  justification = "Force push is outside RAL-3/RAL-5 GitHub-only release authority."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "origin", "epic/epic-4-agent-harness", "--force"],
+  decision = "prompt",
+  justification = "Force push is outside RAL-3/RAL-5 GitHub-only release authority."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "--dry-run", "-u", "origin", "epic/epic-4-agent-harness"],
+  decision = "allow",
+  justification = "Non-mutating proof for the pre-authorized Epic 4 RAL-3 branch publication command."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "--dry-run", "origin", "epic/epic-4-agent-harness"],
+  decision = "allow",
+  justification = "Non-mutating proof for the pre-authorized Epic 4 RAL-3 branch update command."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "-u", "origin", "epic/epic-4-agent-harness"],
+  decision = "allow",
+  justification = "Pre-authorized Epic 4 RAL-3 branch publication after local gates and remote action logging pass."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "origin", "epic/epic-4-agent-harness"],
+  decision = "allow",
+  justification = "Pre-authorized Epic 4 RAL-3 scoped branch update after local gates and remote action logging pass."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "epic/epic-4-agent-harness"],
+  decision = "allow",
+  justification = "Pre-authorized Epic 4 RAL-3 PR creation for the approved source and target branches."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "edit", "--repo", "Vescik/makdolan-mvp"],
+  decision = "allow",
+  justification = "Pre-authorized Epic 4 RAL-3 PR evidence update after matching PR identity is verified."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "view", "--repo", "Vescik/makdolan-mvp"],
+  decision = "allow",
+  justification = "Read-only Epic 4 PR inspection for RAL-3/RAL-4 gate verification."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "checks", "--repo", "Vescik/makdolan-mvp"],
+  decision = "allow",
+  justification = "Read-only Epic 4 PR check inspection for RAL-3/RAL-4 gate verification."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "merge", "--repo", "Vescik/makdolan-mvp"],
+  decision = "allow",
+  justification = "Pre-authorized RAL-4 merge mechanism only after merge eligibility checker PASS and remote action logging."
+)
+
+prefix_rule(
+  pattern = ["gh", "workflow", "run", "final-epic-certification.yml", "--repo", "Vescik/makdolan-mvp"],
+  decision = "allow",
+  justification = "Pre-authorized RAL-5 final certification dispatch after merge-to-main and final-certification gates pass."
+)
+
+prefix_rule(
+  pattern = ["gh", "workflow", "run", "store-final-release-certificate.yml", "--repo", "Vescik/makdolan-mvp"],
+  decision = "allow",
+  justification = "Pre-authorized RAL-5 certificate storage workflow dispatch after final certification artifact PASS."
+)
+
+prefix_rule(
+  pattern = ["gh", "workflow", "run", "create-github-release.yml", "--repo", "Vescik/makdolan-mvp"],
+  decision = "allow",
+  justification = "Pre-authorized RAL-5 GitHub Release workflow dispatch after final certificate exists on main."
+)
+
 prefix_rule(
   pattern = ["git", "push"],
   decision = "prompt",
   justification = "Pushing code changes should be explicitly approved."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "merge"],
+  decision = "prompt",
+  justification = "PR merge requires RAL-4 gate proof and exact approved repository command."
+)
+
+prefix_rule(
+  pattern = ["gh", "workflow", "run"],
+  decision = "prompt",
+  justification = "Workflow dispatch requires RAL-5 gate proof and an exact approved workflow command."
+)
+
+prefix_rule(
+  pattern = ["gh", "release"],
+  decision = "prompt",
+  justification = "Direct GitHub Release CLI commands are not approved; use the gated create-github-release workflow."
+)
+
+prefix_rule(
+  pattern = ["gh", "api"],
+  decision = "prompt",
+  justification = "Direct GitHub API writes require a separately approved release profile."
 )
 
 prefix_rule(

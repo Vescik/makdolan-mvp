@@ -284,15 +284,16 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 78
+- Files: 83
 - Source: 0
 - Tests: 0
-- Docs: 68
+- Docs: 73
 - Configs: 2
 
 Key files:
 - `.ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_github_release_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md`
@@ -302,7 +303,6 @@ Key files:
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl`
-- `.ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md`
 
 ### `.ai/brain/reviews`
 
@@ -962,8 +962,8 @@ Key files:
 
 ### `scripts`
 
-- Files: 18
-- Source: 10
+- Files: 19
+- Source: 11
 - Tests: 0
 - Docs: 0
 - Configs: 0
@@ -972,6 +972,7 @@ Key files:
 - `scripts/aggregate-epic-release-readiness.mjs`
 - `scripts/build-release-candidate-packet.mjs`
 - `scripts/check-epic-publication-readiness.mjs`
+- `scripts/check-github-only-release-command-policy.mjs`
 - `scripts/check-phase-certificate.sh`
 - `scripts/check-ral4-merge-eligibility.mjs`
 - `scripts/check-ral6-deployment-readiness.mjs`
@@ -980,7 +981,6 @@ Key files:
 - `scripts/collect-context.sh`
 - `scripts/diff-gate.sh`
 - `scripts/hooks/pre-push`
-- `scripts/install-hooks.sh`
 
 ### `src/domain/recommendations`
 

@@ -1,0 +1,95 @@
+# GitHub-Only Release Checker Report
+
+## Metadata
+
+| Field | Value |
+| --- | --- |
+| id | `release-orchestrator-github-only-release-checker-report` |
+| class | `generated` |
+| status | `conditional_pass_runtime_reload_required` |
+| date | 2026-07-05 |
+| generated_by | Codex |
+| source_prompt | `GitHub-Only Autonomous Release Plan` |
+| authority | Checker-style evidence for the GitHub-only RAL-5 implementation boundary. Does not approve deployment/native release. |
+
+## Review Scope
+
+Reviewed implementation boundary:
+
+- GitHub-only RAL-5 autonomy profile.
+- Command-policy allowlist.
+- Static command-policy checker.
+- GitHub-only release execution report.
+- RAL-6 deployment boundary.
+
+## Expected Checker Decision
+
+```text
+CONDITIONAL PASS
+```
+
+Reason:
+
+- Repo-side allowlist and static checker can be validated locally.
+- Actual autonomous execution still requires runtime proof that project command rules are loaded and honored.
+- RAL-6 remains blocked because no deployment provider/environment contracts exist.
+
+## Observed Validation
+
+| Command | Result |
+| --- | --- |
+| `node --check scripts/check-github-only-release-command-policy.mjs` | PASS |
+| `node scripts/check-github-only-release-command-policy.mjs --json` | PASS with warnings |
+| `gh auth status -h github.com` | PASS; GitHub CLI authenticated with masked token output only |
+| `git push --dry-run -u origin epic/epic-4-agent-harness` | BLOCKED by current command runner approval policy |
+| `gh pr view epic/epic-4-agent-harness --repo Vescik/makdolan-mvp --json ...` | PASS with expected no-PR result |
+| `git diff --check` | PASS |
+
+## Runtime Blocker
+
+The repo-side allowlist is implemented, but this current Codex command environment has not loaded or honored it for `git push --dry-run`. Before autonomous RAL-3 execution, rerun the proof in a fresh trusted Codex session or externally configured runner. If it still fails, classify as `ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION`.
+
+## Required Validation
+
+The implementation must pass:
+
+- `node --check scripts/check-github-only-release-command-policy.mjs`
+- `npm run release:command-policy -- --json`
+- `npm run brain:health`
+- `npm run brain:index`
+- `git diff --check`
+
+Publication gates must pass after any commit/certificate refresh:
+
+- `./scripts/check-phase-certificate.sh epic-4 phase-01`
+- `./scripts/check-phase-certificate.sh epic-4 phase-02`
+- `./scripts/check-phase-certificate.sh epic-4 phase-03`
+- `./scripts/check-phase-certificate.sh epic-4 phase-04`
+- `./scripts/check-phase-certificate.sh epic-4 phase-05`
+- `./scripts/check-phase-certificate.sh epic-4 phase-05-5`
+- `./scripts/check-phase-certificate.sh epic-4 phase-05-6`
+- `./scripts/check-phase-certificate.sh epic-4 phase-06`
+
+## Boundary Review
+
+Allowed future GitHub-only RAL-5 path:
+
+- RAL-3 PR lifecycle.
+- RAL-4 merge after proven gates.
+- RAL-5 final certification, certificate storage, and GitHub Release workflow dispatch.
+
+Forbidden:
+
+- Preview deployment.
+- Staging deployment.
+- Production web deployment.
+- Native iOS or Android release.
+- Secret access.
+- `.env.local` access.
+- Branch protection changes.
+- Repository settings changes.
+- RAL-6/RAL-7 behavior.
+
+## Confirmation
+
+This checker report records no push, PR create/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, native release, branch-protection change, or secret access.

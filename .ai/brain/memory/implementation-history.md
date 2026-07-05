@@ -3198,3 +3198,36 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No push, PR open/update, merge, workflow dispatch, GitHub Release, deployment, production/native release, branch protection change, RAL-4/RAL-5/RAL-6 action, or `.env.local` read occurred.
 - Follow-ups: Configure a bounded runtime command-policy allowlist, then rerun `MIP-RO-RAL3-UNATTENDED-PR-EXECUTE-001`.
+
+## 2026-07-05: GitHub-Only RAL-5 Autonomous Release Allowlist
+
+- Memory ID: `memory-implementation-2026-07-05-github-only-ral5-autonomous-release-allowlist`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added a GitHub-only RAL-5 command-policy allowlist for Epic 4 release orchestration.
+- Changed: Added a static command-policy checker and npm script to validate required allow rules, broad prompt fallbacks, and deployment/native command blocks.
+- Changed: Added the Epic 4 RAL-5 GitHub-only autonomy profile plus command-policy, execution, and checker evidence reports.
+- Why it matters: The previous RAL-3 execution was blocked by a broad `git push` prompt under `AskApproval=Never`; the new policy creates a bounded route for GitHub-only autonomous release while keeping deployment/native release blocked.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral5_github_only_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_release_checker_report.md`.
+- Validation: `node --check scripts/check-github-only-release-command-policy.mjs`: PASS.
+- Validation: `node scripts/check-github-only-release-command-policy.mjs --json`: PASS with warnings; all required allow/prompt rules present, no deployment/native command allows, no remote actions, no secrets.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 690 files across 117 directories.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with warnings; 0 blockers, dirty-worktree warning from implementation files, final certificate absent as expected.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with warnings; 0 blockers, no remote actions allowed.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with warnings; dry-run pass, 0 blockers, no remote actions executed.
+- Validation: `gh auth status -h github.com`: PASS; GitHub CLI authenticated and printed only masked token output.
+- Validation: `git push --dry-run -u origin epic/epic-4-agent-harness`: BLOCKED before process start by current command runner approval policy, so this session has not loaded/honored the new allowlist.
+- Validation: `gh pr view epic/epic-4-agent-harness --repo Vescik/makdolan-mvp --json ...`: PASS with expected `no pull requests found` result.
+- Review: GitHub-only RAL-5 policy/tooling only; actual remote execution still requires runtime command-rule proof, local gates, remote action logging, and staged checker acceptance.
+- Supersedes: `memory-implementation-2026-07-05-epic4-ral3-remote-write-environment-diagnosis` in part, by adding a bounded repo-side allowlist.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, or `.env.local` read occurred.
+- Follow-ups: Run the GitHub-only RAL-5 checker, prove runtime command-rule loading with non-mutating commands, then rerun RAL-3 unattended PR execution if gates pass.

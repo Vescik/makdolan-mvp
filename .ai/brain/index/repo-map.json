@@ -55,6 +55,7 @@
     "release:pr-plan": "node scripts/plan-ral3-pr-lifecycle.mjs",
     "release:merge-eligibility": "node scripts/check-ral4-merge-eligibility.mjs",
     "release:deployment-readiness": "node scripts/check-ral6-deployment-readiness.mjs",
+    "release:command-policy": "node scripts/check-github-only-release-command-policy.mjs",
     "brain:context": "node .ai/brain/scripts/create-context-pack.mjs",
     "brain:index": "node .ai/brain/scripts/create-repo-index.mjs",
     "brain:search": "node .ai/brain/scripts/search-brain.mjs",
@@ -3316,7 +3317,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 299727,
+      "sizeBytes": 306155,
       "categories": [
         "important",
         "doc"
@@ -3616,6 +3617,15 @@
       "module": ".ai/brain/release_orchestrator"
     },
     {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md",
+      "sizeBytes": 2858,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
       "path": ".ai/brain/release_orchestrator/activation/epic4_github_release_report.md",
       "sizeBytes": 2930,
       "categories": [
@@ -3696,6 +3706,15 @@
       "module": ".ai/brain/release_orchestrator"
     },
     {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_write_environment_report.md",
+      "sizeBytes": 8470,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
       "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md",
       "sizeBytes": 4502,
       "categories": [
@@ -3725,6 +3744,15 @@
     {
       "path": ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_execution_report.md",
       "sizeBytes": 2846,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic4_ral5_github_only_autonomy_profile.md",
+      "sizeBytes": 5927,
       "categories": [
         "important",
         "doc"
@@ -4150,6 +4178,24 @@
     {
       "path": ".ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md",
       "sizeBytes": 4054,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/github_only_release_checker_report.md",
+      "sizeBytes": 3393,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md",
+      "sizeBytes": 3792,
       "categories": [
         "important",
         "doc"
@@ -4773,7 +4819,7 @@
     },
     {
       "path": ".codex/rules/default.rules",
-      "sizeBytes": 632,
+      "sizeBytes": 5232,
       "categories": [
         "config"
       ],
@@ -5428,7 +5474,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
-      "sizeBytes": 4421,
+      "sizeBytes": 4160,
       "categories": [
         "important"
       ],
@@ -5436,7 +5482,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
-      "sizeBytes": 4421,
+      "sizeBytes": 4160,
       "categories": [
         "important"
       ],
@@ -5444,7 +5490,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
-      "sizeBytes": 4421,
+      "sizeBytes": 4160,
       "categories": [
         "important"
       ],
@@ -5452,7 +5498,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
-      "sizeBytes": 4421,
+      "sizeBytes": 4160,
       "categories": [
         "important"
       ],
@@ -5460,7 +5506,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 4425,
+      "sizeBytes": 4164,
       "categories": [
         "important"
       ],
@@ -5468,7 +5514,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
-      "sizeBytes": 4425,
+      "sizeBytes": 4164,
       "categories": [
         "important"
       ],
@@ -5476,7 +5522,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
-      "sizeBytes": 4421,
+      "sizeBytes": 4160,
       "categories": [
         "important"
       ],
@@ -5484,7 +5530,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
-      "sizeBytes": 4421,
+      "sizeBytes": 4160,
       "categories": [
         "important"
       ],
@@ -5811,7 +5857,7 @@
     },
     {
       "path": "package.json",
-      "sizeBytes": 2701,
+      "sizeBytes": 2792,
       "categories": [
         "important",
         "config"
@@ -5931,6 +5977,14 @@
     {
       "path": "scripts/check-epic-publication-readiness.mjs",
       "sizeBytes": 4130,
+      "categories": [
+        "source"
+      ],
+      "module": "scripts"
+    },
+    {
+      "path": "scripts/check-github-only-release-command-policy.mjs",
+      "sizeBytes": 7771,
       "categories": [
         "source"
       ],
@@ -7150,6 +7204,7 @@
       "files": [
         ".ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_github_release_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md",
@@ -7159,10 +7214,12 @@
         ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_write_environment_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_unattended_pr_execution_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_autonomy_profile.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral5_github_only_autonomy_profile.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md",
         ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
@@ -7211,6 +7268,8 @@
         ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.md",
         ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml",
         ".ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md",
+        ".ai/brain/release_orchestrator/validation/github_only_release_checker_report.md",
+        ".ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md",
         ".ai/brain/release_orchestrator/validation/phase02_release_candidate_preflight_report.md",
         ".ai/brain/release_orchestrator/validation/phase03_release_candidate_packet_report.md",
         ".ai/brain/release_orchestrator/validation/phase04_ral3_pr_lifecycle_report.md",
@@ -7232,6 +7291,7 @@
       "docs": [
         ".ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_github_release_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md",
@@ -7240,10 +7300,12 @@
         ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_write_environment_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral3_unattended_pr_execution_report.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_autonomy_profile.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_execution_report.md",
+        ".ai/brain/release_orchestrator/activation/epic4_ral5_github_only_autonomy_profile.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md",
         ".ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md",
         ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
@@ -7283,6 +7345,8 @@
         ".ai/brain/release_orchestrator/README.md",
         ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.md",
         ".ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md",
+        ".ai/brain/release_orchestrator/validation/github_only_release_checker_report.md",
+        ".ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md",
         ".ai/brain/release_orchestrator/validation/phase02_release_candidate_preflight_report.md",
         ".ai/brain/release_orchestrator/validation/phase03_release_candidate_packet_report.md",
         ".ai/brain/release_orchestrator/validation/phase04_ral3_pr_lifecycle_report.md",
@@ -8187,6 +8251,7 @@
         "scripts/aggregate-epic-release-readiness.mjs",
         "scripts/build-release-candidate-packet.mjs",
         "scripts/check-epic-publication-readiness.mjs",
+        "scripts/check-github-only-release-command-policy.mjs",
         "scripts/check-phase-certificate.sh",
         "scripts/check-ral4-merge-eligibility.mjs",
         "scripts/check-ral6-deployment-readiness.mjs",
@@ -8207,6 +8272,7 @@
         "scripts/aggregate-epic-release-readiness.mjs",
         "scripts/build-release-candidate-packet.mjs",
         "scripts/check-epic-publication-readiness.mjs",
+        "scripts/check-github-only-release-command-policy.mjs",
         "scripts/check-ral4-merge-eligibility.mjs",
         "scripts/check-ral6-deployment-readiness.mjs",
         "scripts/check-release-candidate-preflight.mjs",
