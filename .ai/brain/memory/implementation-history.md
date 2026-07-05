@@ -3360,3 +3360,79 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No push, PR create/edit, merge, workflow dispatch, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
 - Follow-ups: Run full safe validation and commit this hardening, then run the GitHub-only RAL-5 command-policy checker/diagnostic before any RAL-3 staged execution.
+
+## 2026-07-05: Epic 5 Warning Analysis And Planning Cleanup
+
+- Memory ID: `memory-implementation-2026-07-05-epic5-warning-analysis-planning-cleanup`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Gathered and classified 47 explicit Epic 5 warning IDs across planning, orchestration, checker, and workspace artifacts.
+- Changed: Created `.ai/brain/agent_harness/orchestration/epic5_planning_start.md` to resolve the missing planning-start source warning for future planning.
+- Changed: Populated `docs/epics/epic-5/` from template placeholders into an active Epic 5 planning workspace while keeping publication and release readiness blocked.
+- Changed: Updated current Epic 5 artifacts so stale planning-start and template-workspace warnings are marked resolved or historical, while approval, activation, and delegation blockers remain active.
+- Why it matters: Future sessions can distinguish warnings that were safe documentation drift from warnings that are intentional blockers requiring explicit human approval.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_warning_analysis_report.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/epic5_planning_start.md`.
+- Source evidence: `docs/epics/epic-5/EPIC.md`.
+- Source evidence: `docs/epics/epic-5/PHASES.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/epic5_activation_gate.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/epic5_dynamic_subagent_delegation_readiness.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Review: Self-review against Epic 5 warning sources; recommended follow-up Checker prompt recorded in `.ai/brain/agent_harness/validation/epic5_warning_analysis_report.md`.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No automation implementation, automation activation, dry-run implementation, dry-run execution, approval creation, subagent invocation, workflow modification, PR/worktree behavior, deployment, release, publication, merge, GitHub Release, network use, secret access, external API, remote service, MCP, embeddings, vector DB, or `.env.local` read occurred.
+- Follow-ups: Run final `npm run brain:health`, `npm run brain:index`, and `git diff --check`; run the recommended warning-analysis Checker prompt before treating warning cleanup as reviewed.
+
+## 2026-07-05: Epic 5 Final Validation And Epic 6 Handoff
+
+- Memory ID: `memory-implementation-2026-07-05-epic5-final-validation-epic6-handoff`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Created the Epic 5 final validation summary and Epic 6 handoff packet.
+- Changed: Confirmed Epic 5 planning/readiness artifacts are complete for planning handoff with warnings.
+- Changed: Summarized Checker Gates A-D as `PASS_WITH_WARNINGS`, Phase 07 as blocked without named human approval, first candidate status as design-only/not implemented, and dynamic subagent delegation as disabled/planning-only.
+- Changed: Recommended Epic 6 start with either first-candidate approval readiness or planning-only delegation registry/capability-map work.
+- Why it matters: Future Epic 6 work now has a clear handoff that preserves approval blockers, no-automation boundaries, and dynamic delegation gating.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_final_validation_summary.md`.
+- Source evidence: `.ai/brain/agent_harness/handoff/epic6_handoff_packet.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_checker_gate_a_scope_readiness_risk_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_checker_gate_b_dry_run_review_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_checker_gate_c_activation_gate_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_checker_gate_d_subagent_delegation_report.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 727 files across 119 directories.
+- Validation: `git diff --check`: PASS.
+- Review: Final Checker prompt recommended in `.ai/brain/agent_harness/validation/epic5_final_validation_summary.md`; not yet run.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No automation implementation, automation activation, dry-run implementation, dry-run execution, approval creation, subagent invocation, workflow modification, PR/worktree behavior, deployment, release, publication, merge, GitHub Release, network use, secret access, external API, remote service, MCP, embeddings, vector DB, or `.env.local` read occurred.
+- Follow-ups: Run the recommended final Checker prompt before treating Epic 5 as reviewed for closure or starting Epic 6 work.
+
+## 2026-07-05: Epic 6 Focus Updated To Autonomous Delegation Infrastructure
+
+- Memory ID: `memory-implementation-2026-07-05-epic6-focus-autonomous-delegation-infrastructure`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Confirmed the Epic 5 warning analysis count as 47 total explicit warning IDs reviewed, with 11 resolved planning warnings and 36 remaining expected warnings.
+- Changed: Updated the Epic 6 handoff packet and Epic 5 final validation summary to reflect the user-stated Epic 6 focus on autonomous delegation infrastructure and gated capability expansion.
+- Changed: Recorded the 12 Epic 6 target capabilities as future/gated scope: main-agent subagent selection, task-specific subagent creation, bounded child subagents, Developer/Creator agents, knowledge update loops, MCP integrations, embeddings/vector DB/remote retrieval, remote services/external APIs through connectors, multi-repository work, enterprise workflow infrastructure, gated deployment/production/native release workflows, and secret access only through an approved broker.
+- Why it matters: Epic 6 now has a clear target direction while preserving Epic 5's non-authorization boundaries. The target capability list does not approve implementation, runtime invocation, connector use, network access, MCP, embeddings, vector DB, remote retrieval, secret access, deployment, release, or autonomous activation.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_warning_analysis_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_final_validation_summary.md`.
+- Source evidence: `.ai/brain/agent_harness/handoff/epic6_handoff_packet.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings after this memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 727 files across 119 directories after this memory entry.
+- Validation: `git diff --check`: PASS after this memory entry.
+- Review: Self-review against the warning analysis report and user-stated Epic 6 focus; final Checker still recommended before closing Epic 5.
+- Supersedes: `memory-implementation-2026-07-05-epic5-final-validation-epic6-handoff` in part, by replacing the older two-track Epic 6 recommendation with the user-stated autonomous delegation infrastructure focus.
+- Superseded by: None.
+- Scope notes: No non-expected unresolved warning was found. No automation implementation, automation activation, dry-run implementation, dry-run execution, approval creation, subagent invocation, workflow modification, PR/worktree behavior, deployment, release, publication, merge, GitHub Release, network use, secret access, external API, remote service, MCP, embeddings, vector DB, remote retrieval, connector use, multi-repository write, or `.env.local` read occurred.
+- Follow-ups: Run the recommended final Checker prompt before treating Epic 5 as reviewed for closure or starting Epic 6 work.

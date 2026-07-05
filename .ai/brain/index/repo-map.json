@@ -170,6 +170,8 @@
     "docs/epics/epic-3/certificates",
     "docs/epics/epic-4",
     "docs/epics/epic-4/certificates",
+    "docs/epics/epic-5",
+    "docs/epics/epic-5/certificates",
     "docs/product",
     "docs/project",
     "docs/reviews",
@@ -532,6 +534,15 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/handoff/epic6_handoff_packet.md",
+      "sizeBytes": 17045,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/handoff/README.md",
       "sizeBytes": 880,
       "categories": [
@@ -623,8 +634,116 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_activation_gate.md",
+      "sizeBytes": 23143,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_approval_record_template.md",
+      "sizeBytes": 10132,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_automation_candidate_list.md",
+      "sizeBytes": 19649,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_automation_risk_register.md",
+      "sizeBytes": 12832,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_candidate_selection_record.md",
+      "sizeBytes": 8243,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_dry_run_design.md",
+      "sizeBytes": 19150,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_dynamic_subagent_delegation_readiness.md",
+      "sizeBytes": 28156,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_first_run_review_model.md",
+      "sizeBytes": 20145,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md",
       "sizeBytes": 4949,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_orchestration_readiness_contract.md",
+      "sizeBytes": 18439,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_planning_start.md",
+      "sizeBytes": 6181,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_stop_conditions.md",
+      "sizeBytes": 10341,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/orchestration/epic5_subagent_runtime_reliability_expansion_plan.md",
+      "sizeBytes": 23915,
       "categories": [
         "important",
         "doc"
@@ -907,6 +1026,69 @@
     {
       "path": ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
       "sizeBytes": 7629,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic5_certification_report.md",
+      "sizeBytes": 19205,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic5_checker_gate_a_scope_readiness_risk_report.md",
+      "sizeBytes": 11206,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic5_checker_gate_b_dry_run_review_report.md",
+      "sizeBytes": 12555,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic5_checker_gate_c_activation_gate_report.md",
+      "sizeBytes": 15355,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic5_checker_gate_d_subagent_delegation_report.md",
+      "sizeBytes": 13140,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic5_final_validation_summary.md",
+      "sizeBytes": 17750,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic5_warning_analysis_report.md",
+      "sizeBytes": 15675,
       "categories": [
         "important",
         "doc"
@@ -3317,7 +3499,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 319655,
+      "sizeBytes": 327507,
       "categories": [
         "important",
         "doc"
@@ -3563,6 +3745,15 @@
     {
       "path": ".ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md",
       "sizeBytes": 34750,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/planning"
+    },
+    {
+      "path": ".ai/brain/planning/MIP_E5_PLANNING_AUTONOMOUS_SDLC_ORCHESTRATION.md",
+      "sizeBytes": 17705,
       "categories": [
         "important",
         "doc"
@@ -4889,7 +5080,7 @@
     },
     {
       "path": ".codex/rules/default.rules",
-      "sizeBytes": 8820,
+      "sizeBytes": 9470,
       "categories": [
         "config"
       ],
@@ -4970,7 +5161,7 @@
     },
     {
       "path": ".github/workflows/epic-pr-review.yml",
-      "sizeBytes": 13120,
+      "sizeBytes": 17073,
       "categories": [
         "config"
       ],
@@ -5543,8 +5734,16 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/epic-4/certificates/final-release-certificate.json",
+      "sizeBytes": 3425,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
-      "sizeBytes": 2409,
+      "sizeBytes": 2195,
       "categories": [
         "important"
       ],
@@ -5552,7 +5751,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
-      "sizeBytes": 2409,
+      "sizeBytes": 2195,
       "categories": [
         "important"
       ],
@@ -5560,7 +5759,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
-      "sizeBytes": 2409,
+      "sizeBytes": 2195,
       "categories": [
         "important"
       ],
@@ -5568,7 +5767,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
-      "sizeBytes": 2409,
+      "sizeBytes": 2195,
       "categories": [
         "important"
       ],
@@ -5576,7 +5775,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 2413,
+      "sizeBytes": 2199,
       "categories": [
         "important"
       ],
@@ -5584,7 +5783,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
-      "sizeBytes": 2413,
+      "sizeBytes": 2199,
       "categories": [
         "important"
       ],
@@ -5592,7 +5791,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
-      "sizeBytes": 2409,
+      "sizeBytes": 2195,
       "categories": [
         "important"
       ],
@@ -5600,7 +5799,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
-      "sizeBytes": 2409,
+      "sizeBytes": 2195,
       "categories": [
         "important"
       ],
@@ -5654,6 +5853,68 @@
     {
       "path": "docs/epics/epic-4/ROLLBACK.md",
       "sizeBytes": 6620,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/ACCEPTANCE.md",
+      "sizeBytes": 5972,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/certificates/.gitkeep",
+      "sizeBytes": 1,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/EPIC.md",
+      "sizeBytes": 6188,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/PHASES.md",
+      "sizeBytes": 6835,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/RELEASE_NOTES.md",
+      "sizeBytes": 3690,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/RISK_REGISTER.md",
+      "sizeBytes": 3321,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/epic-5/ROLLBACK.md",
+      "sizeBytes": 2978,
       "categories": [
         "important",
         "doc"
@@ -6054,7 +6315,7 @@
     },
     {
       "path": "scripts/check-github-only-release-command-policy.mjs",
-      "sizeBytes": 18762,
+      "sizeBytes": 19323,
       "categories": [
         "source"
       ],
@@ -6458,6 +6719,7 @@
         ".ai/brain/agent_harness/examples/restricted_task_example.md",
         ".ai/brain/agent_harness/examples/validation_gate_example.md",
         ".ai/brain/agent_harness/handoff/epic5_handoff_packet.md",
+        ".ai/brain/agent_harness/handoff/epic6_handoff_packet.md",
         ".ai/brain/agent_harness/handoff/README.md",
         ".ai/brain/agent_harness/HARNESS_SCHEMA.md",
         ".ai/brain/agent_harness/HARNESS_SCHEMA.yaml",
@@ -6468,7 +6730,19 @@
         ".ai/brain/agent_harness/loops/README.md",
         ".ai/brain/agent_harness/loops/validation_loop.md",
         ".ai/brain/agent_harness/orchestration/automation_boundary.md",
+        ".ai/brain/agent_harness/orchestration/epic5_activation_gate.md",
+        ".ai/brain/agent_harness/orchestration/epic5_approval_record_template.md",
+        ".ai/brain/agent_harness/orchestration/epic5_automation_candidate_list.md",
+        ".ai/brain/agent_harness/orchestration/epic5_automation_risk_register.md",
+        ".ai/brain/agent_harness/orchestration/epic5_candidate_selection_record.md",
+        ".ai/brain/agent_harness/orchestration/epic5_dry_run_design.md",
+        ".ai/brain/agent_harness/orchestration/epic5_dynamic_subagent_delegation_readiness.md",
+        ".ai/brain/agent_harness/orchestration/epic5_first_run_review_model.md",
         ".ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md",
+        ".ai/brain/agent_harness/orchestration/epic5_orchestration_readiness_contract.md",
+        ".ai/brain/agent_harness/orchestration/epic5_planning_start.md",
+        ".ai/brain/agent_harness/orchestration/epic5_stop_conditions.md",
+        ".ai/brain/agent_harness/orchestration/epic5_subagent_runtime_reliability_expansion_plan.md",
         ".ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md",
         ".ai/brain/agent_harness/orchestration/README.md",
         ".ai/brain/agent_harness/README.md",
@@ -6500,6 +6774,13 @@
         ".ai/brain/agent_harness/validation/epic4_certification_report.md",
         ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
         ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
+        ".ai/brain/agent_harness/validation/epic5_certification_report.md",
+        ".ai/brain/agent_harness/validation/epic5_checker_gate_a_scope_readiness_risk_report.md",
+        ".ai/brain/agent_harness/validation/epic5_checker_gate_b_dry_run_review_report.md",
+        ".ai/brain/agent_harness/validation/epic5_checker_gate_c_activation_gate_report.md",
+        ".ai/brain/agent_harness/validation/epic5_checker_gate_d_subagent_delegation_report.md",
+        ".ai/brain/agent_harness/validation/epic5_final_validation_summary.md",
+        ".ai/brain/agent_harness/validation/epic5_warning_analysis_report.md",
         ".ai/brain/agent_harness/validation/README.md"
       ],
       "sourceFiles": [],
@@ -6521,6 +6802,7 @@
         ".ai/brain/agent_harness/examples/restricted_task_example.md",
         ".ai/brain/agent_harness/examples/validation_gate_example.md",
         ".ai/brain/agent_harness/handoff/epic5_handoff_packet.md",
+        ".ai/brain/agent_harness/handoff/epic6_handoff_packet.md",
         ".ai/brain/agent_harness/handoff/README.md",
         ".ai/brain/agent_harness/HARNESS_SCHEMA.md",
         ".ai/brain/agent_harness/loops/acceptance_gate.md",
@@ -6529,7 +6811,19 @@
         ".ai/brain/agent_harness/loops/README.md",
         ".ai/brain/agent_harness/loops/validation_loop.md",
         ".ai/brain/agent_harness/orchestration/automation_boundary.md",
+        ".ai/brain/agent_harness/orchestration/epic5_activation_gate.md",
+        ".ai/brain/agent_harness/orchestration/epic5_approval_record_template.md",
+        ".ai/brain/agent_harness/orchestration/epic5_automation_candidate_list.md",
+        ".ai/brain/agent_harness/orchestration/epic5_automation_risk_register.md",
+        ".ai/brain/agent_harness/orchestration/epic5_candidate_selection_record.md",
+        ".ai/brain/agent_harness/orchestration/epic5_dry_run_design.md",
+        ".ai/brain/agent_harness/orchestration/epic5_dynamic_subagent_delegation_readiness.md",
+        ".ai/brain/agent_harness/orchestration/epic5_first_run_review_model.md",
         ".ai/brain/agent_harness/orchestration/epic5_handoff_requirements.md",
+        ".ai/brain/agent_harness/orchestration/epic5_orchestration_readiness_contract.md",
+        ".ai/brain/agent_harness/orchestration/epic5_planning_start.md",
+        ".ai/brain/agent_harness/orchestration/epic5_stop_conditions.md",
+        ".ai/brain/agent_harness/orchestration/epic5_subagent_runtime_reliability_expansion_plan.md",
         ".ai/brain/agent_harness/orchestration/orchestration_readiness_contract.md",
         ".ai/brain/agent_harness/orchestration/README.md",
         ".ai/brain/agent_harness/README.md",
@@ -6559,6 +6853,13 @@
         ".ai/brain/agent_harness/validation/epic4_certification_report.md",
         ".ai/brain/agent_harness/validation/epic4_final_validation_report.md",
         ".ai/brain/agent_harness/validation/epic4_validation_checklist.md",
+        ".ai/brain/agent_harness/validation/epic5_certification_report.md",
+        ".ai/brain/agent_harness/validation/epic5_checker_gate_a_scope_readiness_risk_report.md",
+        ".ai/brain/agent_harness/validation/epic5_checker_gate_b_dry_run_review_report.md",
+        ".ai/brain/agent_harness/validation/epic5_checker_gate_c_activation_gate_report.md",
+        ".ai/brain/agent_harness/validation/epic5_checker_gate_d_subagent_delegation_report.md",
+        ".ai/brain/agent_harness/validation/epic5_final_validation_summary.md",
+        ".ai/brain/agent_harness/validation/epic5_warning_analysis_report.md",
         ".ai/brain/agent_harness/validation/README.md"
       ],
       "configs": [
@@ -7229,6 +7530,7 @@
         ".ai/brain/planning/EPIC2_KNOWLEDGE_DISCOVERY_REPORT.md",
         ".ai/brain/planning/EPIC2_READINESS_REPORT.md",
         ".ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md",
+        ".ai/brain/planning/MIP_E5_PLANNING_AUTONOMOUS_SDLC_ORCHESTRATION.md",
         ".ai/brain/planning/MKD_VALIDATE_001_EPIC_RELEASE_INFRASTRUCTURE_REPORT.md",
         ".ai/brain/planning/README.md"
       ],
@@ -7256,6 +7558,7 @@
         ".ai/brain/planning/EPIC2_KNOWLEDGE_DISCOVERY_REPORT.md",
         ".ai/brain/planning/EPIC2_READINESS_REPORT.md",
         ".ai/brain/planning/MIP_E4_PLANNING_AGENT_HARNESS.md",
+        ".ai/brain/planning/MIP_E5_PLANNING_AUTONOMOUS_SDLC_ORCHESTRATION.md",
         ".ai/brain/planning/MKD_VALIDATE_001_EPIC_RELEASE_INFRASTRUCTURE_REPORT.md",
         ".ai/brain/planning/README.md"
       ],
@@ -8028,6 +8331,7 @@
         "docs/epics/epic-3/ROLLBACK.md",
         "docs/epics/epic-4/ACCEPTANCE.md",
         "docs/epics/epic-4/certificates/.gitkeep",
+        "docs/epics/epic-4/certificates/final-release-certificate.json",
         "docs/epics/epic-4/certificates/phase-01-certificate.json",
         "docs/epics/epic-4/certificates/phase-02-certificate.json",
         "docs/epics/epic-4/certificates/phase-03-certificate.json",
@@ -8042,6 +8346,13 @@
         "docs/epics/epic-4/RELEASE_NOTES.md",
         "docs/epics/epic-4/RISK_REGISTER.md",
         "docs/epics/epic-4/ROLLBACK.md",
+        "docs/epics/epic-5/ACCEPTANCE.md",
+        "docs/epics/epic-5/certificates/.gitkeep",
+        "docs/epics/epic-5/EPIC.md",
+        "docs/epics/epic-5/PHASES.md",
+        "docs/epics/epic-5/RELEASE_NOTES.md",
+        "docs/epics/epic-5/RISK_REGISTER.md",
+        "docs/epics/epic-5/ROLLBACK.md",
         "docs/epics/README.md"
       ],
       "sourceFiles": [],
@@ -8073,6 +8384,12 @@
         "docs/epics/epic-4/RELEASE_NOTES.md",
         "docs/epics/epic-4/RISK_REGISTER.md",
         "docs/epics/epic-4/ROLLBACK.md",
+        "docs/epics/epic-5/ACCEPTANCE.md",
+        "docs/epics/epic-5/EPIC.md",
+        "docs/epics/epic-5/PHASES.md",
+        "docs/epics/epic-5/RELEASE_NOTES.md",
+        "docs/epics/epic-5/RISK_REGISTER.md",
+        "docs/epics/epic-5/ROLLBACK.md",
         "docs/epics/README.md"
       ],
       "configs": [
