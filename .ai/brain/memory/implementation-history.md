@@ -3070,3 +3070,51 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No final release certificate was created. No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external API behavior, app runtime behavior, or dependency changes were introduced.
 - Follow-ups: Refresh Epic 4 phase certificates in a certificate-only evidence commit, then proceed only with explicit publication or RAL-3 profile approval.
+
+## 2026-07-05: Epic 4 RAL-3 Activation Phase 01 Setup
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-ral3-activation-phase01`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added Epic 4 RAL-3 release goal, autonomy profile, stop conditions, approval record, and Phase 01 validation report under Release Orchestrator activation artifacts.
+- Changed: Updated Release Orchestrator navigation to include activation artifacts.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/ral3_activation_phase01_report.md`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with warnings during implementation; 8 expected phases, 8 certificates, 0 blockers, dirty-worktree warning expected before commit, final certificate absent as expected, and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with warnings during implementation; `RAL-1`, 10 source inputs, 8 phase certificates, 0 blockers, dirty-worktree warning expected before commit, final certificate absent as expected, and `remote_actions_allowed=0`.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with warnings during implementation; `RAL-3`, `dry_run=true`, 0 blockers, future approval-profile warning, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: `npm run brain:health`, `npm run brain:index`, `git diff --check`, and `bash scripts/diff-gate.sh`: PASS during implementation.
+- Review: Phase 01 only prepares the RAL-3 activation profile. Future RAL-3 remote execution still requires final local preflight, checker PASS, explicit execution prompt, clean worktree, current evidence, no active stop condition, and remote action logging.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external service behavior, app runtime behavior, dependencies, or git history were changed.
+- Follow-ups: Run `MIP-RO-RAL3-ACTIVATION-PHASE-01-CHECKER`.
+
+## 2026-07-05: Epic 4 RAL-3 Activation Phase 02 Final Local Preflight
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-ral3-activation-phase02-final-local-preflight`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added final local preflight report for Epic 4 RAL-3 Autonomous PR Lifecycle preparation.
+- Changed: Recorded release preflight, candidate packet, RAL-3 dry-run plan, local validation, diff-gate, stop condition review, blockers, warnings, remote action status, and readiness decision.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md`.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with warnings; 8 expected phases, 8 certificates, 0 blockers, related dirty-worktree warning, expected final certificate warning, and `remote_actions_performed=false`.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with warnings; `RAL-1`, 10 source inputs, 8 phase certificates, 0 blockers, related dirty-worktree warning, expected final certificate warning, and `remote_actions_allowed=0`.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS with warnings; `RAL-3`, `dry_run=true`, `dry_run_pass`, 0 blockers, related dirty-worktree warning, expected final certificate warning, future approval-profile warning, `remote_actions_executed=false`, and `secrets_accessed=false`.
+- Validation: `npm run brain:health`, `npm run brain:index`, `git diff --check`, and `bash scripts/diff-gate.sh`: PASS during implementation.
+- Review: Final local preflight is ready with warnings for a later RAL-3 PR execution prompt. Related local artifacts remain uncommitted and must be resolved before any actual remote action.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external service behavior, app runtime behavior, dependencies, or git history were changed.
+- Follow-ups: Run `MIP-RO-RAL3-ACTIVATION-PHASE-02-CHECKER`.

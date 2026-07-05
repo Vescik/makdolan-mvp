@@ -284,25 +284,25 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 47
+- Files: 54
 - Source: 0
 - Tests: 0
-- Docs: 40
+- Docs: 46
 - Configs: 2
 
 Key files:
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl`
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md`
 - `.ai/brain/release_orchestrator/activation/epic4_release_prep_report.md`
 - `.ai/brain/release_orchestrator/contracts/deployment_contract.md`
 - `.ai/brain/release_orchestrator/contracts/release_goal_contract.md`
 - `.ai/brain/release_orchestrator/contracts/release_goal_contract.schema.json`
 - `.ai/brain/release_orchestrator/contracts/remote_action_contract.md`
 - `.ai/brain/release_orchestrator/evidence/pr_lifecycle_plan.schema.json`
-- `.ai/brain/release_orchestrator/evidence/release_audit_log.schema.json`
-- `.ai/brain/release_orchestrator/evidence/release_candidate_packet.schema.json`
-- `.ai/brain/release_orchestrator/evidence/release_candidate_preflight_report.schema.json`
-- `.ai/brain/release_orchestrator/evidence/remote_action_log.schema.json`
-- `.ai/brain/release_orchestrator/examples/blocked_release_example.md`
-- `.ai/brain/release_orchestrator/examples/ral3_autonomous_pr_lifecycle_example.md`
 
 ### `.ai/brain/reviews`
 

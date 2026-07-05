@@ -32,6 +32,7 @@ This directory is contracts-only. It does not execute releases, push branches, o
 | `gates/` | Release gate matrix and individual PR, merge, final certification, GitHub Release, and deployment gates. |
 | `loops/` | Future autonomous release, CI repair, rollback, and post-release learning loops. |
 | `evidence/` | JSON schemas for release candidate packets, local preflight reports, remote action logs, and release audit logs. |
+| `activation/` | Epic-specific activation setup artifacts, including release goals, autonomy profiles, stop conditions, approval records, and local release-prep evidence. |
 | `examples/` | Safe and blocked examples; examples are templates, not current project state. |
 | `validation/` | Implementation and safety checklists for future phases. |
 
@@ -40,6 +41,8 @@ This directory is contracts-only. It does not execute releases, push branches, o
 Phase 01 creates local policy and schema artifacts only. Phase 02 adds local-only release candidate preflight validation. Phase 03 adds local-only release candidate packet generation. Phase 04 adds RAL-3 Autonomous PR Lifecycle policy and a local dry-run plan generator. Phase 05 adds final local certification and Epic 4 release-prep handoff evidence. These artifacts prepare for a future Release Orchestrator but do not activate remote release behavior.
 
 The first recommended target is **Release Autonomy Level 3: Autonomous PR lifecycle**. Level 3 is a future capability and must remain bounded to branch publication, PR creation/update, CI monitoring, and scoped CI repair only when a release goal contract and autonomy profile explicitly allow those actions and all gates pass.
+
+Epic-specific activation setup lives under `activation/`. For Epic 4, `epic4_ral3_release_goal.md`, `epic4_ral3_autonomy_profile.md`, `epic4_ral3_stop_conditions.md`, and `epic4_ral3_approval_record.md` prepare the RAL-3 PR lifecycle profile only. They do not activate push, PR creation/update, merge, final certification, GitHub Release, deployment, native release, production release, branch protection changes, workflow dispatch, or secret access.
 
 ## Canonical Inputs
 
