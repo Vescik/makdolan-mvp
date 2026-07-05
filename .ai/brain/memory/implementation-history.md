@@ -3326,3 +3326,37 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
 - Follow-ups: Run a second diagnostic/fix batch or checker focused on remaining prefix-rule limitations and runtime precedence proof before RAL-3 execution.
+
+## 2026-07-05: GitHub-Only RAL-5 Command Policy Hardening
+
+- Memory ID: `memory-implementation-2026-07-05-github-only-ral5-command-policy-hardening`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added explicit prompt rules for additional unsafe PR creation variants, deployment/native commands, hosted deployment commands, and infrastructure mutation commands.
+- Changed: Extended the command-policy checker output with `broad_blocks_or_prompts`, `unmatched_dangerous_cases`, `broad_allows`, `precedence_risks`, `runtime_precedence`, and `execution_requirement`.
+- Changed: Classified unrepresentable broad command families as `ENVIRONMENT_LIMITATION` instead of treating unmatched commands as safe.
+- Why it matters: The GitHub-only autonomous release path needs exact staged command shapes, explicit negative coverage, and honest runtime limitation reporting before any RAL-3/RAL-4/RAL-5 execution prompt can be considered.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `scripts/check-release-command-policy.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/command_policy_allowlist_report.schema.json`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md`.
+- Validation: `node --check scripts/check-release-command-policy.mjs`: PASS.
+- Validation: `node scripts/check-release-command-policy.mjs --json`: PASS with warnings; 0 blockers, broad allows 0, runtime precedence not proven, unmatched dangerous cases classified as environment limitations.
+- Validation: `node --check scripts/check-github-only-release-command-policy.mjs`: PASS.
+- Validation: JSON parse for command-policy and GitHub-only release execution schemas: PASS.
+- Validation: `node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json`: PASS with implementation-time warnings; 0 blockers.
+- Validation: `node scripts/build-release-candidate-packet.mjs --epic epic-4 --json`: PASS with implementation-time warnings; 0 blockers.
+- Validation: `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json`: PASS dry-run with implementation-time warnings; 0 blockers.
+- Validation: `node scripts/check-ral4-merge-eligibility.mjs --epic epic-4 --json`: PASS command; expected `not_eligible` because no PR/check evidence exists.
+- Validation: `node scripts/check-ral6-deployment-readiness.mjs --epic epic-4 --json`: PASS command; expected blocked RAL-6 deployment readiness.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 697 files across 117 directories.
+- Validation: `git diff --check`: PASS.
+- Review: Hardening implementation only; final checker still required before remote execution.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No push, PR create/edit, merge, workflow dispatch, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
+- Follow-ups: Run full safe validation and commit this hardening, then run the GitHub-only RAL-5 command-policy checker/diagnostic before any RAL-3 staged execution.

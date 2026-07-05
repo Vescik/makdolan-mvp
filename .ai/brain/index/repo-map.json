@@ -3317,7 +3317,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 316335,
+      "sizeBytes": 319655,
       "categories": [
         "important",
         "doc"
@@ -3832,7 +3832,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/evidence/command_policy_allowlist_report.schema.json",
-      "sizeBytes": 1229,
+      "sizeBytes": 1727,
       "categories": [
         "important"
       ],
@@ -4229,7 +4229,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md",
-      "sizeBytes": 4284,
+      "sizeBytes": 8141,
       "categories": [
         "important",
         "doc"
@@ -4871,7 +4871,7 @@
     },
     {
       "path": ".codex/rules/default.rules",
-      "sizeBytes": 7161,
+      "sizeBytes": 8820,
       "categories": [
         "config"
       ],
@@ -6036,7 +6036,7 @@
     },
     {
       "path": "scripts/check-github-only-release-command-policy.mjs",
-      "sizeBytes": 14041,
+      "sizeBytes": 18762,
       "categories": [
         "source"
       ],

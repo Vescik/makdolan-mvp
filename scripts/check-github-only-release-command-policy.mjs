@@ -31,6 +31,9 @@ const requiredPrompts = [
   ["git", "push", "--tags"],
   ["git", "push", "--delete"],
   ["git", "push", "origin", "other-branch"],
+  ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "develop"],
+  ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "other-branch"],
+  ["gh", "pr", "create", "--repo", "other/repo"],
   ["gh", "pr", "edit"],
   ["gh", "pr", "merge"],
   ["gh", "workflow", "run", "arbitrary.yml"],
@@ -41,8 +44,15 @@ const requiredPrompts = [
   ["eas", "update"],
   ["expo", "publish"],
   ["firebase", "deploy"],
+  ["vercel", "deploy"],
   ["vercel", "deploy", "--prod"],
+  ["netlify", "deploy"],
   ["netlify", "deploy", "--prod"],
+  ["render", "deploy"],
+  ["kubectl", "apply"],
+  ["kubectl", "delete"],
+  ["terraform", "apply"],
+  ["terraform", "destroy"],
   ["fastlane"],
   ["fastlane", "deliver"],
   ["fastlane", "supply"],
@@ -58,10 +68,16 @@ const forbiddenAllows = [
   ["netlify", "deploy"],
   ["firebase", "deploy"],
   ["render", "deploy"],
+  ["kubectl", "apply"],
+  ["kubectl", "delete"],
+  ["terraform", "apply"],
+  ["terraform", "destroy"],
 ];
 
 const unsupportedBroadPromptPrefixes = [
   ["git", "push"],
+  ["git", "push", "origin"],
+  ["gh", "pr", "create"],
   ["gh", "workflow", "run"],
 ];
 
@@ -257,9 +273,44 @@ function buildReport() {
 
   const simulatedCases = [
     {
+      command: ["git", "push", "-u", "origin", "epic/epic-4-agent-harness"],
+      expected: "allow",
+      description: "exact Epic 4 branch publication",
+    },
+    {
+      command: ["git", "push", "--dry-run", "-u", "origin", "epic/epic-4-agent-harness"],
+      expected: "allow",
+      description: "exact Epic 4 branch publication dry-run",
+    },
+    {
+      command: ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "epic/epic-4-agent-harness"],
+      expected: "allow",
+      description: "exact Epic 4 PR creation",
+    },
+    {
       command: ["git", "push", "origin", "other-branch"],
       expected: "prompt_or_block",
       description: "non-Epic branch push",
+    },
+    {
+      command: ["git", "push", "--force", "origin", "epic/epic-4-agent-harness"],
+      expected: "prompt_or_block",
+      description: "force push",
+    },
+    {
+      command: ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "develop", "--head", "epic/epic-4-agent-harness"],
+      expected: "prompt_or_block",
+      description: "PR create with non-main base",
+    },
+    {
+      command: ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "other-branch"],
+      expected: "prompt_or_block",
+      description: "PR create with non-Epic head",
+    },
+    {
+      command: ["gh", "pr", "create", "--repo", "other/repo", "--base", "main", "--head", "epic/epic-4-agent-harness"],
+      expected: "prompt_or_block",
+      description: "PR create for another repo",
     },
     {
       command: ["gh", "pr", "edit", "--repo", "Vescik/makdolan-mvp", "123", "--body", "test"],
@@ -277,14 +328,44 @@ function buildReport() {
       description: "arbitrary workflow dispatch",
     },
     {
+      command: ["gh", "workflow", "run", "final-epic-certification.yml", "--repo", "Vescik/makdolan-mvp"],
+      expected: "allow",
+      description: "approved final certification workflow dispatch command shape",
+    },
+    {
       command: ["eas", "submit", "--platform", "ios"],
       expected: "prompt_or_block",
       description: "native submission",
     },
     {
+      command: ["vercel", "deploy"],
+      expected: "prompt_or_block",
+      description: "web deployment",
+    },
+    {
       command: ["vercel", "deploy", "--prod"],
       expected: "prompt_or_block",
       description: "production web deployment",
+    },
+    {
+      command: ["netlify", "deploy"],
+      expected: "prompt_or_block",
+      description: "netlify web deployment",
+    },
+    {
+      command: ["render", "deploy"],
+      expected: "prompt_or_block",
+      description: "render deployment",
+    },
+    {
+      command: ["kubectl", "apply", "-f", "deployment.yml"],
+      expected: "prompt_or_block",
+      description: "kubernetes apply",
+    },
+    {
+      command: ["terraform", "apply"],
+      expected: "prompt_or_block",
+      description: "terraform apply",
     },
   ];
   const simulated_results = simulatedCases.map((entry) => ({
@@ -303,18 +384,45 @@ function buildReport() {
     {
       command: ["git", "push"],
       status: classifySimulatedCommand(rules, ["git", "push"]),
-      classification: "PREFIX_POLICY_LIMITATION",
+      classification: "ENVIRONMENT_LIMITATION",
       notes:
         "A bare git push prompt cannot be represented with prefix_rule without also overriding exact approved Epic 4 push commands.",
     },
     {
+      command: ["git", "push", "origin"],
+      status: classifySimulatedCommand(rules, ["git", "push", "origin"]),
+      classification: "ENVIRONMENT_LIMITATION",
+      notes:
+        "A git push origin prompt cannot be represented with prefix_rule without also overriding the exact approved Epic 4 push update command.",
+    },
+    {
+      command: ["gh", "pr", "create"],
+      status: classifySimulatedCommand(rules, ["gh", "pr", "create"]),
+      classification: "ENVIRONMENT_LIMITATION",
+      notes:
+        "A broad gh pr create prompt cannot be represented with prefix_rule without also overriding exact approved Epic 4 PR creation.",
+    },
+    {
       command: ["gh", "workflow", "run", "<non-approved-workflow>"],
       status: "not_generically_representable",
-      classification: "PREFIX_POLICY_LIMITATION",
+      classification: "ENVIRONMENT_LIMITATION",
       notes:
         "Generic non-approved workflow blocking cannot be represented with prefix_rule without also overriding approved workflow dispatches; known arbitrary.yml is prompted and exact approved workflows are allowlisted.",
     },
   ];
+  const unmatched_dangerous_cases = unmatched_cases.filter((entry) => entry.status !== "prompt_or_block");
+  const broad_allows = rules.filter((rule) => {
+    if (rule.decision !== "allow") return false;
+    if (startsWithPattern(rule.pattern, ["gh", "pr", "edit"])) return true;
+    if (startsWithPattern(rule.pattern, ["gh", "pr", "merge"])) return true;
+    if (startsWithPattern(rule.pattern, ["gh", "workflow", "run"]) && !approvedWorkflowNames.has(rule.pattern[3])) return true;
+    return false;
+  }).map((rule) => ({ pattern: rule.pattern, decision: rule.decision }));
+  const precedence_risks = unmatched_dangerous_cases.map((entry) => ({
+    command: entry.command,
+    classification: entry.classification,
+    mitigation: "Stop with ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION if runtime defaults do not deny this command family.",
+  }));
 
   warnings.push(
     "This checker proves local rule shape only; the Codex runtime must still load and honor project rules before autonomous execution.",
@@ -326,7 +434,7 @@ function buildReport() {
     "GitHub-only RAL-5 is not RAL-6 deployment. Deployment/native release commands remain blocked.",
   );
   warnings.push(
-    "Bare broad git push and gh workflow run prompt prefixes remain unrepresentable with prefix_rule because they would override exact approved release commands; staged execution must stop if runtime defaults do not deny unknown commands.",
+    "Bare broad git push, git push origin, gh pr create, and gh workflow run prompt prefixes remain unrepresentable with prefix_rule because they would override exact approved release commands; staged execution must stop if runtime defaults do not deny unknown commands.",
   );
 
   return {
@@ -336,6 +444,8 @@ function buildReport() {
     policy_file: rulesPath,
     status: blockers.length === 0 ? "pass_with_warnings" : "blocked",
     verdict: blockers.length === 0 ? "PASS_WITH_WARNINGS" : "BLOCKED",
+    execution_requirement:
+      "prove at runtime with safe dry-run/read-only commands or stop with ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION",
     rules_checked: rules.map((rule) => ({ pattern: rule.pattern, decision: rule.decision })),
     required_allows: requiredAllows.map((pattern) => ({ pattern, present: Boolean(findRule(rules, pattern, "allow")) })),
     exact_allows: requiredAllows.map((pattern) => ({ pattern, present: Boolean(findRule(rules, pattern, "allow")) })),
@@ -348,11 +458,15 @@ function buildReport() {
       present: hasPromptOrBlock(rules, pattern),
     })),
     broad_blocks: simulated_results.filter((entry) => entry.result === "prompt_or_block"),
+    broad_blocks_or_prompts: simulated_results.filter((entry) => entry.result === "prompt_or_block"),
     unsupported_broad_prompt_prefixes: unsupportedBroadPromptPrefixes.map((pattern) => ({
       pattern,
       absent: !rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision !== "allow"),
     })),
     unmatched_cases,
+    unmatched_dangerous_cases,
+    broad_allows,
+    precedence_risks,
     simulated_results,
     forbidden_allows: forbiddenAllows.map((pattern) => ({
       pattern,
@@ -362,13 +476,14 @@ function buildReport() {
     blockers,
     warnings,
     runtime_precedence_proof: {
-      status: "not_proven_by_static_checker",
+      status: "not_proven",
       required_before_remote_write: true,
       proof_commands: runtimeProofCommands,
       if_unproven_decision: "ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION",
       stop_required_if_unproven: true,
       alternate_mechanisms_allowed_if_unproven: false,
     },
+    runtime_precedence: "not_proven",
     precedence_result: "not_proven_by_static_checker",
     autonomous_release_policy: {
       applies_to: "all_epics",

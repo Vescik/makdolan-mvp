@@ -103,6 +103,24 @@ prefix_rule(
 )
 
 prefix_rule(
+  pattern = ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "develop"],
+  decision = "prompt",
+  justification = "PR creation is allowed only from epic/epic-4-agent-harness to main."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "other-branch"],
+  decision = "prompt",
+  justification = "PR creation is allowed only for the Epic 4 source branch."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "create", "--repo", "other/repo"],
+  decision = "prompt",
+  justification = "PR creation is authorized only for Vescik/makdolan-mvp under this profile."
+)
+
+prefix_rule(
   pattern = ["gh", "pr", "edit"],
   decision = "prompt",
   justification = "PR edit remains blocked until the exact Epic 4 PR identity is recorded and separately allowlisted."
@@ -193,15 +211,57 @@ prefix_rule(
 )
 
 prefix_rule(
+  pattern = ["vercel", "deploy"],
+  decision = "prompt",
+  justification = "Web deployment is RAL-6 and remains blocked."
+)
+
+prefix_rule(
   pattern = ["vercel", "deploy", "--prod"],
   decision = "prompt",
   justification = "Production deployment is RAL-6 and remains blocked."
 )
 
 prefix_rule(
+  pattern = ["netlify", "deploy"],
+  decision = "prompt",
+  justification = "Web deployment is RAL-6 and remains blocked."
+)
+
+prefix_rule(
   pattern = ["netlify", "deploy", "--prod"],
   decision = "prompt",
   justification = "Production deployment is RAL-6 and remains blocked."
+)
+
+prefix_rule(
+  pattern = ["render", "deploy"],
+  decision = "prompt",
+  justification = "Hosted deployment is RAL-6 and remains blocked."
+)
+
+prefix_rule(
+  pattern = ["kubectl", "apply"],
+  decision = "prompt",
+  justification = "Infrastructure deployment is RAL-6 and remains blocked."
+)
+
+prefix_rule(
+  pattern = ["kubectl", "delete"],
+  decision = "prompt",
+  justification = "Infrastructure mutation is RAL-6 and remains blocked."
+)
+
+prefix_rule(
+  pattern = ["terraform", "apply"],
+  decision = "prompt",
+  justification = "Infrastructure mutation is RAL-6 and remains blocked."
+)
+
+prefix_rule(
+  pattern = ["terraform", "destroy"],
+  decision = "prompt",
+  justification = "Infrastructure destruction is RAL-6 and remains blocked."
 )
 
 prefix_rule(
