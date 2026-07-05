@@ -394,6 +394,14 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/autonomy/discover_to_plan_flow.schema.json",
+      "sizeBytes": 1761,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/autonomy/discovery_classification.schema.json",
       "sizeBytes": 4008,
       "categories": [
@@ -447,6 +455,15 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_discover_to_plan_delegation_flow.md",
+      "sizeBytes": 7684,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md",
       "sizeBytes": 5326,
       "categories": [
@@ -476,6 +493,24 @@
     {
       "path": ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
       "sizeBytes": 9384,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_main_agent_delegation_decision_rules.md",
+      "sizeBytes": 7765,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_main_agent_discover_to_plan_behavior.md",
+      "sizeBytes": 13245,
       "categories": [
         "important",
         "doc"
@@ -533,6 +568,14 @@
       "categories": [
         "important",
         "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/main_agent_delegation_decision_rules.schema.json",
+      "sizeBytes": 2467,
+      "categories": [
+        "important"
       ],
       "module": ".ai/brain/agent_harness"
     },
@@ -3922,7 +3965,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 372308,
+      "sizeBytes": 377649,
       "categories": [
         "important",
         "doc"
@@ -7526,22 +7569,27 @@
       "name": ".ai/brain/agent_harness",
       "files": [
         ".ai/brain/agent_harness/autonomy/delegation_decision_record.schema.json",
+        ".ai/brain/agent_harness/autonomy/discover_to_plan_flow.schema.json",
         ".ai/brain/agent_harness/autonomy/discovery_classification.schema.json",
         ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
         ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
         ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
         ".ai/brain/agent_harness/autonomy/epic6_delegation_decision_record_template.md",
         ".ai/brain/agent_harness/autonomy/epic6_delegation_decision_record.md",
+        ".ai/brain/agent_harness/autonomy/epic6_discover_to_plan_delegation_flow.md",
         ".ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md",
         ".ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md",
         ".ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
+        ".ai/brain/agent_harness/autonomy/epic6_main_agent_delegation_decision_rules.md",
+        ".ai/brain/agent_harness/autonomy/epic6_main_agent_discover_to_plan_behavior.md",
         ".ai/brain/agent_harness/autonomy/epic6_plan_stage_delegation_section.md",
         ".ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md",
         ".ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md",
         ".ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_output_contract.md",
         ".ai/brain/agent_harness/autonomy/epic6_subagent_trigger_to_agent_map.md",
+        ".ai/brain/agent_harness/autonomy/main_agent_delegation_decision_rules.schema.json",
         ".ai/brain/agent_harness/autonomy/plan_delegation_section.schema.json",
         ".ai/brain/agent_harness/autonomy/subagent_need_assessment.schema.json",
         ".ai/brain/agent_harness/autonomy/subagent_trigger_map.schema.json",
@@ -7653,10 +7701,13 @@
         ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
         ".ai/brain/agent_harness/autonomy/epic6_delegation_decision_record_template.md",
         ".ai/brain/agent_harness/autonomy/epic6_delegation_decision_record.md",
+        ".ai/brain/agent_harness/autonomy/epic6_discover_to_plan_delegation_flow.md",
         ".ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md",
         ".ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md",
         ".ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
+        ".ai/brain/agent_harness/autonomy/epic6_main_agent_delegation_decision_rules.md",
+        ".ai/brain/agent_harness/autonomy/epic6_main_agent_discover_to_plan_behavior.md",
         ".ai/brain/agent_harness/autonomy/epic6_plan_stage_delegation_section.md",
         ".ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md",

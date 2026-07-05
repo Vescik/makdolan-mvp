@@ -3846,3 +3846,45 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No uncontrolled runtime behavior, actual subagent invocation, child subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, remote retrieval, workflow modification, or multi-repo write occurred.
 - Follow-ups: Run a D2P Checker gate over the reasoning policy, classification model, assessment matrix, delegation decision record, and Plan-stage section before relying on the bundle for higher-authority automation.
+
+## 2026-07-06: Epic 6 Supplemental D2P Main-Agent Runtime Behavior
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-main-agent-runtime-behavior`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Codex main-agent Discover to Plan behavior expectations requiring automatic subagent reasoning without explicit user subagent instructions.
+- Changed: Added the Discover to Plan Delegation Flow with the required sequence: receive task, enter Discover, classify task, perform Subagent Need Assessment, check authority, check registry/capability map, check budget, decide invocation mode, create Delegation Decision Record, and enter Plan with delegation section.
+- Changed: Added main-agent delegation decision rules for assessment statuses, authority handling, registry/capability fit, budget handling, Governance/Risk review, Developer/Creator use, dangerous capability stops, audit behavior, and stop behavior.
+- Changed: Added schema-only local scaffolds for Discover to Plan delegation flow and main-agent delegation decision rules.
+- Why it matters: Future Plans must now follow a clear main-agent behavior contract that reasons about subagents automatically, creates/includes a Delegation Decision Record before Plan finalization, and uses authority to determine recommendation versus invocation.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_main_agent_discover_to_plan_behavior.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discover_to_plan_delegation_flow.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_main_agent_delegation_decision_rules.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/discover_to_plan_flow.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/main_agent_delegation_decision_rules.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_plan_stage_delegation_section.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_delegation_budget_manager.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_output_merge_model.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md`.
+- Validation: `node -e "..."` JSON parse check for `discover_to_plan_flow.schema.json` and `main_agent_delegation_decision_rules.schema.json`: PASS before full diff gate.
+- Validation: `rg -n ... epic6_main_agent_discover_to_plan_behavior.md epic6_discover_to_plan_delegation_flow.md epic6_main_agent_delegation_decision_rules.md`: PASS, required sequence, behavior by status, authority handling, task-specific handling, child handling, Governance/Risk handling, dangerous capability stops, audit behavior, and stop behavior present.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before full diff gate.
+- Validation: `npm run brain:index`: PASS, indexed 828 files across 124 directories before full diff gate.
+- Validation: `git diff --check`: PASS before full diff gate.
+- Validation: `bash scripts/diff-gate.sh`: initial run failed only on untracked-file EOF blank-line hygiene in four new files; after mechanical EOF normalization, rerun PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `MIP-E6-SUPP-D2P-MAIN-AGENT-RUNTIME-BEHAVIOR-001`, D2P subagent reasoning policy, Discovery Intake Classification Model, Subagent Need Assessment Matrix, Delegation Decision Record, Plan-stage delegation section, authority levels, recursive delegation policy, subagent execution layer, registry, capability map, budget manager, output merge model, and agent output contracts.
+- Supersedes: D2P behavior being implied only through separate classifier, assessment, decision-record, and Plan-section artifacts.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, child subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, remote retrieval, workflow modification, or multi-repo write occurred.
+- Follow-ups: Run the recommended D2P Checker gate over the reasoning policy, classification model, assessment matrix, decision record, Plan-stage section, and main-agent behavior artifacts.

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/agent_harness/autonomy/discover_to_plan_flow.schema.json",
+  "title": "Epic 6 Discover To Plan Delegation Flow",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "flow_id",
+    "task_id",
+    "stages",
+    "authority_gate",
+    "delegation_decision_record_required",
+    "plan_delegation_section_required",
+    "non_authorization"
+  ],
+  "properties": {
+    "flow_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "stages": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["order", "stage", "required_output"],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1 },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "receive-task",
+              "enter-discover",
+              "classify-task",
+              "perform-subagent-need-assessment",
+              "check-authority-level",
+              "check-registry-capability-map",
+              "check-delegation-budget",
+              "decide-invocation-mode",
+              "create-delegation-decision-record",
+              "enter-plan-with-delegation-section"
+            ]
+          },
+          "required_output": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "authority_gate": { "type": "string", "minLength": 1 },
+    "delegation_decision_record_required": { "type": "boolean", "const": true },
+    "plan_delegation_section_required": { "type": "boolean", "const": true },
+    "non_authorization": { "type": "string", "minLength": 1 }
+  }
+}

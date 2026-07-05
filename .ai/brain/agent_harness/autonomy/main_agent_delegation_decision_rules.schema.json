@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/agent_harness/autonomy/main_agent_delegation_decision_rules.schema.json",
+  "title": "Epic 6 Main-Agent Delegation Decision Rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ruleset_id",
+    "assessment_status",
+    "invocation_mode",
+    "current_authority_level",
+    "required_authority_level",
+    "authority_blockers",
+    "registry_capability_result",
+    "budget_result",
+    "child_subagent_result",
+    "governance_review_required",
+    "stop_conditions",
+    "final_decision"
+  ],
+  "properties": {
+    "ruleset_id": { "type": "string", "minLength": 1 },
+    "assessment_status": {
+      "type": "string",
+      "enum": [
+        "not-needed",
+        "optional",
+        "recommended",
+        "required",
+        "blocked-by-authority",
+        "blocked-by-missing-registry-capability",
+        "blocked-by-risk"
+      ]
+    },
+    "invocation_mode": {
+      "type": "string",
+      "enum": [
+        "none",
+        "recommendation-only",
+        "plan-only",
+        "dry-run-routing",
+        "manual-invocation",
+        "automatic-invocation-under-authority",
+        "blocked"
+      ]
+    },
+    "current_authority_level": {
+      "type": "string",
+      "pattern": "^L(0|1|2|3|4|5|6|7|8|9|10|11|12)(-.+)?$"
+    },
+    "required_authority_level": {
+      "type": "string",
+      "pattern": "^L(0|1|2|3|4|5|6|7|8|9|10|11|12)(-.+)?$"
+    },
+    "authority_blockers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "registry_capability_result": {
+      "type": "string",
+      "enum": ["fit", "missing", "future-gated", "blocked"]
+    },
+    "budget_result": {
+      "type": "string",
+      "enum": ["not-needed", "reserved", "denied", "blocked"]
+    },
+    "child_subagent_result": {
+      "type": "string",
+      "enum": ["not-considered", "recommendation-only", "allowed-with-authority", "blocked"]
+    },
+    "governance_review_required": { "type": "boolean" },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "final_decision": {
+      "type": "string",
+      "enum": [
+        "continue-direct-plan",
+        "include-optional-delegation-note",
+        "include-delegation-plan",
+        "require-review-before-plan",
+        "block-or-narrow-plan",
+        "invoke-only-if-authorized"
+      ]
+    }
+  }
+}

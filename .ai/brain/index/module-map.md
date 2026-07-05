@@ -58,25 +58,25 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 119
+- Files: 124
 - Source: 0
 - Tests: 0
-- Docs: 103
+- Docs: 106
 - Configs: 10
 
 Key files:
 - `.ai/brain/agent_harness/autonomy/delegation_decision_record.schema.json`
+- `.ai/brain/agent_harness/autonomy/discover_to_plan_flow.schema.json`
 - `.ai/brain/agent_harness/autonomy/discovery_classification.schema.json`
 - `.ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md`
 - `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`
 - `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`
 - `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record_template.md`
 - `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record.md`
+- `.ai/brain/agent_harness/autonomy/epic6_discover_to_plan_delegation_flow.md`
 - `.ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md`
 - `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`
 - `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`
-- `.ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md`
-- `.ai/brain/agent_harness/autonomy/epic6_plan_stage_delegation_section.md`
 
 ### `.ai/brain/agent-start.md`
 
