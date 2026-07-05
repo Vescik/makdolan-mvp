@@ -284,10 +284,10 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 90
+- Files: 91
 - Source: 0
 - Tests: 0
-- Docs: 78
+- Docs: 79
 - Configs: 2
 
 Key files:
@@ -295,6 +295,7 @@ Key files:
 - `.ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_github_only_ral5_autonomy_profile.md`
 - `.ai/brain/release_orchestrator/activation/epic4_github_only_release_execution_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_github_release_execution_readiness_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_github_release_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md`
@@ -302,7 +303,6 @@ Key files:
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md`
-- `.ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md`
 
 ### `.ai/brain/reviews`
 
