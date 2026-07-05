@@ -143,7 +143,7 @@ Before any later remote action, the execution prompt must confirm the remote act
 Reserved path:
 
 ```text
-.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.md
+.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl
 ```
 
 Every future remote action log entry must include:

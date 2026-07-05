@@ -284,13 +284,17 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 58
+- Files: 78
 - Source: 0
 - Tests: 0
-- Docs: 50
+- Docs: 68
 - Configs: 2
 
 Key files:
+- `.ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_github_release_report.md`
+- `.ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_final_local_preflight_report.md`
@@ -299,10 +303,6 @@ Key files:
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_release_goal.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md`
-- `.ai/brain/release_orchestrator/activation/epic4_release_prep_report.md`
-- `.ai/brain/release_orchestrator/contracts/deployment_contract.md`
-- `.ai/brain/release_orchestrator/contracts/release_goal_contract.md`
-- `.ai/brain/release_orchestrator/contracts/release_goal_contract.schema.json`
 
 ### `.ai/brain/reviews`
 
@@ -962,8 +962,8 @@ Key files:
 
 ### `scripts`
 
-- Files: 16
-- Source: 8
+- Files: 18
+- Source: 10
 - Tests: 0
 - Docs: 0
 - Configs: 0
@@ -973,14 +973,14 @@ Key files:
 - `scripts/build-release-candidate-packet.mjs`
 - `scripts/check-epic-publication-readiness.mjs`
 - `scripts/check-phase-certificate.sh`
+- `scripts/check-ral4-merge-eligibility.mjs`
+- `scripts/check-ral6-deployment-readiness.mjs`
 - `scripts/check-release-candidate-preflight.mjs`
 - `scripts/codex-loop.sh`
 - `scripts/collect-context.sh`
 - `scripts/diff-gate.sh`
 - `scripts/hooks/pre-push`
 - `scripts/install-hooks.sh`
-- `scripts/lint-workflows.mjs`
-- `scripts/plan-ral3-pr-lifecycle.mjs`
 
 ### `src/domain/recommendations`
 

@@ -29,7 +29,7 @@
 | autonomy_profile | `.ai/brain/release_orchestrator/activation/epic4_ral3_autonomy_profile.md` |
 | stop_conditions | `.ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md` |
 | approval_record | `.ai/brain/release_orchestrator/activation/epic4_ral3_approval_record.md` |
-| planned_remote_action_log_path | `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.md` |
+| planned_remote_action_log_path | `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl` |
 
 ## Current Authorization Status
 

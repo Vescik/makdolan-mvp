@@ -3118,3 +3118,56 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No remote actions, push, PR open/update, merge, deployment, GitHub Release, final workflow dispatch, final certificate storage, secret access, `.env.local` read, scheduled/background automation, worktrees, MCP, embeddings, vector DB, external service behavior, app runtime behavior, dependencies, or git history were changed.
 - Follow-ups: Run `MIP-RO-RAL3-ACTIVATION-PHASE-02-CHECKER`.
+
+## 2026-07-05: Epic 4 Blocked Release Learning Packet
+
+- Memory ID: `memory-implementation-2026-07-05-epic4-blocked-release-learning-packet`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added an Epic 4 Release Orchestrator learning packet that records the actual blocked release path instead of claiming post-release completion.
+- Changed: Captured that RAL-3 remote write was blocked by the local execution environment, RAL-4 merge was blocked because no PR/check/review evidence existed, final certification/storage were blocked by missing merge/artifact evidence, and GitHub Release was blocked by the missing final certificate on `main`.
+- Why it matters: Future release automation and Epic 5 planning must treat this as blocked-release learning, not as a completed post-release retrospective.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_post_release_learning_packet.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_github_release_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_final_cert_dispatch_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_final_cert_storage_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral4_merge_execution_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl`.
+- Validation: `git diff --check`: PASS during learning packet task.
+- Validation: `npm run brain:health`: PASS during learning packet task, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS during learning packet task, indexed 676 files across 117 directories.
+- Review: learning-only update; no separate checker run yet.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No GitHub Release was created, no tag was created, no deployment occurred, no production/native release occurred, no final certificate or `certification_run_id` was invented, no certificate storage branch or PR was created, no workflow was dispatched, no secrets were accessed, and no app runtime behavior changed.
+- Follow-ups: Resolve RAL-3 PR lifecycle publication first, then proceed through RAL-4 merge, final certification, certificate storage, GitHub Release, and true post-release learning only when each gate passes.
+
+## 2026-07-05: RAL-6 Deployment Track Phase 01
+
+- Memory ID: `memory-implementation-2026-07-05-ral6-deployment-track-phase01`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Added RAL-6 deployment track policy, Epic 4 deployment autonomy profile, environment inventory, deployment readiness schema, dry-run readiness checker, example output, and validation report.
+- Changed: Expanded deployment contract, deployment gate, and release autonomy levels with RAL-6 deployment sublevels while keeping execution blocked.
+- Why it matters: Future deployment automation now has a bounded local-only planning foundation that records missing preview, staging, production, monitoring, rollback, incident, and native-release evidence without enabling deployment.
+- Source evidence: `.ai/brain/release_orchestrator/policies/ral6_deployment_track_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md`.
+- Source evidence: `.ai/brain/release_orchestrator/evidence/deployment_readiness_report.schema.json`.
+- Source evidence: `scripts/check-ral6-deployment-readiness.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/ral6_deployment_track_phase01_report.md`.
+- Validation: `node --check scripts/check-ral6-deployment-readiness.mjs`: PASS.
+- Validation: `node scripts/check-ral6-deployment-readiness.mjs --epic epic-4 --json`: PASS with `RAL-6-D0`, `dry_run=true`, `deployment_ready=false`, `remote_actions_performed=false`, `secrets_accessed=false`, and 17 blockers.
+- Validation: `npm run release:deployment-readiness -- --epic epic-4 --json`: PASS with the same blocked local dry-run report.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 683 files across 117 directories.
+- Validation: `git diff --check`: PASS.
+- Review: Phase 01 checker required next; current work is local policy/tooling only and does not authorize deployment.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No deployment, production/native release, provider config, workflow dispatch, GitHub Release, tag creation, final certificate storage, secret access, `.env.local` read, push, PR update, merge, branch protection change, dependency change, app runtime behavior, or production data action occurred.
+- Follow-ups: Run `MIP-RO-RAL6-DEPLOYMENT-TRACK-PHASE-01-CHECKER`.

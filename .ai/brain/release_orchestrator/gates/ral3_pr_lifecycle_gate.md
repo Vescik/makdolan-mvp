@@ -62,6 +62,12 @@ The gate fails when any pass criterion is not met or when:
 
 During Phase 04, missing future execution prerequisites such as the real approval profile are recorded as `required_before_execution`, not as dry-run blockers, as long as the plan clearly marks all remote actions as `planned` and `executed: false`.
 
+## Release Artifact Lifecycle Classification
+
+Use `.ai/brain/release_orchestrator/policies/release_artifact_lifecycle_policy.md` for future release artifact status.
+
+During `ral3_pr_lifecycle`, the absence of final certification artifacts, `certification_run_id`, `final-release-certificate.json`, `codex/<epic>-final-certificate` branches, certificate-only PRs, and epic-on-`origin/main` evidence is not a RAL-3 blocker by itself. These are expected future or post-merge artifacts and must remain visible as warnings/classifications for later gates.
+
 ## Gate Output
 
 Gate output must include:

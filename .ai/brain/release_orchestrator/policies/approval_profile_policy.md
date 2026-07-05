@@ -46,6 +46,8 @@ Merge, final certification dispatch, final certificate storage, GitHub Release, 
 
 RAL-3 design availability does not activate RAL-3 execution. A future RAL-3 run requires a separate approved release goal contract, a human-approved RAL-3 approval profile, final local preflight, a current gate pass, clean publication state, explicit execution prompt, and remote action logging. The approval profile must name allowed actions by exact operation; broad phrases such as "release prep approved" or "ready for release prep" are insufficient.
 
+Approval profiles must not reinterpret missing future release artifacts as current-stage approval. Use `.ai/brain/release_orchestrator/policies/release_artifact_lifecycle_policy.md` to classify expected future artifacts, post-merge artifacts, and current blockers before deciding whether a requested action is inside the profile.
+
 ## Approval Modes
 
 Approval may be granted at three different levels:

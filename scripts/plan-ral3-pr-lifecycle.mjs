@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
+const lifecycleStage = "ral3_pr_lifecycle";
 
 function usage() {
   console.log(`Usage:
@@ -178,6 +179,83 @@ function ciRepairBoundaries() {
   };
 }
 
+function releaseArtifactClassifications(epicId) {
+  return [
+    {
+      artifact: "final_certification_artifact",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_dry_run",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Produced after merge by final certification; not required for RAL-3 PR lifecycle."],
+    },
+    {
+      artifact: "certification_run_id",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_dry_run",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Created by final certification dispatch; not required for RAL-3 PR lifecycle."],
+    },
+    {
+      artifact: "final-release-certificate.json",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "absent_expected_or_not_assessed",
+      is_blocker: false,
+      required_at_stage: "github_release",
+      notes: [`docs/epics/${epicId}/certificates/final-release-certificate.json belongs to post-merge final certification/storage and GitHub Release gates.`],
+    },
+    {
+      artifact: "codex/<epic>-final-certificate remote branch",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_dry_run",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Created only by the approved certificate storage path after final certification evidence exists."],
+    },
+    {
+      artifact: "certificate-only PR",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_dry_run",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Created only by the approved certificate storage path after final certification evidence exists."],
+    },
+    {
+      artifact: "epic merged to origin/main",
+      lifecycle_stage: lifecycleStage,
+      classification: "POST_MERGE_GATE_ARTIFACT",
+      current_status: "not_expected_yet",
+      is_blocker: false,
+      required_at_stage: "post_merge_final_certification",
+      notes: ["RAL-3 prepares and manages the PR lifecycle before merge; epic-on-main evidence is not required yet."],
+    },
+    {
+      artifact: "GitHub Release tag",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_dry_run",
+      is_blocker: false,
+      required_at_stage: "github_release",
+      notes: ["Created only by the GitHub Release workflow after final certificate storage."],
+    },
+    {
+      artifact: "deployment evidence",
+      lifecycle_stage: lifecycleStage,
+      classification: "NOT_APPLICABLE",
+      current_status: "not_assessed",
+      is_blocker: false,
+      required_at_stage: "deployment",
+      notes: ["Deployment is outside RAL-3 PR lifecycle."],
+    },
+  ];
+}
+
 function plannedActions() {
   return [
     {
@@ -316,6 +394,7 @@ function buildPlan(args) {
       plan_id: `ral3-pr-lifecycle-plan-${args.epicId}-${currentHead}`,
       generated_at: new Date().toISOString(),
       epic_id: args.epicId,
+      lifecycle_stage: lifecycleStage,
       ral: "RAL-3",
       dry_run: true,
       source_packet: {
@@ -358,6 +437,7 @@ function buildPlan(args) {
           notes: ["Release candidate packet is unavailable."],
         },
       },
+      artifact_classifications: releaseArtifactClassifications(args.epicId),
       blockers,
       warnings: [],
       remote_actions_executed: false,
@@ -390,6 +470,7 @@ function buildPlan(args) {
     plan_id: `ral3-pr-lifecycle-plan-${args.epicId}-${currentHead}`,
     generated_at: new Date().toISOString(),
     epic_id: packet.epic_id,
+    lifecycle_stage: lifecycleStage,
     ral: "RAL-3",
     dry_run: true,
     source_packet: {
@@ -414,6 +495,7 @@ function buildPlan(args) {
     forbidden_actions: forbidden,
     approval_requirements: approvalRequirements(packet),
     readiness_boundaries: packet.readiness_boundaries,
+    artifact_classifications: releaseArtifactClassifications(args.epicId),
     blockers: allBlockers,
     warnings,
     remote_actions_executed: false,

@@ -21,6 +21,8 @@
     "release:preflight": "node scripts/check-release-candidate-preflight.mjs",
     "release:candidate": "node scripts/build-release-candidate-packet.mjs",
     "release:pr-plan": "node scripts/plan-ral3-pr-lifecycle.mjs",
+    "release:merge-eligibility": "node scripts/check-ral4-merge-eligibility.mjs",
+    "release:deployment-readiness": "node scripts/check-ral6-deployment-readiness.mjs",
     "brain:context": "node .ai/brain/scripts/create-context-pack.mjs",
     "brain:index": "node .ai/brain/scripts/create-repo-index.mjs",
     "brain:search": "node .ai/brain/scripts/search-brain.mjs",

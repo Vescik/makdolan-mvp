@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/release_orchestrator/evidence/merge_eligibility_report.schema.json",
+  "title": "Merge Eligibility Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_id",
+    "generated_at",
+    "epic_id",
+    "lifecycle_stage",
+    "ral",
+    "dry_run",
+    "source_branch",
+    "target_branch",
+    "pr",
+    "local_evidence",
+    "branch_protection",
+    "required_checks",
+    "remote_codex_gate",
+    "review_evidence",
+    "artifact_classifications",
+    "eligibility",
+    "blockers",
+    "warnings",
+    "forbidden_actions",
+    "remote_actions_performed",
+    "secrets_accessed"
+  ],
+  "properties": {
+    "report_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "lifecycle_stage": { "type": "string", "const": "ral4_merge_gate" },
+    "ral": { "type": "string", "const": "RAL-4" },
+    "dry_run": { "type": "boolean", "const": true },
+    "source_branch": { "type": "string" },
+    "target_branch": { "type": "string" },
+    "pr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "status", "number", "url", "source_branch", "target_branch", "state", "is_draft", "merge_state_status", "notes"],
+      "properties": {
+        "input": { "type": ["string", "null"] },
+        "status": { "type": "string" },
+        "number": { "type": ["integer", "null"] },
+        "url": { "type": ["string", "null"] },
+        "source_branch": { "type": ["string", "null"] },
+        "target_branch": { "type": ["string", "null"] },
+        "state": { "type": ["string", "null"] },
+        "is_draft": { "type": ["boolean", "null"] },
+        "merge_state_status": { "type": ["string", "null"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "local_evidence": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status", "blocker_count", "warning_count", "notes"],
+      "properties": {
+        "status": { "type": "string" },
+        "blocker_count": { "type": "integer", "minimum": 0 },
+        "warning_count": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "branch_protection": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status", "required_contexts", "requires_reviews", "notes"],
+      "properties": {
+        "status": { "type": "string" },
+        "required_contexts": { "type": "array", "items": { "type": "string" } },
+        "requires_reviews": { "type": ["boolean", "null"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "required_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status", "conclusion", "matched", "notes"],
+        "properties": {
+          "name": { "type": "string" },
+          "status": { "type": ["string", "null"] },
+          "conclusion": { "type": ["string", "null"] },
+          "matched": { "type": "boolean" },
+          "notes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "remote_codex_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "required", "notes"],
+      "properties": {
+        "status": { "type": "string" },
+        "required": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "review_evidence": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status", "review_decision", "notes"],
+      "properties": {
+        "status": { "type": "string" },
+        "review_decision": { "type": ["string", "null"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "artifact_classifications": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifactClassification" },
+      "minItems": 1
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "merge_eligible", "reason"],
+      "properties": {
+        "status": { "type": "string", "enum": ["eligible", "not_eligible", "not_proven"] },
+        "merge_eligible": { "type": "boolean" },
+        "reason": { "type": "string" }
+      }
+    },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "forbidden_actions": { "type": "array", "items": { "type": "string" } },
+    "remote_actions_performed": { "type": "boolean", "const": false },
+    "secrets_accessed": { "type": "boolean", "const": false }
+  },
+  "$defs": {
+    "artifactClassification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact",
+        "lifecycle_stage",
+        "classification",
+        "current_status",
+        "is_blocker",
+        "required_at_stage",
+        "notes"
+      ],
+      "properties": {
+        "artifact": { "type": "string", "minLength": 1 },
+        "lifecycle_stage": { "type": "string", "minLength": 1 },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "REQUIRED_NOW",
+            "EXPECTED_FUTURE_ARTIFACT",
+            "POST_MERGE_GATE_ARTIFACT",
+            "NOT_APPLICABLE",
+            "BLOCKER_FOR_CURRENT_STAGE",
+            "BLOCKER_FOR_LATER_STAGE",
+            "UNKNOWN_REQUIRES_REVIEW"
+          ]
+        },
+        "current_status": { "type": "string", "minLength": 1 },
+        "is_blocker": { "type": "boolean" },
+        "required_at_stage": { "type": "string", "minLength": 1 },
+        "notes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    }
+  }
+}

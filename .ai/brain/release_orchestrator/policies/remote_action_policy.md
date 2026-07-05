@@ -30,6 +30,8 @@ Remote actions are forbidden unless all of these are true:
 
 Local warning hardening does not grant remote action authority. Warnings classified as `expected_pre_release_limitation`, `gated_future_step`, or `deferred_to_deployment_track` may support release-prep planning, but they remain blockers if the requested action would publish, open or update a PR, merge, dispatch final certification, store a final certificate, create a GitHub Release, deploy, access secrets, or otherwise exceed the approved autonomy profile.
 
+Release artifact lifecycle classifications are defined in `.ai/brain/release_orchestrator/policies/release_artifact_lifecycle_policy.md`. Missing future artifacts such as final certification artifacts, `certification_run_id`, final certificates, final-certificate branches, certificate-only PRs, or epic-on-main evidence do not grant remote action authority and must not be hidden. They are blockers only when the current lifecycle stage requires them.
+
 ## Remote Actions
 
 | Remote action | Minimum level | Required gate |

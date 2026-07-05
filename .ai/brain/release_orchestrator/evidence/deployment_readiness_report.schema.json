@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/release_orchestrator/evidence/deployment_readiness_report.schema.json",
+  "title": "Deployment Readiness Report",
+  "description": "Local-only dry-run report for RAL-6 deployment readiness. It must not deploy, access secrets, dispatch workflows, or claim production/native readiness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_id",
+    "generated_at",
+    "epic_id",
+    "lifecycle_stage",
+    "ral",
+    "dry_run",
+    "deployment_ready",
+    "source_branch",
+    "target_branch",
+    "target_version",
+    "release_state",
+    "environment_matrix",
+    "provider_config_scan",
+    "requirements",
+    "blockers",
+    "warnings",
+    "forbidden_actions",
+    "remote_actions_performed",
+    "secrets_accessed"
+  ],
+  "properties": {
+    "report_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "lifecycle_stage": { "type": "string", "const": "deployment" },
+    "ral": { "type": "string", "const": "RAL-6-D0" },
+    "dry_run": { "type": "boolean", "const": true },
+    "deployment_ready": { "type": "boolean", "const": false },
+    "source_branch": { "type": ["string", "null"] },
+    "target_branch": { "type": "string" },
+    "target_version": { "type": "string" },
+    "release_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "final_certificate", "github_release", "notes"],
+      "properties": {
+        "status": { "type": "string" },
+        "final_certificate": { "type": "string" },
+        "github_release": { "type": "string" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "environment_matrix": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/environmentEntry" },
+      "minItems": 1
+    },
+    "provider_config_scan": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/providerConfig" }
+    },
+    "requirements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/requirement" },
+      "minItems": 1
+    },
+    "blockers": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "forbidden_actions": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "remote_actions_performed": { "type": "boolean", "const": false },
+    "secrets_accessed": { "type": "boolean", "const": false }
+  },
+  "$defs": {
+    "environmentEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment", "status", "owner", "evidence", "readiness"],
+      "properties": {
+        "environment": { "type": "string" },
+        "status": { "type": "string", "enum": ["present_local_only", "present_ci_only", "missing", "blocked"] },
+        "owner": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "readiness": { "type": "string" }
+      }
+    },
+    "providerConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "status", "purpose"],
+      "properties": {
+        "path": { "type": "string" },
+        "status": { "type": "string", "enum": ["present", "missing"] },
+        "purpose": { "type": "string" }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "evidence"],
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["pass", "missing", "blocked", "not_applicable"] },
+        "evidence": { "type": "string" }
+      }
+    }
+  }
+}

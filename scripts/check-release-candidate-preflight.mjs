@@ -9,6 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const phasePattern = /^phase-[0-9][0-9](?:-[0-9]+)?$/;
 const phaseCertificatePattern = /^phase-[0-9][0-9](?:-[0-9]+)?-certificate\.json$/;
+const lifecycleStage = "local_release_prep";
 
 function usage() {
   console.log(`Usage:
@@ -327,6 +328,84 @@ function buildReadinessBoundaries({ localStatus, finalCertificateStatus }) {
   };
 }
 
+function releaseArtifactClassifications({ epicId, finalCertificateExists }) {
+  const finalCertificatePath = `docs/epics/${epicId}/certificates/final-release-certificate.json`;
+  return [
+    {
+      artifact: "final_certification_artifact",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Produced by post-merge final certification; not required for local release prep."],
+    },
+    {
+      artifact: "certification_run_id",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Created by the final certification workflow run; not required for local release prep."],
+    },
+    {
+      artifact: "final-release-certificate.json",
+      lifecycle_stage: lifecycleStage,
+      classification: finalCertificateExists ? "POST_MERGE_GATE_ARTIFACT" : "EXPECTED_FUTURE_ARTIFACT",
+      current_status: finalCertificateExists ? "present_locally_requires_main_validation" : "absent_expected",
+      is_blocker: false,
+      required_at_stage: "github_release",
+      notes: [`${finalCertificatePath} is required on main for GitHub Release, not for local release prep.`],
+    },
+    {
+      artifact: "codex/<epic>-final-certificate remote branch",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Created only by the approved certificate storage path when final certification evidence exists."],
+    },
+    {
+      artifact: "certificate-only PR",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Created only by the approved certificate storage path when final certification evidence exists."],
+    },
+    {
+      artifact: "epic merged to origin/main",
+      lifecycle_stage: lifecycleStage,
+      classification: "POST_MERGE_GATE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "post_merge_final_certification",
+      notes: ["Required after PR/merge gates, not during local release prep."],
+    },
+    {
+      artifact: "GitHub Release tag",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "github_release",
+      notes: ["Created only by the GitHub Release workflow after final certificate storage."],
+    },
+    {
+      artifact: "deployment evidence",
+      lifecycle_stage: lifecycleStage,
+      classification: "NOT_APPLICABLE",
+      current_status: "not_assessed",
+      is_blocker: false,
+      required_at_stage: "deployment",
+      notes: ["Deployment is outside local release prep."],
+    },
+  ];
+}
+
 function buildReport(args) {
   const blockers = [];
   const warnings = [];
@@ -483,6 +562,7 @@ function buildReport(args) {
     report_id: `release-candidate-preflight-${args.epicId}-${new Date().toISOString().replace(/[:.]/g, "-")}`,
     generated_at: new Date().toISOString(),
     epic_id: args.epicId,
+    lifecycle_stage: lifecycleStage,
     branch: currentBranch,
     target_branch: targetBranch,
     target_version: targetVersion,
@@ -511,6 +591,7 @@ function buildReport(args) {
     readiness_boundaries: buildReadinessBoundaries({ localStatus, finalCertificateStatus }),
     blockers,
     warnings,
+    artifact_classifications: releaseArtifactClassifications({ epicId: args.epicId, finalCertificateExists }),
     final_certificate_status: finalCertificateStatus,
     workflow_authority_notes: [
       "epic-pr-review.yml is the authoritative remote PR gate after branch publication.",

@@ -7,6 +7,84 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
+const lifecycleStage = "local_release_prep";
+
+function releaseArtifactClassifications(epicId) {
+  return [
+    {
+      artifact: "final_certification_artifact",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Produced by post-merge final certification; not required for release candidate packet generation."],
+    },
+    {
+      artifact: "certification_run_id",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Created by the final certification workflow run; not required for release candidate packet generation."],
+    },
+    {
+      artifact: "final-release-certificate.json",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "absent_expected",
+      is_blocker: false,
+      required_at_stage: "github_release",
+      notes: [`docs/epics/${epicId}/certificates/final-release-certificate.json is required on main for GitHub Release, not for packet generation.`],
+    },
+    {
+      artifact: "codex/<epic>-final-certificate remote branch",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Created only by the approved certificate storage path when final certification evidence exists."],
+    },
+    {
+      artifact: "certificate-only PR",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "final_certificate_storage",
+      notes: ["Created only by the approved certificate storage path when final certification evidence exists."],
+    },
+    {
+      artifact: "epic merged to origin/main",
+      lifecycle_stage: lifecycleStage,
+      classification: "POST_MERGE_GATE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "post_merge_final_certification",
+      notes: ["Required after PR/merge gates, not during release candidate packet generation."],
+    },
+    {
+      artifact: "GitHub Release tag",
+      lifecycle_stage: lifecycleStage,
+      classification: "EXPECTED_FUTURE_ARTIFACT",
+      current_status: "not_assessed_local_only",
+      is_blocker: false,
+      required_at_stage: "github_release",
+      notes: ["Created only by the GitHub Release workflow after final certificate storage."],
+    },
+    {
+      artifact: "deployment evidence",
+      lifecycle_stage: lifecycleStage,
+      classification: "NOT_APPLICABLE",
+      current_status: "not_assessed",
+      is_blocker: false,
+      required_at_stage: "deployment",
+      notes: ["Deployment is outside release candidate packet generation."],
+    },
+  ];
+}
 
 function usage() {
   console.log(`Usage:
@@ -246,6 +324,7 @@ function buildPacket(args) {
       packet_id: `release-candidate-packet-${args.epicId}-${currentHead}`,
       generated_at: generatedAt,
       epic_id: args.epicId,
+      lifecycle_stage: lifecycleStage,
       source_branch: branch,
       target_branch: "main",
       target_version: "unknown",
@@ -298,6 +377,7 @@ function buildPacket(args) {
         github_release_readiness: { status: "not_ready", authority: "GitHub Release gate.", notes: ["Not assessed by local packet builder."] },
         deployment_readiness: { status: "not_ready", authority: "Deployment gate.", notes: ["Not assessed by local packet builder."] },
       },
+      artifact_classifications: releaseArtifactClassifications(args.epicId),
       workflow_authority_notes: ["This local packet builder does not run GitHub workflows."],
       blockers,
       warnings: [],
@@ -323,6 +403,7 @@ function buildPacket(args) {
     packet_id: `release-candidate-packet-${args.epicId}-${currentHead}`,
     generated_at: generatedAt,
     epic_id: preflight.epic_id,
+    lifecycle_stage: lifecycleStage,
     source_branch: preflight.branch,
     target_branch: preflight.target_branch,
     target_version: preflight.target_version,
@@ -344,6 +425,7 @@ function buildPacket(args) {
     rollback_summary: docSummary(rollbackPath),
     risk_summary: riskSummary(riskPath),
     readiness_boundaries: preflight.readiness_boundaries,
+    artifact_classifications: preflight.artifact_classifications || releaseArtifactClassifications(args.epicId),
     workflow_authority_notes: [
       ...preflight.workflow_authority_notes,
       "Release candidate packet builder is local-only and does not run GitHub workflows.",
@@ -452,6 +534,7 @@ function buildMarkdown(packet) {
 | target_branch | \`${packet.target_branch}\` |
 | target_version | \`${packet.target_version}\` |
 | ral | \`${packet.ral}\` |
+| lifecycle_stage | \`${packet.lifecycle_stage}\` |
 | remote_actions_allowed | ${packet.remote_actions_allowed.length} |
 | blockers | ${packet.blockers.length} |
 | warnings | ${packet.warnings.length} |

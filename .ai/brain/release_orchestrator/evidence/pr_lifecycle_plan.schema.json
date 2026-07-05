@@ -9,6 +9,7 @@
     "plan_id",
     "generated_at",
     "epic_id",
+    "lifecycle_stage",
     "ral",
     "dry_run",
     "source_packet",
@@ -24,6 +25,7 @@
     "forbidden_actions",
     "approval_requirements",
     "readiness_boundaries",
+    "artifact_classifications",
     "blockers",
     "warnings",
     "remote_actions_executed",
@@ -33,6 +35,7 @@
     "plan_id": { "type": "string", "minLength": 1 },
     "generated_at": { "type": "string", "minLength": 1 },
     "epic_id": { "type": "string", "minLength": 1 },
+    "lifecycle_stage": { "type": "string", "const": "ral3_pr_lifecycle" },
     "ral": { "type": "string", "enum": ["RAL-3"] },
     "dry_run": { "type": "boolean", "const": true },
     "source_packet": {
@@ -100,6 +103,11 @@
       "additionalProperties": true,
       "minProperties": 1
     },
+    "artifact_classifications": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/artifactClassification" },
+      "minItems": 1
+    },
     "blockers": { "type": "array", "items": { "type": "string" } },
     "warnings": { "type": "array", "items": { "type": "string" } },
     "remote_actions_executed": { "type": "boolean", "const": false },
@@ -155,6 +163,39 @@
           "type": "string",
           "enum": ["required_before_action", "required_before_execution", "not_applicable"]
         }
+      }
+    },
+    "artifactClassification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact",
+        "lifecycle_stage",
+        "classification",
+        "current_status",
+        "is_blocker",
+        "required_at_stage",
+        "notes"
+      ],
+      "properties": {
+        "artifact": { "type": "string", "minLength": 1 },
+        "lifecycle_stage": { "type": "string", "minLength": 1 },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "REQUIRED_NOW",
+            "EXPECTED_FUTURE_ARTIFACT",
+            "POST_MERGE_GATE_ARTIFACT",
+            "NOT_APPLICABLE",
+            "BLOCKER_FOR_CURRENT_STAGE",
+            "BLOCKER_FOR_LATER_STAGE",
+            "UNKNOWN_REQUIRES_REVIEW"
+          ]
+        },
+        "current_status": { "type": "string", "minLength": 1 },
+        "is_blocker": { "type": "boolean" },
+        "required_at_stage": { "type": "string", "minLength": 1 },
+        "notes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
       }
     }
   }

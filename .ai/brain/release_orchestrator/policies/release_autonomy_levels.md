@@ -33,6 +33,21 @@ These levels are separate from Agent Harness subagent capability levels. In this
 | 6 | Autonomous deploy | Level 5 plus deployment only when deployment contract, gate, rollback, monitoring, and approvals are complete. | Production autonomous release beyond approved deployment scope. |
 | 7 | Production autonomous release | End-to-end production release autonomy. | Deferred. Requires later explicit approval and mature operational controls. |
 
+## Level 6 Deployment Sublevels
+
+RAL-6 is not a single permission to deploy anything. It is split by environment and platform:
+
+| Sublevel | Name | Scope | Required before execution |
+| --- | --- | --- | --- |
+| `RAL-6-D0` | Deployment planning/dry-run | Local deployment readiness reports and planning only. | Deployment contract draft and dry-run checker. |
+| `RAL-6-D1` | Preview deployment | Deploy to isolated preview environment. | Preview provider/config, URL, access rules, smoke checks, rollback, monitoring, approval. |
+| `RAL-6-D2` | Staging deployment | Deploy to staging. | Staging provider/config, data policy, smoke checks, rollback rehearsal, monitoring, incident owner. |
+| `RAL-6-D3` | Production web deployment | Deploy web production artifact. | Final cert on `main`, GitHub Release, production provider/config, smoke, monitoring, rollback, owner approval. |
+| `RAL-6-D4` | Native beta/internal release | Submit signed iOS/Android build to beta/internal track. | EAS/native config, signing/store access by name only, beta track, crash reporting, rollback/disable path. |
+| `RAL-6-D5` | Native production release | Submit or roll out production iOS/Android release. | Store approvals, staged rollout plan, monitoring, incident response, rollback/disable path, explicit owner approval. |
+
+Absent sublevel evidence blocks the corresponding deployment action. `RAL-6-D0` does not authorize deployment.
+
 ## First Recommended Target
 
 The first recommended target is Level 3: Autonomous PR lifecycle.

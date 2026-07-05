@@ -28,6 +28,12 @@ Metadata:
 
 Before this gate is run, a missing local `final-release-certificate.json` is expected and must not be filled by local release-prep tooling. The certificate is produced by the final certification path and then stored through the certificate-storage path; local Release Orchestrator evidence must not invent or infer it.
 
+## Artifact Lifecycle Classification
+
+Use `.ai/brain/release_orchestrator/policies/release_artifact_lifecycle_policy.md` when classifying missing final-release artifacts.
+
+During `post_merge_final_certification`, missing merge/main state is a current-stage blocker. Missing final certification artifact and missing `certification_run_id` are expected before dispatch and become required only for result review after the workflow starts or completes.
+
 ## Boundary
 
 Final certification does not create a GitHub Release, deploy, merge, or store the final certificate on `main` by itself.

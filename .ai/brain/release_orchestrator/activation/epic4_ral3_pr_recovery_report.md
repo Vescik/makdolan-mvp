@@ -87,7 +87,7 @@ The previous stale-certificate blocker had already been fixed before this recove
 ## Warnings
 
 - `docs/epics/epic-4/certificates/final-release-certificate.json` remains absent as expected before post-merge final certification/storage.
-- The RAL-3 activation documents reserve a `.md` log path in some places while the actual recovery log is `.jsonl`; this run used the prompt-specified `.jsonl` log path.
+- The RAL-3 activation documents previously reserved a `.md` log path in some places while the actual recovery log is `.jsonl`; publication-state correction normalizes the canonical path to `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl`.
 - The recovery report and log entry are local evidence after the failed push attempt and were not pushed.
 
 ## Remaining Required Gates
