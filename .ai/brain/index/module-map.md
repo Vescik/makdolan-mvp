@@ -58,16 +58,17 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 105
+- Files: 106
 - Source: 0
 - Tests: 0
-- Docs: 94
+- Docs: 95
 - Configs: 10
 
 Key files:
 - `.ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md`
 - `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`
 - `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`
+- `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`
 - `.ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md`
 - `.ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md`
 - `.ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md`
@@ -76,7 +77,6 @@ Key files:
 - `.ai/brain/agent_harness/contracts/goal_contract.md`
 - `.ai/brain/agent_harness/contracts/goal_contract.schema.json`
 - `.ai/brain/agent_harness/escalation/escalation_matrix.md`
-- `.ai/brain/agent_harness/escalation/README.md`
 
 ### `.ai/brain/agent-start.md`
 

@@ -65,6 +65,12 @@ The layer has five parts:
 
 ## Main-Agent Delegation Flow
 
+0. Discovery-to-Plan Subagent Need Assessment
+   - Before finalizing any plan, the main agent must assess whether subagents are unnecessary, recommended, required, blocked by authority, or whether task-specific/child subagents should be considered.
+   - This assessment is mandatory even when the user does not mention subagents.
+   - The assessment may recommend or plan delegation at low authority, but actual invocation still requires the active authority, approval, registry, budget, audit, and review path.
+   - `No subagents needed` is a valid explicit assessment result when justified.
+
 1. Task intake
    - Capture user request, active epic, active phase, requested mode, acceptance gate, source files, forbidden scope, and current repository state.
    - Classify whether the task is planning, review, implementation scaffolding, local implementation, validation, release-sensitive, security-sensitive, or blocked.

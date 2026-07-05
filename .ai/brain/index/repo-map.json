@@ -405,7 +405,16 @@
     },
     {
       "path": ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
-      "sizeBytes": 8963,
+      "sizeBytes": 10041,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md",
+      "sizeBytes": 10925,
       "categories": [
         "important",
         "doc"
@@ -1059,7 +1068,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md",
-      "sizeBytes": 6858,
+      "sizeBytes": 7973,
       "categories": [
         "important",
         "doc"
@@ -1077,7 +1086,7 @@
     },
     {
       "path": ".ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md",
-      "sizeBytes": 13940,
+      "sizeBytes": 14534,
       "categories": [
         "important",
         "doc"
@@ -3801,7 +3810,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 355769,
+      "sizeBytes": 359291,
       "categories": [
         "important",
         "doc"
@@ -7407,6 +7416,7 @@
         ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
         ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
         ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
+        ".ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
         ".ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md",
@@ -7516,6 +7526,7 @@
         ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
         ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
         ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
+        ".ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
         ".ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md",

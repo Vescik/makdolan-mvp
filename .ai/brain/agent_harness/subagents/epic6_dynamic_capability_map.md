@@ -52,6 +52,8 @@ This map helps the main agent decide whether a task should use an existing subag
 
 ## Trigger Rules For Delegation Recommendation
 
+The main agent must evaluate delegation need during every Discover to Plan transition, even when the user does not explicitly ask for subagents. The evaluation may conclude `no-subagents-needed`, but the conclusion must be explicit and justified before the plan is finalized.
+
 The main agent may recommend delegation when at least one condition applies:
 
 - The task has distinct domains that benefit from independent review.
@@ -62,6 +64,17 @@ The main agent may recommend delegation when at least one condition applies:
 - Conflicting sources require a focused source-conflict review.
 
 Delegation must still be skipped when local main-agent work is simpler, safer, or faster.
+
+## Discovery-To-Plan Assessment Outputs
+
+| Output | Capability-map interpretation |
+| --- | --- |
+| `no-subagents-needed` | No registry profile is needed; main agent proceeds and records rationale. |
+| `subagents-recommended` | One or more registered profiles may improve quality or reduce risk; prepare recommendation or plan. |
+| `subagents-required` | A required review/specialist gate exists; proceed only when authority and review path permit. |
+| `task-specific-subagent-creation-recommended` | Existing profiles are insufficient; Subagent Factory may create an inactive proposal. |
+| `child-subagents-allowed` | Child requests may be considered only within recursive policy, budget, authority, and audit limits. |
+| `delegation-blocked-by-authority` | Delegation would help but cannot be invoked; record blocked recommendation. |
 
 ## Prohibited Triggers
 

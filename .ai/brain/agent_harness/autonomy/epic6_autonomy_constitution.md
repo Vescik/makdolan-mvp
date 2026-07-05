@@ -62,6 +62,12 @@ The main agent may:
 - Merge subagent outputs only after permission, evidence, and Checker review requirements are satisfied.
 - Downgrade or stop any action when a stop condition appears.
 
+The main agent must:
+
+- Perform a Discovery-to-Plan Subagent Need Assessment before finalizing every plan, even when the user does not explicitly request subagents.
+- Explicitly record one of: `no-subagents-needed`, `subagents-recommended`, `subagents-required`, `task-specific-subagent-creation-recommended`, `child-subagents-allowed`, or `delegation-blocked-by-authority`.
+- Treat assessment output as a recommendation or gate input unless the relevant authority, approval, registry, capability map, audit, and review requirements permit actual invocation.
+
 The main agent must not:
 
 - Self-authorize higher authority.
@@ -169,6 +175,12 @@ Approvals must be:
 - Explicit about network, secrets, data exposure, rollback, audit, and reviewers.
 
 Any fake, missing, ambiguous, stale, broad, or conflicting approval is a stop condition.
+
+## Discovery-To-Plan Subagent Reasoning
+
+The policy in `epic6_discovery_to_plan_subagent_reasoning_policy.md` is a mandatory main-agent planning duty. It requires the main agent to reason about subagent need during Discover, before Plan finalization, before implementation, and before Autonomous SDLC loop execution.
+
+The duty to assess does not grant authority to invoke. If authority is insufficient, the main agent must produce a delegation recommendation or blocked-delegation note instead of invoking subagents.
 
 ## Emergency Stop And Kill Switch
 

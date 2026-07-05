@@ -3704,3 +3704,36 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No autonomous runner, scheduled/background behavior, production/native release execution, deployment, merge, GitHub Release, automatic PR behavior, secret access, MCP/API/remote service use, uncontrolled multi-repo write, unbounded recursive subagent behavior, test weakening, hidden validation failure, or governance weakening was introduced.
 - Follow-ups: Complete Phase 07 MCP/API gateway, Phase 08 secrets broker, Checker Gate B, and Phase 09 multi-repo/enterprise infrastructure before enabling those integrations inside the loop; create Phase 10 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Supplemental D2P Subagent Reasoning Policy Patch
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-subagent-reasoning-policy`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added mandatory Discovery-to-Plan Subagent Reasoning policy requiring the Codex main agent to assess subagent need during every Discover to Plan transition, even when the user does not explicitly request subagents.
+- Changed: Added explicit assessment outputs: `no-subagents-needed`, `subagents-recommended`, `subagents-required`, `task-specific-subagent-creation-recommended`, `child-subagents-allowed`, and `delegation-blocked-by-authority`.
+- Changed: Updated the Epic 6 Autonomy Constitution, Subagent Execution Layer, and Dynamic Capability Map with additive cross-references to the mandatory D2P assessment.
+- Why it matters: Future plans must include an auditable subagent need decision before finalization while preserving authority-gated invocation and bounded task-specific/child subagent behavior.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Source evidence: `.ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_developer_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_creator_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/epic5_dynamic_subagent_delegation_readiness.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/epic5_stop_conditions.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before final memory evidence patch.
+- Validation: `git diff --check`: PASS.
+- Validation: `rg -n "no-subagents-needed|delegation-blocked-by-authority|Discovery-to-Plan|Subagent Need Assessment" ...`: PASS, required policy terms present in new policy and additive cross-references.
+- Validation: `npm run brain:index`: PASS, indexed 810 files across 124 directories.
+- Validation: `bash scripts/diff-gate.sh`: PASS including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-SUPP-D2P-BRAIN-POLICY-PATCH-001`, Epic 6 authority model, recursive delegation policy, subagent registry, dynamic capability map, Developer/Creator controls, Epic 5 delegation readiness, and Epic 5 stop conditions.
+- Supersedes: Prior implicit behavior where subagent reasoning could be omitted unless the user asked for subagents.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, unbounded recursive subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, or remote retrieval occurred.
+- Follow-ups: Create the Discovery Intake Classification Model so the mandatory D2P assessment has a structured classification output contract.
