@@ -3623,3 +3623,46 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No embeddings, vector DB, remote retrieval, MCP, external API call, remote service use, secret ingestion, secret access, private/production data storage, silent governance weakening, stop-condition weakening, deployment, release, publication, merge, GitHub Release, PR behavior, workflow modification, runtime subagent invocation, background learning, or autonomous memory runner was introduced.
 - Follow-ups: Run Checker Gate B after Phases 05-08; create Phase 05 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Phase 06 Embeddings, Vector DB, And Retrieval Memory
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase06-embeddings-vector-db-retrieval-memory`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Epic 6 embeddings strategy to promote embeddings into a gated retrieval-memory implementation track while keeping Phase 06 provider-neutral and non-executing.
+- Changed: Added vector DB strategy covering local JSON/SQLite prototype options, local vector DB posture, remote vector DB gating, provider-neutral adapter boundaries, retention, deletion, and re-indexing requirements.
+- Changed: Added retrieval policy defining query contracts, result contracts, ranking, internal citation, agent use rules, forbidden retrieval behavior, and governance precedence.
+- Changed: Added indexing scope, vector security model, retrieval audit log model, stale knowledge policy, and retrieval poisoning safeguards.
+- Changed: Added schema-only local scaffolds for vector records, retrieval queries, retrieval results, retrieval audit log events, and indexing scope decisions.
+- Changed: Updated `docs/epics/epic-6/PHASES.md` so Phase 06 lists concrete artifacts, validation profile, current phase, and the boundary that indexing policy is not activation approval.
+- Why it matters: Epic 6 now has a controlled retrieval-memory policy layer that promotes embeddings, vector DB, and retrieval memory into gated scope while excluding secrets/private/production data by default and requiring source traceability, audit, deletion, re-indexing, stale detection, and governance precedence.
+- Source evidence: `.ai/brain/retrieval/epic6_embeddings_strategy.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_vector_db_strategy.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_retrieval_policy.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_indexing_scope.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_vector_security_model.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_retrieval_audit_log_model.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_stale_knowledge_policy.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_retrieval_poisoning_safeguards.md`.
+- Source evidence: `.ai/brain/retrieval/vector_record.schema.json`.
+- Source evidence: `.ai/brain/retrieval/retrieval_query.schema.json`.
+- Source evidence: `.ai/brain/retrieval/retrieval_result.schema.json`.
+- Source evidence: `.ai/brain/retrieval/retrieval_audit_log.schema.json`.
+- Source evidence: `.ai/brain/retrieval/indexing_scope.schema.json`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node -e "..."` JSON parse check for the five new retrieval schema files: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 795 files across 123 directories before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `node -e "..."` JSON parse check for the five new retrieval schema files: PASS after EOF formatting cleanup.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings after memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 795 files across 123 directories after memory entry.
+- Validation: `git diff --check`: PASS after memory entry.
+- Validation: `bash scripts/diff-gate.sh`: initial run failed on untracked-file hygiene for extra EOF blank lines in new retrieval files; after mechanical EOF cleanup, rerun PASS including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-PHASE06-EMBEDDINGS-VECTOR-RETRIEVAL-001`, Checker Gate A, Phase 05 knowledge-loop controls, Epic 6 authority levels, and Epic 5 stop/risk boundaries.
+- Supersedes: Epic 5 treatment of embeddings, vector DB, and remote retrieval as forbidden-only deferred capabilities for this branch's active Epic 6 planning context.
+- Superseded by: None.
+- Scope notes: No embedding model call, vectorization job, vector DB creation, live retrieval, remote retrieval, MCP use, external API call, remote service use, secret access, private/production data access, source indexing, background scanner, scheduled process, deployment, release, publication, merge, GitHub Release, PR behavior, workflow modification, or runtime subagent invocation occurred.
+- Follow-ups: Run Checker Gate B after Phases 05-08; create Phase 06 local certificate before any push/PR publication; require named approval and Checker review before any indexing, retrieval query, local vector DB, remote vector DB, or retrieval-backed agent use.

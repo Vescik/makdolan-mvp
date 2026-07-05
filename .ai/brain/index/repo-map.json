@@ -141,6 +141,7 @@
     ".ai/brain/release_orchestrator/loops",
     ".ai/brain/release_orchestrator/policies",
     ".ai/brain/release_orchestrator/validation",
+    ".ai/brain/retrieval",
     ".ai/brain/reviews",
     ".ai/brain/scripts",
     ".ai/brain/templates",
@@ -3799,7 +3800,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 347039,
+      "sizeBytes": 351752,
       "categories": [
         "important",
         "doc"
@@ -4906,6 +4907,118 @@
         "doc"
       ],
       "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/retrieval/epic6_embeddings_strategy.md",
+      "sizeBytes": 5890,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/epic6_indexing_scope.md",
+      "sizeBytes": 5690,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/epic6_retrieval_audit_log_model.md",
+      "sizeBytes": 3423,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/epic6_retrieval_poisoning_safeguards.md",
+      "sizeBytes": 3908,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/epic6_retrieval_policy.md",
+      "sizeBytes": 4892,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/epic6_stale_knowledge_policy.md",
+      "sizeBytes": 3503,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/epic6_vector_db_strategy.md",
+      "sizeBytes": 4399,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/epic6_vector_security_model.md",
+      "sizeBytes": 3984,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/indexing_scope.schema.json",
+      "sizeBytes": 2498,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/retrieval_audit_log.schema.json",
+      "sizeBytes": 2954,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/retrieval_query.schema.json",
+      "sizeBytes": 2157,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/retrieval_result.schema.json",
+      "sizeBytes": 3038,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/retrieval"
+    },
+    {
+      "path": ".ai/brain/retrieval/vector_record.schema.json",
+      "sizeBytes": 3269,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/retrieval"
     },
     {
       "path": ".ai/brain/reviews/agent-review.md",
@@ -6354,7 +6467,7 @@
     },
     {
       "path": "docs/epics/epic-6/PHASES.md",
-      "sizeBytes": 11299,
+      "sizeBytes": 12514,
       "categories": [
         "important",
         "doc"
@@ -8290,6 +8403,37 @@
         ".ai/brain/release_orchestrator/README.md",
         ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml"
       ]
+    },
+    {
+      "name": ".ai/brain/retrieval",
+      "files": [
+        ".ai/brain/retrieval/epic6_embeddings_strategy.md",
+        ".ai/brain/retrieval/epic6_indexing_scope.md",
+        ".ai/brain/retrieval/epic6_retrieval_audit_log_model.md",
+        ".ai/brain/retrieval/epic6_retrieval_poisoning_safeguards.md",
+        ".ai/brain/retrieval/epic6_retrieval_policy.md",
+        ".ai/brain/retrieval/epic6_stale_knowledge_policy.md",
+        ".ai/brain/retrieval/epic6_vector_db_strategy.md",
+        ".ai/brain/retrieval/epic6_vector_security_model.md",
+        ".ai/brain/retrieval/indexing_scope.schema.json",
+        ".ai/brain/retrieval/retrieval_audit_log.schema.json",
+        ".ai/brain/retrieval/retrieval_query.schema.json",
+        ".ai/brain/retrieval/retrieval_result.schema.json",
+        ".ai/brain/retrieval/vector_record.schema.json"
+      ],
+      "sourceFiles": [],
+      "testFiles": [],
+      "docs": [
+        ".ai/brain/retrieval/epic6_embeddings_strategy.md",
+        ".ai/brain/retrieval/epic6_indexing_scope.md",
+        ".ai/brain/retrieval/epic6_retrieval_audit_log_model.md",
+        ".ai/brain/retrieval/epic6_retrieval_poisoning_safeguards.md",
+        ".ai/brain/retrieval/epic6_retrieval_policy.md",
+        ".ai/brain/retrieval/epic6_stale_knowledge_policy.md",
+        ".ai/brain/retrieval/epic6_vector_db_strategy.md",
+        ".ai/brain/retrieval/epic6_vector_security_model.md"
+      ],
+      "configs": []
     },
     {
       "name": ".ai/brain/reviews",

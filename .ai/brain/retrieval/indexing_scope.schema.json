@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/retrieval/epic6-indexing-scope.schema.json",
+  "title": "Epic 6 Indexing Scope Decision",
+  "description": "Schema-only scaffold for future indexing scope decisions. It does not index files or authorize sensitive/private/production data indexing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scope_decision_id",
+    "source_path",
+    "source_type",
+    "decision",
+    "sensitivity_class",
+    "authority_level_required",
+    "review_status",
+    "stale_status",
+    "allowlist_matches",
+    "denylist_matches",
+    "deletion_key",
+    "audit_id",
+    "review_requirement"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "scope_decision_id": { "type": "string", "minLength": 3 },
+    "source_path": { "type": "string", "minLength": 1 },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "ai-brain-doc",
+        "planning-doc",
+        "architecture-doc",
+        "handoff-doc",
+        "validation-report",
+        "source-doc",
+        "memory",
+        "generated-artifact",
+        "forbidden-source"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["allow", "deny", "review-required", "blocked"]
+    },
+    "sensitivity_class": {
+      "type": "string",
+      "enum": [
+        "public-project-knowledge",
+        "internal-project-knowledge",
+        "sensitive-project-knowledge",
+        "secret",
+        "private-production-data",
+        "temporary-task-context",
+        "stale-obsolete-knowledge"
+      ]
+    },
+    "authority_level_required": { "type": "string", "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$" },
+    "review_status": {
+      "type": "string",
+      "enum": ["approved", "approved-with-warnings", "review-required", "rejected", "blocked"]
+    },
+    "stale_status": {
+      "type": "string",
+      "enum": ["current", "review-due", "superseded", "conflicting", "deleted-source", "sensitive-reclassified"]
+    },
+    "allowlist_matches": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "denylist_matches": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deletion_key": { "type": "string", "minLength": 8 },
+    "audit_id": { "type": "string", "minLength": 1 },
+    "review_requirement": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    }
+  }
+}

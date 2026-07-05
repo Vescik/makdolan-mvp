@@ -308,6 +308,28 @@ Key files:
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md`
 - `.ai/brain/release_orchestrator/activation/epic4_ral3_pr_recovery_report.md`
 
+### `.ai/brain/retrieval`
+
+- Files: 13
+- Source: 0
+- Tests: 0
+- Docs: 8
+- Configs: 0
+
+Key files:
+- `.ai/brain/retrieval/epic6_embeddings_strategy.md`
+- `.ai/brain/retrieval/epic6_indexing_scope.md`
+- `.ai/brain/retrieval/epic6_retrieval_audit_log_model.md`
+- `.ai/brain/retrieval/epic6_retrieval_poisoning_safeguards.md`
+- `.ai/brain/retrieval/epic6_retrieval_policy.md`
+- `.ai/brain/retrieval/epic6_stale_knowledge_policy.md`
+- `.ai/brain/retrieval/epic6_vector_db_strategy.md`
+- `.ai/brain/retrieval/epic6_vector_security_model.md`
+- `.ai/brain/retrieval/indexing_scope.schema.json`
+- `.ai/brain/retrieval/retrieval_audit_log.schema.json`
+- `.ai/brain/retrieval/retrieval_query.schema.json`
+- `.ai/brain/retrieval/retrieval_result.schema.json`
+
 ### `.ai/brain/reviews`
 
 - Files: 9
