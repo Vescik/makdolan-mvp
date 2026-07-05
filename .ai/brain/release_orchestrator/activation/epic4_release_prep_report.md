@@ -164,4 +164,3 @@ Refresh Epic 4 phase certificates in a certificate-only evidence commit, then pr
 ## Readiness Decision
 
 `READY_FOR_MANUAL_PR_PUBLICATION` after certificate-only evidence commit and explicit maintainer approval to publish.
-

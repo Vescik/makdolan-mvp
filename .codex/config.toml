@@ -3,7 +3,7 @@
 
 # Keep the default interactive experience safe but useful.
 sandbox_mode = "workspace-write"
-approval_policy = "never"
+approval_policy = "on-request"
 approvals_reviewer = "user"
 
 # Reasoning defaults for complex multi-platform work.
@@ -19,9 +19,9 @@ max_threads = 6
 max_depth = 1
 job_max_runtime_seconds = 1800
 
-# Enable network for approved GitHub-only autonomous release operations.
+# Keep network disabled inside workspace-write unless a task explicitly needs dependency/docs access.
 [sandbox_workspace_write]
-network_access = true
+network_access = false
 
 # Developer docs MCP example. Enable if your environment permits npm-based MCP servers.
 # You can also add it via:
