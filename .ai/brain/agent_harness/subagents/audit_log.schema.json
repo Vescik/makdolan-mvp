@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/agent-harness/subagents/epic6-audit-log.schema.json",
+  "title": "Epic 6 Subagent Audit Log",
+  "description": "Schema-only scaffold for local Epic 6 subagent audit logs. Audit logs are evidence records and do not authorize runtime invocation, activation, remote services, secrets, deployment, release, merge, or GitHub Release creation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_id",
+    "current_epic",
+    "current_phase",
+    "created_at",
+    "created_by",
+    "authority_level",
+    "delegation_mode",
+    "root_agent_id",
+    "agents",
+    "events",
+    "source_files",
+    "allowed_scope",
+    "forbidden_scope",
+    "budget_summary",
+    "stop_conditions_checked",
+    "warnings",
+    "blockers",
+    "final_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "audit_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "current_epic": {
+      "type": "string",
+      "const": "epic-6"
+    },
+    "current_phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 10
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_level": {
+      "type": "string",
+      "pattern": "^L(0|[1-9]|1[0-2])-[a-z0-9-]+$"
+    },
+    "approval_id": {
+      "type": "string"
+    },
+    "delegation_mode": {
+      "type": "string",
+      "enum": ["recommendation", "schema-scaffold", "dry-run", "manual-invocation", "automatic-invocation", "blocked"]
+    },
+    "root_agent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["agent_id", "type", "parent_agent", "lifecycle_state", "authority_level"],
+        "properties": {
+          "agent_id": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "minLength": 1 },
+          "parent_agent": { "type": "string", "minLength": 1 },
+          "lifecycle_state": {
+            "type": "string",
+            "enum": ["proposed", "created", "authorized", "active", "completed", "failed", "cancelled", "expired", "revoked"]
+          },
+          "authority_level": {
+            "type": "string",
+            "pattern": "^L(0|[1-9]|1[0-2])-[a-z0-9-]+$"
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event_id", "event_type", "timestamp", "actor", "agent_id", "summary"],
+        "properties": {
+          "event_id": { "type": "string", "minLength": 1 },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "task_intake_recorded",
+              "risk_domain_classified",
+              "authority_checked",
+              "stop_conditions_checked",
+              "registry_lookup_completed",
+              "capability_map_matched",
+              "subagent_proposed",
+              "subagent_created",
+              "budget_reserved",
+              "child_subagent_requested",
+              "child_subagent_denied",
+              "subagent_authorized",
+              "subagent_invocation_blocked",
+              "output_received",
+              "output_validated",
+              "merge_decision_recorded",
+              "conflict_detected",
+              "hallucinated_authority_detected",
+              "stop_triggered",
+              "cancelled",
+              "failed",
+              "expired",
+              "revoked",
+              "completed"
+            ]
+          },
+          "timestamp": { "type": "string", "minLength": 10 },
+          "actor": { "type": "string", "minLength": 1 },
+          "agent_id": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "source_files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "allowed_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "forbidden_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "budget_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initial", "reserved", "consumed", "released", "denied"],
+      "properties": {
+        "initial": { "type": "string" },
+        "reserved": { "type": "string" },
+        "consumed": { "type": "string" },
+        "released": { "type": "string" },
+        "denied": { "type": "string" }
+      }
+    },
+    "stop_conditions_checked": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "final_status": {
+      "type": "string",
+      "enum": ["proposed", "schema-scaffolded", "authorized", "completed", "blocked", "cancelled", "failed", "expired", "revoked"]
+    }
+  }
+}

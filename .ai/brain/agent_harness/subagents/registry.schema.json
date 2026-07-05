@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/agent-harness/subagents/epic6-registry.schema.json",
+  "title": "Epic 6 Subagent Registry",
+  "description": "Schema-only scaffold for Epic 6 subagent registry entries. This schema does not authorize runtime invocation, automatic delegation, network access, MCP, embeddings, vector DB, remote retrieval, secrets access, PR behavior, workflow mutation, deployment, release, merge, or GitHub Release creation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "current_epic",
+    "current_phase",
+    "created_at",
+    "created_by",
+    "activation_boundary",
+    "agents"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "current_epic": {
+      "type": "string",
+      "const": "epic-6"
+    },
+    "current_phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 10
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "activation_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime_invocation_authorized",
+        "automatic_invocation_authorized",
+        "network_authorized",
+        "secrets_authorized",
+        "release_execution_authorized",
+        "statement"
+      ],
+      "properties": {
+        "runtime_invocation_authorized": {
+          "type": "boolean",
+          "const": false
+        },
+        "automatic_invocation_authorized": {
+          "type": "boolean",
+          "const": false
+        },
+        "network_authorized": {
+          "type": "boolean",
+          "const": false
+        },
+        "secrets_authorized": {
+          "type": "boolean",
+          "const": false
+        },
+        "release_execution_authorized": {
+          "type": "boolean",
+          "const": false
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent_id",
+          "name",
+          "type",
+          "purpose",
+          "parent_agent",
+          "child_delegation_allowed",
+          "authority_level",
+          "allowed_tools",
+          "allowed_files",
+          "forbidden_files",
+          "network_posture",
+          "secrets_posture",
+          "input_contract",
+          "output_contract",
+          "validation_requirements",
+          "audit_log_path",
+          "budget",
+          "expiry",
+          "stop_conditions",
+          "review_requirement"
+        ],
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "pattern": "^(agent|task-agent)-[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "type": {
+            "type": "string",
+            "minLength": 3
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_agent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "child_delegation_allowed": {
+            "type": "string",
+            "enum": ["false", "request-only"]
+          },
+          "authority_level": {
+            "type": "string",
+            "pattern": "^L(0|[1-9]|1[0-2])-[a-z0-9-]+$"
+          },
+          "allowed_tools": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "allowed_files": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "forbidden_files": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "network_posture": {
+            "type": "string",
+            "enum": ["none", "future-gated", "approved-by-record"]
+          },
+          "secrets_posture": {
+            "type": "string",
+            "enum": ["none", "future-gated", "broker-approved"]
+          },
+          "input_contract": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "output_contract": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "validation_requirements": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "audit_log_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "budget": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["max_depth", "max_child_agents", "max_file_writes", "max_commands"],
+            "properties": {
+              "max_depth": { "type": "integer", "minimum": 0, "maximum": 2 },
+              "max_child_agents": { "type": "integer", "minimum": 0, "maximum": 4 },
+              "max_file_writes": { "type": "integer", "minimum": 0 },
+              "max_commands": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "expiry": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stop_conditions": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "review_requirement": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          }
+        }
+      }
+    }
+  }
+}

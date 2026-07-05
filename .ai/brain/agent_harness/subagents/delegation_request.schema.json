@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/agent-harness/subagents/epic6-delegation-request.schema.json",
+  "title": "Epic 6 Delegation Request",
+  "description": "Schema-only scaffold for root and child subagent delegation requests. A valid request does not authorize runtime invocation unless the current phase, authority level, approval record, and review gate also allow it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "current_epic",
+    "current_phase",
+    "request_type",
+    "parent_agent_id",
+    "requested_agent_type",
+    "reason",
+    "task_scope",
+    "forbidden_scope",
+    "requested_authority_level",
+    "requested_tools",
+    "requested_files",
+    "forbidden_files",
+    "network_posture",
+    "secrets_posture",
+    "input_contract",
+    "output_contract",
+    "budget_request",
+    "audit_log_path",
+    "expiry",
+    "stop_conditions",
+    "review_requirement",
+    "activation_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "current_epic": {
+      "type": "string",
+      "const": "epic-6"
+    },
+    "current_phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_type": {
+      "type": "string",
+      "enum": ["root-subagent", "child-subagent", "task-specific-subagent"]
+    },
+    "parent_agent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requested_agent_type": {
+      "type": "string",
+      "minLength": 3
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "forbidden_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "requested_authority_level": {
+      "type": "string",
+      "pattern": "^L(0|[1-9]|1[0-2])-[a-z0-9-]+$"
+    },
+    "requested_tools": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "requested_files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "forbidden_files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "network_posture": {
+      "type": "string",
+      "enum": ["none", "future-gated", "approved-by-record"]
+    },
+    "secrets_posture": {
+      "type": "string",
+      "enum": ["none", "future-gated", "broker-approved"]
+    },
+    "input_contract": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "output_contract": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "budget_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested_depth",
+        "requested_agent_count",
+        "requested_child_count",
+        "requested_file_write_count",
+        "requested_command_count",
+        "requested_timeout_minutes"
+      ],
+      "properties": {
+        "requested_depth": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "requested_agent_count": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "requested_child_count": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "requested_file_write_count": { "type": "integer", "minimum": 0 },
+        "requested_command_count": { "type": "integer", "minimum": 0 },
+        "requested_timeout_minutes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "audit_log_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expiry": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "review_requirement": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "approval_id": {
+      "type": "string"
+    },
+    "activation_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime_invocation_requested",
+        "runtime_invocation_authorized",
+        "automatic_invocation_requested",
+        "automatic_invocation_authorized",
+        "statement"
+      ],
+      "properties": {
+        "runtime_invocation_requested": { "type": "boolean" },
+        "runtime_invocation_authorized": { "type": "boolean" },
+        "automatic_invocation_requested": { "type": "boolean" },
+        "automatic_invocation_authorized": { "type": "boolean" },
+        "statement": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

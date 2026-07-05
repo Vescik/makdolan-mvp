@@ -8,7 +8,7 @@ Use this file to track Epic 6 aggressive autonomy phases, Checker gates, local c
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `phase-01` | `aggressive-autonomy-start` | Intake Epic 5 certification, create Epic 6 aggressive autonomy plan, authority docs, and workspace. | `MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md`; `epic6_aggressive_autonomy_start_record.md`; `epic6_authority_levels.md`; `epic6_autonomy_constitution.md`; `docs/epics/epic-6/*` | Epic 6 starts as gated implementation epic; high-risk capabilities are promoted into gated scope; no runtime activation occurs. | `npm run brain:health`; `npm run brain:index`; `git diff --check` | `certificate-required` | `not-opened` |
 | `phase-02` | `autonomy-constitution-authority-model` | Convert authority levels into approval record schema, stop-condition map, recursive delegation policy, and kill switch model. | `epic6_autonomy_constitution.md`; `epic6_authority_levels.md`; `epic6_recursive_delegation_policy.md`; `epic6_stop_and_kill_switch_model.md` | Authority model blocks missing, ambiguous, expired, or broad approvals; bounded recursion and kill switches are defined. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` | `certificate-required` | `not-opened` |
-| `phase-03` | `broad-subagent-execution-layer` | Define registry, capability map, routing model, output contracts, audit log, and permission model. | Subagent registry v1, capability map v1, routing policy. | Main-agent selection and task-specific subagent creation are defined with bounded permissions. | AI Brain Governance / Scripts as approved. | `not-started` | `not-opened` |
+| `phase-03` | `broad-subagent-execution-layer` | Define registry, capability map, routing model, output contracts, audit log, permission model, lifecycle, and delegation budget model. | `epic6_subagent_execution_layer.md`; `epic6_subagent_registry.md`; `epic6_dynamic_capability_map.md`; `epic6_subagent_lifecycle.md`; `epic6_subagent_audit_log_schema.md`; `epic6_delegation_budget_manager.md`; `epic6_subagent_output_merge_model.md`; `registry.schema.json`; `audit_log.schema.json`; `delegation_request.schema.json` | Main-agent selection and task-specific subagent creation are defined with bounded permissions, authority, budget, output contracts, audit logs, and bounded child request handling; no uncontrolled runtime autonomy is activated. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` | `certificate-required` | `not-opened` |
 | `phase-04` | `developer-creator-agents-v1` | Define Developer and Creator agents as proposal-first, then gated local-write candidates. | Developer/Creator agent specs and output schemas. | Proposal mode is usable; local writes remain approval-gated. | AI Brain Governance / targeted implementation checks when approved. | `not-started` | `not-opened` |
 | `checker-a` | `autonomy-subagent-authority-audit` | Audit Phases 02-04 for authority, subagent, Developer/Creator, recursion, and stop-condition coverage. | Checker Gate A report. | Gate A passes or blocks higher-risk implementation. | `npm run brain:health`; `git diff --check` | `checker-report-required` | `not-opened` |
 | `phase-05` | `knowledge-update-loop` | Define and implement gated knowledge/memory update loop. | Knowledge loop policy, memory output contract, review model. | Memory writes require source evidence, no secrets/private data, review, and rollback. | AI Brain Governance / memory validation. | `not-started` | `not-opened` |
@@ -32,7 +32,8 @@ Use this file to track Epic 6 aggressive autonomy phases, Checker gates, local c
 | Epic 5 certification intake | `complete-with-warnings` | Epic 5 certified with warnings; final release certificate for `v0.5.0` is `PASS`. |
 | Epic 6 branch/workspace start | `complete-local` | Branch `epic/epic-6-autonomous-ai-brain`; workspace `docs/epics/epic-6/`. |
 | Phase 01 planning artifacts | `complete-local` | Local artifacts committed; phase certificate still required before publication. |
-| Phase 02 authority artifacts | `in-progress` | Autonomy constitution, L0-L12 authority model, recursive delegation policy, and kill switch model are being prepared. |
+| Phase 02 authority artifacts | `complete-local` | Autonomy constitution, L0-L12 authority model, recursive delegation policy, and kill switch model are committed locally; phase certificate still required before publication. |
+| Phase 03 broad subagent execution layer | `in-progress` | Registry, capability map, lifecycle, audit schema, budget manager, output merge model, and local schema scaffolds are being prepared. |
 
 ## Active Blockers
 
@@ -50,7 +51,7 @@ Use this file to track Epic 6 aggressive autonomy phases, Checker gates, local c
 | Field | Value |
 | --- | --- |
 | Workspace status | `active-draft` |
-| Current phase | `phase-02-autonomy-constitution-authority-model` |
+| Current phase | `phase-03-broad-subagent-execution-layer` |
 | Phase certificates | `required-before-publication` |
 | Final release certificate | `not-created` |
 | Publication readiness | `blocked` |

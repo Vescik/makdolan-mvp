@@ -3516,3 +3516,39 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No runtime execution, MCP use, external API call, remote service use, embeddings, vector DB, remote retrieval, secret access, secrets broker implementation, private/production data access, deployment, release, publication, merge, GitHub Release, PR creation/update, multi-repo write, recursive subagent execution, or workflow modification occurred.
 - Follow-ups: Run Checker Gate A after Phases 03 and 04; recommended next prompt is `MIP-E6-PHASE03-BROAD-SUBAGENT-EXECUTION-LAYER-001`.
+
+## 2026-07-06: Epic 6 Phase 03 Broad Subagent Execution Layer
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase03-broad-subagent-execution-layer`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Epic 6 Broad Subagent Execution Layer architecture defining main-agent task intake, complexity/risk/domain analysis, authority checks, registry lookup, subagent selection, task-specific subagent creation, delegation budget checks, execution/audit planning, output merge, and final review.
+- Changed: Added Epic 6 subagent registry, dynamic capability map, lifecycle model, audit log schema documentation, delegation budget manager, and output merge model.
+- Changed: Added schema-only local scaffolds for registry entries, audit logs, and delegation requests under `.ai/brain/agent_harness/subagents/`.
+- Changed: Updated `docs/epics/epic-6/PHASES.md` so Phase 03 lists the concrete artifacts, validation profile, current phase, and publication-certificate boundary.
+- Why it matters: Epic 6 now has a concrete broad subagent execution-layer contract for main-agent-selected subagents, main-agent-created task-specific subagents, and bounded child subagent requests without activating uncontrolled runtime autonomy.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_lifecycle.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_audit_log_schema.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_delegation_budget_manager.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_output_merge_model.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/registry.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/audit_log.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/delegation_request.schema.json`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node -e "..."` JSON parse check for the three new schema files: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings after memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 764 files across 122 directories after memory entry.
+- Validation: `git diff --check`: PASS after memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS after memory entry, including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-PHASE03-BROAD-SUBAGENT-EXECUTION-LAYER-001`, Phase 02 authority model, recursive delegation policy, stop and kill switch model, existing subagent harness contracts, and Epic 5 delegation reliability handoff.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No runtime subagent invocation, automatic invocation, uncontrolled autonomous execution, MCP use, external API call, remote service use, embeddings, vector DB, remote retrieval, secret access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, workflow modification, worktree orchestration, or unbounded recursive subagent creation occurred.
+- Follow-ups: Run Checker Gate A after Phase 04 Developer/Creator agent planning; create Phase 03 local certificate before any push/PR publication.

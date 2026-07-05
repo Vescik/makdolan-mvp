@@ -919,6 +919,14 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/subagents/audit_log.schema.json",
+      "sizeBytes": 5400,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/subagents/delegation_contract.md",
       "sizeBytes": 6291,
       "categories": [
@@ -930,6 +938,14 @@
     {
       "path": ".ai/brain/agent_harness/subagents/delegation_packet.schema.json",
       "sizeBytes": 4744,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/delegation_request.schema.json",
+      "sizeBytes": 4733,
       "categories": [
         "important"
       ],
@@ -962,12 +978,83 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/subagents/epic6_delegation_budget_manager.md",
+      "sizeBytes": 5365,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md",
+      "sizeBytes": 6858,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/epic6_subagent_audit_log_schema.md",
+      "sizeBytes": 5677,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md",
+      "sizeBytes": 13940,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/epic6_subagent_lifecycle.md",
+      "sizeBytes": 5889,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/epic6_subagent_output_merge_model.md",
+      "sizeBytes": 5239,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/epic6_subagent_registry.md",
+      "sizeBytes": 8522,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/subagents/README.md",
       "sizeBytes": 4040,
       "categories": [
         "important",
         "doc",
         "config"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/subagents/registry.schema.json",
+      "sizeBytes": 5830,
+      "categories": [
+        "important"
       ],
       "module": ".ai/brain/agent_harness"
     },
@@ -3556,7 +3643,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 335955,
+      "sizeBytes": 339692,
       "categories": [
         "important",
         "doc"
@@ -6111,7 +6198,7 @@
     },
     {
       "path": "docs/epics/epic-6/PHASES.md",
-      "sizeBytes": 8823,
+      "sizeBytes": 9574,
       "categories": [
         "important",
         "doc"
@@ -6985,12 +7072,22 @@
         ".ai/brain/agent_harness/roles/README.md",
         ".ai/brain/agent_harness/roles/reviewer_agent.md",
         ".ai/brain/agent_harness/source_boundaries.md",
+        ".ai/brain/agent_harness/subagents/audit_log.schema.json",
         ".ai/brain/agent_harness/subagents/delegation_contract.md",
         ".ai/brain/agent_harness/subagents/delegation_packet.schema.json",
+        ".ai/brain/agent_harness/subagents/delegation_request.schema.json",
         ".ai/brain/agent_harness/subagents/dynamic_subagent_examples.md",
         ".ai/brain/agent_harness/subagents/dynamic_subagent_policy.md",
         ".ai/brain/agent_harness/subagents/dynamic_subagent_proposal.schema.json",
+        ".ai/brain/agent_harness/subagents/epic6_delegation_budget_manager.md",
+        ".ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_audit_log_schema.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_lifecycle.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_output_merge_model.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_registry.md",
         ".ai/brain/agent_harness/subagents/README.md",
+        ".ai/brain/agent_harness/subagents/registry.schema.json",
         ".ai/brain/agent_harness/subagents/subagent_capability_matrix.md",
         ".ai/brain/agent_harness/subagents/subagent_chain_policy.md",
         ".ai/brain/agent_harness/subagents/subagent_escalation_rules.md",
@@ -7075,6 +7172,13 @@
         ".ai/brain/agent_harness/subagents/delegation_contract.md",
         ".ai/brain/agent_harness/subagents/dynamic_subagent_examples.md",
         ".ai/brain/agent_harness/subagents/dynamic_subagent_policy.md",
+        ".ai/brain/agent_harness/subagents/epic6_delegation_budget_manager.md",
+        ".ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_audit_log_schema.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_lifecycle.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_output_merge_model.md",
+        ".ai/brain/agent_harness/subagents/epic6_subagent_registry.md",
         ".ai/brain/agent_harness/subagents/README.md",
         ".ai/brain/agent_harness/subagents/subagent_capability_matrix.md",
         ".ai/brain/agent_harness/subagents/subagent_chain_policy.md",
