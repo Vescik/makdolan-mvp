@@ -4,11 +4,11 @@
   "epic_id": "epic-4",
   "phase": "phase-01",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "3493a6d65cade369d6a1581914d5d0f721a75b56",
+  "head_sha": "18431e1c1fba7566de6b926dee1e3ef0b49f194f",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-05T13:00:00Z",
-  "summary": "Recertified phase-01 for Epic 4 after GitHub-only RAL-5 release allowlist commit 3493a6d65cade369d6a1581914d5d0f721a75b56. The commit adds bounded repo-side Codex command allow rules, a static command-policy checker, a GitHub-only RAL-5 autonomy profile, and evidence reports. The current running command environment still blocked git push --dry-run under AskApproval=Never, so actual autonomous RAL execution requires a fresh/reloaded trusted runtime proof before any remote write. Deployment/native release, secrets, branch protection changes, and RAL-6/RAL-7 remain blocked.",
+  "created_at": "2026-07-05T13:08:00Z",
+  "summary": "Recertified phase-01 for Epic 4 after GitHub-only RAL-5 release allowlist and AI Brain index evidence commit 18431e1c1fba7566de6b926dee1e3ef0b49f194f. The implementation adds bounded repo-side Codex command allow rules, a static command-policy checker, a GitHub-only RAL-5 autonomy profile, and evidence reports. The current running command environment still blocked git push --dry-run under AskApproval=Never, so actual autonomous RAL execution requires a fresh/reloaded trusted runtime proof before any remote write. Deployment/native release, secrets, branch protection changes, and RAL-6/RAL-7 remain blocked.",
   "tests_run": [
     "node --check scripts/check-github-only-release-command-policy.mjs: PASS.",
     "npm run release:command-policy -- --json: PASS with warnings; all required GitHub-only RAL-5 allow/prompt rules present, deployment/native command allows absent, no remote actions, no secrets.",
@@ -21,7 +21,7 @@
     "gh auth status -h github.com: PASS with masked token output only.",
     "git push --dry-run -u origin epic/epic-4-agent-harness: BLOCKED by current command runner approval policy before process start; runtime reload/external configuration proof still required.",
     "gh pr view epic/epic-4-agent-harness --repo Vescik/makdolan-mvp --json ...: PASS with expected no-PR result.",
-    "Certificate refresh target HEAD: 3493a6d65cade369d6a1581914d5d0f721a75b56.",
+    "Certificate refresh target HEAD: 18431e1c1fba7566de6b926dee1e3ef0b49f194f.",
     "This refresh is certificate-only evidence for publication readiness; remote PR, merge, final certification, certificate storage, and GitHub Release gates must still pass before each corresponding remote action."
   ],
   "files_reviewed": [
