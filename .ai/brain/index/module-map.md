@@ -371,6 +371,28 @@ Key files:
 - `.ai/brain/scripts/validate-impact-analysis.mjs`
 - `.ai/brain/scripts/validate-search-json.mjs`
 
+### `.ai/brain/sdlc`
+
+- Files: 14
+- Source: 0
+- Tests: 0
+- Docs: 9
+- Configs: 0
+
+Key files:
+- `.ai/brain/sdlc/epic6_autonomous_sdlc_loop_v1.md`
+- `.ai/brain/sdlc/epic6_ci_repair_loop_design.md`
+- `.ai/brain/sdlc/epic6_plan_build_test_review_loop.md`
+- `.ai/brain/sdlc/epic6_pr_automation_policy.md`
+- `.ai/brain/sdlc/epic6_pr_preparation_packet.md`
+- `.ai/brain/sdlc/epic6_release_readiness_packet.md`
+- `.ai/brain/sdlc/epic6_review_packet_model.md`
+- `.ai/brain/sdlc/epic6_sdlc_loop_audit_packet.md`
+- `.ai/brain/sdlc/epic6_sdlc_loop_stop_conditions.md`
+- `.ai/brain/sdlc/pr_preparation_packet.schema.json`
+- `.ai/brain/sdlc/release_readiness_packet.schema.json`
+- `.ai/brain/sdlc/review_packet.schema.json`
+
 ### `.ai/brain/templates`
 
 - Files: 16

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/sdlc/epic6-sdlc-audit-packet.schema.json",
+  "title": "Epic 6 SDLC Audit Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "audit_id", "task", "authority_level", "files_read", "files_written", "commands_run", "validation_results", "repair_iterations", "stop_conditions_triggered", "rollback_notes", "final_disposition"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "audit_id": { "type": "string", "minLength": 3 },
+    "task": { "type": "string", "minLength": 1 },
+    "authority_level": { "type": "string", "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$" },
+    "files_read": { "type": "array", "items": { "type": "string" } },
+    "files_written": { "type": "array", "items": { "type": "string" } },
+    "commands_run": { "type": "array", "items": { "type": "string" } },
+    "validation_results": { "type": "array", "items": { "type": "string" } },
+    "repair_iterations": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "stop_conditions_triggered": { "type": "array", "items": { "type": "string" } },
+    "rollback_notes": { "type": "string", "minLength": 1 },
+    "final_disposition": { "type": "string", "enum": ["pass", "pass-with-warnings", "defer", "fail", "blocked", "cancelled"] }
+  }
+}

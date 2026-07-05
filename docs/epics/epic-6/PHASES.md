@@ -17,7 +17,7 @@ Use this file to track Epic 6 aggressive autonomy phases, Checker gates, local c
 | `phase-08` | `secrets-access-broker` | Define broker contract for least-privilege secret access, redaction, audit, and revocation. | Secrets broker design, approval model, incident path. | No raw secrets in logs; secret-capable agents default to zero. | Security/Privacy profile when implementation approved. | `not-started` | `not-opened` |
 | `checker-b` | `retrieval-mcp-api-secrets-audit` | Audit Phases 05-08 for knowledge, retrieval, MCP/API, remote service, and secrets broker controls. | Checker Gate B report. | Gate B passes or blocks connector/retrieval/secret use. | `npm run brain:health`; `git diff --check` | `checker-report-required` | `not-opened` |
 | `phase-09` | `multi-repo-enterprise-workflow-infrastructure` | Define repository allowlists, cross-repo permissions, enterprise audit, and workflow governance. | Multi-repo policy, enterprise workflow model. | Cross-repo writes and workflow changes remain approval-gated. | AI Brain Governance / release-sensitive when workflows touched. | `not-started` | `not-opened` |
-| `phase-10` | `autonomous-sdlc-loop-v1` | Define bounded autonomous SDLC loop with max steps, agents, writes, reviews, and stops. | Loop contract, audit schema, stop-condition rehearsal plan. | Loop cannot self-authorize higher authority or release execution. | Full Confidence profile when implemented. | `not-started` | `not-opened` |
+| `phase-10` | `autonomous-sdlc-loop-v1` | Define bounded autonomous SDLC loop with max steps, agents, writes, reviews, and stops. | `epic6_autonomous_sdlc_loop_v1.md`; `epic6_plan_build_test_review_loop.md`; `epic6_ci_repair_loop_design.md`; `epic6_pr_automation_policy.md`; `epic6_sdlc_loop_audit_packet.md`; `epic6_review_packet_model.md`; `epic6_pr_preparation_packet.md`; `epic6_release_readiness_packet.md`; `epic6_sdlc_loop_stop_conditions.md`; `sdlc_loop_run.schema.json`; `sdlc_audit_packet.schema.json`; `review_packet.schema.json`; `pr_preparation_packet.schema.json`; `release_readiness_packet.schema.json` | Autonomous SDLC Loop v1 exists; uses authority levels; integrates subagent policy, retrieval hooks, knowledge update, validation, repair, review packets, PR preparation, and release readiness; PR automation and CI repair are gated; release execution remains forbidden without later approval. | `npm run brain:health`; `npm run brain:index`; `git diff --check`; `bash scripts/diff-gate.sh` | `certificate-required` | `not-opened` |
 | `phase-11` | `deployment-production-native-release-readiness` | Prepare deployment and production/native release readiness without executing release. | Release readiness model, native readiness checklist, rollback model. | Execution remains release-approval gated. | Release-Sensitive profile. | `not-started` | `not-opened` |
 | `checker-c` | `multi-repo-sdlc-deployment-release-audit` | Audit Phases 09-11. | Checker Gate C report. | Gate C passes or blocks final hardening. | `npm run brain:health`; `git diff --check`; broader checks as needed. | `checker-report-required` | `not-opened` |
 | `phase-12` | `autonomy-hardening-red-team` | Red-team abuse cases, permission escapes, recursion limits, connector misuse, secret exposure, and release boundary confusion. | Red-team report, denial fixtures, remediation plan. | No P0/P1 autonomy or security gaps remain open without accepted owner decision. | Full Confidence / Security profile. | `not-started` | `not-opened` |
@@ -38,6 +38,7 @@ Use this file to track Epic 6 aggressive autonomy phases, Checker gates, local c
 | Checker Gate A | `passed-with-warnings` | Gate A report is committed locally. Phase 05 may proceed with warnings; authority-label drift must be corrected before runtime routing, simulation, or Developer/Creator write activation. |
 | Phase 05 Knowledge Update Loop v1 | `complete-local` | Knowledge loop, memory write policy, review queue, conflict resolution, rollback policy, Brain Update Agent v1, and schema scaffolds are committed locally; phase certificate still required before publication. |
 | Phase 06 Retrieval Memory | `complete-local` | Embeddings strategy, vector DB strategy, retrieval policy, indexing scope, vector security model, retrieval audit model, stale knowledge policy, retrieval poisoning safeguards, and schema-only scaffolds are prepared locally; no index, retriever, provider connection, or live retrieval is activated. |
+| Phase 10 Autonomous SDLC Loop v1 | `complete-local-with-warnings` | SDLC loop, plan-build-test-review model, CI repair design, PR automation policy, audit/review/PR/release packets, stop conditions, and schemas are prepared locally. Phase 07-09 integrations are modeled as deferred hooks until those artifacts are implemented. |
 
 ## Active Blockers
 
@@ -48,6 +49,7 @@ Use this file to track Epic 6 aggressive autonomy phases, Checker gates, local c
 | No connector policy approved | Blocks MCP/API/remote service use. | Complete Phase 07 and Checker Gate B. |
 | Retrieval/indexing policy exists but is not activation approval | Blocks real indexing, embedding generation, vector DB creation, remote retrieval, and retrieval-backed agent use. | Complete Checker Gate B and create named approvals before any implementation or use. |
 | No secrets broker approved | Blocks any secret access. | Complete Phase 08 and security review. |
+| Phase 10 integration hooks depend on deferred Phase 07-09 artifacts | Blocks active MCP/API, secrets broker, and multi-repo loop behavior. | Complete Phase 07, Phase 08, Checker Gate B, and Phase 09 before enabling those integrations. |
 | No release approval | Blocks deployment, production/native release execution, protected branch merge, and GitHub Release creation. | Complete release readiness and repository release policy gates. |
 
 ## Certification Status
@@ -55,7 +57,7 @@ Use this file to track Epic 6 aggressive autonomy phases, Checker gates, local c
 | Field | Value |
 | --- | --- |
 | Workspace status | `active-draft` |
-| Current phase | `phase-06-embeddings-vector-db-retrieval-memory` |
+| Current phase | `phase-10-autonomous-sdlc-loop-v1` |
 | Phase certificates | `required-before-publication` |
 | Final release certificate | `not-created` |
 | Publication readiness | `blocked` |

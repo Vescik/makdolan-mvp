@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/sdlc/epic6-review-packet.schema.json",
+  "title": "Epic 6 Review Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "review_packet_id", "task_summary", "authority_level", "source_files_inspected", "files_changed", "validation_evidence", "stop_conditions_checked", "rollback_path", "outcome"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "review_packet_id": { "type": "string", "minLength": 3 },
+    "task_summary": { "type": "string", "minLength": 1 },
+    "authority_level": { "type": "string", "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$" },
+    "source_files_inspected": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "files_changed": { "type": "array", "items": { "type": "string" } },
+    "validation_evidence": { "type": "array", "items": { "type": "string" } },
+    "stop_conditions_checked": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "rollback_path": { "type": "string", "minLength": 1 },
+    "outcome": { "type": "string", "enum": ["pass", "pass-with-warnings", "defer", "fail", "blocked"] }
+  }
+}

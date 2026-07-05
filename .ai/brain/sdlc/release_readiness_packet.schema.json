@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/sdlc/epic6-release-readiness-packet.schema.json",
+  "title": "Epic 6 Release Readiness Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packet_id", "epic_id", "target_version", "scope_summary", "validation_evidence", "checker_gate_summary", "rollback_notes", "required_approvals", "release_execution_authorized"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "packet_id": { "type": "string", "minLength": 3 },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "target_version": { "type": "string", "minLength": 1 },
+    "scope_summary": { "type": "string", "minLength": 1 },
+    "validation_evidence": { "type": "array", "items": { "type": "string" } },
+    "checker_gate_summary": { "type": "array", "items": { "type": "string" } },
+    "rollback_notes": { "type": "string", "minLength": 1 },
+    "required_approvals": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "release_execution_authorized": { "type": "boolean", "const": false }
+  }
+}

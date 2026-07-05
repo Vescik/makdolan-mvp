@@ -144,6 +144,7 @@
     ".ai/brain/retrieval",
     ".ai/brain/reviews",
     ".ai/brain/scripts",
+    ".ai/brain/sdlc",
     ".ai/brain/templates",
     ".codex",
     ".codex/agents",
@@ -3800,7 +3801,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 351752,
+      "sizeBytes": 355769,
       "categories": [
         "important",
         "doc"
@@ -5211,6 +5212,127 @@
       "module": ".ai/brain/scripts"
     },
     {
+      "path": ".ai/brain/sdlc/epic6_autonomous_sdlc_loop_v1.md",
+      "sizeBytes": 9513,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/epic6_ci_repair_loop_design.md",
+      "sizeBytes": 2171,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/epic6_plan_build_test_review_loop.md",
+      "sizeBytes": 3471,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/epic6_pr_automation_policy.md",
+      "sizeBytes": 1858,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/epic6_pr_preparation_packet.md",
+      "sizeBytes": 1044,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/epic6_release_readiness_packet.md",
+      "sizeBytes": 1655,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/epic6_review_packet_model.md",
+      "sizeBytes": 1359,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/epic6_sdlc_loop_audit_packet.md",
+      "sizeBytes": 1419,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/epic6_sdlc_loop_stop_conditions.md",
+      "sizeBytes": 2698,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/pr_preparation_packet.schema.json",
+      "sizeBytes": 1161,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/release_readiness_packet.schema.json",
+      "sizeBytes": 1163,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/review_packet.schema.json",
+      "sizeBytes": 1249,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/sdlc_audit_packet.schema.json",
+      "sizeBytes": 1393,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
+      "path": ".ai/brain/sdlc/sdlc_loop_run.schema.json",
+      "sizeBytes": 1265,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/sdlc"
+    },
+    {
       "path": ".ai/brain/templates/agent-handoff-packet-template.md",
       "sizeBytes": 1843,
       "categories": [
@@ -6467,7 +6589,7 @@
     },
     {
       "path": "docs/epics/epic-6/PHASES.md",
-      "sizeBytes": 12514,
+      "sizeBytes": 13784,
       "categories": [
         "important",
         "doc"
@@ -8499,6 +8621,39 @@
       "configs": [
         ".ai/brain/scripts/README.md"
       ]
+    },
+    {
+      "name": ".ai/brain/sdlc",
+      "files": [
+        ".ai/brain/sdlc/epic6_autonomous_sdlc_loop_v1.md",
+        ".ai/brain/sdlc/epic6_ci_repair_loop_design.md",
+        ".ai/brain/sdlc/epic6_plan_build_test_review_loop.md",
+        ".ai/brain/sdlc/epic6_pr_automation_policy.md",
+        ".ai/brain/sdlc/epic6_pr_preparation_packet.md",
+        ".ai/brain/sdlc/epic6_release_readiness_packet.md",
+        ".ai/brain/sdlc/epic6_review_packet_model.md",
+        ".ai/brain/sdlc/epic6_sdlc_loop_audit_packet.md",
+        ".ai/brain/sdlc/epic6_sdlc_loop_stop_conditions.md",
+        ".ai/brain/sdlc/pr_preparation_packet.schema.json",
+        ".ai/brain/sdlc/release_readiness_packet.schema.json",
+        ".ai/brain/sdlc/review_packet.schema.json",
+        ".ai/brain/sdlc/sdlc_audit_packet.schema.json",
+        ".ai/brain/sdlc/sdlc_loop_run.schema.json"
+      ],
+      "sourceFiles": [],
+      "testFiles": [],
+      "docs": [
+        ".ai/brain/sdlc/epic6_autonomous_sdlc_loop_v1.md",
+        ".ai/brain/sdlc/epic6_ci_repair_loop_design.md",
+        ".ai/brain/sdlc/epic6_plan_build_test_review_loop.md",
+        ".ai/brain/sdlc/epic6_pr_automation_policy.md",
+        ".ai/brain/sdlc/epic6_pr_preparation_packet.md",
+        ".ai/brain/sdlc/epic6_release_readiness_packet.md",
+        ".ai/brain/sdlc/epic6_review_packet_model.md",
+        ".ai/brain/sdlc/epic6_sdlc_loop_audit_packet.md",
+        ".ai/brain/sdlc/epic6_sdlc_loop_stop_conditions.md"
+      ],
+      "configs": []
     },
     {
       "name": ".ai/brain/templates",

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/sdlc/epic6-pr-preparation-packet.schema.json",
+  "title": "Epic 6 PR Preparation Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packet_id", "epic_id", "phase", "branch", "head_sha", "changed_files", "validation_results", "phase_certificate_status", "publication_blockers", "non_authorization"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "packet_id": { "type": "string", "minLength": 3 },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "phase": { "type": "string", "minLength": 1 },
+    "branch": { "type": "string", "minLength": 1 },
+    "head_sha": { "type": "string", "minLength": 7 },
+    "changed_files": { "type": "array", "items": { "type": "string" } },
+    "validation_results": { "type": "array", "items": { "type": "string" } },
+    "phase_certificate_status": { "type": "string", "minLength": 1 },
+    "publication_blockers": { "type": "array", "items": { "type": "string" } },
+    "non_authorization": { "type": "boolean", "const": true }
+  }
+}
