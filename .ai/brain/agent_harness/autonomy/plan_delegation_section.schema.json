@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/agent_harness/autonomy/plan_delegation_section.schema.json",
+  "title": "Epic 6 Plan Stage Delegation Section",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "discovery_classification",
+    "subagent_need_status",
+    "invocation_mode",
+    "candidate_subagents",
+    "selected_subagents",
+    "rejected_subagents",
+    "reason",
+    "authority_required",
+    "current_authority",
+    "child_subagents",
+    "delegation_depth_allowed",
+    "expected_outputs",
+    "stop_conditions_checked",
+    "audit_reference",
+    "reviewer_requirement"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "discovery_classification": { "type": "string", "minLength": 1 },
+    "subagent_need_status": {
+      "type": "string",
+      "enum": [
+        "not-needed",
+        "optional",
+        "recommended",
+        "required",
+        "blocked-by-authority",
+        "blocked-by-missing-registry-capability",
+        "blocked-by-risk"
+      ]
+    },
+    "invocation_mode": {
+      "type": "string",
+      "enum": [
+        "none",
+        "recommendation-only",
+        "plan-only",
+        "dry-run-routing",
+        "manual-invocation",
+        "automatic-invocation-under-authority",
+        "blocked"
+      ]
+    },
+    "candidate_subagents": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "selected_subagents": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "rejected_subagents": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reason": { "type": "string", "minLength": 1 },
+    "authority_required": { "type": "string", "minLength": 1 },
+    "current_authority": { "type": "string", "minLength": 1 },
+    "child_subagents": { "type": "string", "minLength": 1 },
+    "delegation_depth_allowed": { "type": "integer", "minimum": 0 },
+    "expected_outputs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "stop_conditions_checked": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "audit_reference": { "type": "string", "minLength": 1 },
+    "reviewer_requirement": { "type": "string", "minLength": 1 }
+  }
+}

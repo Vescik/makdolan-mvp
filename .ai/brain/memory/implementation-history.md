@@ -3808,3 +3808,41 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No uncontrolled runtime behavior, actual subagent invocation, child subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, remote retrieval, workflow modification, or multi-repo write occurred.
 - Follow-ups: Use this matrix in future D2P planning prompts and run the next Checker gate to audit the complete D2P classifier, assessment matrix, output contract, and trigger mapping.
+
+## 2026-07-06: Epic 6 Supplemental D2P Delegation Decision Record
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-delegation-decision-record`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Delegation Decision Record model requiring every Plan produced after Discovery to include an explicit, justified, authority-aware delegation decision.
+- Changed: Added the Plan-Stage Delegation Section that every Plan must include before implementation steps, including task ID, classification, subagent need status, invocation mode, selected/rejected candidates, authority, child allowance, stop checks, audit reference, and reviewer requirement.
+- Changed: Added the Delegation Decision Record Template and schema-only local scaffolds for delegation decision records and Plan delegation sections.
+- Why it matters: Future Discover to Plan workflows now have an auditable bridge from classification and subagent need assessment into the actual Plan, including explicit `no subagents needed` decisions and explicit authority blockers when delegation is recommended but blocked.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_plan_stage_delegation_section.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record_template.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/delegation_decision_record.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/plan_delegation_section.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_trigger_to_agent_map.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_audit_log_schema.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md`.
+- Validation: `node -e "..."` JSON parse check for `delegation_decision_record.schema.json` and `plan_delegation_section.schema.json`: PASS before full diff gate.
+- Validation: `rg -n ... epic6_delegation_decision_record.md delegation_decision_record.schema.json`: PASS, required record fields present.
+- Validation: `rg -n ... epic6_delegation_decision_record.md epic6_plan_stage_delegation_section.md epic6_delegation_decision_record_template.md`: PASS, invocation modes, explicit no-subagent behavior, blocked-by-authority handling, and Plan-stage requirement present.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before full diff gate.
+- Validation: `npm run brain:index`: PASS, indexed 823 files across 124 directories before full diff gate.
+- Validation: `git diff --check`: PASS before full diff gate.
+- Validation: `bash scripts/diff-gate.sh`: initial run failed only on untracked-file EOF blank-line hygiene in the three new markdown files; after mechanical EOF normalization, rerun PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `MIP-E6-SUPP-D2P-DELEGATION-DECISION-RECORD-001`, D2P subagent reasoning policy, Discovery Intake Classification Model, Subagent Need Assessment Matrix, authority levels, subagent audit schema, and agent output contracts.
+- Supersedes: Plans that could carry a classification or assessment without an explicit Plan-stage delegation decision section.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, child subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, remote retrieval, workflow modification, or multi-repo write occurred.
+- Follow-ups: Run a D2P Checker gate over the reasoning policy, classification model, assessment matrix, delegation decision record, and Plan-stage section before relying on the bundle for higher-authority automation.

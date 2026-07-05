@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/agent_harness/autonomy/delegation_decision_record.schema.json",
+  "title": "Epic 6 Delegation Decision Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "task_summary",
+    "discovery_classification",
+    "subagent_need_status",
+    "candidate_subagents",
+    "selected_subagents",
+    "rejected_subagents",
+    "reason_for_selection_rejection",
+    "authority_level_required",
+    "current_authority_level",
+    "invocation_mode",
+    "child_subagent_allowance",
+    "delegation_depth_allowed",
+    "expected_outputs",
+    "risk_notes",
+    "stop_conditions",
+    "audit_log_path",
+    "reviewer_requirement"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "task_summary": { "type": "string", "minLength": 1 },
+    "discovery_classification": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["classification_id"],
+      "properties": {
+        "classification_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "subagent_need_status": {
+      "type": "string",
+      "enum": [
+        "not-needed",
+        "optional",
+        "recommended",
+        "required",
+        "blocked-by-authority",
+        "blocked-by-missing-registry-capability",
+        "blocked-by-risk"
+      ]
+    },
+    "candidate_subagents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/subagent_record" }
+    },
+    "selected_subagents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/subagent_record" }
+    },
+    "rejected_subagents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/subagent_record" }
+    },
+    "reason_for_selection_rejection": { "type": "string", "minLength": 1 },
+    "authority_level_required": {
+      "type": "string",
+      "pattern": "^L(0|1|2|3|4|5|6|7|8|9|10|11|12)(-.+)?$"
+    },
+    "current_authority_level": {
+      "type": "string",
+      "pattern": "^L(0|1|2|3|4|5|6|7|8|9|10|11|12)(-.+)?$"
+    },
+    "invocation_mode": {
+      "type": "string",
+      "enum": [
+        "none",
+        "recommendation-only",
+        "plan-only",
+        "dry-run-routing",
+        "manual-invocation",
+        "automatic-invocation-under-authority",
+        "blocked"
+      ]
+    },
+    "child_subagent_allowance": {
+      "type": "string",
+      "enum": ["disallowed", "recommendation-only", "allowed-with-authority", "blocked"]
+    },
+    "delegation_depth_allowed": { "type": "integer", "minimum": 0 },
+    "expected_outputs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "risk_notes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "audit_log_path": { "type": "string", "minLength": 1 },
+    "decision_timestamp": { "type": "string", "minLength": 1 },
+    "reviewer_requirement": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "subagent_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_type", "reason"],
+      "properties": {
+        "agent_type": { "type": "string", "minLength": 1 },
+        "registry_status": { "type": "string" },
+        "reason": { "type": "string", "minLength": 1 },
+        "authority_needed": { "type": "string" },
+        "selected": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "blockers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
