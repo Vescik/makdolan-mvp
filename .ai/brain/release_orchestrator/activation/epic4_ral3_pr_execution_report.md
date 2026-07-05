@@ -6,34 +6,45 @@
 | --- | --- |
 | id | `release-orchestrator-epic4-ral3-pr-execution-report` |
 | class | `generated` |
-| status | `RAL3_EXECUTION_IN_PROGRESS` |
+| status | `PR_OPENED_CHECKS_PENDING` |
 | date | 2026-07-05 |
-| generated_at | `2026-07-05T19:53:27Z` |
+| generated_at | `2026-07-05T19:56:58Z` |
 | generated_by | Codex |
 | source_prompt | `user: proceed with next phase and perform release to GitHub` |
 | authority | Records RAL-3 PR lifecycle execution only. Does not authorize merge, final certification workflow dispatch, final certificate storage, GitHub Release, deployment, native release, production release, branch protection changes, or secret access. |
 
-## Current Decision
+## Final Status
 
-`READY_TO_PUSH_AND_OPEN_PR`
+`PR_OPENED_CHECKS_PENDING`
 
-RAL-3 local gates passed and the non-mutating Git push dry-run succeeded. Pre-action remote action log entries were written before remote publication actions.
+Epic 4 branch publication and PR creation completed under RAL-3. PR checks are currently pending, so execution stops here without merge, release, deployment, or further escalation.
 
-## Branch And Target
+## PR
 
 | Field | Value |
 | --- | --- |
-| Branch | `epic/epic-4-agent-harness` |
-| Target branch | `main` |
-| Current HEAD before pre-action evidence commit | `641a34c07fd00ff04db32c23f6e438d4150b8233` |
+| PR URL | `https://github.com/Vescik/makdolan-mvp/pull/17` |
+| PR number | `17` |
 | Repository | `Vescik/makdolan-mvp` |
+| Source branch | `epic/epic-4-agent-harness` |
+| Target branch | `main` |
+| Draft | `false` |
+| Merge state | `BLOCKED` while checks are pending |
 
-## Pre-Action Local Gates
+## Remote Actions Performed
+
+| Action | Result |
+| --- | --- |
+| `git push -u origin epic/epic-4-agent-harness` | Completed; remote branch created. |
+| `gh pr create --repo Vescik/makdolan-mvp --base main --head epic/epic-4-agent-harness ...` | Completed; PR #17 created. |
+| PR check inspection | Completed read-only; checks pending. |
+
+## Local Gates Before Remote Actions
 
 | Gate | Result |
 | --- | --- |
 | Current branch | PASS: `epic/epic-4-agent-harness` |
-| Worktree before pre-action evidence update | PASS: clean |
+| Worktree before push | PASS: clean |
 | Command policy proof | PASS with warnings; 0 blockers, 0 broad allows |
 | Non-mutating push proof | PASS: `git push --dry-run -u origin epic/epic-4-agent-harness` |
 | Release candidate preflight | PASS with warnings; 0 blockers |
@@ -43,40 +54,65 @@ RAL-3 local gates passed and the non-mutating Git push dry-run succeeded. Pre-ac
 | `npm run brain:health` | PASS |
 | `git diff --check` | PASS |
 
-## Remote State Before Execution
+## Check Status
 
-| Check | Result |
+| Check | Status |
 | --- | --- |
-| Remote branch `origin/epic/epic-4-agent-harness` | Absent before push |
-| Matching PR from `epic/epic-4-agent-harness` to `main` | Absent before PR creation |
+| `codex-review` | pending |
+| `epic_pr_ci` | pending |
+| `verify` | pending |
+| `GitGuardian Security Checks` | pass |
 
-## Planned RAL-3 Actions
+## Fixes Performed
 
-1. Commit pre-action evidence and refresh certificates.
-2. Push source branch to `origin`.
-3. Create PR from `epic/epic-4-agent-harness` to `main` if no matching PR exists.
-4. Monitor PR checks if available.
-5. Stop at `PR_OPENED_CHECKS_PENDING`, `PR_GREEN_READY_FOR_REVIEW`, or a scoped blocker state.
+None. No CI failure has completed yet, so no repair was attempted.
 
 ## Blockers
 
-None before RAL-3 remote execution.
+None for RAL-3 branch publication and PR creation.
+
+Current RAL-4/RAL-5 blockers remain expected:
+
+- PR checks are pending.
+- RAL-4 merge eligibility is not proven.
+- Final certification has not run.
+- Final certificate storage has not run.
+- GitHub Release has not been created.
 
 ## Warnings
 
 - `final-release-certificate.json` is absent as expected before post-merge final certification/storage.
-- Remote branch and PR were absent before RAL-3 execution, as expected.
-- Static command-policy output still reports `runtime_precedence=not_proven`, but the exact approved dry-run push command succeeds in the current runtime.
+- Static command-policy output still reports `runtime_precedence=not_proven`, but the exact approved dry-run push command succeeded before real push.
+- Checks are pending; no merge/release/deploy readiness is claimed.
+
+## Remaining Required Gates
+
+- Continue monitoring PR checks.
+- If checks fail, classify failures and repair only if within RAL-3 approved scope.
+- Run RAL-3 execution checker.
+- Run RAL-4 merge eligibility only after PR checks/reviews/branch protection evidence are proven.
+- Keep RAL-5 final certification/storage/GitHub Release blocked until after merge to `main`.
+- Keep RAL-6 deployment/native/production blocked.
 
 ## Boundary Confirmation
 
-- No merge authorized.
-- No final certification workflow dispatch authorized.
-- No final certificate storage authorized.
-- No certificate storage PR merge authorized.
-- No GitHub Release authorized.
-- No deployment authorized.
-- No production/native release authorized.
-- No secret access authorized.
-- No branch protection change authorized.
-- No RAL-4/RAL-5/RAL-6 action authorized.
+- No merge occurred.
+- No final certification workflow dispatch occurred.
+- No final certificate storage occurred.
+- No certificate storage PR merge occurred.
+- No GitHub Release occurred.
+- No deployment occurred.
+- No production/native release occurred.
+- No secret access occurred.
+- No branch protection change occurred.
+- No RAL-4/RAL-5/RAL-6 action occurred.
+
+## Recommended Next Step
+
+Run:
+
+```text
+MIP-RO-RAL3-ACTIVATION-PHASE-03-CHECKER
+```
+
+or continue RAL-3 check monitoring if the user wants this session to wait for PR checks.
