@@ -58,10 +58,10 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 109
+- Files: 114
 - Source: 0
 - Tests: 0
-- Docs: 97
+- Docs: 100
 - Configs: 10
 
 Key files:
@@ -75,8 +75,8 @@ Key files:
 - `.ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md`
 - `.ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md`
 - `.ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md`
-- `.ai/brain/agent_harness/contracts/context_intake_contract.md`
-- `.ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md`
+- `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md`
+- `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_output_contract.md`
 
 ### `.ai/brain/agent-start.md`
 

@@ -475,6 +475,49 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md",
+      "sizeBytes": 12743,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_output_contract.md",
+      "sizeBytes": 7353,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_subagent_trigger_to_agent_map.md",
+      "sizeBytes": 7853,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/subagent_need_assessment.schema.json",
+      "sizeBytes": 6430,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/subagent_trigger_map.schema.json",
+      "sizeBytes": 2037,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/contracts/context_intake_contract.md",
       "sizeBytes": 6579,
       "categories": [
@@ -3836,7 +3879,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 362677,
+      "sizeBytes": 367622,
       "categories": [
         "important",
         "doc"
@@ -7449,6 +7492,11 @@
         ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
         ".ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md",
+        ".ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md",
+        ".ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_output_contract.md",
+        ".ai/brain/agent_harness/autonomy/epic6_subagent_trigger_to_agent_map.md",
+        ".ai/brain/agent_harness/autonomy/subagent_need_assessment.schema.json",
+        ".ai/brain/agent_harness/autonomy/subagent_trigger_map.schema.json",
         ".ai/brain/agent_harness/contracts/context_intake_contract.md",
         ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
         ".ai/brain/agent_harness/contracts/goal_contract.md",
@@ -7561,6 +7609,9 @@
         ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
         ".ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md",
+        ".ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md",
+        ".ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_output_contract.md",
+        ".ai/brain/agent_harness/autonomy/epic6_subagent_trigger_to_agent_map.md",
         ".ai/brain/agent_harness/contracts/context_intake_contract.md",
         ".ai/brain/agent_harness/contracts/epic3_context_intake_checklist.md",
         ".ai/brain/agent_harness/contracts/goal_contract.md",

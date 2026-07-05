@@ -3768,3 +3768,43 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No uncontrolled runtime behavior, actual subagent invocation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, or remote retrieval occurred.
 - Follow-ups: Use this classifier in future D2P planning prompts and, when needed, create task-specific subagent proposals only through the authority-gated Subagent Factory path.
+
+## 2026-07-06: Epic 6 Supplemental D2P Subagent Need Assessment Matrix
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-subagent-need-assessment-matrix`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Subagent Need Assessment Matrix that turns Discovery Intake Classification into a mandatory pre-plan delegation assessment with statuses `not-needed`, `optional`, `recommended`, `required`, `blocked-by-authority`, `blocked-by-missing-registry-capability`, and `blocked-by-risk`.
+- Changed: Added the Subagent Need Assessment Output Contract with required auditable fields for triggers, candidate/required/rejected/blocked subagents, child subagent consideration, confidence score, authority blockers, registry gaps, risk blockers, stop checks, and final decision.
+- Changed: Added the Subagent Trigger To Agent Map covering architecture, code change, risk/security, tests/validation, documentation, prompt/brain/process, knowledge update, release/deployment, multi-repo, and MCP/API/secrets triggers.
+- Changed: Added schema-only local scaffolds for subagent need assessment packets and trigger maps.
+- Why it matters: Future Discover to Plan work now has a concrete matrix for deciding when subagents are unnecessary, optional, recommended, required, or blocked, while preserving authority-gated invocation and preventing uncontrolled runtime delegation.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_trigger_to_agent_map.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/subagent_need_assessment.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/subagent_trigger_map.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_developer_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_creator_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md`.
+- Validation: `node -e "..."` JSON parse check for `subagent_need_assessment.schema.json` and `subagent_trigger_map.schema.json`: PASS.
+- Validation: `rg -n ... epic6_subagent_need_assessment_matrix.md epic6_subagent_need_assessment_output_contract.md`: PASS, required statuses, recommendation triggers, required-subagent triggers, no-subagent conditions, and output fields present.
+- Validation: `rg -n ... epic6_subagent_trigger_to_agent_map.md`: PASS, required trigger-to-agent mappings present.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before full diff gate.
+- Validation: `npm run brain:index`: PASS, indexed 818 files across 124 directories before full diff gate.
+- Validation: `git diff --check`: PASS before full diff gate.
+- Validation: `bash scripts/diff-gate.sh`: initial run failed only on untracked-file EOF blank-line hygiene in the five new assessment files; after mechanical EOF normalization, rerun PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `MIP-E6-SUPP-D2P-SUBAGENT-NEED-ASSESSMENT-001`, mandatory D2P subagent reasoning policy, Discovery Intake Classification Model, Epic 6 authority model, recursive delegation policy, subagent registry, dynamic capability map, Developer/Creator controls, and agent output contracts.
+- Supersedes: Unscored, unmatrixed D2P subagent need decisions after the classification model.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, child subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, remote retrieval, workflow modification, or multi-repo write occurred.
+- Follow-ups: Use this matrix in future D2P planning prompts and run the next Checker gate to audit the complete D2P classifier, assessment matrix, output contract, and trigger mapping.

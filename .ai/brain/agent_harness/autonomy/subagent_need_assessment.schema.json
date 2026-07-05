@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/agent_harness/autonomy/subagent_need_assessment.schema.json",
+  "title": "Epic 6 Subagent Need Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessment_id",
+    "classification_id",
+    "task_summary",
+    "assessment_timing",
+    "status",
+    "status_reason",
+    "recommendation_triggers",
+    "required_triggers",
+    "no_subagent_conditions",
+    "candidate_subagents",
+    "required_subagents",
+    "rejected_subagents",
+    "blocked_subagents",
+    "trigger_to_agent_mapping",
+    "child_subagent_consideration",
+    "confidence_score",
+    "confidence_band",
+    "max_recommended_subagents",
+    "recommended_autonomy_level",
+    "authority_required",
+    "authority_blockers",
+    "registry_capability_gaps",
+    "risk_blockers",
+    "stop_conditions_checked",
+    "final_decision",
+    "audit_reference"
+  ],
+  "properties": {
+    "assessment_id": { "type": "string", "minLength": 1 },
+    "classification_id": { "type": "string", "minLength": 1 },
+    "task_summary": { "type": "string", "minLength": 1 },
+    "assessment_timing": {
+      "type": "string",
+      "enum": ["discover", "pre-plan", "pre-implementation", "pre-loop"]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not-needed",
+        "optional",
+        "recommended",
+        "required",
+        "blocked-by-authority",
+        "blocked-by-missing-registry-capability",
+        "blocked-by-risk"
+      ]
+    },
+    "status_reason": { "type": "string", "minLength": 1 },
+    "recommendation_triggers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "required_triggers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "no_subagent_conditions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "candidate_subagents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/candidate_subagent" }
+    },
+    "required_subagents": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "rejected_subagents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/subagent_decision" }
+    },
+    "blocked_subagents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/subagent_decision" }
+    },
+    "trigger_to_agent_mapping": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/trigger_mapping" }
+    },
+    "child_subagent_consideration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "considered",
+        "allowed_by_assessment",
+        "reason",
+        "max_depth_available",
+        "max_child_count_available",
+        "authority_inheritance_clear",
+        "blocked_by",
+        "required_review"
+      ],
+      "properties": {
+        "considered": { "type": "boolean" },
+        "allowed_by_assessment": { "type": "boolean" },
+        "reason": { "type": "string", "minLength": 1 },
+        "max_depth_available": { "type": "integer", "minimum": 0 },
+        "max_child_count_available": { "type": "integer", "minimum": 0 },
+        "authority_inheritance_clear": { "type": "boolean" },
+        "blocked_by": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "required_review": { "type": "string", "minLength": 1 }
+      }
+    },
+    "confidence_score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "confidence_band": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "max_recommended_subagents": { "type": "string", "minLength": 1 },
+    "recommended_autonomy_level": {
+      "type": "string",
+      "pattern": "^L(0|1|2|3|4|5|6|7|8|9|10|11|12)(-.+)?$"
+    },
+    "authority_required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^L(0|1|2|3|4|5|6|7|8|9|10|11|12)(-.+)?$"
+      }
+    },
+    "authority_blockers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "registry_capability_gaps": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "risk_blockers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "stop_conditions_checked": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "final_decision": {
+      "type": "string",
+      "enum": [
+        "proceed-directly",
+        "recommend-delegation",
+        "require-delegation-or-review",
+        "propose-task-specific-profile",
+        "block-delegation",
+        "block-task-progression"
+      ]
+    },
+    "audit_reference": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "candidate_subagent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_type",
+        "registry_status",
+        "reason",
+        "authority_needed",
+        "approval_needed",
+        "selected",
+        "blocked",
+        "blockers"
+      ],
+      "properties": {
+        "agent_type": { "type": "string", "minLength": 1 },
+        "registry_status": {
+          "type": "string",
+          "enum": ["registered", "task-specific-proposed", "missing", "future-gated"]
+        },
+        "reason": { "type": "string", "minLength": 1 },
+        "authority_needed": {
+          "type": "string",
+          "pattern": "^L(0|1|2|3|4|5|6|7|8|9|10|11|12)(-.+)?$"
+        },
+        "approval_needed": { "type": "boolean" },
+        "selected": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "blockers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "subagent_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_type", "reason"],
+      "properties": {
+        "agent_type": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "trigger_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger", "candidate_agents"],
+      "properties": {
+        "trigger": { "type": "string", "minLength": 1 },
+        "candidate_agents": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
