@@ -3797,7 +3797,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
-      "sizeBytes": 9606,
+      "sizeBytes": 9605,
       "categories": [
         "important",
         "doc"
@@ -4847,7 +4847,7 @@
     },
     {
       "path": ".codex/config.toml",
-      "sizeBytes": 1460,
+      "sizeBytes": 1495,
       "categories": [
         "config"
       ],
@@ -5544,7 +5544,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
-      "sizeBytes": 2703,
+      "sizeBytes": 2409,
       "categories": [
         "important"
       ],
@@ -5552,7 +5552,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
-      "sizeBytes": 2703,
+      "sizeBytes": 2409,
       "categories": [
         "important"
       ],
@@ -5560,7 +5560,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
-      "sizeBytes": 2703,
+      "sizeBytes": 2409,
       "categories": [
         "important"
       ],
@@ -5568,7 +5568,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
-      "sizeBytes": 2703,
+      "sizeBytes": 2409,
       "categories": [
         "important"
       ],
@@ -5576,7 +5576,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 2707,
+      "sizeBytes": 2413,
       "categories": [
         "important"
       ],
@@ -5584,7 +5584,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
-      "sizeBytes": 2707,
+      "sizeBytes": 2413,
       "categories": [
         "important"
       ],
@@ -5592,7 +5592,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
-      "sizeBytes": 2703,
+      "sizeBytes": 2409,
       "categories": [
         "important"
       ],
@@ -5600,7 +5600,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
-      "sizeBytes": 2703,
+      "sizeBytes": 2409,
       "categories": [
         "important"
       ],
