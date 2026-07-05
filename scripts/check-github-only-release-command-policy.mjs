@@ -56,7 +56,12 @@ function usage() {
 Checks the local Codex command policy for the GitHub-only RAL-5 release
 allowlist. This is static validation only. It does not push, open PRs, merge,
 dispatch workflows, create GitHub Releases, deploy, access secrets, or read
-.env.local.`);
+.env.local.
+
+This checker cannot prove the active Codex runtime loaded project allow rules.
+Before any remote write, prove precedence separately with non-mutating dry-run
+or read-only commands. If precedence cannot be proven safely, stop with
+ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION.`);
 }
 
 function parseArgs(argv) {
@@ -123,6 +128,12 @@ function findRule(rules, pattern, decision) {
 function buildReport() {
   const blockers = [];
   const warnings = [];
+  const runtimeProofCommands = [
+    "git push --dry-run -u origin epic/epic-4-agent-harness",
+    "git push --dry-run origin epic/epic-4-agent-harness",
+    "gh pr view epic/epic-4-agent-harness --repo Vescik/makdolan-mvp --json number,url,state,headRefName,baseRefName",
+    "gh pr checks <matching-pr> --repo Vescik/makdolan-mvp",
+  ];
   const text = fs.existsSync(rulesAbsolutePath) ? fs.readFileSync(rulesAbsolutePath, "utf8") : "";
   const rules = parseRules(text);
 
@@ -200,6 +211,9 @@ function buildReport() {
     "This checker proves local rule shape only; the Codex runtime must still load and honor project rules before autonomous execution.",
   );
   warnings.push(
+    "If runtime allow-rule precedence cannot be proven safely, stop with ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION and do not push, open PRs, merge, dispatch workflows, create GitHub Releases, deploy, or use alternate mechanisms.",
+  );
+  warnings.push(
     "GitHub-only RAL-5 is not RAL-6 deployment. Deployment/native release commands remain blocked.",
   );
 
@@ -219,6 +233,27 @@ function buildReport() {
     rule_count: rules.length,
     blockers,
     warnings,
+    runtime_precedence_proof: {
+      status: "not_proven_by_static_checker",
+      required_before_remote_write: true,
+      proof_commands: runtimeProofCommands,
+      if_unproven_decision: "ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION",
+      stop_required_if_unproven: true,
+      alternate_mechanisms_allowed_if_unproven: false,
+    },
+    autonomous_release_policy: {
+      applies_to: "all_epics",
+      remote_actions_allowed_only_after: [
+        "epic development is complete",
+        "all required local phases are certified",
+        "release readiness gates pass for the target epic",
+        "the maintainer and Codex explicitly confirm together that release execution is proceeding",
+        "an active per-epic autonomy profile names the exact source branch, target branch, repository, release version, and allowed commands",
+        "runtime allow-rule precedence is proven with safe non-mutating/read-only commands",
+      ],
+      generic_epic_wildcards_allowed: false,
+    },
+    remote_execution_allowed_by_static_checker: false,
     remote_actions_performed: false,
     secrets_accessed: false,
     deployment_native_release_allowed: false,

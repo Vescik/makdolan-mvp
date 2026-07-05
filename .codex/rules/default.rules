@@ -8,6 +8,10 @@ prefix_rule(
 # Epic 4 GitHub-only autonomous release allowlist.
 # These rules are intentionally narrow and must remain before the broad
 # git/gh prompt rules below. They do not authorize deployment/native release.
+# Future epics must add exact per-epic rules only after development is complete,
+# phases are certified, release execution is explicitly confirmed, and runtime
+# allow-rule precedence can be proven safely. Do not add broad epic/* release
+# allow rules.
 prefix_rule(
   pattern = ["git", "push", "--force"],
   decision = "prompt",

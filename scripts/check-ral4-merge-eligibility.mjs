@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, URL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -198,7 +198,7 @@ function inspectLocalEvidence(epicId, blockers, warnings) {
   };
 }
 
-function findPr({ repo, prInput, sourceBranch, targetBranch, blockers, warnings }) {
+function findPr({ repo, prInput, sourceBranch, targetBranch, blockers }) {
   if (!repo) {
     blockers.push("GitHub repository slug could not be inferred from origin remote.");
     return { status: "not_assessed", data: null, notes: ["No repository slug available."] };

@@ -75,6 +75,29 @@ Rules:
 
 ## Lifecycle
 
+### Autonomous Release Activation Boundary
+
+Autonomous GitHub release actions are permitted only after the epic is ready for release execution. This rule applies to every Makdolan epic, not only a single active epic.
+
+Before Codex may autonomously push, open or update a PR, merge, dispatch final certification, store the final certificate, or create a GitHub Release:
+
+1. Epic development must be complete for the requested release path.
+2. All required local phases must be certified and current for the branch state.
+3. Local release-readiness gates must report no blockers for the requested stage.
+4. The maintainer and Codex must explicitly confirm together that they are proceeding with release execution for that epic.
+5. A per-epic release autonomy profile must name the exact epic ID, source branch, target branch, repository, target version, allowed commands, forbidden commands, gates, stop conditions, and logging requirements.
+6. The active command runner must prove that the exact per-epic allow rules take precedence over broad prompt/block rules using safe non-mutating or read-only commands.
+
+If allow-rule precedence cannot be proven safely, Codex must stop and return:
+
+```text
+ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION
+```
+
+While that stop condition is active, Codex must not attempt push, PR creation/update, merge, workflow dispatch, certificate storage, GitHub Release creation, deployment, native release, branch protection changes, secret access, or alternate remote-write mechanisms.
+
+Do not replace this with broad generic rules such as allowing all `epic/*` pushes. Future epics may add exact per-epic allow rules only after the completion, certification, confirmation, and release-profile gates above are satisfied.
+
 ### 1. Start Epic
 
 Before implementation:

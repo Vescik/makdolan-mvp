@@ -11,7 +11,7 @@ Metadata:
 | authority | Defines Release Orchestrator autonomy levels 0 through 7 and action boundaries. |
 | domain | AI Brain release orchestration |
 | created | 2026-07-04 |
-| last_reviewed | 2026-07-04 |
+| last_reviewed | 2026-07-05 |
 | review_after | 2026-08-04 |
 
 ## Purpose
@@ -19,6 +19,25 @@ Metadata:
 Release autonomy levels define what future release agents may do after a human approves a release goal contract and autonomy profile.
 
 These levels are separate from Agent Harness subagent capability levels. In this file, Level 3 means autonomous PR lifecycle, not bounded-write subagent capability.
+
+## Activation Rule
+
+Release autonomy is not continuously active. For every epic, RAL-3 through RAL-5 actions become available only when all of these are true:
+
+1. Epic development is complete for the requested release path.
+2. Required local phases are certified and current for the branch state.
+3. Local release-readiness gates report no blockers for the requested stage.
+4. The maintainer and Codex explicitly confirm together that they are proceeding with release execution for that epic.
+5. A per-epic autonomy profile names the exact source branch, target branch, repository, target version, allowed commands, forbidden commands, gates, stop conditions, and logging requirements.
+6. Runtime command-policy allow-rule precedence is proven with safe non-mutating or read-only commands.
+
+If runtime allow-rule precedence cannot be proven safely, stop with:
+
+```text
+ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION
+```
+
+Do not push, open or update PRs, merge, dispatch workflows, store certificates, create GitHub Releases, deploy, or attempt alternate remote-write mechanisms while this stop condition is active.
 
 ## Level Matrix
 

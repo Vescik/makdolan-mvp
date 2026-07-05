@@ -11,7 +11,7 @@ Metadata:
 | authority | Defines preconditions and hard limits for future Release Orchestrator remote actions. |
 | domain | AI Brain release orchestration |
 | created | 2026-07-04 |
-| last_reviewed | 2026-07-04 |
+| last_reviewed | 2026-07-05 |
 | review_after | 2026-08-04 |
 
 ## Policy
@@ -27,6 +27,7 @@ Remote actions are forbidden unless all of these are true:
 7. Rollback or stop path is defined.
 8. No hard stop is active.
 9. The execution environment permits the approved action without requiring a policy bypass.
+10. The epic is complete for the requested release path, all required phases are locally certified, and the maintainer and Codex have explicitly confirmed together that release execution is proceeding.
 
 Local warning hardening does not grant remote action authority. Warnings classified as `expected_pre_release_limitation`, `gated_future_step`, or `deferred_to_deployment_track` may support release-prep planning, but they remain blockers if the requested action would publish, open or update a PR, merge, dispatch final certification, store a final certificate, create a GitHub Release, deploy, access secrets, or otherwise exceed the approved autonomy profile.
 
@@ -65,6 +66,39 @@ Every unattended remote write must be logged twice:
 2. After execution, with result, remote object affected, verification evidence, blockers, warnings, and next step.
 
 If the command runner blocks a pre-authorized unattended remote write, classify the stop as `environment_policy_blocker`, record the blocked command, and do not attempt an alternate lower-level mechanism unless that mechanism is separately named in the active profile.
+
+## Runtime Allow-Rule Precedence Proof
+
+For any epic, repo-side command policy is not enough to authorize remote execution. The active command runner must prove that exact per-epic allow rules take precedence over broad prompt/block rules before the first remote write.
+
+Proof rules:
+
+1. Use only non-mutating dry-run commands or read-only GitHub commands for proof.
+2. Prove the exact source branch, target branch, repository, and workflow command surface named in the active autonomy profile.
+3. Treat static policy checks as necessary but insufficient; they verify rule shape, not active runtime behavior.
+4. Do not use wrapper scripts, alternate transports, direct GitHub API writes, or different command spellings to bypass an unproven command runner.
+5. If allow-rule precedence cannot be proven safely, stop immediately and return:
+
+```text
+ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION
+```
+
+When this stop condition is active, do not push, open or update PRs, merge, dispatch workflows, store certificates, create GitHub Releases, deploy, access secrets, change branch protection, or attempt another remote-write mechanism.
+
+## Cross-Epic Autonomous Release Rule
+
+Autonomous GitHub release actions are allowed only under an active per-epic release profile. This applies to every Makdolan epic, not only Epic 4.
+
+Before any autonomous push, PR update, merge, final certification dispatch, certificate storage action, or GitHub Release action:
+
+1. The epic development work must be complete for the requested release path.
+2. Every required phase in the active epic workspace must have a passing local certificate or a documented blocker that prevents release execution.
+3. Local release-readiness checks must report no blockers for the requested stage.
+4. The maintainer and Codex must explicitly confirm together that they are proceeding with release execution for that epic.
+5. The active autonomy profile must name the epic ID, source branch, target branch, repository, target version, allowed commands, forbidden commands, gates, stop conditions, and logging requirements.
+6. The command policy must use exact per-epic allow rules; generic `epic/*` or all-branch release allowlists are not allowed.
+
+This policy permits autonomous execution only after those preconditions are satisfied. It does not weaken phase certification, GitHub branch protection, required checks, human review, final certification, certificate storage, GitHub Release, deployment, native release, or secret boundaries.
 
 ## Prohibited In Phase 01
 

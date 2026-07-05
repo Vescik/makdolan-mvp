@@ -3231,3 +3231,27 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, or `.env.local` read occurred.
 - Follow-ups: Run the GitHub-only RAL-5 checker, prove runtime command-rule loading with non-mutating commands, then rerun RAL-3 unattended PR execution if gates pass.
+
+## 2026-07-05: Cross-Epic Autonomous Release Stop Condition Hardening
+
+- Memory ID: `memory-implementation-2026-07-05-cross-epic-autonomous-release-stop-hardening`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Hardened shared Release Orchestrator policy so unproven command-runner allow-rule precedence is a hard stop with decision `ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION`.
+- Changed: Clarified that autonomous GitHub release actions may apply to future epics only after development is complete, required phases are certified, local release-readiness gates have no blockers, maintainer and Codex explicitly confirm together that release execution is proceeding, a per-epic autonomy profile exists, and exact command-rule precedence is safely proven.
+- Changed: Updated the command-policy checker to emit machine-readable `runtime_precedence_proof`, `if_unproven_decision`, `stop_required_if_unproven`, `alternate_mechanisms_allowed_if_unproven=false`, and `autonomous_release_policy.applies_to=all_epics`.
+- Why it matters: The release path can be autonomous after explicit release confirmation and gates, but the agent must stop instead of bypassing the command runner when the active runtime has not proven it honors exact per-epic allow rules.
+- Source evidence: `docs/epic-branch-policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/remote_action_policy.md`.
+- Source evidence: `.ai/brain/release_orchestrator/policies/release_autonomy_levels.md`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `.codex/rules/default.rules`.
+- Validation: `node --check scripts/check-github-only-release-command-policy.mjs`: PASS.
+- Validation: `npm run release:command-policy -- --json`: PASS with warnings; emitted `ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION` as the stop decision if runtime precedence is unproven, `remote_execution_allowed_by_static_checker=false`, and `generic_epic_wildcards_allowed=false`.
+- Review: Policy/tooling hardening only. No remote release step is authorized or executed by this memory entry.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
+- Follow-ups: Run full local validation, commit policy hardening, and refresh Epic 4 phase certificates if this change is included in the publishable Epic 4 branch.
