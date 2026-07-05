@@ -4,19 +4,18 @@
   "epic_id": "epic-4",
   "phase": "phase-04",
   "branch": "epic/epic-4-agent-harness",
-  "head_sha": "f8b23ddb0693351e69b822f0665188a995edf8c8",
+  "head_sha": "21c65f20d282362eb25cef740d99f96071f58fc9",
   "base_branch": "main",
   "base_sha": "2ee603f84f89f476cff64d697bdb44d0635c8390",
-  "created_at": "2026-07-05T00:33:49Z",
-  "summary": "Recertified phase-04 for Epic 4 RAL-3 approval-enabled rerun publication evidence at current recovery evidence commit f8b23ddb0693351e69b822f0665188a995edf8c8. The rerun evidence preserves RAL-3 boundaries, records the prior local execution-policy blocker, and prepares the branch for a renewed PR lifecycle attempt with no unresolved local certificate blockers.",
+  "created_at": "2026-07-05T00:38:06Z",
+  "summary": "Recertified phase-04 for Epic 4 RAL-3 unattended PR execution publication evidence at current policy/evidence commit 21c65f20d282362eb25cef740d99f96071f58fc9. The branch now includes the unattended remote write policy, profile-level approval distinctions, environment_policy_blocker handling, and preserved RAL-3 execution evidence while keeping merge, release, deploy, secrets, branch protection, and RAL-4+ behavior forbidden.",
   "tests_run": [
-    "node scripts/check-release-candidate-preflight.mjs --epic epic-4 --json: PASS with warnings; 8 expected phases, 8 certificates mapped, 0 blockers, expected final-release-certificate warning, remote_actions_performed=false.",
-    "node scripts/build-release-candidate-packet.mjs --epic epic-4 --json: PASS with warnings; RAL-1 packet, 10 source inputs, 8 phase certificates, 0 blockers, expected final-release-certificate warning, remote_actions_allowed=0.",
-    "node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json: PASS with warnings; RAL-3 dry-run plan, 0 blockers, expected final-release-certificate and approval-profile warnings, remote_actions_executed=false, secrets_accessed=false.",
-    "npm run brain:health: PASS; 0 errors and 0 warnings.",
-    "git diff --check: PASS.",
-    "Previous RAL-3 recovery push attempt: blocked before process start by local Codex command runner policy; no remote write reached GitHub.",
-    "Certificate refresh target HEAD: f8b23ddb0693351e69b822f0665188a995edf8c8."
+    "npm run brain:health: PASS; 0 errors and 0 warnings during unattended-mode policy validation.",
+    "npm run brain:index: PASS; regenerated AI Brain index after unattended-mode policy files were added.",
+    "git diff --check: PASS during unattended-mode policy validation.",
+    "node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json: PASS with warnings; dry-run pass, 0 blockers, no remote actions executed, no secrets accessed.",
+    "Certificate refresh target HEAD: 21c65f20d282362eb25cef740d99f96071f58fc9.",
+    "This refresh is certificate-only evidence for publication readiness; remote PR lifecycle gates must still pass before merge."
   ],
   "files_reviewed": [
     ".ai/brain/agent_harness/validation/epic4_certification_report.md",
@@ -32,6 +31,10 @@
     ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl",
     ".ai/brain/release_orchestrator/activation/epic4_ral3_stop_conditions.md",
     ".ai/brain/release_orchestrator/activation/epic4_release_prep_report.md",
+    ".ai/brain/release_orchestrator/policies/approval_profile_policy.md",
+    ".ai/brain/release_orchestrator/policies/ral3_unattended_remote_write_policy.md",
+    ".ai/brain/release_orchestrator/policies/remote_action_policy.md",
+    ".ai/brain/release_orchestrator/validation/ral3_unattended_remote_write_policy_report.md",
     ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
     ".github/workflows/create-github-release.yml",
     ".github/workflows/epic-pr-review.yml",
@@ -59,8 +62,9 @@
   "blocking_findings": [],
   "non_blocking_notes": [
     "final-release-certificate.json remains absent as expected before post-merge final certification/storage.",
-    "Previous RAL-3 recovery blocker was environmental command-runner policy, not a local release-readiness blocker.",
-    "This certificate refresh does not authorize merge, final certification, final certificate storage, GitHub Release, deployment, production/native release, secret access, branch protection changes, or RAL-4+ behavior."
+    "RAL-3 unattended mode is limited to pre-authorized PR lifecycle actions and requires passing gates plus remote action logging.",
+    "If the command runner blocks a pre-authorized remote write, the stop must be classified as environment_policy_blocker.",
+    "This certificate refresh does not authorize merge, final certification, final certificate storage, GitHub Release, deployment, production/native release, secret access, branch protection changes, scheduled/background automation, or RAL-4+ behavior."
   ],
   "push_allowed": true
 }
