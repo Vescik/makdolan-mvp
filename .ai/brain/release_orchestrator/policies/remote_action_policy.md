@@ -26,6 +26,7 @@ Remote actions are forbidden unless all of these are true:
 6. Post-action verification is defined.
 7. Rollback or stop path is defined.
 8. No hard stop is active.
+9. The execution environment permits the approved action without requiring a policy bypass.
 
 Local warning hardening does not grant remote action authority. Warnings classified as `expected_pre_release_limitation`, `gated_future_step`, or `deferred_to_deployment_track` may support release-prep planning, but they remain blockers if the requested action would publish, open or update a PR, merge, dispatch final certification, store a final certificate, create a GitHub Release, deploy, access secrets, or otherwise exceed the approved autonomy profile.
 
@@ -41,6 +42,27 @@ Local warning hardening does not grant remote action authority. Warnings classif
 | Store final certificate | 5 | Final certification gate plus storage approval. |
 | Create GitHub Release | 5 | GitHub Release gate. |
 | Deploy | 6 | Deployment gate. |
+
+## Unattended Remote Writes
+
+Remote actions may execute without interactive command-level approval only when the active autonomy profile explicitly allows that exact action and the environment is configured for unattended execution.
+
+For RAL-3, unattended remote writes are limited to PR lifecycle actions:
+
+- Push certified epic branch.
+- Open or update PR.
+- Update PR evidence.
+- Monitor PR checks.
+- Push scoped CI repair commits after local validation passes.
+
+Unattended RAL-3 must not escalate to merge, final certification, final certificate storage, GitHub Release, deployment, secret access, branch protection changes, or RAL-4/RAL-5/RAL-6 behavior.
+
+Every unattended remote write must be logged twice:
+
+1. Before execution, with approval basis, gate evidence, preconditions, planned command or mechanism, and rollback or stop path.
+2. After execution, with result, remote object affected, verification evidence, blockers, warnings, and next step.
+
+If the command runner blocks a pre-authorized unattended remote write, classify the stop as `environment_policy_blocker`, record the blocked command, and do not attempt an alternate lower-level mechanism unless that mechanism is separately named in the active profile.
 
 ## Prohibited In Phase 01
 

@@ -32,6 +32,23 @@ Approved now:
 - Run local release preflight, candidate packet, RAL-3 dry-run plan, AI Brain health/index, and diff hygiene checks.
 - Prepare for a later explicit RAL-3 execution prompt.
 
+## Unattended RAL-3 Intent
+
+Maintainer intent for future RAL-3 execution is profile-level approval, not per-command approval.
+
+After this profile is activated by an explicit RAL-3 execution prompt and all required gates pass, RAL-3 may run in an `AskApproval=Never` environment for the approved PR lifecycle actions only:
+
+- Push the certified source branch.
+- Open or update the Epic 4 PR to `main`.
+- Update PR body/evidence.
+- Monitor PR checks.
+- Repair scoped CI failures after local validation.
+- Push scoped repair commits after local validation and publication gates pass.
+
+This unattended intent does not authorize merge, final certification workflow dispatch, final certificate storage, certificate storage PR merge, GitHub Release, tag creation, deployment, production/native release, secret access, `.env.local` access, branch protection changes, repository settings changes, scheduled/background release automation, or RAL-4/RAL-5/RAL-6 behavior.
+
+The execution environment must permit the approved remote write commands. If the environment blocks a pre-authorized RAL-3 remote write, stop and report `environment_policy_blocker` with the blocked command and no remote-action bypass.
+
 ## Not Approved By This Record
 
 This record does not approve:

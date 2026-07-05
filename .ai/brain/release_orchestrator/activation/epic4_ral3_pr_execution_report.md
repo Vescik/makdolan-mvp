@@ -9,15 +9,25 @@
 | status | `RAL3_EXECUTION_FAILED` |
 | date | 2026-07-05 |
 | generated_by | Codex |
-| source_prompt | `MIP-RO-RAL3-ACTIVATION-PHASE-03-EXECUTE` |
-| authority | Records the RAL-3 PR lifecycle execution attempt result only; does not authorize merge, final certification, final certificate storage, GitHub Release, deployment, native release, production release, branch protection changes, or secret access. |
+| source_prompt | `MIP-RO-RAL3-ACTIVATION-PHASE-03-RERUN-APPROVAL-ENABLED` |
+| authority | Records RAL-3 PR lifecycle rerun result only; does not authorize merge, final certification, final certificate storage, GitHub Release, deployment, native release, production release, branch protection changes, or secret access. |
 | domain | AI Brain release orchestration |
 
 ## Result
 
 `RAL3_EXECUTION_FAILED`
 
-Execution stopped before any remote write because the strict local phase-certificate publication gate failed after the local RAL-3 activation evidence commit.
+The rerun stopped before any remote write because the local Codex command runner still rejected the authorized `git push` before process start.
+
+## Previous Environment Blocker Summary
+
+The previous RAL-3 recovery failed because `git push -u origin epic/epic-4-agent-harness` was rejected locally with:
+
+```text
+approval required by policy, but AskForApproval is set to Never
+```
+
+This rerun prompt was explicitly intended to run in an approval-enabled session. The tool runtime still used approval policy `never`, so the same local execution-policy blocker remained active.
 
 ## Branch And Target
 
@@ -25,8 +35,17 @@ Execution stopped before any remote write because the strict local phase-certifi
 | --- | --- |
 | Branch | `epic/epic-4-agent-harness` |
 | Target branch | `main` |
-| Current HEAD | `1dbbd351de362b4a10c1288939d2a110ca69fa7b` |
-| Previous HEAD before local evidence commit | `7ac766dcda9a60c79f8bab6a3e53dcc720a2533e` |
+| Current HEAD | `a20a7e0171118ce9f2b8b26b964e11ea890788cd` |
+| Current HEAD type | Certificate-only evidence commit |
+| Previous recovery evidence commit | `f8b23ddb0693351e69b822f0665188a995edf8c8` |
+
+## Remote State Before Push Attempt
+
+| Check | Result |
+| --- | --- |
+| GitHub authentication | PASS |
+| Remote branch `origin/epic/epic-4-agent-harness` | Absent |
+| Matching PR from `epic/epic-4-agent-harness` to `main` | Absent |
 
 ## Local Checks
 
@@ -37,7 +56,7 @@ Execution stopped before any remote write because the strict local phase-certifi
 | `node scripts/plan-ral3-pr-lifecycle.mjs --epic epic-4 --json` | PASS with warnings | `RAL-3`, `dry_run=true`, `dry_run_pass`, 0 blockers, expected final-certificate and approval-profile warnings, `remote_actions_executed=false`, `secrets_accessed=false`. |
 | `npm run brain:health` | PASS | 0 errors, 0 warnings. |
 | `git diff --check` | PASS | Diff whitespace hygiene passed. |
-| `./scripts/check-phase-certificate.sh epic-4 <phase>` loop | FAIL | Certificate `head_sha` values reference `0e6f377509397552cf030e80a5b9ac9257d01377`; current HEAD is `1dbbd351de362b4a10c1288939d2a110ca69fa7b` and is not a certificate-only commit. |
+| `./scripts/check-phase-certificate.sh epic-4 <phase>` loop | PASS | All expected phases passed for `a20a7e0171118ce9f2b8b26b964e11ea890788cd`. |
 
 ## Remote Actions
 
@@ -45,7 +64,7 @@ No remote actions were performed.
 
 | Action | Status |
 | --- | --- |
-| Push source branch | Not performed; blocked by stale phase-certificate gate. |
+| Push source branch | Not performed; blocked before process start by local command-runner approval policy. |
 | Open PR | Not performed. |
 | Update PR body | Not performed. |
 | Monitor PR checks | Not performed. |
@@ -53,33 +72,36 @@ No remote actions were performed.
 
 ## PR URL
 
-None. No PR was created or found during execution because the run stopped before remote PR lifecycle actions.
+None. No PR was created or found because the branch could not be pushed.
 
 ## CI/Check Status
 
-Not available. No PR was opened or updated, so remote PR checks were not started or monitored.
+Not available. No PR exists, so remote PR checks were not started or monitored.
 
 ## Fixes Performed
 
-None. The blocker is publication evidence/certification freshness, not a scoped CI failure.
+- Committed prior RAL-3 recovery evidence in `f8b23ddb0693351e69b822f0665188a995edf8c8`.
+- Refreshed all eight Epic 4 phase certificates in certificate-only commit `a20a7e0171118ce9f2b8b26b964e11ea890788cd`.
+- No CI repair was performed because no PR checks exist.
 
 ## Blockers
 
-- Epic 4 phase certificates are stale relative to current HEAD after the local RAL-3 activation evidence commit.
-- RAL-3 profile requires current phase certificate evidence and no active hard stop before remote execution.
-- Repository policy blocks pushing an `epic/*` branch when `./scripts/check-phase-certificate.sh` fails.
+- The local Codex command runner still rejects `git push -u origin epic/epic-4-agent-harness` before process start with: `approval required by policy, but AskForApproval is set to Never`.
+- The remote branch remains absent.
+- No matching PR exists.
 
 ## Warnings
 
 - `docs/epics/epic-4/certificates/final-release-certificate.json` remains absent as expected before post-merge final certification/storage.
-- No GitHub PR state was changed.
+- The post-attempt log/report updates are local and uncommitted to preserve current `HEAD` as a certificate-only publication state.
 
 ## Remaining Required Gates
 
-- Refresh or recertify Epic 4 phase certificates for the current HEAD, or provide a separately approved publication evidence path.
-- Rerun final local safety checks.
-- Rerun RAL-3 execution only after the certificate gate passes.
-- Remote PR checks and required human review remain future gates.
+- Rerun from a Codex runtime whose tool approval policy actually permits the authorized `git push`, or have a maintainer push `a20a7e0171118ce9f2b8b26b964e11ea890788cd`.
+- Open or update the PR from `epic/epic-4-agent-harness` to `main`.
+- Include the required PR body evidence and RAL-3 boundary statement.
+- Monitor remote checks after the PR exists.
+- Run `MIP-RO-RAL3-ACTIVATION-PHASE-03-CHECKER`.
 
 ## Boundary Confirmation
 
@@ -96,4 +118,4 @@ None. The blocker is publication evidence/certification freshness, not a scoped 
 
 ## Recommended Next Step
 
-Refresh or recertify Epic 4 phase certificates for current HEAD, then rerun `MIP-RO-RAL3-ACTIVATION-PHASE-03-EXECUTE`.
+Run `MIP-RO-RAL3-ACTIVATION-PHASE-03-CHECKER` against this blocked execution evidence, or rerun the RAL-3 execution in an approval-enabled runtime that can actually execute the authorized `git push`.

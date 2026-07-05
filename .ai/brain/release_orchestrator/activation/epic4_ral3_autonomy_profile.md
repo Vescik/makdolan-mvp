@@ -67,6 +67,37 @@ Allowed later only after final local preflight checker passes and an explicit RA
 - Update the PR after local checks pass.
 - Record remote action log entries for each future remote action.
 
+## Unattended Mode
+
+`unattended_mode`: allowed only for RAL-3 PR lifecycle execution after all required gates pass and a prompt explicitly activates this profile.
+
+`ask_approval`: `never-compatible` only when the execution environment permits the pre-authorized RAL-3 remote writes listed in this profile. `AskApproval=Never` is not additional authority; it only removes per-command prompts for actions already approved by this profile.
+
+Allowed unattended commands or mechanisms:
+
+- `git push` for `epic/epic-4-agent-harness` to the approved GitHub remote.
+- GitHub CLI or approved GitHub API mechanism to open a PR from `epic/epic-4-agent-harness` to `main`.
+- GitHub CLI or approved GitHub API mechanism to update the matching PR body.
+- GitHub CLI or approved GitHub API mechanism to inspect PR checks.
+- `git push` for scoped CI repair commits after local validation and certificate/publication gates pass.
+
+Forbidden unattended commands or mechanisms:
+
+- `gh pr merge`, merge API calls, or any merge mechanism.
+- Workflow dispatch for final certification, certificate storage, GitHub Release, deploy, native release, or production release.
+- Tag creation or GitHub Release creation.
+- Secret, `.env.local`, credential, branch protection, or repository settings commands.
+- Scheduled/background release automation.
+- RAL-4, RAL-5, RAL-6, or RAL-7 actions.
+
+Required unattended logs:
+
+- `.ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl`
+
+Each remote action must have pre-action approval/gate evidence and post-action result/verification evidence.
+
+If the command runner blocks a pre-authorized remote write anyway, stop and report `environment_policy_blocker`. Do not bypass the block with lower-level Git protocols, alternate GitHub APIs, or connector writes unless this profile is amended to explicitly name that mechanism and a checker accepts the amendment.
+
 ## Approved CI Repair Scope
 
 Future RAL-3 CI repair is allowed only for failures caused by this Epic 4 branch and only when the repair:
