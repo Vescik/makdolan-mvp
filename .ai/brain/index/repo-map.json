@@ -4345,6 +4345,15 @@
       "module": ".ai/brain/release_orchestrator"
     },
     {
+      "path": ".ai/brain/release_orchestrator/validation/release_improvement_final_certification_report.md",
+      "sizeBytes": 15665,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
       "path": ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
       "sizeBytes": 12652,
       "categories": [
@@ -5526,7 +5535,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
-      "sizeBytes": 4521,
+      "sizeBytes": 5455,
       "categories": [
         "important"
       ],
@@ -5534,7 +5543,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
-      "sizeBytes": 4521,
+      "sizeBytes": 5455,
       "categories": [
         "important"
       ],
@@ -5542,7 +5551,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
-      "sizeBytes": 4521,
+      "sizeBytes": 5455,
       "categories": [
         "important"
       ],
@@ -5550,7 +5559,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
-      "sizeBytes": 4521,
+      "sizeBytes": 5455,
       "categories": [
         "important"
       ],
@@ -5558,7 +5567,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 4525,
+      "sizeBytes": 5459,
       "categories": [
         "important"
       ],
@@ -5566,7 +5575,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
-      "sizeBytes": 4525,
+      "sizeBytes": 5459,
       "categories": [
         "important"
       ],
@@ -5574,7 +5583,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
-      "sizeBytes": 4521,
+      "sizeBytes": 5455,
       "categories": [
         "important"
       ],
@@ -5582,7 +5591,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
-      "sizeBytes": 4521,
+      "sizeBytes": 5455,
       "categories": [
         "important"
       ],
@@ -7346,6 +7355,7 @@
         ".ai/brain/release_orchestrator/validation/ral6_deployment_track_phase01_report.md",
         ".ai/brain/release_orchestrator/validation/release_artifact_lifecycle_classification_report.md",
         ".ai/brain/release_orchestrator/validation/release_candidate_preflight_policy.md",
+        ".ai/brain/release_orchestrator/validation/release_improvement_final_certification_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_safety_checklist.md",
@@ -7427,6 +7437,7 @@
         ".ai/brain/release_orchestrator/validation/ral6_deployment_track_phase01_report.md",
         ".ai/brain/release_orchestrator/validation/release_artifact_lifecycle_classification_report.md",
         ".ai/brain/release_orchestrator/validation/release_candidate_preflight_policy.md",
+        ".ai/brain/release_orchestrator/validation/release_improvement_final_certification_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_final_acceptance_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_final_local_certification_report.md",
         ".ai/brain/release_orchestrator/validation/release_orchestrator_safety_checklist.md",
