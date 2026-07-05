@@ -3690,7 +3690,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_pr_execution_report.md",
-      "sizeBytes": 3120,
+      "sizeBytes": 4023,
       "categories": [
         "important",
         "doc"
@@ -3717,7 +3717,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/activation/epic4_ral3_remote_action_log.jsonl",
-      "sizeBytes": 11162,
+      "sizeBytes": 13017,
       "categories": [
         "important"
       ],
@@ -5544,7 +5544,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
-      "sizeBytes": 3441,
+      "sizeBytes": 2703,
       "categories": [
         "important"
       ],
@@ -5552,7 +5552,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
-      "sizeBytes": 3441,
+      "sizeBytes": 2703,
       "categories": [
         "important"
       ],
@@ -5560,7 +5560,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
-      "sizeBytes": 3441,
+      "sizeBytes": 2703,
       "categories": [
         "important"
       ],
@@ -5568,7 +5568,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
-      "sizeBytes": 3441,
+      "sizeBytes": 2703,
       "categories": [
         "important"
       ],
@@ -5576,7 +5576,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 3445,
+      "sizeBytes": 2707,
       "categories": [
         "important"
       ],
@@ -5584,7 +5584,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
-      "sizeBytes": 3445,
+      "sizeBytes": 2707,
       "categories": [
         "important"
       ],
@@ -5592,7 +5592,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
-      "sizeBytes": 3441,
+      "sizeBytes": 2703,
       "categories": [
         "important"
       ],
@@ -5600,7 +5600,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
-      "sizeBytes": 3441,
+      "sizeBytes": 2703,
       "categories": [
         "important"
       ],
