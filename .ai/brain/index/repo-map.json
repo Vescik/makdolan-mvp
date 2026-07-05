@@ -386,6 +386,14 @@
       "module": ".ai/brain/adapters"
     },
     {
+      "path": ".ai/brain/agent_harness/autonomy/discovery_classification.schema.json",
+      "sizeBytes": 4008,
+      "categories": [
+        "important"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
       "sizeBytes": 7856,
       "categories": [
@@ -406,6 +414,24 @@
     {
       "path": ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
       "sizeBytes": 10041,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md",
+      "sizeBytes": 5326,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md",
+      "sizeBytes": 12396,
       "categories": [
         "important",
         "doc"
@@ -3810,7 +3836,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 359291,
+      "sizeBytes": 362677,
       "categories": [
         "important",
         "doc"
@@ -7413,9 +7439,12 @@
     {
       "name": ".ai/brain/agent_harness",
       "files": [
+        ".ai/brain/agent_harness/autonomy/discovery_classification.schema.json",
         ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
         ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
         ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
+        ".ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md",
+        ".ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md",
         ".ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
         ".ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md",
@@ -7526,6 +7555,8 @@
         ".ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md",
         ".ai/brain/agent_harness/autonomy/epic6_authority_levels.md",
         ".ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md",
+        ".ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md",
+        ".ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md",
         ".ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md",
         ".ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md",
         ".ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md",

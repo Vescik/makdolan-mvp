@@ -3737,3 +3737,34 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No uncontrolled runtime behavior, actual subagent invocation, unbounded recursive subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, or remote retrieval occurred.
 - Follow-ups: Create the Discovery Intake Classification Model so the mandatory D2P assessment has a structured classification output contract.
+
+## 2026-07-06: Epic 6 Supplemental D2P Discovery Intake Classification Model
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-discovery-intake-classification-model`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Discovery Intake Classification Model requiring every Discover to Plan transition to classify task type, complexity, risk, affected domains, required expertise, file scope, repo scope, uncertainty, validation needs, security sensitivity, release/deployment relevance, cross-functional impact, and independent review need.
+- Changed: Added Discovery Classification Output Contract defining required auditable fields, allowed task types, validation needs, subagent decisions, and failure cases.
+- Changed: Added schema-only scaffold `discovery_classification.schema.json` for lightweight classification packets.
+- Why it matters: The mandatory D2P Subagent Need Assessment now has a structured classifier and output contract, so subagent reasoning can be triggered without explicit user instruction while invocation remains authority-gated.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/discovery_classification.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Validation: `node -e "..."` JSON parse check for `discovery_classification.schema.json`: PASS.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before final memory evidence patch.
+- Validation: `git diff --check`: PASS.
+- Validation: `rg -n "task type|task complexity|risk level|uncertainty|subagent_assessment_triggered|subagents-recommended|delegation-blocked-by-authority" ...`: PASS, required classification terms present.
+- Validation: `npm run brain:index`: PASS, indexed 813 files across 124 directories.
+- Validation: `bash scripts/diff-gate.sh`: PASS including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-SUPP-D2P-DISCOVERY-INTAKE-CLASSIFICATION-001`, mandatory D2P subagent reasoning policy, Epic 6 authority model, subagent registry, dynamic capability map, Developer/Creator controls, and agent output contracts.
+- Supersedes: Unstructured D2P assessment output after the policy patch.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, or remote retrieval occurred.
+- Follow-ups: Use this classifier in future D2P planning prompts and, when needed, create task-specific subagent proposals only through the authority-gated Subagent Factory path.
