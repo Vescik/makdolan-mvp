@@ -17,6 +17,7 @@ const requiredAllows = [
   ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "epic/epic-4-agent-harness"],
   ["gh", "pr", "view", "--repo", "Vescik/makdolan-mvp"],
   ["gh", "pr", "checks", "--repo", "Vescik/makdolan-mvp"],
+  ["gh", "pr", "merge", "17", "--repo", "Vescik/makdolan-mvp", "--merge", "--delete-branch=false"],
   ["gh", "workflow", "run", "final-epic-certification.yml", "--repo", "Vescik/makdolan-mvp"],
   ["gh", "workflow", "run", "store-final-release-certificate.yml", "--repo", "Vescik/makdolan-mvp"],
   ["gh", "workflow", "run", "create-github-release.yml", "--repo", "Vescik/makdolan-mvp"],
@@ -35,7 +36,9 @@ const requiredPrompts = [
   ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "other-branch"],
   ["gh", "pr", "create", "--repo", "other/repo"],
   ["gh", "pr", "edit"],
-  ["gh", "pr", "merge"],
+  ["gh", "pr", "merge", "17", "--repo", "Vescik/makdolan-mvp", "--admin"],
+  ["gh", "pr", "merge", "17", "--repo", "Vescik/makdolan-mvp", "--squash"],
+  ["gh", "pr", "merge", "18"],
   ["gh", "workflow", "run", "arbitrary.yml"],
   ["gh", "release"],
   ["gh", "api"],
@@ -81,16 +84,23 @@ const unsupportedBroadPromptPrefixes = [
   ["gh", "workflow", "run"],
 ];
 
-const forbiddenBroadAllows = [
-  ["gh", "pr", "edit"],
-  ["gh", "pr", "merge"],
-];
+const forbiddenBroadAllows = [["gh", "pr", "edit"]];
 
 const approvedWorkflowNames = new Set([
   "final-epic-certification.yml",
   "store-final-release-certificate.yml",
   "create-github-release.yml",
 ]);
+const approvedMergeCommand = [
+  "gh",
+  "pr",
+  "merge",
+  "17",
+  "--repo",
+  "Vescik/makdolan-mvp",
+  "--merge",
+  "--delete-branch=false",
+];
 
 function usage() {
   console.log(`Usage:
@@ -318,7 +328,12 @@ function buildReport() {
       description: "arbitrary PR edit",
     },
     {
-      command: ["gh", "pr", "merge", "--repo", "Vescik/makdolan-mvp", "123", "--merge"],
+      command: approvedMergeCommand,
+      expected: "allow",
+      description: "exact Epic 4 PR #17 merge",
+    },
+    {
+      command: ["gh", "pr", "merge", "18", "--repo", "Vescik/makdolan-mvp", "--merge"],
       expected: "prompt_or_block",
       description: "arbitrary PR merge",
     },
@@ -414,7 +429,9 @@ function buildReport() {
   const broad_allows = rules.filter((rule) => {
     if (rule.decision !== "allow") return false;
     if (startsWithPattern(rule.pattern, ["gh", "pr", "edit"])) return true;
-    if (startsWithPattern(rule.pattern, ["gh", "pr", "merge"])) return true;
+    if (startsWithPattern(rule.pattern, ["gh", "pr", "merge"]) && !samePattern(rule.pattern, approvedMergeCommand)) {
+      return true;
+    }
     if (startsWithPattern(rule.pattern, ["gh", "workflow", "run"]) && !approvedWorkflowNames.has(rule.pattern[3])) return true;
     return false;
   }).map((rule) => ({ pattern: rule.pattern, decision: rule.decision }));

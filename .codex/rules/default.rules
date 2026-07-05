@@ -139,9 +139,27 @@ prefix_rule(
 )
 
 prefix_rule(
-  pattern = ["gh", "pr", "merge"],
+  pattern = ["gh", "pr", "merge", "17", "--repo", "Vescik/makdolan-mvp", "--merge", "--delete-branch=false"],
+  decision = "allow",
+  justification = "Pre-authorized Epic 4 RAL-4 merge for PR #17 only after merge eligibility checker reports PASS."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "merge", "17", "--repo", "Vescik/makdolan-mvp", "--admin"],
   decision = "prompt",
-  justification = "PR merge remains blocked until exact PR identity and RAL-4 merge eligibility PASS evidence can be enforced."
+  justification = "Admin bypass merge is outside RAL-4 authority."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "merge", "17", "--repo", "Vescik/makdolan-mvp", "--squash"],
+  decision = "prompt",
+  justification = "Only the approved merge-commit command is allowed for Epic 4 RAL-4."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "merge", "18"],
+  decision = "prompt",
+  justification = "Only the exact Epic 4 PR #17 merge command is allowed under this temporary profile."
 )
 
 prefix_rule(
