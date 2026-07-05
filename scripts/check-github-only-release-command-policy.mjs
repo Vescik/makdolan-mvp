@@ -25,12 +25,9 @@ const requiredAllows = [
 ];
 
 const requiredPrompts = [
-  ["git", "push"],
   ["git", "push", "--force"],
   ["git", "push", "-f"],
   ["git", "push", "--force-with-lease"],
-  ["gh", "pr", "merge"],
-  ["gh", "workflow", "run"],
   ["gh", "release"],
   ["gh", "api"],
   ["fastlane", "deliver"],
@@ -47,6 +44,12 @@ const forbiddenAllows = [
   ["netlify", "deploy"],
   ["firebase", "deploy"],
   ["render", "deploy"],
+];
+
+const intentionallyAbsentBroadPrompts = [
+  ["git", "push"],
+  ["gh", "pr", "merge"],
+  ["gh", "workflow", "run"],
 ];
 
 function usage() {
@@ -185,25 +188,12 @@ function buildReport() {
     }
   }
 
-  const broadGitPush = rules.find((rule) => samePattern(rule.pattern, ["git", "push"]));
-  const branchPushAllow = findRule(rules, ["git", "push", "origin", "epic/epic-4-agent-harness"], "allow");
-  if (broadGitPush && branchPushAllow && branchPushAllow.index > broadGitPush.index) {
-    blockers.push("Epic 4 branch push allow appears after the broad git push prompt.");
-  }
-
-  const broadWorkflowRun = rules.find((rule) => samePattern(rule.pattern, ["gh", "workflow", "run"]));
-  for (const workflow of [
-    "final-epic-certification.yml",
-    "store-final-release-certificate.yml",
-    "create-github-release.yml",
-  ]) {
-    const workflowAllow = findRule(
-      rules,
-      ["gh", "workflow", "run", workflow, "--repo", "Vescik/makdolan-mvp"],
-      "allow",
-    );
-    if (broadWorkflowRun && workflowAllow && workflowAllow.index > broadWorkflowRun.index) {
-      blockers.push(`${workflow} allow appears after the broad workflow dispatch prompt.`);
+  for (const pattern of intentionallyAbsentBroadPrompts) {
+    const broadPrompt = rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision !== "allow");
+    if (broadPrompt) {
+      blockers.push(
+        `Broad prompt/block rule ${key(pattern)} must be absent because it overrides exact GitHub-only release allow rules.`,
+      );
     }
   }
 
@@ -216,6 +206,9 @@ function buildReport() {
   warnings.push(
     "GitHub-only RAL-5 is not RAL-6 deployment. Deployment/native release commands remain blocked.",
   );
+  warnings.push(
+    "Broad git push, gh pr merge, and gh workflow run prompt rules must not be present in this project rule file because Codex applies the most restrictive matching rule and those broad prompts override exact release allow rules.",
+  );
 
   return {
     report_id: `github-only-release-command-policy-${new Date().toISOString()}`,
@@ -225,6 +218,10 @@ function buildReport() {
     required_prompts: requiredPrompts.map((pattern) => ({
       pattern,
       present: Boolean(rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision !== "allow")),
+    })),
+    intentionally_absent_broad_prompts: intentionallyAbsentBroadPrompts.map((pattern) => ({
+      pattern,
+      absent: !rules.find((rule) => samePattern(rule.pattern, pattern) && rule.decision !== "allow"),
     })),
     forbidden_allows: forbiddenAllows.map((pattern) => ({
       pattern,

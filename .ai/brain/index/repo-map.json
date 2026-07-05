@@ -3317,7 +3317,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 308769,
+      "sizeBytes": 312368,
       "categories": [
         "important",
         "doc"
@@ -4131,7 +4131,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/policies/remote_action_policy.md",
-      "sizeBytes": 6936,
+      "sizeBytes": 7194,
       "categories": [
         "important",
         "doc"
@@ -4186,7 +4186,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/validation/github_only_release_checker_report.md",
-      "sizeBytes": 4561,
+      "sizeBytes": 5598,
       "categories": [
         "important",
         "doc"
@@ -4195,7 +4195,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md",
-      "sizeBytes": 5396,
+      "sizeBytes": 6505,
       "categories": [
         "important",
         "doc"
@@ -4777,7 +4777,7 @@
     },
     {
       "path": ".codex/config.toml",
-      "sizeBytes": 1495,
+      "sizeBytes": 1460,
       "categories": [
         "config"
       ],
@@ -4819,7 +4819,7 @@
     },
     {
       "path": ".codex/rules/default.rules",
-      "sizeBytes": 5485,
+      "sizeBytes": 4995,
       "categories": [
         "config"
       ],
@@ -5181,7 +5181,7 @@
     },
     {
       "path": "docs/epic-branch-policy.md",
-      "sizeBytes": 19548,
+      "sizeBytes": 19577,
       "categories": [
         "important",
         "doc"
@@ -5474,7 +5474,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-01-certificate.json",
-      "sizeBytes": 4178,
+      "sizeBytes": 3919,
       "categories": [
         "important"
       ],
@@ -5482,7 +5482,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-02-certificate.json",
-      "sizeBytes": 4178,
+      "sizeBytes": 3919,
       "categories": [
         "important"
       ],
@@ -5490,7 +5490,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-03-certificate.json",
-      "sizeBytes": 4178,
+      "sizeBytes": 3919,
       "categories": [
         "important"
       ],
@@ -5498,7 +5498,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-04-certificate.json",
-      "sizeBytes": 4178,
+      "sizeBytes": 3919,
       "categories": [
         "important"
       ],
@@ -5506,7 +5506,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-5-certificate.json",
-      "sizeBytes": 4182,
+      "sizeBytes": 3923,
       "categories": [
         "important"
       ],
@@ -5514,7 +5514,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-6-certificate.json",
-      "sizeBytes": 4182,
+      "sizeBytes": 3923,
       "categories": [
         "important"
       ],
@@ -5522,7 +5522,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-05-certificate.json",
-      "sizeBytes": 4178,
+      "sizeBytes": 3919,
       "categories": [
         "important"
       ],
@@ -5530,7 +5530,7 @@
     },
     {
       "path": "docs/epics/epic-4/certificates/phase-06-certificate.json",
-      "sizeBytes": 4178,
+      "sizeBytes": 3919,
       "categories": [
         "important"
       ],
@@ -5984,7 +5984,7 @@
     },
     {
       "path": "scripts/check-github-only-release-command-policy.mjs",
-      "sizeBytes": 9693,
+      "sizeBytes": 9602,
       "categories": [
         "source"
       ],
@@ -6000,7 +6000,7 @@
     },
     {
       "path": "scripts/check-ral4-merge-eligibility.mjs",
-      "sizeBytes": 23444,
+      "sizeBytes": 23439,
       "categories": [
         "source"
       ],

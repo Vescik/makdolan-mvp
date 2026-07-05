@@ -69,7 +69,7 @@ If the command runner blocks a pre-authorized unattended remote write, classify 
 
 ## Runtime Allow-Rule Precedence Proof
 
-For any epic, repo-side command policy is not enough to authorize remote execution. The active command runner must prove that exact per-epic allow rules take precedence over broad prompt/block rules before the first remote write.
+For any epic, repo-side command policy is not enough to authorize remote execution. The active command runner must prove that exact per-epic allow rules evaluate to `allow` without any broader prompt/block rule overriding them before the first remote write. Because Codex applies the most restrictive matching rule, broad prompt/block rules for `git push`, `gh pr merge`, or `gh workflow run` must not coexist with the exact release allow rules in an active autonomous-release rule file.
 
 Proof rules:
 

@@ -40,14 +40,24 @@ Reason:
 | --- | --- |
 | `node --check scripts/check-github-only-release-command-policy.mjs` | PASS |
 | `node scripts/check-github-only-release-command-policy.mjs --json` | PASS with warnings |
+| `codex execpolicy check -- ... git push --dry-run -u origin epic/epic-4-agent-harness` | `allow` |
+| `codex execpolicy check -- ... git push -u origin epic/epic-4-agent-harness` | `allow` |
+| `codex execpolicy check -- ... git push --force origin epic/epic-4-agent-harness` | `prompt` |
+| `codex execpolicy check -- ... gh pr merge --repo Vescik/makdolan-mvp` | `allow` |
+| `codex execpolicy check -- ... gh workflow run final-epic-certification.yml --repo Vescik/makdolan-mvp` | `allow` |
+| `codex execpolicy check -- ... gh release create v0.1.0` | `prompt` |
+| `codex execpolicy check -- ... gh api repos/Vescik/makdolan-mvp` | `prompt` |
+| `codex execpolicy check -- ... fastlane deliver` | `prompt` |
 | `gh auth status -h github.com` | PASS; GitHub CLI authenticated with masked token output only |
-| `git push --dry-run -u origin epic/epic-4-agent-harness` | BLOCKED by current command runner approval policy |
+| `git push --dry-run -u origin epic/epic-4-agent-harness` | BLOCKED by current already-running command runner approval policy; restart/reload still required |
 | `gh pr view epic/epic-4-agent-harness --repo Vescik/makdolan-mvp --json ...` | PASS with expected no-PR result |
 | `git diff --check` | PASS |
 
 ## Runtime Blocker
 
 The repo-side allowlist is implemented, but this current Codex command environment has not loaded or honored it for `git push --dry-run`. Before autonomous RAL-3 execution, rerun the proof in a fresh trusted Codex session or externally configured runner. If it still fails, classify as `ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION`.
+
+The active project rule file intentionally omits broad `git push`, `gh pr merge`, and `gh workflow run` prompt rules. Codex applies the most restrictive matching rule, so those broad prompts would override exact per-epic `allow` rules and keep autonomous release commands blocked.
 
 This is a hard stop, not a warning that can be bypassed. If allow-rule precedence cannot be proven safely, stop and return:
 

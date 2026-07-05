@@ -86,7 +86,7 @@ Before Codex may autonomously push, open or update a PR, merge, dispatch final c
 3. Local release-readiness gates must report no blockers for the requested stage.
 4. The maintainer and Codex must explicitly confirm together that they are proceeding with release execution for that epic.
 5. A per-epic release autonomy profile must name the exact epic ID, source branch, target branch, repository, target version, allowed commands, forbidden commands, gates, stop conditions, and logging requirements.
-6. The active command runner must prove that the exact per-epic allow rules take precedence over broad prompt/block rules using safe non-mutating or read-only commands.
+6. The active command runner must prove that the exact per-epic allow rules evaluate to `allow` without any broader prompt/block rule overriding them, using safe non-mutating or read-only commands.
 
 If allow-rule precedence cannot be proven safely, Codex must stop and return:
 

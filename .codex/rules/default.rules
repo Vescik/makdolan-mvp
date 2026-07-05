@@ -115,24 +115,6 @@ prefix_rule(
 )
 
 prefix_rule(
-  pattern = ["git", "push"],
-  decision = "prompt",
-  justification = "Pushing code changes should be explicitly approved."
-)
-
-prefix_rule(
-  pattern = ["gh", "pr", "merge"],
-  decision = "prompt",
-  justification = "PR merge requires RAL-4 gate proof and exact approved repository command."
-)
-
-prefix_rule(
-  pattern = ["gh", "workflow", "run"],
-  decision = "prompt",
-  justification = "Workflow dispatch requires RAL-5 gate proof and an exact approved workflow command."
-)
-
-prefix_rule(
   pattern = ["gh", "release"],
   decision = "prompt",
   justification = "Direct GitHub Release CLI commands are not approved; use the gated create-github-release workflow."

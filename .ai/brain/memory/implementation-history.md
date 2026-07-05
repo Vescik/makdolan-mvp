@@ -3207,7 +3207,7 @@ Each entry should include:
 - Last reviewed: 2026-07-05.
 - Review after: 2026-08-05.
 - Changed: Added a GitHub-only RAL-5 command-policy allowlist for Epic 4 release orchestration.
-- Changed: Added a static command-policy checker and npm script to validate required allow rules, broad prompt fallbacks, and deployment/native command blocks.
+- Changed: Added a static command-policy checker and npm script to validate required allow rules, command-policy safeguards, and deployment/native command blocks.
 - Changed: Added the Epic 4 RAL-5 GitHub-only autonomy profile plus command-policy, execution, and checker evidence reports.
 - Why it matters: The previous RAL-3 execution was blocked by a broad `git push` prompt under `AskApproval=Never`; the new policy creates a bounded route for GitHub-only autonomous release while keeping deployment/native release blocked.
 - Source evidence: `.codex/rules/default.rules`.
@@ -3255,3 +3255,36 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
 - Follow-ups: Run full local validation, commit policy hardening, and refresh Epic 4 phase certificates if this change is included in the publishable Epic 4 branch.
+
+## 2026-07-05: Codex Autonomous Release Rule Conflict Fix
+
+- Memory ID: `memory-implementation-2026-07-05-codex-autonomous-release-rule-conflict-fix`.
+- Status: `active`.
+- Created: 2026-07-05.
+- Last reviewed: 2026-07-05.
+- Review after: 2026-08-05.
+- Changed: Removed broad project-local prompt rules for `git push`, `gh pr merge`, and `gh workflow run` because Codex applies the most restrictive matching rule and those prompts override exact Epic 4 release allow rules.
+- Changed: Kept force-push, direct `gh release`, direct `gh api`, Fastlane, deployment/native release, and other release boundary safeguards prompted or blocked.
+- Changed: Set project Codex config to `approval_policy = "never"` and `sandbox_workspace_write.network_access = true` so a trusted reloaded runtime can perform GitHub-only autonomous release operations after gates pass.
+- Changed: Updated the command-policy checker to require the conflicting broad prompt rules to be absent and to report their absence explicitly.
+- Why it matters: User-side `codex execpolicy check` proved that the exact Epic 4 push allow was being overridden by the broad `git push` prompt. Removing the conflict is required before safe non-mutating runtime proof can pass.
+- Source evidence: `.codex/rules/default.rules`.
+- Source evidence: `.codex/config.toml`.
+- Source evidence: `scripts/check-github-only-release-command-policy.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md`.
+- Validation: `node --check scripts/check-github-only-release-command-policy.mjs`: PASS.
+- Validation: `npm run release:command-policy -- --json`: PASS with warnings; `intentionally_absent_broad_prompts` reports `git push`, `gh pr merge`, and `gh workflow run` as absent while force-push/direct release/deploy safeguards remain present.
+- Validation: `codex execpolicy check -- ... git push --dry-run -u origin epic/epic-4-agent-harness`: `allow`.
+- Validation: `codex execpolicy check -- ... git push -u origin epic/epic-4-agent-harness`: `allow`.
+- Validation: `codex execpolicy check -- ... git push --force origin epic/epic-4-agent-harness`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh pr merge --repo Vescik/makdolan-mvp`: `allow`.
+- Validation: `codex execpolicy check -- ... gh workflow run final-epic-certification.yml --repo Vescik/makdolan-mvp`: `allow`.
+- Validation: `codex execpolicy check -- ... gh release create v0.1.0`: `prompt`.
+- Validation: `codex execpolicy check -- ... gh api repos/Vescik/makdolan-mvp`: `prompt`.
+- Validation: `codex execpolicy check -- ... fastlane deliver`: `prompt`.
+- Validation: `git push --dry-run -u origin epic/epic-4-agent-harness`: BLOCKED by the current already-running command runner approval policy; restart/reload is still required even though static execpolicy now returns `allow`.
+- Review: Config/rule-policy change only. Runtime proof still requires a fresh/reloaded Codex session and non-mutating `git push --dry-run` before any real remote write.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No push, PR open/update, merge, workflow dispatch, final certificate storage, GitHub Release, deployment, production/native release, branch protection change, secret access, alternate remote-write mechanism, or `.env.local` read occurred.
+- Follow-ups: Restart Codex, rerun `codex execpolicy check` for exact push/merge/workflow commands, then run `git push --dry-run -u origin epic/epic-4-agent-harness` as the runtime proof. If proof fails, stop with `ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION`.
