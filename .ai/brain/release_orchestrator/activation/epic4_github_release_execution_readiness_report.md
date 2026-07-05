@@ -6,33 +6,42 @@
 | --- | --- |
 | id | `epic4-github-release-execution-readiness-report` |
 | class | `generated` |
-| status | `environment-requires-external-configuration` |
+| status | `ready-for-ral3-pr-execution` |
 | date | 2026-07-05 |
-| generated_at | `2026-07-05T13:50:23Z` |
+| generated_at | `2026-07-05T19:48:22Z` |
 | generated_by | Codex |
 | source_prompt | `MIP-E4-GITHUB-RELEASE-EXECUTION-READINESS-001` |
 | authority | RAL-3 GitHub PR publication readiness review only. Does not authorize merge, final certification workflow dispatch, final certificate storage, GitHub Release, deployment, native release, production release, branch protection changes, or secret access. |
 
 ## Readiness Decision
 
-`ENVIRONMENT_REQUIRES_EXTERNAL_CONFIGURATION`
+`READY_FOR_RAL3_PR_EXECUTION`
 
-Local release gates are ready for RAL-3 PR execution, but the current runtime cannot complete the non-mutating Git publication proof because `git push --dry-run -u origin epic/epic-4-agent-harness` cannot obtain GitHub HTTPS credentials.
+Local release gates are ready for RAL-3 PR execution, and the current runtime can complete the non-mutating Git publication proof:
 
-No remote write was attempted beyond the non-mutating dry-run proof, and no PR was created or modified.
+```text
+git push --dry-run -u origin epic/epic-4-agent-harness
+To https://github.com/Vescik/makdolan-mvp.git
+ * [new branch]      epic/epic-4-agent-harness -> epic/epic-4-agent-harness
+Would set upstream of 'epic/epic-4-agent-harness' to 'epic/epic-4-agent-harness' of 'origin'
+```
+
+No remote write was performed by this readiness prompt. The command above was dry-run only, and no PR was created or modified.
 
 ## Branch And HEAD
 
 | Field | Value |
 | --- | --- |
 | branch | `epic/epic-4-agent-harness` |
-| HEAD | `8c711e376db896707946492d29a166136b1ec7be` |
-| latest commit | `8c711e3 Refresh Epic 4 certificates after release improvement certification` |
+| HEAD | `77fdde15fdacbe4f799f8e2e4b181e2f48e3eecf` |
+| latest commit | `77fdde1 Refresh Epic 4 certificates after release execution readiness` |
 | target branch | `main` |
 | origin | `https://github.com/Vescik/makdolan-mvp.git` |
 
 Recent commits reviewed:
 
+- `77fdde1 Refresh Epic 4 certificates after release execution readiness`
+- `9ee7561 Record Epic 4 GitHub release execution readiness`
 - `8c711e3 Refresh Epic 4 certificates after release improvement certification`
 - `bb0047a Certify GitHub-only release improvement`
 - `3b77b15 Refresh Epic 4 certificates after RAL-5 policy hardening`
@@ -41,8 +50,6 @@ Recent commits reviewed:
 - `47f604b Refresh Epic 4 autonomous release policy certificates`
 - `d4b1322 Allow exact autonomous release commands in Codex policy`
 - `8652deb Refresh Epic 4 release stop policy certificates`
-- `d1da3e6 Harden autonomous release environment stop policy`
-- `a06332e Refresh Epic 4 GitHub-only RAL-5 certificates`
 
 ## Worktree State
 
@@ -84,14 +91,16 @@ Actual non-mutating runtime proof:
 
 ```text
 git push --dry-run -u origin epic/epic-4-agent-harness
-fatal: could not read Username for 'https://github.com': Device not configured
+To https://github.com/Vescik/makdolan-mvp.git
+ * [new branch]      epic/epic-4-agent-harness -> epic/epic-4-agent-harness
+Would set upstream of 'epic/epic-4-agent-harness' to 'epic/epic-4-agent-harness' of 'origin'
 ```
 
 Environment conclusion:
 
-- `gh auth status` reports GitHub CLI authentication for account `Vescik` with required scopes, and the token value was masked by `gh`.
-- Git command authentication for the HTTPS remote is not available to the local `git push --dry-run` command in this runtime.
-- RAL-3 remote write execution must not start until Git credential/runtime configuration is fixed and the dry-run proof succeeds.
+- Runtime Git HTTPS credential integration now works for the approved non-mutating push proof.
+- Command policy still reports runtime precedence as `not_proven` in static JSON output, but the exact approved dry-run command executes successfully in this runtime.
+- RAL-3 remote write execution may proceed in the next prompt only after rerunning gates immediately before the write and appending the required remote action log entries.
 
 ## Phase Certificate Matrix
 
@@ -138,15 +147,14 @@ Remote branch and PR absence are expected before RAL-3 execution, but RAL-3 cann
 
 | RAL | Status |
 | --- | --- |
-| RAL-3 | Locally ready, environment blocked. Push/PR execution must wait for successful dry-run proof. |
+| RAL-3 | Ready for PR execution. Push/PR execution must still rerun gates and log remote actions in the RAL-3 execution prompt. |
 | RAL-4 | Blocked until PR exists and checks/reviews/branch protection evidence are proven. |
 | RAL-5 | Blocked until merge to `main`, final certification, certificate storage, and GitHub Release gates pass. |
 | RAL-6 | Blocked/deferred. No deployment/native/production action is authorized. |
 
 ## Blockers
 
-- Git credential/runtime configuration prevents the required non-mutating push proof:
-  `fatal: could not read Username for 'https://github.com': Device not configured`.
+None for RAL-3 PR execution readiness.
 
 ## Warnings
 
@@ -172,13 +180,8 @@ Remote branch and PR absence are expected before RAL-3 execution, but RAL-3 cann
 
 ## Recommended Next Step
 
-Required fix before RAL-3:
-
-- Configure the local runtime so `git push --dry-run -u origin epic/epic-4-agent-harness` can authenticate to `origin` without exposing secrets.
-
-After that proof passes, rerun this readiness check or proceed with:
+Proceed to:
 
 ```text
 MIP-E4-RAL3-PR-EXECUTE-001
 ```
-
