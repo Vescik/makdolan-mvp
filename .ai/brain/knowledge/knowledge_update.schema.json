@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/knowledge/epic6-knowledge-update.schema.json",
+  "title": "Epic 6 Knowledge Update",
+  "description": "Schema-only scaffold for local Knowledge Update Loop v1 update packets. This schema does not authorize embeddings, vector DB, remote retrieval, MCP, external APIs, remote services, secrets, private/production data ingestion, deployment, release, merge, PR behavior, or GitHub Release creation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "update_id",
+    "category",
+    "durability",
+    "target_path",
+    "source_evidence",
+    "evidence_quality",
+    "authority_level",
+    "approval_status",
+    "review_requirement",
+    "conflict_check",
+    "sensitive_data_check",
+    "rollback_or_supersession",
+    "audit",
+    "final_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "update_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "durable-project-decision",
+        "architecture-decision",
+        "agent-behavior-lesson",
+        "routing-heuristic",
+        "validation-result",
+        "risk-learning",
+        "release-handoff-learning",
+        "temporary-task-context",
+        "rejected-obsolete-knowledge"
+      ]
+    },
+    "durability": {
+      "type": "string",
+      "enum": ["durable", "temporary", "review-required", "rejected", "obsolete"]
+    },
+    "target_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "evidence_quality": {
+      "type": "string",
+      "enum": ["direct", "mixed", "generated-only", "stale", "conflicting", "insufficient"]
+    },
+    "authority_level": {
+      "type": "string",
+      "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$"
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": ["not-required", "required-missing", "valid", "ambiguous", "expired", "fake", "blocked"]
+    },
+    "review_requirement": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "conflict_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "sources_checked", "review_queue_required"],
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": ["no-conflict", "conflict-found", "uncertain", "not-checked"]
+        },
+        "sources_checked": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "review_queue_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "sensitive_data_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["secrets_excluded", "private_data_excluded", "production_data_excluded", "raw_transcripts_excluded"],
+      "properties": {
+        "secrets_excluded": { "type": "boolean", "const": true },
+        "private_data_excluded": { "type": "boolean", "const": true },
+        "production_data_excluded": { "type": "boolean", "const": true },
+        "raw_transcripts_excluded": { "type": "boolean", "const": true }
+      }
+    },
+    "rollback_or_supersession": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audit_id", "created_at", "created_by", "validation"],
+      "properties": {
+        "audit_id": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "minLength": 10 },
+        "created_by": { "type": "string", "minLength": 1 },
+        "validation": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "final_status": {
+      "type": "string",
+      "enum": ["drafted", "queued-for-review", "written", "rejected", "superseded", "blocked"]
+    }
+  }
+}

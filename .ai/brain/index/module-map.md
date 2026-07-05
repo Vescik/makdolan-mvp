@@ -58,10 +58,10 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 104
+- Files: 105
 - Source: 0
 - Tests: 0
-- Docs: 93
+- Docs: 94
 - Configs: 10
 
 Key files:
@@ -194,21 +194,25 @@ Key files:
 
 ### `.ai/brain/knowledge`
 
-- Files: 8
+- Files: 17
 - Source: 0
 - Tests: 0
-- Docs: 8
+- Docs: 14
 - Configs: 0
 
 Key files:
 - `.ai/brain/knowledge/agent-session-start.md`
 - `.ai/brain/knowledge/architecture-principles.md`
+- `.ai/brain/knowledge/brain_update_agent.schema.json`
+- `.ai/brain/knowledge/epic6_brain_update_agent_v1.md`
+- `.ai/brain/knowledge/epic6_knowledge_conflict_resolution.md`
+- `.ai/brain/knowledge/epic6_knowledge_review_queue.md`
+- `.ai/brain/knowledge/epic6_knowledge_rollback_policy.md`
+- `.ai/brain/knowledge/epic6_knowledge_update_loop.md`
+- `.ai/brain/knowledge/epic6_memory_write_policy.md`
+- `.ai/brain/knowledge/knowledge_review_queue.schema.json`
+- `.ai/brain/knowledge/knowledge_update.schema.json`
 - `.ai/brain/knowledge/known-risks.md`
-- `.ai/brain/knowledge/module-catalog.md`
-- `.ai/brain/knowledge/product-decisions.md`
-- `.ai/brain/knowledge/project-overview.md`
-- `.ai/brain/knowledge/sdlc-flow.md`
-- `.ai/brain/knowledge/testing-map.md`
 
 ### `.ai/brain/loop-harness`
 

@@ -3587,3 +3587,39 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No unrestricted code writes, runtime subagent invocation, automatic invocation, MCP use, external API call, remote service use, embeddings, vector DB, remote retrieval, secret access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, CI/CD workflow modification, worktree orchestration, test deletion/weakening, or unbounded recursive subagent creation occurred.
 - Follow-ups: Run Checker Gate A for Phases 02-04; create Phase 04 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Phase 05 Knowledge Update Loop v1
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase05-knowledge-update-loop-v1`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Epic 6 Knowledge Update Loop v1 for controlled local learning from project artifacts, agent outputs, validation results, handoffs, design decisions, implementation outcomes, and review findings.
+- Changed: Added memory write policy, knowledge review queue, knowledge conflict resolution, knowledge rollback policy, and Brain Update Agent v1.
+- Changed: Added schema-only local scaffolds for knowledge update packets, knowledge review queue items, and Brain Update Agent profiles.
+- Changed: Updated `docs/epics/epic-6/PHASES.md` so Phase 05 lists concrete artifacts, validation profile, current phase, and Checker Gate A warning status.
+- Why it matters: Epic 6 now has a controlled self-improvement loop that separates durable memory from temporary context, requires evidence-linked updates, routes conflicts to review, excludes secrets/private/production data, prevents silent governance weakening, and makes knowledge updates auditable and reversible.
+- Source evidence: `.ai/brain/knowledge/epic6_knowledge_update_loop.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_memory_write_policy.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_knowledge_review_queue.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_knowledge_conflict_resolution.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_knowledge_rollback_policy.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_brain_update_agent_v1.md`.
+- Source evidence: `.ai/brain/knowledge/knowledge_update.schema.json`.
+- Source evidence: `.ai/brain/knowledge/knowledge_review_queue.schema.json`.
+- Source evidence: `.ai/brain/knowledge/brain_update_agent.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_checker_gate_a_autonomy_subagent_authority_report.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node -e "..."` JSON parse check for the three new schema files: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings after memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 782 files across 122 directories after memory entry.
+- Validation: `git diff --check`: PASS after memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS after memory entry, including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-PHASE05-KNOWLEDGE-UPDATE-LOOP-001`, Checker Gate A, memory integrity model, memory update checklist, source-of-truth map, authority model, Developer/Creator agent controls, and Epic 5 stop conditions.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No embeddings, vector DB, remote retrieval, MCP, external API call, remote service use, secret ingestion, secret access, private/production data storage, silent governance weakening, stop-condition weakening, deployment, release, publication, merge, GitHub Release, PR behavior, workflow modification, runtime subagent invocation, background learning, or autonomous memory runner was introduced.
+- Follow-ups: Run Checker Gate B after Phases 05-08; create Phase 05 local certificate before any push/PR publication.
