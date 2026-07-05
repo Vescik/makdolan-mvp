@@ -58,10 +58,10 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 96
+- Files: 104
 - Source: 0
 - Tests: 0
-- Docs: 88
+- Docs: 93
 - Configs: 10
 
 Key files:

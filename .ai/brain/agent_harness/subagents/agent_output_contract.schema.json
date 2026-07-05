@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/agent-harness/subagents/epic6-agent-output-contract.schema.json",
+  "title": "Epic 6 Developer Creator Agent Output Contract",
+  "description": "Schema-only scaffold for Developer/Creator agent outputs. Valid output is advisory until the main agent validates sources, authority, approval, audit, and review requirements.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "output_id",
+    "agent_id",
+    "agent_type",
+    "delegation_request_id",
+    "authority_level_used",
+    "approval_status",
+    "sources_inspected",
+    "allowed_scope",
+    "forbidden_scope",
+    "output_type",
+    "output_status",
+    "sections",
+    "validation",
+    "child_requests",
+    "warnings",
+    "blockers",
+    "stop_conditions_checked",
+    "audit_packet_reference",
+    "merge_recommendation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "output_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegation_request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_level_used": {
+      "type": "string",
+      "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$"
+    },
+    "approval_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approval_required", "approval_id", "approval_validity"],
+      "properties": {
+        "approval_required": { "type": "boolean" },
+        "approval_id": { "type": "string" },
+        "approval_validity": {
+          "type": "string",
+          "enum": ["not-required", "valid", "missing", "ambiguous", "expired", "fake", "blocked"]
+        }
+      }
+    },
+    "sources_inspected": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "allowed_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "forbidden_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "output_type": {
+      "type": "string",
+      "enum": [
+        "plan-output",
+        "patch-proposal-output",
+        "test-proposal-output",
+        "docs-update-output",
+        "risk-review-output",
+        "child-agent-request-output",
+        "final-agent-summary-output"
+      ]
+    },
+    "output_status": {
+      "type": "string",
+      "enum": [
+        "proposal-only",
+        "artifact-written",
+        "patch-proposed",
+        "validation-requested",
+        "child-requested",
+        "blocked",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "minProperties": 1
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commands_run", "commands_requested", "commands_skipped", "result"],
+      "properties": {
+        "commands_run": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "commands_requested": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "commands_skipped": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "result": {
+          "type": "string",
+          "enum": ["pass", "pass-with-warnings", "not-run", "failed", "blocked"]
+        }
+      }
+    },
+    "child_requests": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "stop_conditions_checked": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "audit_packet_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "merge_recommendation": {
+      "type": "string",
+      "enum": ["accept", "accept-with-warnings", "partial-accept", "defer", "reject", "block"]
+    }
+  }
+}

@@ -3552,3 +3552,38 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No runtime subagent invocation, automatic invocation, uncontrolled autonomous execution, MCP use, external API call, remote service use, embeddings, vector DB, remote retrieval, secret access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, workflow modification, worktree orchestration, or unbounded recursive subagent creation occurred.
 - Follow-ups: Run Checker Gate A after Phase 04 Developer/Creator agent planning; create Phase 03 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Phase 04 Developer And Creator Agents v1
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase04-developer-creator-agents-v1`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Developer Agents v1 as first-class Epic 6 proposal-first capabilities for code reasoning, implementation plans, patch proposals, test proposals, docs update proposals, validation requests, and reviewer subagent requests.
+- Changed: Added Creator Agents v1 as first-class Epic 6 proposal-first capabilities for task-specific subagent specs, prompt templates, output contracts, review checklists, brain update proposals, and specialized child-agent requests.
+- Changed: Defined the initial developer/creator-capable agent set: Developer Agent, Refactor Agent, Test Agent, QA Agent, Architecture Agent, Docs Agent, Creator Agent, Prompt/Brain Design Agent, Governance Agent, and Release Readiness Agent.
+- Changed: Added Developer/Creator output contracts, permissions, gated behavior model, audit packet requirements, and schema-only local scaffolds for developer agent profiles, creator agent profiles, and agent output contracts.
+- Changed: Updated `docs/epics/epic-6/PHASES.md` so Phase 04 lists concrete artifacts, validation profile, current phase, and publication-certificate boundary.
+- Why it matters: Epic 6 now has first-class Developer and Creator agent definitions without granting unrestricted code-writing power or activating dangerous behaviors.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_developer_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_creator_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_developer_creator_agent_permissions.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_audit_packet.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/developer_agent.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/creator_agent.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/agent_output_contract.schema.json`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node -e "..."` JSON parse check for the three new schema files: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings after memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 772 files across 122 directories after memory entry.
+- Validation: `git diff --check`: PASS after memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS after memory entry, including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-PHASE04-DEVELOPER-CREATOR-AGENTS-V1-001`, Phase 02 authority model, recursive delegation policy, Phase 03 execution layer, registry, dynamic capability map, lifecycle model, budget manager, and output merge model.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No unrestricted code writes, runtime subagent invocation, automatic invocation, MCP use, external API call, remote service use, embeddings, vector DB, remote retrieval, secret access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, CI/CD workflow modification, worktree orchestration, test deletion/weakening, or unbounded recursive subagent creation occurred.
+- Follow-ups: Run Checker Gate A for Phases 02-04; create Phase 04 local certificate before any push/PR publication.

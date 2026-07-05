@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/agent-harness/subagents/epic6-creator-agent.schema.json",
+  "title": "Epic 6 Creator Agent v1",
+  "description": "Schema-only scaffold for Epic 6 Creator Agent v1 profiles. This schema does not authorize unreviewable artifacts, unrestricted writes, runtime invocation, secrets, remote tools, PR automation, deployment, release, merge, or GitHub Release creation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "agent_id",
+    "agent_type",
+    "purpose",
+    "allowed_authority_levels",
+    "allowed_inputs",
+    "allowed_outputs",
+    "allowed_write_scope",
+    "forbidden_actions",
+    "child_subagent_creation_rights",
+    "artifact_traceability",
+    "validation_requirements",
+    "audit_requirements",
+    "failure_behavior",
+    "stop_conditions",
+    "activation_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "agent_id": {
+      "type": "string",
+      "pattern": "^(agent|task-agent)-[a-z0-9][a-z0-9-]*$"
+    },
+    "agent_type": {
+      "type": "string",
+      "enum": ["creator-agent", "prompt-brain-design-agent", "governance-agent", "release-readiness-agent", "docs-agent"]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "allowed_authority_levels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "L0-observe-read",
+          "L1-plan-recommend",
+          "L2-local-artifact-write",
+          "L3-local-source-test-docs-write"
+        ]
+      },
+      "minItems": 1
+    },
+    "allowed_inputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "allowed_outputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "allowed_write_scope": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "forbidden_actions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "child_subagent_creation_rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "max_depth", "max_children", "main_agent_approval_required"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["none", "request-only"]
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "max_children": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "main_agent_approval_required": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "artifact_traceability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_evidence_required", "artifact_class_required", "review_timing_required", "supersession_path_required"],
+      "properties": {
+        "source_evidence_required": { "type": "boolean", "const": true },
+        "artifact_class_required": { "type": "boolean", "const": true },
+        "review_timing_required": { "type": "boolean", "const": true },
+        "supersession_path_required": { "type": "boolean", "const": true }
+      }
+    },
+    "validation_requirements": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "audit_requirements": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "failure_behavior": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "activation_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unreviewable_artifacts_authorized",
+        "runtime_invocation_authorized",
+        "secrets_authorized",
+        "remote_tools_authorized",
+        "release_execution_authorized",
+        "statement"
+      ],
+      "properties": {
+        "unreviewable_artifacts_authorized": { "type": "boolean", "const": false },
+        "runtime_invocation_authorized": { "type": "boolean", "const": false },
+        "secrets_authorized": { "type": "boolean", "const": false },
+        "remote_tools_authorized": { "type": "boolean", "const": false },
+        "release_execution_authorized": { "type": "boolean", "const": false },
+        "statement": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
