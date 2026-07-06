@@ -26,7 +26,7 @@ Track active epic risks here. Keep resolved risks for traceability.
 | --- | --- |
 | Review cadence | `Every phase certification` |
 | Last reviewed | `2026-07-06` |
-| Next review | `Phase 01 certification` |
+| Next review | `PR #22 remote review completion` |
 | Owner | `Design system owner` |
 
 ## Notes

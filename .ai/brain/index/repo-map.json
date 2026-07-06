@@ -6031,7 +6031,7 @@
     },
     {
       "path": "docs/epics/ui-foundation/ACCEPTANCE.md",
-      "sizeBytes": 2722,
+      "sizeBytes": 3717,
       "categories": [
         "important",
         "doc"
@@ -6048,7 +6048,7 @@
     },
     {
       "path": "docs/epics/ui-foundation/certificates/phase-01-certificate.json",
-      "sizeBytes": 5885,
+      "sizeBytes": 6224,
       "categories": [
         "important"
       ],
@@ -6065,7 +6065,7 @@
     },
     {
       "path": "docs/epics/ui-foundation/EPIC.md",
-      "sizeBytes": 3340,
+      "sizeBytes": 3433,
       "categories": [
         "important",
         "doc"
@@ -6074,7 +6074,7 @@
     },
     {
       "path": "docs/epics/ui-foundation/PHASES.md",
-      "sizeBytes": 4299,
+      "sizeBytes": 4386,
       "categories": [
         "important",
         "doc"
@@ -6092,7 +6092,7 @@
     },
     {
       "path": "docs/epics/ui-foundation/RISK_REGISTER.md",
-      "sizeBytes": 1739,
+      "sizeBytes": 1748,
       "categories": [
         "important",
         "doc"

@@ -6,7 +6,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Phase number | Phase name | Goal | Expected files/components | Acceptance criteria | Required tests | Local certificate status | GitHub PR status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `phase-01` | `mvp-design` | Establish MVP-safe Appetite UI foundation and polish existing screens | `docs/design/`, `src/ui/`, `src/screens/`, `app/_layout.tsx` | Tokens, primitives, docs, and MVP screens updated without scope expansion | `typecheck`, `lint`, `test`, `build:web`, `diff-gate`, web smoke | `pending-certificate` | `not-opened` |
+| `phase-01` | `mvp-design` | Establish MVP-safe Appetite UI foundation and polish existing screens | `docs/design/`, `src/ui/`, `src/screens/`, `app/_layout.tsx` | Tokens, primitives, docs, and MVP screens updated without scope expansion | `typecheck`, `lint`, `test`, `build:web`, `diff-gate`, web smoke | `PASS` | `open: #22` |
 
 ## Phase Template
 
@@ -18,9 +18,9 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | Phase name | `mvp-design` |
 | Goal | `Establish MVP-safe Appetite UI foundation and polish existing screens without delivery/location/provider scope expansion.` |
 | Owner | `Design system owner / Codex` |
-| Status | `in-progress` |
+| Status | `locally-certified` |
 | Local certificate path | `certificates/phase-01-certificate.json` |
-| GitHub PR URL | `<url-or-not-opened>` |
+| GitHub PR URL | `https://github.com/Vescik/makdolan-mvp/pull/22` |
 
 #### Expected Files Or Components
 
@@ -40,7 +40,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 - [x] Result cards show only restaurant/brand, item name, estimated item price, simple reason chips, and simple preference tags.
 - [x] No delivery fee, provider CTA, manual location, distance, sponsored, auth, payment, or production integration UI was added.
 - [x] Required local validation passes.
-- [ ] Phase certificate is created for the exact phase-work `HEAD`.
+- [x] Phase certificate is created for the exact phase-work `HEAD`.
 
 #### Required Tests
 
@@ -54,7 +54,7 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | `npm run smoke:a11y-static` | yes | `PASS` | `PASS, token contrast and static a11y checks` |
 | `git diff --check` | yes | `PASS` | `PASS` |
 | `bash scripts/diff-gate.sh` | yes | `PASS` | `PASS, 9 commands` |
-| `npm run brain:index` | yes, memory/index changed | `PASS` | `PASS, indexed 752 files across 120 directories` |
+| `npm run brain:index` | yes, memory/index changed | `PASS` | `PASS, indexed 754 files across 120 directories` |
 | `npm run brain:health` | yes, memory changed | `PASS` | `PASS, 0 errors / 0 warnings` |
 | `node --check .ai/brain/scripts/create-repo-index.mjs` | yes, indexer changed | `PASS` | `PASS` |
 | `codex review --uncommitted` | yes | `PASS` | `PASS after fixing P2/P3/index findings` |
@@ -63,20 +63,20 @@ Use this file to track phase planning, local certification status, and GitHub PR
 
 | Field | Value |
 | --- | --- |
-| Status | `pending-certificate` |
+| Status | `PASS` |
 | Certificate path | `certificates/phase-01-certificate.json` |
-| Certified HEAD SHA | `<sha-or-none>` |
-| Verdict | `not-certified` |
-| Certified at | `<timestamp-or-none>` |
+| Certified HEAD SHA | `1f35ab4307b879fad7cdc2022a10851e9b2d4123` |
+| Verdict | `PASS` |
+| Certified at | `2026-07-06T08:44:10Z` |
 
 #### GitHub PR Status
 
 | Field | Value |
 | --- | --- |
-| PR URL | `<url-or-not-opened>` |
-| CI status | `not-run` |
-| Remote Codex review | `not-run` |
-| Merge status | `not-ready` |
+| PR URL | `https://github.com/Vescik/makdolan-mvp/pull/22` |
+| CI status | `pending` |
+| Remote Codex review | `pending` |
+| Merge status | `blocked until required PR checks and review pass` |
 
 #### Phase Notes
 

@@ -21,10 +21,10 @@ List the product, technical, documentation, governance, or operational work that
 
 | Item | Description | Owner | Status |
 | --- | --- | --- | --- |
-| `Design foundation` | Document the MVP-safe Appetite visual direction, component rules, accessibility expectations, and deferred future concepts. | `Design system owner` | `in-progress` |
-| `Shared UI primitives` | Add role tokens plus reusable panels, chips, budget input, and recommendation cards. | `Codex` | `in-progress` |
-| `MVP screen polish` | Restyle the existing budget, preference, results, details, and local preferences screens without changing product scope. | `Codex` | `in-progress` |
-| `Local certification` | Validate, review, and certify phase 01 before any push or PR update. | `Codex` | `planned` |
+| `Design foundation` | Document the MVP-safe Appetite visual direction, component rules, accessibility expectations, and deferred future concepts. | `Design system owner` | `complete` |
+| `Shared UI primitives` | Add role tokens plus reusable panels, chips, budget input, and recommendation cards. | `Codex` | `complete` |
+| `MVP screen polish` | Restyle the existing budget, preference, results, details, and local preferences screens without changing product scope. | `Codex` | `complete` |
+| `Local certification` | Validate, review, and certify phase 01 before any push or PR update. | `Codex` | `complete` |
 
 ## Non-Goals
 
@@ -59,10 +59,10 @@ List work that must not be included in this epic unless a later approved decisio
 
 | Field | Value |
 | --- | --- |
-| Status | `in-progress` |
+| Status | `phase-01-locally-certified-pr-open` |
 | Current phase | `phase-01-mvp-design` |
 | Last updated | `2026-07-06` |
-| Last reviewed by | `codex review --uncommitted` |
+| Last reviewed by | `codex review --uncommitted`; remote PR checks pending in `https://github.com/Vescik/makdolan-mvp/pull/22` |
 
 ## Notes
 
