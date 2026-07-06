@@ -12,7 +12,10 @@
       "impact": "Production deployment, rollback, environment variables, and health checks cannot be considered ready.",
       "mitigation": "Choose and document a deployment provider, environment model, rollback path, and validation gate before production deployment.",
       "owner": "Operations owner",
-      "source": ["Repository inspection", ".ai/brain/domains/operations/environment_map.md"],
+      "source": [
+        "Repository inspection",
+        ".ai/brain/domains/operations/environment_map.md"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -24,7 +27,10 @@
       "impact": "Operational incidents, runtime defects, uptime issues, performance regressions, and dashboard/SLO status may go undetected; release readiness cannot claim production observability.",
       "mitigation": "Add runtime logging, metrics, traces, dashboards, alerts, health checks, uptime checks, error tracking, performance monitoring, owners, thresholds, destinations, and incident response runbook before production launch.",
       "owner": "Operations owner",
-      "source": ["Repository inspection", ".ai/brain/domains/operations/observability_map.md"],
+      "source": [
+        "Repository inspection",
+        ".ai/brain/domains/operations/observability_map.md"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -36,7 +42,10 @@
       "impact": "iOS and Android store release readiness cannot be claimed.",
       "mitigation": "Define Expo/EAS or native release path, signing/secrets model, validation gates, and rollback/recovery steps before mobile release.",
       "owner": "Operations owner",
-      "source": [".github/workflows/verify-mobile-web.yml", "AGENTS.md"],
+      "source": [
+        ".github/workflows/verify-mobile-web.yml",
+        "AGENTS.md"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -48,7 +57,10 @@
       "impact": "Production recovery cannot be executed from current docs if a hosted deployment fails.",
       "mitigation": "Add provider-specific rollback runbook when deployment provider is chosen.",
       "owner": "Operations owner",
-      "source": ["Repository inspection", ".ai/brain/domains/operations/deployment_runbook.md"],
+      "source": [
+        "Repository inspection",
+        ".ai/brain/domains/operations/deployment_runbook.md"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -60,19 +72,24 @@
       "impact": "Policy names required checks, but local repository evidence cannot prove GitHub settings are enabled.",
       "mitigation": "Verify branch protection in GitHub before relying on remote settings as operational evidence.",
       "owner": "Repository owner",
-      "source": ["docs/epic-branch-policy.md"],
+      "source": [
+        "docs/epic-branch-policy.md"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
     {
       "id": "OPS-RISK-006",
-      "risk": "Workflow secrets must be configured for Codex remote gates.",
+      "risk": "Workflow secrets must be configured only for remaining OpenAI-backed gates.",
       "severity": "Medium",
       "status": "open",
-      "impact": "Remote Codex PR review or final certification cannot run when OPENAI_API_KEY is absent.",
-      "mitigation": "Maintain repository secret configuration without exposing values; workflows already skip/fail safely depending on gate.",
+      "impact": "Final certification and optional discovery cannot run when OPENAI_API_KEY is absent; normal PR checks no longer depend on OpenAI.",
+      "mitigation": "Do not require OPENAI_API_KEY for PR checks. Maintain the secret only if remaining OpenAI-backed workflows stay enabled, without exposing values.",
       "owner": "Repository owner",
-      "source": [".github/workflows/codex-pr-review.yml", ".github/workflows/epic-pr-review.yml", ".github/workflows/final-epic-certification.yml"],
+      "source": [
+        ".github/workflows/final-epic-certification.yml",
+        ".github/workflows/codex-nightly-discovery.yml"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -84,7 +101,10 @@
       "impact": "Current local-only MVP data does not require production backup, but future backend/persistent data would be exposed to recovery gaps.",
       "mitigation": "Define backup and restore policy before adding backend persistence or production data storage.",
       "owner": "Operations owner",
-      "source": ["Architecture domain current local-only evidence", "Repository inspection"],
+      "source": [
+        "Architecture domain current local-only evidence",
+        "Repository inspection"
+      ],
       "confidence": "Medium",
       "freshness": "Current"
     },
@@ -96,7 +116,10 @@
       "impact": "Production access and credential handling cannot be claimed ready.",
       "mitigation": "Define production roles, secret storage, rotation expectations, and access review before production deployment or production credential use.",
       "owner": "Operations owner",
-      "source": ["Repository inspection", "Workflow secret references"],
+      "source": [
+        "Repository inspection",
+        "Workflow secret references"
+      ],
       "confidence": "High",
       "freshness": "Current"
     }

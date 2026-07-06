@@ -2626,7 +2626,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/decisions.md",
-      "sizeBytes": 2656,
+      "sizeBytes": 2800,
       "categories": [
         "important",
         "doc"
@@ -2662,7 +2662,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/domain.yaml",
-      "sizeBytes": 26745,
+      "sizeBytes": 26843,
       "categories": [
         "important",
         "config"
@@ -2671,7 +2671,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/environment_map.json",
-      "sizeBytes": 24336,
+      "sizeBytes": 26355,
       "categories": [
         "important"
       ],
@@ -2679,7 +2679,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/environment_map.md",
-      "sizeBytes": 15829,
+      "sizeBytes": 15728,
       "categories": [
         "important",
         "doc"
@@ -2697,7 +2697,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/index.md",
-      "sizeBytes": 13966,
+      "sizeBytes": 14212,
       "categories": [
         "important",
         "doc"
@@ -2706,7 +2706,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/observability_map.json",
-      "sizeBytes": 21059,
+      "sizeBytes": 21505,
       "categories": [
         "important"
       ],
@@ -2714,7 +2714,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/observability_map.md",
-      "sizeBytes": 14205,
+      "sizeBytes": 14153,
       "categories": [
         "important",
         "doc"
@@ -2741,7 +2741,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/operational_risk_report.json",
-      "sizeBytes": 5109,
+      "sizeBytes": 5345,
       "categories": [
         "important"
       ],
@@ -2749,7 +2749,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/operational_risk_report.md",
-      "sizeBytes": 4165,
+      "sizeBytes": 4219,
       "categories": [
         "important",
         "doc"
@@ -2777,7 +2777,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/source_map.json",
-      "sizeBytes": 20726,
+      "sizeBytes": 20926,
       "categories": [
         "important"
       ],
@@ -2785,7 +2785,7 @@
     },
     {
       "path": ".ai/brain/domains/operations/source-map.md",
-      "sizeBytes": 8563,
+      "sizeBytes": 8785,
       "categories": [
         "important",
         "doc"
@@ -4199,7 +4199,7 @@
     },
     {
       "path": ".ai/brain/knowledge/sdlc-flow.md",
-      "sizeBytes": 3552,
+      "sizeBytes": 3606,
       "categories": [
         "important",
         "doc"
@@ -4326,7 +4326,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 398894,
+      "sizeBytes": 401649,
       "categories": [
         "important",
         "doc"
@@ -4855,6 +4855,14 @@
       "categories": [
         "important",
         "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/activation/epic6_ral3_remote_action_log.jsonl",
+      "sizeBytes": 2173,
+      "categories": [
+        "important"
       ],
       "module": ".ai/brain/release_orchestrator"
     },
@@ -6366,14 +6374,6 @@
       "module": ".github/workflows"
     },
     {
-      "path": ".github/workflows/codex-pr-review.yml",
-      "sizeBytes": 1255,
-      "categories": [
-        "config"
-      ],
-      "module": ".github/workflows"
-    },
-    {
       "path": ".github/workflows/create-github-release.yml",
       "sizeBytes": 8785,
       "categories": [
@@ -6383,7 +6383,7 @@
     },
     {
       "path": ".github/workflows/epic-pr-review.yml",
-      "sizeBytes": 17073,
+      "sizeBytes": 11305,
       "categories": [
         "config"
       ],
@@ -6664,7 +6664,7 @@
     },
     {
       "path": "docs/epic-branch-policy.md",
-      "sizeBytes": 19577,
+      "sizeBytes": 19615,
       "categories": [
         "important",
         "doc"
@@ -7258,7 +7258,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-01-certificate.json",
-      "sizeBytes": 1720,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7266,7 +7266,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-02-certificate.json",
-      "sizeBytes": 1782,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7274,7 +7274,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-03-certificate.json",
-      "sizeBytes": 1787,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7282,7 +7282,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-04-certificate.json",
-      "sizeBytes": 1787,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7290,7 +7290,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-05-certificate.json",
-      "sizeBytes": 1739,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7298,7 +7298,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-06-certificate.json",
-      "sizeBytes": 1720,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7306,7 +7306,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-07-certificate.json",
-      "sizeBytes": 1754,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7314,7 +7314,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-08-certificate.json",
-      "sizeBytes": 1672,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7322,7 +7322,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-09-certificate.json",
-      "sizeBytes": 1755,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7330,7 +7330,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-10-certificate.json",
-      "sizeBytes": 1728,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7338,7 +7338,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-11-certificate.json",
-      "sizeBytes": 1778,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7346,7 +7346,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-12-certificate.json",
-      "sizeBytes": 1669,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7354,7 +7354,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-13-certificate.json",
-      "sizeBytes": 1771,
+      "sizeBytes": 1808,
       "categories": [
         "important"
       ],
@@ -7389,7 +7389,7 @@
     },
     {
       "path": "docs/epics/epic-6/RELEASE_NOTES.md",
-      "sizeBytes": 4255,
+      "sizeBytes": 4479,
       "categories": [
         "important",
         "doc"
@@ -7407,7 +7407,7 @@
     },
     {
       "path": "docs/epics/epic-6/ROLLBACK.md",
-      "sizeBytes": 4084,
+      "sizeBytes": 4505,
       "categories": [
         "important",
         "doc"
@@ -7435,7 +7435,7 @@
     },
     {
       "path": "docs/GITHUB_SETUP.md",
-      "sizeBytes": 1664,
+      "sizeBytes": 2058,
       "categories": [
         "important",
         "doc"
@@ -9331,6 +9331,7 @@
         ".ai/brain/release_orchestrator/activation/epic6_ral3_approval_record.md",
         ".ai/brain/release_orchestrator/activation/epic6_ral3_autonomy_profile.md",
         ".ai/brain/release_orchestrator/activation/epic6_ral3_release_goal.md",
+        ".ai/brain/release_orchestrator/activation/epic6_ral3_remote_action_log.jsonl",
         ".ai/brain/release_orchestrator/activation/epic6_ral3_stop_conditions.md",
         ".ai/brain/release_orchestrator/contracts/deployment_contract.md",
         ".ai/brain/release_orchestrator/contracts/release_goal_contract.md",
@@ -9884,7 +9885,6 @@
       "name": ".github/workflows",
       "files": [
         ".github/workflows/codex-nightly-discovery.yml",
-        ".github/workflows/codex-pr-review.yml",
         ".github/workflows/create-github-release.yml",
         ".github/workflows/epic-pr-review.yml",
         ".github/workflows/final-epic-certification.yml",
@@ -9896,7 +9896,6 @@
       "docs": [],
       "configs": [
         ".github/workflows/codex-nightly-discovery.yml",
-        ".github/workflows/codex-pr-review.yml",
         ".github/workflows/create-github-release.yml",
         ".github/workflows/epic-pr-review.yml",
         ".github/workflows/final-epic-certification.yml",

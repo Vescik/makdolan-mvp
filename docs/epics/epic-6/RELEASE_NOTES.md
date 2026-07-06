@@ -24,6 +24,7 @@ Epic 6 delivers local AI Brain governance infrastructure for aggressive autonomo
 | Multi-repo enterprise workflow governance added | Defines repo registry, workspace mapping, dependency reasoning, org policy, workflow states, audit log, and stop conditions. | `.ai/brain/enterprise/` |
 | Autonomous SDLC loop added | Defines bounded plan/build/test/review, CI repair, PR preparation, release readiness, audit packets, and stop conditions. | `.ai/brain/sdlc/` |
 | Release and final-certification direction added | Defines local readiness and the required GitHub release path without bypassing remote gates. | `.ai/brain/release_orchestrator/validation/` |
+| Paid OpenAI Codex PR review removed | Normal PR checks no longer require `OPENAI_API_KEY` or paid OpenAI Codex PR review. | The `epic_pr_codex_gate` check name remains for branch-protection continuity but now requires CI plus deterministic phase certificate validation. |
 
 ## Breaking Changes
 
@@ -52,10 +53,11 @@ Epic 6 delivers local AI Brain governance infrastructure for aggressive autonomo
 
 | Evidence | Result |
 | --- | --- |
-| `npm run brain:health` | PASS before release-path docs update; rerun before publication. |
-| `npm run brain:index` | PASS before release-path docs update; rerun before publication. |
-| `git diff --check` | PASS before release-path docs update; rerun before publication. |
-| `bash scripts/diff-gate.sh` | PASS before release-path docs update; rerun before publication. |
+| `npm run lint:workflows` | PASS after PR gate cost reduction. |
+| `npm run brain:health` | PASS after PR gate cost reduction. |
+| `npm run brain:index` | PASS after PR gate cost reduction. |
+| `git diff --check` | PASS after PR gate cost reduction. |
+| `bash scripts/diff-gate.sh` | PASS after PR gate cost reduction. |
 
 ## Release Readiness
 

@@ -4092,3 +4092,33 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No branch push, PR creation/update, merge, deployment, workflow dispatch, tag creation, GitHub Release creation, secret access, `.env.local` read, live MCP/API use, remote service use, database write, retrieval query, embedding/vector DB action, multi-repo write, or app runtime behavior change occurred.
 - Follow-ups: Run validation, commit local completion evidence, create phase certificates for the exact release-path `HEAD`, publish the certified branch, open PR, wait for remote gates, merge, run final certification, store final certificate, then run the GitHub Release workflow only after policy gates pass.
+
+## 2026-07-06: Paid OpenAI Codex PR Review Removed
+
+- Memory ID: `memory-implementation-2026-07-06-paid-codex-pr-review-removed`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Removed the standalone paid OpenAI Codex PR review workflow from normal pull request execution.
+- Changed: Reworked `.github/workflows/epic-pr-review.yml` so the required `epic_pr_codex_gate` check no longer calls OpenAI or requires `OPENAI_API_KEY`; it now requires CI plus deterministic phase certificate validation for `epic/*` PRs.
+- Changed: Updated GitHub setup, epic branch policy, SDLC flow memory, Operations domain maps, Epic 6 release notes, and rollback notes to reflect that normal PR checks are no-cost and deterministic.
+- Why it matters: PR checks no longer consume OpenAI API quota for Codex review while preserving CI, phase certificate evidence, branch protection, and required human review as merge gates.
+- Source evidence: `.github/workflows/epic-pr-review.yml`.
+- Source evidence: `docs/epic-branch-policy.md`.
+- Source evidence: `docs/GITHUB_SETUP.md`.
+- Source evidence: `.ai/brain/domains/operations/index.md`.
+- Source evidence: `docs/epics/epic-6/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-6/ROLLBACK.md`.
+- Validation: `ruby -e 'require "yaml"; ...'`: PASS for workflow YAML parse.
+- Validation: Operations JSON parse checks: PASS.
+- Validation: `git diff --check`: PASS.
+- Validation: `npm run lint:workflows`: PASS through pinned node-actionlint fallback.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 906 files across 130 directories.
+- Validation: `bash scripts/diff-gate.sh`: PASS including diff hygiene, staged diff hygiene, untracked-file hygiene, typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, Operations source maps, and the user request to remove costly OpenAI Codex PR review.
+- Supersedes: Remote OpenAI Codex PR review as a required normal PR gate.
+- Superseded by: None.
+- Scope notes: No app runtime behavior changed. No merge, deployment, workflow dispatch, tag creation, GitHub Release creation, secret access, `.env.local` read, MCP/API use, database write, retrieval query, embedding/vector DB action, or multi-repo write occurred.
+- Follow-ups: If final certification cost also needs removal, replace the OpenAI-backed final certification workflow with a deterministic/human certification workflow in a separately reviewed release-policy change.

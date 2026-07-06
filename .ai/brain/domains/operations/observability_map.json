@@ -16,7 +16,9 @@
       "owner": "Repository owner, Operations owner",
       "alert_destination": "GitHub Actions UI; no separate alert destination found.",
       "related_incident_process": "Failed CI blocks PR/main validation through workflow status.",
-      "source": [".github/workflows/verify-mobile-web.yml"],
+      "source": [
+        ".github/workflows/verify-mobile-web.yml"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -24,27 +26,31 @@
       "item_id": "OPS-OBS-002",
       "type": "logs",
       "status": "present",
-      "service_or_feature_monitored": "Epic PR Codex gate",
-      "signal_captured": "CI job logs, Codex review JSON artifact, gate job result, and concise PR comment.",
-      "threshold_if_known": "CI result must be success; Codex verdict must be PASS; merge_allowed must be true; blocking count must be 0.",
+      "service_or_feature_monitored": "Epic PR gate",
+      "signal_captured": "CI job logs, phase certificate validation logs, gate job result, and concise PR comment.",
+      "threshold_if_known": "CI result must be success; phase certificate gate result must be success.",
       "owner": "Repository owner, Operations owner",
       "alert_destination": "GitHub Actions UI and PR comment; no separate alert destination found.",
       "related_incident_process": "Epic PR gate failure blocks merge readiness for epic/* PRs.",
-      "source": [".github/workflows/epic-pr-review.yml"],
+      "source": [
+        ".github/workflows/epic-pr-review.yml"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
     {
       "item_id": "OPS-OBS-003",
       "type": "logs",
-      "status": "present",
+      "status": "removed",
       "service_or_feature_monitored": "General Codex PR review",
-      "signal_captured": "Workflow job logs and Codex review execution when OPENAI_API_KEY exists; notice when secret is absent.",
-      "threshold_if_known": "No release or merge threshold defined by this workflow.",
+      "signal_captured": "Paid OpenAI Codex PR review workflow was removed from PR execution.",
+      "threshold_if_known": "No release or merge threshold; workflow absent.",
       "owner": "Repository owner",
-      "alert_destination": "GitHub Actions UI; no separate alert destination found.",
-      "related_incident_process": "No sourced incident process; review findings are PR feedback.",
-      "source": [".github/workflows/codex-pr-review.yml"],
+      "alert_destination": "GitHub Actions UI for historical runs only.",
+      "related_incident_process": "Normal PR review relies on CI, deterministic epic gates when applicable, branch protection, and human review.",
+      "source": [
+        "standalone paid PR review workflow removed"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -58,7 +64,9 @@
       "owner": "Operations owner, Architecture owner",
       "alert_destination": "GitHub Actions UI; no separate alert destination found.",
       "related_incident_process": "No sourced incident process; output is advisory discovery.",
-      "source": [".github/workflows/codex-nightly-discovery.yml"],
+      "source": [
+        ".github/workflows/codex-nightly-discovery.yml"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -72,7 +80,9 @@
       "owner": "Operations owner, Release owner",
       "alert_destination": "GitHub Actions UI; no separate alert destination found.",
       "related_incident_process": "Failed certification blocks GitHub Release eligibility.",
-      "source": [".github/workflows/final-epic-certification.yml"],
+      "source": [
+        ".github/workflows/final-epic-certification.yml"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -86,7 +96,9 @@
       "owner": "Release owner, Repository owner",
       "alert_destination": "GitHub Actions UI; no separate alert destination found.",
       "related_incident_process": "Failed release workflow blocks GitHub Release creation.",
-      "source": [".github/workflows/create-github-release.yml"],
+      "source": [
+        ".github/workflows/create-github-release.yml"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -100,7 +112,11 @@
       "owner": "Local developer, Quality lead",
       "alert_destination": "Local terminal only.",
       "related_incident_process": "Local validation failure stops completion until fixed or documented.",
-      "source": ["package.json", "scripts/diff-gate.sh", "scripts/verify-local.sh"],
+      "source": [
+        "package.json",
+        "scripts/diff-gate.sh",
+        "scripts/verify-local.sh"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -114,7 +130,10 @@
       "owner": "AI Brain maintainers",
       "alert_destination": "Local terminal only; no remote alert destination found.",
       "related_incident_process": "Health failure blocks AI Brain artifact completion until fixed or documented.",
-      "source": ["package.json", ".ai/brain/governance/health-checks.md"],
+      "source": [
+        "package.json",
+        ".ai/brain/governance/health-checks.md"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -128,7 +147,12 @@
       "owner": "TBD",
       "alert_destination": "TBD",
       "related_incident_process": "Missing.",
-      "source": ["Repository inspection", "src/", "app/", "package.json"],
+      "source": [
+        "Repository inspection",
+        "src/",
+        "app/",
+        "package.json"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -142,7 +166,13 @@
       "owner": "TBD",
       "alert_destination": "TBD",
       "related_incident_process": "Missing.",
-      "source": ["Repository inspection", "package.json", ".github/workflows/", "app/", "src/"],
+      "source": [
+        "Repository inspection",
+        "package.json",
+        ".github/workflows/",
+        "app/",
+        "src/"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -156,7 +186,12 @@
       "owner": "TBD",
       "alert_destination": "TBD",
       "related_incident_process": "Missing.",
-      "source": ["Repository inspection", "package.json", "app/", "src/"],
+      "source": [
+        "Repository inspection",
+        "package.json",
+        "app/",
+        "src/"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -170,7 +205,11 @@
       "owner": "TBD",
       "alert_destination": "TBD",
       "related_incident_process": "Missing.",
-      "source": ["Repository inspection", ".github/workflows/", "docs inspection"],
+      "source": [
+        "Repository inspection",
+        ".github/workflows/",
+        "docs inspection"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -184,7 +223,10 @@
       "owner": "TBD",
       "alert_destination": "TBD",
       "related_incident_process": "Missing.",
-      "source": ["Repository inspection", ".ai/brain/domains/operations/open_questions.md"],
+      "source": [
+        "Repository inspection",
+        ".ai/brain/domains/operations/open_questions.md"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -198,7 +240,12 @@
       "owner": "TBD",
       "alert_destination": "TBD",
       "related_incident_process": "Missing.",
-      "source": ["Repository inspection", "app/", "src/", ".github/workflows/"],
+      "source": [
+        "Repository inspection",
+        "app/",
+        "src/",
+        ".github/workflows/"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -212,7 +259,10 @@
       "owner": "TBD",
       "alert_destination": "TBD",
       "related_incident_process": "Missing.",
-      "source": ["Repository inspection", ".ai/brain/domains/operations/deployment_runbook.md"],
+      "source": [
+        "Repository inspection",
+        ".ai/brain/domains/operations/deployment_runbook.md"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -226,7 +276,12 @@
       "owner": "TBD",
       "alert_destination": "TBD",
       "related_incident_process": "Missing.",
-      "source": ["Repository inspection", "package.json", "app/", "src/"],
+      "source": [
+        "Repository inspection",
+        "package.json",
+        "app/",
+        "src/"
+      ],
       "confidence": "High",
       "freshness": "Current"
     },
@@ -240,7 +295,13 @@
       "owner": "TBD",
       "alert_destination": "TBD",
       "related_incident_process": "Missing.",
-      "source": ["Repository inspection", "package.json", "app.json", "app/", "src/"],
+      "source": [
+        "Repository inspection",
+        "package.json",
+        "app.json",
+        "app/",
+        "src/"
+      ],
       "confidence": "High",
       "freshness": "Current"
     }
@@ -446,7 +507,7 @@
       "freshness": "Current"
     },
     {
-      "signal": "Epic PR Codex gate failure",
+      "signal": "Epic PR gate failure",
       "incident_linkage": "Gate blocks merge readiness for epic PRs.",
       "evidence": ".github/workflows/epic-pr-review.yml.",
       "gap": "Human responder/owner for gate failures is TBD.",

@@ -63,9 +63,9 @@ source_of_truth:
     freshness: Current
     last_verified: "2026-07-01"
   - id: OPS-SRC-008
-    path: ".github/workflows/codex-pr-review.yml"
-    source_class: config
-    authority: "General Codex PR review workflow when OPENAI_API_KEY is configured."
+    path: "standalone paid PR review workflow removed"
+    source_class: removed
+    authority: "Paid OpenAI Codex PR review workflow removed from normal PR execution."
     confidence: High
     freshness: Current
     last_verified: "2026-07-01"
@@ -149,7 +149,7 @@ source_of_truth:
   - id: OPS-SRC-020
     path: "docs/GITHUB_SETUP.md"
     source_class: canonical
-    authority: "GitHub repository setup, branch protection recommendation, and OPENAI_API_KEY secret setup guidance."
+    authority: "GitHub repository setup, branch protection recommendation, and optional OPENAI_API_KEY secret setup guidance for remaining OpenAI-backed workflows."
     confidence: Medium
     freshness: Current
     last_verified: "2026-07-01"
@@ -282,7 +282,7 @@ decisions:
     freshness: Current
     review_required: true
   - id: OPS-DEC-002
-    decision: "Use GitHub Actions for CI verification and remote Codex review gates."
+    decision: "Use GitHub Actions for CI verification and deterministic epic PR gates; paid OpenAI Codex PR review is removed."
     status: accepted
     source: ".github/workflows/verify-mobile-web.yml, .github/workflows/epic-pr-review.yml"
     confidence: High

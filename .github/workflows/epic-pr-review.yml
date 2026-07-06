@@ -1,4 +1,4 @@
-name: Epic PR Codex gate
+name: Epic PR gate
 
 on:
   pull_request:
@@ -40,81 +40,16 @@ jobs:
       - name: Build web
         run: npm run build:web
 
-  ai_brain_codex_waiver:
-    name: ai_brain_codex_waiver
+  phase_certificate_gate:
+    name: epic_pr_phase_certificates
     if: startsWith(github.head_ref, 'epic/')
+    needs: [ci]
     runs-on: ubuntu-latest
     permissions:
       contents: read
     outputs:
-      active: ${{ steps.evaluate.outputs.active }}
-      reason: ${{ steps.evaluate.outputs.reason }}
-      changed_count: ${{ steps.evaluate.outputs.changed_count }}
-    steps:
-      - name: Checkout PR merge commit
-        uses: actions/checkout@v5
-        with:
-          ref: refs/pull/${{ github.event.pull_request.number }}/merge
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Evaluate temporary AI Brain Codex waiver
-        id: evaluate
-        env:
-          HEAD_REF: ${{ github.head_ref }}
-        run: |
-          set -euo pipefail
-
-          git fetch --no-tags origin main
-
-          changed_files=()
-          while IFS= read -r file; do
-            [ -n "$file" ] && changed_files+=("$file")
-          done < <(git diff --name-only origin/main...HEAD)
-          disallowed=()
-
-          for file in "${changed_files[@]}"; do
-            case "$file" in
-              .ai/brain/*|.codex/*|.github/workflows/epic-pr-review.yml|.github/workflows/final-epic-certification.yml|docs/*|package.json|scripts/aggregate-epic-release-readiness.mjs|scripts/build-release-candidate-packet.mjs|scripts/check-epic-publication-readiness.mjs|scripts/check-github-only-release-command-policy.mjs|scripts/check-phase-certificate.sh|scripts/check-ral4-merge-eligibility.mjs|scripts/check-ral6-deployment-readiness.mjs|scripts/check-release-candidate-preflight.mjs|scripts/check-release-command-policy.mjs|scripts/hooks/pre-push|scripts/plan-ral3-pr-lifecycle.mjs)
-                ;;
-              *)
-                disallowed+=("$file")
-                ;;
-            esac
-          done
-
-          {
-            echo "changed_count=${#changed_files[@]}"
-            if [ "$HEAD_REF" = "epic/epic-4-agent-harness" ] && [ "${#disallowed[@]}" -eq 0 ]; then
-              echo "active=true"
-              echo "reason=temporary_epic4_ai_brain_release_governance_only_codex_review_waiver"
-            else
-              echo "active=false"
-              if [ "$HEAD_REF" != "epic/epic-4-agent-harness" ]; then
-                echo "reason=head_ref_not_epic4_agent_harness"
-              else
-                echo "reason=diff_contains_non_ai_brain_release_governance_files"
-              fi
-            fi
-          } >> "$GITHUB_OUTPUT"
-
-          if [ "${#disallowed[@]}" -gt 0 ]; then
-            printf 'Disallowed files for temporary AI Brain Codex waiver:\n'
-            printf '%s\n' "${disallowed[@]}"
-          fi
-
-  codex_review:
-    name: epic_pr_codex_review
-    if: always() && startsWith(github.head_ref, 'epic/') && needs.ai_brain_codex_waiver.outputs.active != 'true'
-    needs: [ci, ai_brain_codex_waiver]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    outputs:
-      verdict: ${{ steps.parse.outputs.verdict }}
-      merge_allowed: ${{ steps.parse.outputs.merge_allowed }}
-      blocking_count: ${{ steps.parse.outputs.blocking_count }}
-      summary: ${{ steps.parse.outputs.summary }}
+      epic_id: ${{ steps.evaluate.outputs.epic_id }}
+      certificate_count: ${{ steps.evaluate.outputs.certificate_count }}
     steps:
       - name: Checkout PR merge commit
         uses: actions/checkout@v5
@@ -124,243 +59,178 @@ jobs:
           persist-credentials: false
 
       - name: Ensure base and head refs are available
-        run: |
-          git fetch --no-tags origin main
-
-      - name: Require OPENAI_API_KEY
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: |
-          if [ -z "$OPENAI_API_KEY" ]; then
-            echo "::error::Repository secret OPENAI_API_KEY is required for epic PR Codex review."
-            exit 1
-          fi
+          HEAD_REF: ${{ github.head_ref }}
+        run: git fetch --no-tags origin main "$HEAD_REF"
 
-      - name: Prepare Codex output directory
-        run: mkdir -p .codex
-
-      - name: Codex epic PR review
-        id: codex
-        uses: openai/codex-action@v1
-        with:
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          sandbox: read-only
-          safety-strategy: read-only
-          output-file: .codex/epic-pr-review.json
-          output-schema: |
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "verdict",
-                "epic_id",
-                "branch",
-                "head_sha",
-                "summary",
-                "blocking_findings",
-                "non_blocking_notes",
-                "merge_allowed"
-              ],
-              "properties": {
-                "verdict": {
-                  "type": "string",
-                  "enum": ["PASS", "FAIL"]
-                },
-                "epic_id": {
-                  "type": "string"
-                },
-                "branch": {
-                  "type": "string"
-                },
-                "head_sha": {
-                  "type": "string"
-                },
-                "summary": {
-                  "type": "string"
-                },
-                "blocking_findings": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "required": ["severity", "file", "line", "issue", "recommendation"],
-                    "properties": {
-                      "severity": {
-                        "type": "string",
-                        "enum": ["P0", "P1"]
-                      },
-                      "file": {
-                        "type": "string"
-                      },
-                      "line": {
-                        "type": "string"
-                      },
-                      "issue": {
-                        "type": "string"
-                      },
-                      "recommendation": {
-                        "type": "string"
-                      }
-                    }
-                  }
-                },
-                "non_blocking_notes": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "merge_allowed": {
-                  "type": "boolean"
-                }
-              }
-            }
-          prompt: |
-            You are the authoritative remote Codex reviewer for a Makdolan epic pull request.
-
-            Review only this pull request. Do not modify files, push, merge, create tags, create releases, or call external services.
-
-            Context:
-            - Base branch: main
-            - Head branch: ${{ github.head_ref }}
-            - PR head SHA: ${{ github.event.pull_request.head.sha }}
-            - PR base SHA: ${{ github.event.pull_request.base.sha }}
-            - Local CI job result: ${{ needs.ci.result }}
-
-            Required reading:
-            - AGENTS.md
-            - docs/epic-branch-policy.md
-            - docs/local-phase-certification.md
-            - docs/epics/README.md
-            - .ai/brain/governance/source-of-truth-map.md
-            - .ai/brain/governance/validation-profiles.md
-
-            Review requirements:
-            - Inspect the diff against main.
-            - Verify the PR source branch follows the epic/** policy.
-            - Identify the epic ID from the branch and committed docs/epics workspace where possible.
-            - Check local phase certificates committed under docs/epics/*/certificates/.
-            - Check certificate head_sha consistency. A committed certificate may point to the parent of a certificate-only commit; mixed source changes in the same commit are blocking.
-            - Consider the local CI job result for typecheck, lint, tests, and web build.
-            - Check for security risks, exposed secrets, migration risks, deployment risks, missing release notes, missing rollback notes, and branch policy violations.
-            - Treat P0/P1 correctness, security, policy, failed CI, or release-safety issues as blocking.
-
-            Return JSON only using the configured schema:
-            {
-              "verdict": "PASS or FAIL",
-              "epic_id": "string",
-              "branch": "string",
-              "head_sha": "string",
-              "summary": "string",
-              "blocking_findings": [
-                {
-                  "severity": "P0 or P1",
-                  "file": "string",
-                  "line": "string",
-                  "issue": "string",
-                  "recommendation": "string"
-                }
-              ],
-              "non_blocking_notes": ["string"],
-              "merge_allowed": true or false
-            }
-
-            PASS requires:
-            - verdict is PASS.
-            - merge_allowed is true.
-            - blocking_findings is empty.
-            - CI status is successful.
-            - Branch policy, certificate evidence, release notes, rollback notes, and security review have no blocking gaps.
-
-            FAIL requires:
-            - Any P0/P1 finding.
-            - Failed or missing required CI evidence.
-            - Missing or clearly stale phase certificate evidence.
-            - Secret exposure.
-            - Unsafe migration/deployment risk.
-            - Missing release or rollback notes when relevant.
-            - Branch policy violation.
-
-      - name: Parse Codex verdict
-        id: parse
+      - name: Evaluate local phase certificate evidence
+        id: evaluate
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           node <<'NODE'
-          const fs = require("node:fs");
+          const fs = require("fs");
+          const cp = require("child_process");
+          const path = require("path");
 
-          const outputPath = ".codex/epic-pr-review.json";
+          const headRef = process.env.HEAD_REF;
+          const prHeadSha = process.env.PR_HEAD_SHA;
           const githubOutput = process.env.GITHUB_OUTPUT;
+          const phasePattern = /^phase-[0-9][0-9](?:-[0-9]+)?$/;
+          const certNamePattern = /^phase-[0-9][0-9](?:-[0-9]+)?-certificate\.json$/;
 
           function fail(message) {
             console.error(`::error::${message}`);
             process.exit(1);
           }
 
-          if (!fs.existsSync(outputPath)) {
-            fail(`Codex output file is missing: ${outputPath}`);
+          function git(args) {
+            return cp.execFileSync("git", args, { encoding: "utf8" }).trim();
           }
 
-          let raw = fs.readFileSync(outputPath, "utf8").trim();
-          raw = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/\s*```$/i, "").trim();
-
-          let parsed;
-          try {
-            parsed = JSON.parse(raw);
-          } catch (error) {
-            fail(`Codex output was not valid JSON: ${error.message}`);
-          }
-
-          const required = [
-            "verdict",
-            "epic_id",
-            "branch",
-            "head_sha",
-            "summary",
-            "blocking_findings",
-            "non_blocking_notes",
-            "merge_allowed",
-          ];
-
-          for (const field of required) {
-            if (!(field in parsed)) {
-              fail(`Codex output missing required field: ${field}`);
+          function gitMaybe(args) {
+            try {
+              return git(args);
+            } catch {
+              return "";
             }
           }
 
-          if (!["PASS", "FAIL"].includes(parsed.verdict)) {
-            fail("Codex verdict must be PASS or FAIL.");
+          function discoverEpicId() {
+            const changed = git(["diff", "--name-only", "origin/main...HEAD"])
+              .split(/\r?\n/)
+              .filter(Boolean);
+            const changedEpicDirs = [
+              ...new Set(
+                changed
+                  .map((file) => file.match(/^docs\/epics\/([^/]+)\//)?.[1])
+                  .filter((epicId) => epicId && epicId !== "_template"),
+              ),
+            ];
+
+            if (changedEpicDirs.length === 1) return changedEpicDirs[0];
+            if (changedEpicDirs.length > 1) {
+              fail(`Expected one changed epic workspace, found: ${changedEpicDirs.join(", ")}`);
+            }
+
+            const slug = headRef.replace(/^epic\//, "");
+            const epicRoot = path.join("docs", "epics");
+            const candidates = fs
+              .readdirSync(epicRoot, { withFileTypes: true })
+              .filter((entry) => entry.isDirectory() && entry.name !== "_template")
+              .map((entry) => entry.name)
+              .filter((name) => slug === name || slug.startsWith(`${name}-`))
+              .sort((a, b) => b.length - a.length);
+
+            if (candidates.length === 0) {
+              fail(`Could not infer epic workspace from ${headRef}.`);
+            }
+            return candidates[0];
           }
 
-          if (!Array.isArray(parsed.blocking_findings)) {
-            fail("blocking_findings must be an array.");
+          function expectedPhases(epicId) {
+            const phasesPath = path.join("docs", "epics", epicId, "PHASES.md");
+            if (!fs.existsSync(phasesPath)) fail(`Missing ${phasesPath}.`);
+            const text = fs.readFileSync(phasesPath, "utf8");
+            const phases = [...text.matchAll(/^\| `(phase-[0-9][0-9](?:-[0-9]+)?)` \|/gm)].map(
+              (match) => match[1],
+            );
+            if (phases.length === 0) fail(`No expected phases found in ${phasesPath}.`);
+            return [...new Set(phases)];
           }
 
-          if (!Array.isArray(parsed.non_blocking_notes)) {
-            fail("non_blocking_notes must be an array.");
+          function isCertOnlyHead(epicId) {
+            const parent = gitMaybe(["rev-parse", `${prHeadSha}^`]);
+            if (!parent) return false;
+            const changed = git(["diff", "--name-only", `${parent}..${prHeadSha}`])
+              .split(/\r?\n/)
+              .filter(Boolean);
+            const prefix = `docs/epics/${epicId}/certificates/`;
+            return (
+              changed.length > 0 &&
+              changed.every((file) => file.startsWith(prefix) && certNamePattern.test(file.slice(prefix.length)))
+            );
           }
 
-          if (typeof parsed.merge_allowed !== "boolean") {
-            fail("merge_allowed must be a boolean.");
+          function validateCert(epicId, phase, certPath, certOnlyHead) {
+            if (!fs.existsSync(certPath)) fail(`Missing certificate for ${phase}: ${certPath}`);
+            let cert;
+            try {
+              cert = JSON.parse(fs.readFileSync(certPath, "utf8"));
+            } catch (error) {
+              fail(`${certPath} is not valid JSON: ${error.message}`);
+            }
+
+            const required = [
+              "certificate_type",
+              "verdict",
+              "epic_id",
+              "phase",
+              "branch",
+              "head_sha",
+              "base_branch",
+              "base_sha",
+              "created_at",
+              "summary",
+              "tests_run",
+              "files_reviewed",
+              "blocking_findings",
+              "non_blocking_notes",
+              "push_allowed",
+            ];
+            for (const field of required) {
+              if (cert[field] === undefined || cert[field] === null || cert[field] === "") {
+                fail(`${certPath} missing required field: ${field}`);
+              }
+            }
+
+            if (cert.certificate_type !== "local_phase_certificate") fail(`${certPath} has invalid certificate_type.`);
+            if (cert.verdict !== "PASS") fail(`${certPath} verdict must be PASS.`);
+            if (cert.epic_id !== epicId) fail(`${certPath} epic_id must be ${epicId}.`);
+            if (cert.phase !== phase || !phasePattern.test(cert.phase)) fail(`${certPath} phase is invalid.`);
+            if (cert.branch !== headRef) fail(`${certPath} branch must match ${headRef}.`);
+            if (cert.base_branch !== "main") fail(`${certPath} base_branch must be main.`);
+            if (cert.push_allowed !== true) fail(`${certPath} push_allowed must be true.`);
+            if (!Array.isArray(cert.blocking_findings) || cert.blocking_findings.length !== 0) {
+              fail(`${certPath} blocking_findings must be an empty array.`);
+            }
+            if (!Array.isArray(cert.tests_run) || cert.tests_run.length === 0) {
+              fail(`${certPath} tests_run must include validation evidence.`);
+            }
+            if (!Array.isArray(cert.files_reviewed) || cert.files_reviewed.length === 0) {
+              fail(`${certPath} files_reviewed must include reviewed files.`);
+            }
+            if (!Array.isArray(cert.non_blocking_notes)) fail(`${certPath} non_blocking_notes must be an array.`);
+            if (!/^[0-9a-f]{40}$/i.test(cert.head_sha)) fail(`${certPath} head_sha must be a commit SHA.`);
+            if (!gitMaybe(["cat-file", "-e", `${cert.head_sha}^{commit}`])) {
+              fail(`${certPath} head_sha is not present in git history: ${cert.head_sha}`);
+            }
+
+            const parent = certOnlyHead ? git(["rev-parse", `${prHeadSha}^`]) : "";
+            if (cert.head_sha !== prHeadSha && cert.head_sha !== parent) {
+              fail(`${certPath} head_sha must match PR head or certificate-only parent.`);
+            }
           }
 
-          fs.writeFileSync(outputPath, `${JSON.stringify(parsed, null, 2)}\n`);
+          const epicId = discoverEpicId();
+          const phases = expectedPhases(epicId);
+          const certOnlyHead = isCertOnlyHead(epicId);
+          const certDir = path.join("docs", "epics", epicId, "certificates");
 
-          fs.appendFileSync(githubOutput, `verdict=${parsed.verdict}\n`);
-          fs.appendFileSync(githubOutput, `merge_allowed=${parsed.merge_allowed}\n`);
-          fs.appendFileSync(githubOutput, `blocking_count=${parsed.blocking_findings.length}\n`);
-          fs.appendFileSync(githubOutput, `summary<<EOF\n${parsed.summary}\nEOF\n`);
+          for (const phase of phases) {
+            validateCert(epicId, phase, path.join(certDir, `${phase}-certificate.json`), certOnlyHead);
+          }
+
+          fs.appendFileSync(githubOutput, `epic_id=${epicId}\n`);
+          fs.appendFileSync(githubOutput, `certificate_count=${phases.length}\n`);
+          console.log(`Validated ${phases.length} phase certificates for ${epicId}.`);
           NODE
-
-      - name: Upload Codex review artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: epic-pr-codex-review
-          path: .codex/epic-pr-review.json
-          if-no-files-found: error
 
   epic_pr_codex_gate:
     name: epic_pr_codex_gate
     if: always()
-    needs: [ci, ai_brain_codex_waiver, codex_review]
+    needs: [ci, phase_certificate_gate]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -375,82 +245,42 @@ jobs:
         if: startsWith(github.head_ref, 'epic/')
         env:
           CI_RESULT: ${{ needs.ci.result }}
-          CODEX_RESULT: ${{ needs.codex_review.result }}
-          CODEX_VERDICT: ${{ needs.codex_review.outputs.verdict }}
-          MERGE_ALLOWED: ${{ needs.codex_review.outputs.merge_allowed }}
-          BLOCKING_COUNT: ${{ needs.codex_review.outputs.blocking_count }}
-          WAIVER_ACTIVE: ${{ needs.ai_brain_codex_waiver.outputs.active }}
-          WAIVER_REASON: ${{ needs.ai_brain_codex_waiver.outputs.reason }}
-          WAIVER_CHANGED_COUNT: ${{ needs.ai_brain_codex_waiver.outputs.changed_count }}
+          CERT_RESULT: ${{ needs.phase_certificate_gate.result }}
+          EPIC_ID: ${{ needs.phase_certificate_gate.outputs.epic_id }}
+          CERTIFICATE_COUNT: ${{ needs.phase_certificate_gate.outputs.certificate_count }}
         run: |
           if [ "$CI_RESULT" != "success" ]; then
             echo "::error::CI job did not pass: $CI_RESULT"
             exit 1
           fi
 
-          if [ "$WAIVER_ACTIVE" = "true" ]; then
-            echo "::warning::Temporary AI Brain-only Codex review waiver is active: $WAIVER_REASON ($WAIVER_CHANGED_COUNT changed files)."
-            echo "epic_pr_codex_gate passed with temporary Epic 4 AI Brain/release-governance waiver."
-            exit 0
-          fi
-
-          if [ "$CODEX_RESULT" != "success" ]; then
-            echo "::error::Codex review job did not pass: $CODEX_RESULT"
+          if [ "$CERT_RESULT" != "success" ]; then
+            echo "::error::Phase certificate gate did not pass: $CERT_RESULT"
             exit 1
           fi
 
-          if [ "$CODEX_VERDICT" != "PASS" ]; then
-            echo "::error::Codex verdict is not PASS: $CODEX_VERDICT"
-            exit 1
-          fi
+          echo "epic_pr_codex_gate passed for $EPIC_ID with $CERTIFICATE_COUNT phase certificates."
 
-          if [ "$MERGE_ALLOWED" != "true" ]; then
-            echo "::error::Codex did not allow merge."
-            exit 1
-          fi
-
-          if [ "$BLOCKING_COUNT" != "0" ]; then
-            echo "::error::Codex reported blocking findings: $BLOCKING_COUNT"
-            exit 1
-          fi
-
-          echo "epic_pr_codex_gate passed."
-
-      - name: Comment concise Codex summary
+      - name: Comment concise gate summary
         if: always() && startsWith(github.head_ref, 'epic/')
         continue-on-error: true
         uses: actions/github-script@v9
         env:
           CI_RESULT: ${{ needs.ci.result }}
-          CODEX_RESULT: ${{ needs.codex_review.result }}
-          CODEX_VERDICT: ${{ needs.codex_review.outputs.verdict }}
-          MERGE_ALLOWED: ${{ needs.codex_review.outputs.merge_allowed }}
-          BLOCKING_COUNT: ${{ needs.codex_review.outputs.blocking_count }}
-          CODEX_SUMMARY: ${{ needs.codex_review.outputs.summary }}
-          WAIVER_ACTIVE: ${{ needs.ai_brain_codex_waiver.outputs.active }}
-          WAIVER_REASON: ${{ needs.ai_brain_codex_waiver.outputs.reason }}
+          CERT_RESULT: ${{ needs.phase_certificate_gate.result }}
+          EPIC_ID: ${{ needs.phase_certificate_gate.outputs.epic_id }}
+          CERTIFICATE_COUNT: ${{ needs.phase_certificate_gate.outputs.certificate_count }}
         with:
           script: |
-            const verdict = process.env.CODEX_VERDICT || "UNAVAILABLE";
-            const mergeAllowed = process.env.MERGE_ALLOWED || "false";
-            const blockingCount = process.env.BLOCKING_COUNT || "unknown";
-            const summary = process.env.CODEX_SUMMARY || "Codex review did not produce a summary.";
-            const waiverActive = process.env.WAIVER_ACTIVE || "false";
-            const waiverReason = process.env.WAIVER_REASON || "not_applicable";
             const body = [
-              "### Epic PR Codex gate",
+              "### Epic PR gate",
               "",
               `- CI result: ${process.env.CI_RESULT}`,
-              `- Codex job result: ${process.env.CODEX_RESULT}`,
-              `- Verdict: ${verdict}`,
-              `- Merge allowed: ${mergeAllowed}`,
-              `- Blocking findings: ${blockingCount}`,
-              `- Temporary AI Brain waiver: ${waiverActive}`,
-              `- Waiver reason: ${waiverReason}`,
+              `- Phase certificate result: ${process.env.CERT_RESULT}`,
+              `- Epic ID: ${process.env.EPIC_ID || "unavailable"}`,
+              `- Phase certificates: ${process.env.CERTIFICATE_COUNT || "unavailable"}`,
               "",
-              waiverActive === "true"
-                ? "Temporary Epic 4 AI Brain/release-governance-only waiver was used. This does not apply to product/runtime code changes and must be removed before returning to normal code development."
-                : summary,
+              "OpenAI Codex PR review is disabled for this repository. This no-cost gate requires CI and local phase certificate evidence; branch protection and required human review still apply.",
             ].join("\n");
 
             await github.rest.issues.createComment({

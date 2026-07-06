@@ -54,7 +54,7 @@ Record validation evidence as command, result, key output or skipped reason, and
 For epic branch work, verification has two layers:
 
 - Local phase certification controls whether Codex may push or update the GitHub PR. Use `docs/local-phase-certification.md` and `./scripts/check-phase-certificate.sh`.
-- Remote GitHub checks control whether the PR may merge. Epic PRs targeting `main` must pass the `epic_pr_codex_gate` workflow check, which combines CI and remote Codex review.
+- Remote GitHub checks control whether the PR may merge. Epic PRs targeting `main` must pass the `epic_pr_codex_gate` workflow check, which combines CI and deterministic phase certificate validation without OpenAI Codex PR review.
 - Final release certification controls whether a maintainer may create a GitHub Release. Run the manual `final-epic-certification` workflow and require `final_epic_certification_gate` to pass.
 - GitHub Release creation is a separate manual workflow. Run `create-github-release` only after final certification `PASS`; it must release from `main`, verify the final certificate is present on `main`, and refuse existing tags.
 

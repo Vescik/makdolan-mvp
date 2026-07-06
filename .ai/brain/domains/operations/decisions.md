@@ -21,7 +21,7 @@ Metadata:
 | Use `npm run build:web` as the current web export command. | Accepted | `package.json` | High | Current | Hosting target is TBD. |
 | Use GitHub Actions for current remote CI. | Accepted | `.github/workflows/verify-mobile-web.yml` | High | Current | CI runs on PRs and pushes to `main`. |
 | Use local phase certificates before Codex pushes or updates epic PRs. | Accepted | `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, `scripts/check-phase-certificate.sh` | High | Current | Current OPS-001 work did not create a certificate or push. |
-| Use remote Codex review for epic PR gate when `OPENAI_API_KEY` is available. | Accepted | `.github/workflows/epic-pr-review.yml` | High | Current | Secret value must never be persisted. |
+| Remove paid OpenAI Codex PR review and use deterministic epic PR gate checks. | Accepted | `.github/workflows/epic-pr-review.yml`; standalone paid PR review workflow removed | High | Current | Normal PR checks no longer require `OPENAI_API_KEY`; final certification remains a separate OpenAI-backed workflow unless changed later. |
 | Use manual final epic certification before GitHub Release creation. | Accepted | `.github/workflows/final-epic-certification.yml`, `.github/workflows/create-github-release.yml` | High | Current | Release workflow only allows `main` and existing final certificate evidence. |
 | Keep automation blocked until activation validation and human sign-off exist. | Accepted | `.ai/brain/governance/security-preflight.md`, `.ai/brain/governance/automation-activation-validation.md` | High | Current | OPS-001 did not enable automation. |
 | Production hosting/deployment provider. | TBD | Repository inspection | High | Current | No provider config found. |

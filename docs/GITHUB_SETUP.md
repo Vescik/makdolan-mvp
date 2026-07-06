@@ -4,7 +4,8 @@
 
 - Branch: `main`
 - Local verification entrypoint: `bash scripts/verify-local.sh`
-- Required Actions secret for Codex workflows: `OPENAI_API_KEY`
+- Required Actions secret for normal PR checks: none.
+- Optional Actions secret for remaining OpenAI-backed workflows, such as final certification or nightly discovery if enabled: `OPENAI_API_KEY`
 
 ## One-Time Remote Setup
 
@@ -13,6 +14,7 @@ Run after GitHub CLI authentication is fixed:
 ```bash
 gh auth login -h github.com
 gh repo create Makdolan --private --source=. --remote=origin --push
+# Optional: only needed for remaining OpenAI-backed workflows, not PR checks.
 gh secret set OPENAI_API_KEY --repo "$(gh repo view --json nameWithOwner -q .nameWithOwner)"
 ```
 
@@ -21,6 +23,7 @@ If the repository already exists:
 ```bash
 git remote add origin git@github.com:<owner>/Makdolan.git
 git push -u origin main
+# Optional: only needed for remaining OpenAI-backed workflows, not PR checks.
 gh secret set OPENAI_API_KEY --repo <owner>/Makdolan
 ```
 
@@ -30,7 +33,8 @@ gh secret set OPENAI_API_KEY --repo <owner>/Makdolan
 - Require the `Verify mobile and web` workflow before merge.
 - Require at least one approval once more than one maintainer exists.
 - Enable Dependabot alerts and GitHub Actions dependency updates.
-- Keep `OPENAI_API_KEY` as a repository or organization secret; do not commit it.
+- Do not require `OPENAI_API_KEY` for normal PR checks.
+- If remaining OpenAI-backed workflows are enabled, keep `OPENAI_API_KEY` as a repository or organization secret; do not commit it.
 
 ## Branch Protection Command
 
@@ -49,4 +53,3 @@ gh api \
 ```
 
 GitHub may show the required check as `verify` or as the workflow/job label after the first Actions run. If the API rejects the context, set branch protection from the repository Settings UI after the first successful run.
-

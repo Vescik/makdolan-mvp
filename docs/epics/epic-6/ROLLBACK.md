@@ -11,6 +11,7 @@
 | Connector/MCP/API misuse | Disable connector, revoke network approval, preserve audit, run data exposure review. | AI Brain Maintainers | `<1 day` |
 | Retrieval/vector index contains forbidden data | Disable retrieval, delete or invalidate index, run exposure review, rotate secrets if needed. | AI Brain Maintainers | `<1 day` |
 | Secret broker exposure | Stop immediately, revoke broker access, rotate affected credentials, remove leaked artifact without quoting values. | AI Brain Maintainers / Security owner | `immediate` |
+| Deterministic PR gate regression | Restore the previous PR workflow behavior from Git history or patch `.github/workflows/epic-pr-review.yml`, then rerun workflow lint, AI Brain health, and diff gate. | Operations owner / AI Brain Maintainers | `<1 hour` |
 | Release/deployment execution issue | Follow repository release rollback policy and platform-specific rollback runbook. | Release owner | `varies` |
 
 ## Database Rollback Notes
@@ -56,6 +57,7 @@
 | Revert only affected Epic 6 artifacts or approved local writes. | AI Brain Maintainers | Git diff. |
 | Rerun applicable validation and Checker gate. | AI Brain Maintainers | Validation output and Checker report. |
 | Update memory/open decisions for residual risk. | AI Brain Maintainers | `.ai/brain/memory/` entry. |
+| For PR gate rollback, confirm normal PR checks still do not require raw secret values in logs. | Operations owner | Workflow logs and `docs/GITHUB_SETUP.md`. |
 
 ## Rollback Validation
 

@@ -332,7 +332,7 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 98
+- Files: 99
 - Source: 0
 - Tests: 0
 - Docs: 86
@@ -624,15 +624,14 @@ Key files:
 
 ### `.github/workflows`
 
-- Files: 7
+- Files: 6
 - Source: 0
 - Tests: 0
 - Docs: 0
-- Configs: 7
+- Configs: 6
 
 Key files:
 - `.github/workflows/codex-nightly-discovery.yml`
-- `.github/workflows/codex-pr-review.yml`
 - `.github/workflows/create-github-release.yml`
 - `.github/workflows/epic-pr-review.yml`
 - `.github/workflows/final-epic-certification.yml`
