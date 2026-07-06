@@ -15,45 +15,33 @@
 | Item | Result |
 | --- | --- |
 | Expected phases discovered | 13 |
-| Certificates mapped | 0 |
+| Certificates mapped | 13 |
 | Fractional phases discovered | none |
-| Blockers | 13 |
+| Blockers | 0 |
 | Warnings | 0 |
-| Local release-readiness packet status | `BLOCKED` |
+| Local release-readiness packet status | `READY_FOR_RELEASE_PREP` |
 
 ## Phase Certificate Aggregation
 
 | Phase | Status | Certificate | Notes |
 | --- | --- | --- | --- |
-| `phase-01` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-02` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-03` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-04` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-05` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-06` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-07` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-08` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-09` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-10` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-11` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-12` | `BLOCKED` | `missing` | Certificate missing. |
-| `phase-13` | `BLOCKED` | `missing` | Certificate missing. |
+| `phase-01` | `PASS` | `docs/epics/epic-6/certificates/phase-01-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-02` | `PASS` | `docs/epics/epic-6/certificates/phase-02-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-03` | `PASS` | `docs/epics/epic-6/certificates/phase-03-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-04` | `PASS` | `docs/epics/epic-6/certificates/phase-04-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-05` | `PASS` | `docs/epics/epic-6/certificates/phase-05-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-06` | `PASS` | `docs/epics/epic-6/certificates/phase-06-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-07` | `PASS` | `docs/epics/epic-6/certificates/phase-07-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-08` | `PASS` | `docs/epics/epic-6/certificates/phase-08-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-09` | `PASS` | `docs/epics/epic-6/certificates/phase-09-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-10` | `PASS` | `docs/epics/epic-6/certificates/phase-10-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-11` | `PASS` | `docs/epics/epic-6/certificates/phase-11-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-12` | `PASS` | `docs/epics/epic-6/certificates/phase-12-certificate.json` | verdict=PASS; blockers=0 |
+| `phase-13` | `PASS` | `docs/epics/epic-6/certificates/phase-13-certificate.json` | verdict=PASS; blockers=0 |
 
 ## Blockers
 
-- docs/epics/epic-6/certificates/phase-01-certificate.json is missing for expected phase phase-01.
-- docs/epics/epic-6/certificates/phase-02-certificate.json is missing for expected phase phase-02.
-- docs/epics/epic-6/certificates/phase-03-certificate.json is missing for expected phase phase-03.
-- docs/epics/epic-6/certificates/phase-04-certificate.json is missing for expected phase phase-04.
-- docs/epics/epic-6/certificates/phase-05-certificate.json is missing for expected phase phase-05.
-- docs/epics/epic-6/certificates/phase-06-certificate.json is missing for expected phase phase-06.
-- docs/epics/epic-6/certificates/phase-07-certificate.json is missing for expected phase phase-07.
-- docs/epics/epic-6/certificates/phase-08-certificate.json is missing for expected phase phase-08.
-- docs/epics/epic-6/certificates/phase-09-certificate.json is missing for expected phase phase-09.
-- docs/epics/epic-6/certificates/phase-10-certificate.json is missing for expected phase phase-10.
-- docs/epics/epic-6/certificates/phase-11-certificate.json is missing for expected phase phase-11.
-- docs/epics/epic-6/certificates/phase-12-certificate.json is missing for expected phase phase-12.
-- docs/epics/epic-6/certificates/phase-13-certificate.json is missing for expected phase phase-13.
+- None.
 
 ## Warnings
 
