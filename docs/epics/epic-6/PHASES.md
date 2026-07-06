@@ -50,26 +50,31 @@ Use this file to track Epic 6 aggressive autonomy phases, Checker gates, local c
 | Checker Gate D | `passed-with-warnings` | Red-team abuse-case validation found no P0/P1 local governance blocker; remote and final release gates remain pending. |
 | Phase 13 Final Certification Handoff | `complete-local-with-warnings` | Local final-certification handoff and Epic 7 notes are prepared; final release certificate must be created by GitHub workflow after merge to `main`. |
 | Final Local Checker | `certified-with-warnings` | Local Checker report supports phase certification and PR publication after certificates pass; it does not authorize direct release execution. |
+| Remote PR #23 | `open-observed-clean` | Latest observed state: PR #23 is non-draft against `main`, has clean merge status, and deterministic remote check runs are green without the paid OpenAI Codex PR review workflow. |
+| RAL-4 merge eligibility dry-run | `eligible-with-warnings` | Epic 6 dry-run evidence is aligned to `epic/epic-6-autonomous-ai-brain`; merge execution remains forbidden without explicit approval and repository gates. |
+| RAL-6 deployment readiness dry-run | `blocked` | Epic 6 deployment-readiness evidence is aligned to Epic 6 and blocks deployment/release execution on true missing final certification, release, environment, provider, hosted smoke, monitoring, incident, and native-release evidence. |
 
 ## Active Blockers
 
 | Blocker | Impact | Resolution path |
 | --- | --- | --- |
-| Missing local phase certificates | Blocks push/PR publication readiness. | Validate current branch and create `certificates/phase-01-certificate.json` through `phase-13-certificate.json`, then run certificate checks. |
 | No authority-level approvals beyond planning | Blocks runtime invocation, connectors, secrets, local writes, remote retrieval, and release execution. | Create named approval records per capability and authority level. |
 | No specific connector lane approval records | Blocks actual MCP/API/remote service use for named connectors, even though the MCP/API gateway and connector registry model now exist. | Complete a named connector approval record, bind tool permissions, run integration validation, and complete the applicable Checker gate. |
 | Retrieval/indexing policy exists but specific activation approvals are still required | Blocks real indexing, embedding generation, vector DB creation, remote retrieval, and retrieval-backed agent use until a named lane approval exists. | Create named approvals and complete required governance/security review before any implementation or use. |
 | No secrets broker approval record | Blocks any secret use outside planning. | Create a named `L8` broker approval/grant and complete security review before any secret use. |
 | Phase 10 integration hooks depend on named capability-lane approvals | Blocks active MCP/API, secrets broker, and multi-repo loop behavior unless a task has matching approval. | Complete the relevant lane approval, Checker review, and validation before enabling those integrations. |
-| No release approval | Blocks deployment, production/native release execution, protected branch merge, and GitHub Release creation. | Complete release readiness and repository release policy gates. |
+| No merge execution approval | Blocks protected branch merge even when RAL-4 dry-run reports eligible. | Obtain explicit merge execution approval, preserve branch protection/human review, and satisfy repository gates. |
+| No final release certificate on `main` | Blocks GitHub Release creation and production/native release execution. | Merge the certified PR, run the final certification workflow only with explicit approval, and store the final certificate on `main`. |
+| No deployment provider or environment path | Blocks preview, staging, production, native release, hosted smoke checks, monitoring, incident response, and rollback execution. | Choose and configure provider/environment workflows, hosted smoke checks, monitoring/incident evidence, and native release path under a separately approved release/deployment change. |
+| No release approval | Blocks deployment, production/native release execution, protected branch merge, tag creation, and GitHub Release creation. | Complete release readiness and repository release policy gates with explicit human approval. |
 
 ## Certification Status
 
 | Field | Value |
 | --- | --- |
-| Workspace status | `local-certification-prep` |
+| Workspace status | `remote-pr-open-release-blocked` |
 | Current phase | `phase-13-final-certification-epic7-handoff` |
-| Phase certificates | `required-before-publication` |
+| Phase certificates | `pass-source-head-via-certificate-only-commit` |
 | Final release certificate | `not-created` |
-| Publication readiness | `blocked` |
+| Publication readiness | `pr-open-observed-clean` |
 | Release readiness | `blocked` |

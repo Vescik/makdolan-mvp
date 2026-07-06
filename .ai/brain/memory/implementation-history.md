@@ -4126,6 +4126,41 @@ Each entry should include:
 - Scope notes: No app runtime behavior changed. No merge, deployment, workflow dispatch, tag creation, GitHub Release creation, secret access, `.env.local` read, MCP/API use, database write, retrieval query, embedding/vector DB action, or multi-repo write occurred.
 - Follow-ups: If final certification cost also needs removal, replace the OpenAI-backed final certification workflow with a deterministic/human certification workflow in a separately reviewed release-policy change.
 
+## 2026-07-06: Epic 6 RAL-4/RAL-6 Blocker Alignment
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-ral4-ral6-blocker-alignment`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Updated `scripts/check-ral4-merge-eligibility.mjs` so merge-eligibility evidence is derived from the requested epic workspace instead of hardcoded Epic 4 branch/profile paths.
+- Changed: Updated `scripts/check-ral6-deployment-readiness.mjs` so deployment-readiness evidence uses the requested epic metadata and Epic-specific RAL-6 profile/inventory paths.
+- Changed: Added Epic 6 RAL-4 and RAL-6 activation profiles plus an Epic 6 RAL-6 environment inventory that preserves dry-run/readiness boundaries and keeps merge/deployment/release execution forbidden.
+- Changed: Updated the Epic 6 workspace to reflect PR #23 readiness, deterministic remote PR checks, RAL-4 dry-run eligibility, and true RAL-6 deployment blockers.
+- Why it matters: Epic 6 no longer reports false Epic 4 branch/profile blockers during release-readiness dry runs, while real blockers for final certification, GitHub Release, deployment providers, hosted smoke checks, monitoring, incident response, native release, secrets, and release approvals remain explicit.
+- Source evidence: `scripts/check-ral4-merge-eligibility.mjs`.
+- Source evidence: `scripts/check-ral6-deployment-readiness.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic6_ral4_merge_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic6_ral6_deployment_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic6_ral6_environment_inventory.md`.
+- Source evidence: `docs/epics/epic-6/EPIC.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node --check scripts/check-ral4-merge-eligibility.mjs`: PASS.
+- Validation: `node --check scripts/check-ral6-deployment-readiness.mjs`: PASS.
+- Validation: `npm run release:preflight -- --epic epic-6 --json`: PASS with expected warnings for uncommitted worktree and absent post-merge final certificate.
+- Validation: `npm run release:merge-eligibility -- --epic epic-6 --pr 23 --json`: PASS command, `merge_eligible: true` in dry-run, zero blockers, merge execution still forbidden.
+- Validation: `npm run release:deployment-readiness -- --epic epic-6 --json`: PASS command, `deployment_ready: false` with true blockers preserved for final certificate, GitHub Release, deployment provider/workflow, hosted smoke checks, monitoring, incident response, and native release path.
+- Validation: `npm run brain:index`: PASS, indexed 924 files across 132 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `npm run brain:capabilities:check`: PASS.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS including typecheck, lint, 28 tests, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `docs/epic-branch-policy.md`, release-readiness skill guidance, Epic 6 capability-lane approval profile, RAL-4/RAL-6 stop conditions, and the active objective to finish deployment only as far as approved gates allow.
+- Supersedes: Epic 6 release-readiness dry runs that incorrectly expected `epic/epic-4-agent-harness` and Epic 4 RAL profiles.
+- Superseded by: None.
+- Scope notes: No merge, deployment, workflow dispatch, final certification workflow run, tag creation, GitHub Release creation, provider mutation, secret access, `.env.local` read, MCP/API use, database write, retrieval query, embedding/vector DB action, or app runtime behavior change occurred.
+- Follow-ups: Refresh phase certificates after the source commit, push the certified PR update, then complete human review/merge/final-certification/deployment-provider work only after explicit approval and required gates.
+
 ## 2026-07-06: MVP UI foundation
 
 - Memory ID: `memory-implementation-2026-07-06-mvp-ui-foundation`.

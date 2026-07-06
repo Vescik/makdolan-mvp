@@ -7,18 +7,7 @@ import { fileURLToPath, URL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
-const expectedSourceBranch = "epic/epic-4-agent-harness";
-const expectedTargetBranch = "main";
 const lifecycleStage = "ral4_merge_gate";
-const requiredLocalFiles = [
-  ".ai/brain/release_orchestrator/activation/epic4_ral4_merge_autonomy_profile.md",
-  ".ai/brain/release_orchestrator/gates/ral4_merge_gate.md",
-  ".ai/brain/release_orchestrator/gates/merge_gate.md",
-  ".ai/brain/release_orchestrator/policies/release_autonomy_levels.md",
-  ".github/workflows/epic-pr-review.yml",
-  ".github/workflows/verify-mobile-web.yml",
-  "docs/epic-branch-policy.md",
-];
 
 function usage() {
   console.log(`Usage:
@@ -114,6 +103,56 @@ function fileStatus(relativePath) {
   return fs.readFileSync(absolutePath, "utf8").trim() ? "present" : "empty";
 }
 
+function stripBackticks(value) {
+  return String(value || "").trim().replace(/^`|`$/g, "");
+}
+
+function extractTableValue(markdown, label) {
+  for (const line of markdown.split(/\r?\n/)) {
+    const cells = line
+      .split("|")
+      .slice(1, -1)
+      .map((cell) => stripBackticks(cell.trim()));
+    if (cells.length >= 2 && cells[0] === label) return cells[1];
+  }
+  return "";
+}
+
+function epicSlug(epicId) {
+  return epicId.replace(/[^a-zA-Z0-9]/g, "");
+}
+
+function epicMetadata(epicId, blockers) {
+  const epicPath = path.join(root, "docs", "epics", epicId, "EPIC.md");
+  if (!fs.existsSync(epicPath)) {
+    blockers.push(`Epic workspace metadata is missing: ${path.relative(root, epicPath)}.`);
+    return {
+      sourceBranch: `epic/${epicId}`,
+      targetBranch: "main",
+      targetVersion: "unknown",
+    };
+  }
+
+  const text = fs.readFileSync(epicPath, "utf8");
+  return {
+    sourceBranch: extractTableValue(text, "Epic branch name") || `epic/${epicId}`,
+    targetBranch: extractTableValue(text, "Target branch") || "main",
+    targetVersion: extractTableValue(text, "Target release version") || "unknown",
+  };
+}
+
+function requiredLocalFiles(epicId) {
+  return [
+    `.ai/brain/release_orchestrator/activation/${epicSlug(epicId)}_ral4_merge_autonomy_profile.md`,
+    ".ai/brain/release_orchestrator/gates/ral4_merge_gate.md",
+    ".ai/brain/release_orchestrator/gates/merge_gate.md",
+    ".ai/brain/release_orchestrator/policies/release_autonomy_levels.md",
+    ".github/workflows/epic-pr-review.yml",
+    ".github/workflows/verify-mobile-web.yml",
+    "docs/epic-branch-policy.md",
+  ];
+}
+
 function repoSlugFromOrigin() {
   const remote = git(["remote", "get-url", "origin"]);
   if (!remote) return "";
@@ -177,7 +216,8 @@ function summarizePreflight(epicId, blockers, warnings) {
 }
 
 function inspectLocalEvidence(epicId, blockers, warnings) {
-  const missing = requiredLocalFiles.filter((relativePath) => fileStatus(relativePath) !== "present");
+  const requiredFiles = requiredLocalFiles(epicId);
+  const missing = requiredFiles.filter((relativePath) => fileStatus(relativePath) !== "present");
   for (const relativePath of missing) {
     blockers.push(`Required local evidence file is missing or empty: ${relativePath}.`);
   }
@@ -185,7 +225,7 @@ function inspectLocalEvidence(epicId, blockers, warnings) {
   const preflight = summarizePreflight(epicId, blockers, warnings);
   return {
     ...preflight,
-    required_files: requiredLocalFiles.map((relativePath) => ({
+    required_files: requiredFiles.map((relativePath) => ({
       path: relativePath,
       status: fileStatus(relativePath),
     })),
@@ -597,15 +637,13 @@ function releaseArtifactClassifications(epicId) {
 function buildReport(args) {
   const generatedAt = new Date().toISOString();
   const currentBranch = git(["branch", "--show-current"]) || "";
-  const sourceBranch = expectedSourceBranch;
-  const targetBranch = expectedTargetBranch;
   const repo = repoSlugFromOrigin();
   const blockers = [];
   const warnings = [];
+  const metadata = epicMetadata(args.epicId, blockers);
+  const sourceBranch = metadata.sourceBranch;
+  const targetBranch = metadata.targetBranch;
 
-  if (args.epicId !== "epic-4") {
-    blockers.push(`This RAL-4 profile is scoped to epic-4, not ${args.epicId}.`);
-  }
   if (currentBranch && currentBranch !== sourceBranch) {
     blockers.push(`Current branch is ${currentBranch}, expected ${sourceBranch}.`);
   }
@@ -656,6 +694,7 @@ function buildReport(args) {
     dry_run: true,
     source_branch: sourceBranch,
     target_branch: targetBranch,
+    target_version: metadata.targetVersion,
     repository: repo || null,
     pr,
     local_evidence: localEvidence,

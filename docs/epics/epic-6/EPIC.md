@@ -72,7 +72,7 @@ Aggressively expand Makdolan AI Brain from readiness planning into governed auto
 
 | Field | Value |
 | --- | --- |
-| Status | `local-certification-prep` |
+| Status | `remote-pr-open-release-blocked` |
 | Current phase | `phase-13-final-certification-epic7-handoff` |
 | Last updated | `2026-07-06` |
 | Last reviewed by | AI Brain Maintainers |
@@ -80,7 +80,9 @@ Aggressively expand Makdolan AI Brain from readiness planning into governed auto
 ## Notes
 
 - Epic 6 is no longer planning-only; it is a gated implementation epic.
-- Epic 6 local governance scaffolding is complete with warnings and is preparing for phase certification.
-- No branch has been pushed and no PR has been opened at the time of this workspace update.
-- No MCP, external API, vector DB, secret broker runtime, runtime subagent invocation, deployment, or release execution has been activated by this work.
-- GitHub Release creation remains blocked until phase certificates pass, the PR merges to `main`, final certification returns `PASS`, and the final certificate is stored on `main`.
+- Epic 6 local governance scaffolding is complete with warnings, phase certificates exist, and PR #23 is open against `main`.
+- Latest observed PR #23 state: non-draft, clean merge status, and deterministic remote check runs green without the paid OpenAI Codex PR review workflow.
+- RAL-4 merge-eligibility dry-run evidence is aligned to the Epic 6 branch and workspace. This dry-run does not authorize merge execution.
+- RAL-6 deployment-readiness evidence is aligned to Epic 6 and continues to block deployment/release execution until final certification, final certificate storage, environment/provider configuration, hosted smoke checks, monitoring, incident response, and native release paths exist.
+- No MCP, external API, vector DB, secret broker runtime, runtime subagent invocation, deployment, merge, final certification workflow dispatch, tag creation, or GitHub Release execution has been activated by this work.
+- GitHub Release creation remains blocked until the PR merges to `main`, final certification returns `PASS`, the final certificate is stored on `main`, and deployment/release approvals are explicitly granted.
