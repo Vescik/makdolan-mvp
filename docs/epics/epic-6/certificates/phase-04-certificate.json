@@ -4,28 +4,30 @@
   "epic_id": "epic-6",
   "phase": "phase-04",
   "branch": "epic/epic-6-autonomous-ai-brain",
-  "head_sha": "b08e685f16eb95adc71fd5a6885de5c8991f3c08",
+  "head_sha": "191d9b3d234e08ffddea5e0769fe47e4c3334e32",
   "base_branch": "main",
   "base_sha": "d6cbda05e9fe911226cd3180b31b7745d3f329c8",
-  "created_at": "2026-07-06T08:43:33Z",
+  "created_at": "2026-07-06T08:45:10Z",
   "summary": "Developer and Creator agent models, permissions, output contracts, and audit packet governance.",
   "tests_run": [
     "npm run brain:index: PASS, indexed 906 files across 130 directories",
     "git diff --check: PASS",
     "npm run brain:health: PASS with 0 errors and 0 warnings",
     "bash scripts/diff-gate.sh: PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks",
-    "codex execpolicy check for git push -u origin epic/epic-6-autonomous-ai-brain: allow",
-    "codex execpolicy check for gh pr create --repo Vescik/makdolan-mvp --base main --head epic/epic-6-autonomous-ai-brain: allow"
+    "all phase certificate checks: PASS before RAL-3 branch publication",
+    "npm run epic:release-readiness -- --epic-id epic-6: PASS",
+    "npm run release:preflight -- --epic epic-6 --json: PASS with warnings and zero blockers",
+    "npm run release:candidate -- --epic epic-6 --json: zero blockers",
+    "npm run release:pr-plan -- --epic epic-6 --json: dry_run_pass with zero blockers",
+    "git push -u origin epic/epic-6-autonomous-ai-brain: PASS; branch published"
   ],
   "files_reviewed": [
     ".ai/brain/agent_harness/subagents/epic6_developer_agents_v1.md",
-    ".ai/brain/agent_harness/subagents/epic6_creator_agents_v1.md",
-    ".ai/brain/agent_harness/subagents/epic6_developer_creator_agent_permissions.md",
-    ".ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md"
+    ".ai/brain/agent_harness/subagents/epic6_creator_agents_v1.md"
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
-    "Local certificate allows branch publication only; it does not authorize merge, deployment, workflow dispatch, final certification acceptance, tag creation, GitHub Release creation, secret access, MCP/API use, database writes, retrieval, embeddings/vector DB, or multi-repo writes.",
+    "Local certificate allows branch publication and PR update only; it does not authorize merge, deployment, workflow dispatch, final certification acceptance, tag creation, GitHub Release creation, secret access, MCP/API use, database writes, retrieval, embeddings/vector DB, or multi-repo writes.",
     "Remote GitHub checks, remote Codex review, branch protection, human review, merge to main, final certification, final certificate storage, and GitHub Release workflow remain required."
   ],
   "push_allowed": true
