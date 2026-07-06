@@ -4,11 +4,11 @@
   "epic_id": "ui-foundation",
   "phase": "phase-01",
   "branch": "epic/ui-foundation-mvp-design",
-  "head_sha": "1f35ab4307b879fad7cdc2022a10851e9b2d4123",
+  "head_sha": "e88a542bcee63cc0af585bdb301731f1186beb41",
   "base_branch": "main",
   "base_sha": "b77e296842860dd9ca65b83be731fe2fdd24d1f4",
-  "created_at": "2026-07-06T08:44:10Z",
-  "summary": "Implemented the MVP-safe Appetite UI foundation, shared role tokens and reusable UI primitives, polished the existing budget-first Rzeszow screens, updated design and epic documentation, refreshed AI Brain memory/index artifacts, added the local release-readiness gap report, recorded and verified the GitHub-hosted OpenAI key context without storing a secret, merged the current main branch into the PR branch, and kept deferred delivery/location/provider concepts out of the MVP UI.",
+  "created_at": "2026-07-06T08:47:41Z",
+  "summary": "Implemented the MVP-safe Appetite UI foundation, shared role tokens and reusable UI primitives, polished the existing budget-first Rzeszow screens, updated design and epic documentation, refreshed AI Brain memory/index artifacts, added the local release-readiness gap report, recorded and verified the GitHub-hosted OpenAI key context without storing a secret, merged the current main branch into the PR branch, marked phase documentation as locally certified for PR #22, and kept deferred delivery/location/provider concepts out of the MVP UI.",
   "tests_run": [
     {
       "command": "npm run typecheck",
@@ -64,6 +64,11 @@
       "command": "npm run brain:health",
       "result": "PASS",
       "evidence": "0 errors and 0 warnings."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS",
+      "evidence": "No whitespace errors after stale phase documentation updates."
     },
     {
       "command": "bash scripts/diff-gate.sh",
@@ -135,6 +140,7 @@
     "npm install was run to hydrate this isolated worktree; package-lock.json install churn was reverted and no dependency changes are included.",
     "User clarified that the OpenAI key needed by GitHub/Codex-backed gates is available on GitHub; GitHub CLI verified the OPENAI_API_KEY Actions secret name without exposing its value. No secret value was stored in AI Brain, and the local process still does not receive GitHub Actions secrets directly.",
     "PR branch was fast-forwarded to include the latest main merge commit before this certificate refresh.",
+    "Remote Codex gate previously reported stale active epic phase documentation; EPIC, PHASES, ACCEPTANCE, and RISK_REGISTER were updated before this certificate refresh.",
     "No PR update, deployment, release, external API, database, MCP, secret, or production integration capability was used."
   ],
   "push_allowed": true
