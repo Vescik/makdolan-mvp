@@ -20,6 +20,7 @@
     "delegation_depth_allowed",
     "expected_outputs",
     "risk_notes",
+    "capability_lanes",
     "stop_conditions",
     "audit_log_path",
     "reviewer_requirement"
@@ -93,6 +94,11 @@
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
     },
+    "capability_lanes": {
+      "type": "array",
+      "description": "Capability-lane decisions required when MCP, API, DB, retrieval, secrets, multi-repo, PR, deployment, or release capabilities may be needed.",
+      "items": { "$ref": "#/$defs/capability_lane_record" }
+    },
     "stop_conditions": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
@@ -114,6 +120,62 @@
         "selected": { "type": "boolean" },
         "blocked": { "type": "boolean" },
         "blockers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "capability_lane_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lane",
+        "need_status",
+        "approval_status",
+        "authority_level_required",
+        "read_write_scope",
+        "data_classification",
+        "audit_packet_path",
+        "stop_conditions"
+      ],
+      "properties": {
+        "lane": {
+          "type": "string",
+          "enum": [
+            "none",
+            "mcp-connector",
+            "external-api",
+            "database",
+            "retrieval-embeddings-vector-db",
+            "secrets-broker",
+            "multi-repo",
+            "pr-update",
+            "deployment-release"
+          ]
+        },
+        "need_status": {
+          "type": "string",
+          "enum": ["not-needed", "needed", "optional", "blocked", "deferred"]
+        },
+        "approval_status": {
+          "type": "string",
+          "enum": ["not-required", "approved", "blocked-missing-approval", "blocked-ambiguous-approval", "blocked-expired-approval", "deferred"]
+        },
+        "authority_level_required": {
+          "type": "string",
+          "pattern": "^L(0|1|2|3|4|5|6|7|8|9|10|11|12)(-.+)?$"
+        },
+        "read_write_scope": {
+          "type": "string",
+          "enum": ["none", "read-only", "write-approved-paths-only", "blocked"]
+        },
+        "data_classification": {
+          "type": "string",
+          "enum": ["public-local", "project-internal", "private", "production", "secret-bearing", "unknown"]
+        },
+        "approval_record_path": { "type": "string" },
+        "audit_packet_path": { "type": "string", "minLength": 1 },
+        "stop_conditions": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
         }

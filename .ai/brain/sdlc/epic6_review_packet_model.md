@@ -20,6 +20,10 @@ Metadata:
 
 Review packets give Checker, Maintainer/Governance, human, security, or release reviewers enough evidence to accept, warn, defer, fail, or block loop output.
 
+## Source Evidence
+
+This model is derived from `epic6_autonomous_sdlc_loop_v1.md`, `epic6_sdlc_loop_audit_packet.md`, `epic6_sdlc_loop_stop_conditions.md`, the maker-checker policy, and the Phase 10 prompt.
+
 ## Required Sections
 
 - Review packet ID.
@@ -38,6 +42,8 @@ Review packets give Checker, Maintainer/Governance, human, security, or release 
 - Open warnings.
 - Blockers.
 - Required reviewer decision.
+
+Review packets for loop work must also state whether Checker Gate B, Secrets Broker, MCP/API, retrieval, multi-repo, PR/update, deployment, or release lanes were used, blocked, or deferred.
 
 ## Review Outcomes
 

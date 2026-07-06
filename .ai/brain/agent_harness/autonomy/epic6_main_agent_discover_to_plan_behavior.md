@@ -23,7 +23,7 @@ This artifact defines the Codex main-agent behavior expected during every Discov
 
 The main agent must not wait for explicit user instruction to consider subagents. It must classify the task, perform a Subagent Need Assessment, check authority, registry/capability fit, and delegation budget, decide invocation mode, create or include a Delegation Decision Record, and enter Plan with a delegation section.
 
-This artifact defines runtime behavior expectations and safe local scaffolding only. It does not activate uncontrolled runtime behavior, scheduled/background behavior, automatic PR behavior, MCP, external APIs, remote services, embeddings, vector DB, remote retrieval, secrets access, private/production data access, deployment, release, publication, merge, or GitHub Release creation.
+This artifact defines runtime behavior expectations and safe local scaffolding only. High-risk capabilities may be used only through matching capability lanes. This artifact does not activate uncontrolled runtime behavior, scheduled/background behavior, automatic PR behavior, MCP, external APIs, remote services, databases, embeddings, vector DB, remote retrieval, secrets access, private/production data access, deployment, release, publication, merge, or GitHub Release creation by itself.
 
 ## Source Files Inspected
 
@@ -55,8 +55,9 @@ The main agent must follow this sequence before Plan finalization:
 6. Check registry and capability map.
 7. Check delegation budget.
 8. Decide invocation mode.
-9. Create or include the Delegation Decision Record.
-10. Enter Plan with the required delegation section.
+9. Assess required capability lanes.
+10. Create or include the Delegation Decision Record.
+11. Enter Plan with the required delegation section.
 
 The sequence is mandatory even when the final decision is `no subagents needed`.
 
@@ -184,11 +185,13 @@ Developer and Creator agents remain proposal-first unless exact authority permit
 
 ## Behavior When Secrets, MCP, API, Retrieval, Multi-Repo, Or Deployment Are Involved
 
-When a task involves secrets, MCP, external APIs, remote services, embeddings, vector DB, remote retrieval, multi-repo writes, deployment, release, publication, merge, GitHub Release, PR behavior, workflow modification, production/native release readiness, private data, or production data, the main agent must:
+When a task involves secrets, MCP, external APIs, databases, remote services, embeddings, vector DB, remote retrieval, multi-repo writes, deployment, release, publication, merge, GitHub Release, PR behavior, workflow modification, production/native release readiness, private data, or production data, the main agent must:
 
-- Stop or downgrade to planning-only unless the matching authority and approval exist.
-- Use advisor/review profiles only for planning when allowed.
-- Record authority blockers and stop conditions.
+- Identify the matching capability lane.
+- Record whether the lane is approved, blocked, or deferred.
+- Stop or downgrade to planning-only unless the matching authority and capability-lane approval exist.
+- Use advisor/review profiles only for planning when runtime capability use is not approved.
+- Record authority blockers, lane blockers, audit packet path, and stop conditions.
 - Exclude raw secrets, private data, production data, credentials, auth headers, and remote payloads from artifacts.
 - Never perform the dangerous action from this D2P behavior artifact alone.
 
@@ -205,6 +208,7 @@ The main agent must create or include a Delegation Decision Record before Plan f
 - Child subagent allowance and delegation depth allowed.
 - Expected outputs.
 - Risk notes.
+- Capability-lane decisions.
 - Stop conditions checked and triggered.
 - Audit log path or `plan-local`.
 - Reviewer requirement.

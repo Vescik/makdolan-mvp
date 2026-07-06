@@ -62,6 +62,8 @@ Every subagent entry must include:
 | `developer-agent` | `L2-plan-recommend` by default; `L4-local-source-write` only with named approval | Propose and, later if approved, implement bounded local source changes. | `request-only` | Patch plan or bounded diff summary. | Checker plus human approval for writes. |
 | `creator-agent` | `L2-plan-recommend` by default; `L4-local-source-write` or asset generation only with named approval | Propose or create task-specific artifacts, fixtures, UI/content assets, or scaffolds. | `request-only` | Artifact plan, provenance, and validation notes. | Checker plus human approval for writes/assets. |
 | `connector-advisor-agent` | `L2-plan-recommend` | Plan MCP/API/remote connector policy without using remote services. | `false` | Connector policy notes and approval requirements. | Security/Governance review. |
+| `connector-operator-agent` | `L6-L7` only with Capability lane approval | Use approved MCP/API/retrieval connectors for a named task under exact tool, data, audit, and stop-condition scope. | `false` | Connector audit packet, redaction notes, and output summary. | Security/Governance and Checker review. |
+| `db-operator-agent` | `L6` local/dev/test by default; higher with production/private approval | Use approved local/dev/test database reads or approved bounded writes under exact DB lane scope. | `false` | DB access audit packet, query purpose, scope summary, and rollback notes. | Data/Governance and Checker review. |
 | `secrets-broker-advisor-agent` | `L2-plan-recommend` | Plan secret broker access controls without reading secrets. | `false` | Secret-access risk and broker design notes. | Security review. |
 | `release-readiness-agent` | `L2-plan-recommend` | Review release/deployment readiness gates without executing release actions. | `false` | Missing gates, rollback notes, readiness warnings. | Release/human review. |
 
@@ -79,11 +81,12 @@ Every subagent entry must include:
 | --- | --- |
 | File reads | Only approved local source or evidence paths. |
 | File writes | Denied unless authority and approval allow exact paths. |
-| Network | Denied. |
-| MCP | Denied. |
-| External APIs | Denied. |
-| Embeddings/vector DB/remote retrieval | Denied. |
-| Secrets | Denied. |
+| Network | Denied unless a capability lane approval authorizes exact connector/API/DB/retrieval use. |
+| MCP | Denied unless a capability lane approval authorizes exact MCP server and tool. |
+| External APIs | Denied unless a capability lane approval authorizes exact API/remote service. |
+| Databases | Denied unless a capability lane approval authorizes exact database target and read/write posture. |
+| Embeddings/vector DB/remote retrieval | Denied unless a capability lane approval authorizes exact retrieval/index scope. |
+| Secrets | Denied unless a secret broker lane approval exists; direct secret reads remain forbidden. |
 | Private/production data | Denied. |
 | PR/worktree/workflow behavior | Denied. |
 | Deployment/release/publication/merge/GitHub Release | Denied. |
@@ -117,3 +120,4 @@ Stop and reject selection when:
 - File scope includes secrets, private/production data, unrelated paths, or protected workflow/release paths without later explicit approval.
 - Child delegation exceeds depth, count, budget, or authority inheritance limits.
 - The profile attempts to self-authorize, self-certify, publish, release, merge, or activate runtime autonomy.
+- Capability lane approval is missing for connector, database, retrieval, secrets, multi-repo, PR, deployment, or release behavior.

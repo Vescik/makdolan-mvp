@@ -1,20 +1,28 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://makdolan.local/ai-brain/sdlc/epic6-review-packet.schema.json",
+  "$id": "https://makdolan.local/ai/brain/sdlc/review_packet.schema.json",
   "title": "Epic 6 Review Packet",
+  "description": "Schema-only scaffold for Autonomous SDLC Loop review packets. This schema does not authorize completion, PRs, deployment, release, MCP/API, secrets, remote service, or multi-repo behavior.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "review_packet_id", "task_summary", "authority_level", "source_files_inspected", "files_changed", "validation_evidence", "stop_conditions_checked", "rollback_path", "outcome"],
+  "required": ["schema_version", "review_packet_id", "task_summary", "loop_mode", "authority_level", "source_files_inspected", "files_changed", "validation_evidence", "subagents_used_or_recommended", "retrieval_use", "knowledge_update_decision", "risk_review", "stop_conditions_checked", "rollback_path", "warnings", "blockers", "outcome"],
   "properties": {
     "schema_version": { "type": "string", "const": "1.0" },
     "review_packet_id": { "type": "string", "minLength": 3 },
     "task_summary": { "type": "string", "minLength": 1 },
+    "loop_mode": { "type": "string", "minLength": 1 },
     "authority_level": { "type": "string", "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$" },
     "source_files_inspected": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
     "files_changed": { "type": "array", "items": { "type": "string" } },
     "validation_evidence": { "type": "array", "items": { "type": "string" } },
+    "subagents_used_or_recommended": { "type": "array", "items": { "type": "string" } },
+    "retrieval_use": { "type": "string", "minLength": 1 },
+    "knowledge_update_decision": { "type": "string", "minLength": 1 },
+    "risk_review": { "type": "array", "items": { "type": "string" } },
     "stop_conditions_checked": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
     "rollback_path": { "type": "string", "minLength": 1 },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "blockers": { "type": "array", "items": { "type": "string" } },
     "outcome": { "type": "string", "enum": ["pass", "pass-with-warnings", "defer", "fail", "blocked"] }
   }
 }

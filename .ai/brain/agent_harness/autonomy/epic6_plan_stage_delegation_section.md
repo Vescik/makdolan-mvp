@@ -42,6 +42,8 @@ Delegation Decision:
 - Child subagents:
 - Delegation depth allowed:
 - Expected outputs:
+- Required capability lanes:
+- Capability-lane approval status:
 - Stop conditions checked:
 - Audit reference:
 - Reviewer requirement:
@@ -81,6 +83,7 @@ The Plan must block or narrow scope when:
 - Child subagent request exceeds depth, count, budget, authority, or review limits.
 - Risk requires Governance, security, release, Maintainer, Checker, or human review.
 - The task would require unapproved secrets, private/production data, MCP, external APIs, remote services, embeddings, vector DB, remote retrieval, multi-repo writes, PR behavior, workflow modification, deployment, release, merge, publication, or GitHub Release creation.
+- The task would require MCP, external APIs, databases, retrieval, embeddings, vector DB, secrets, multi-repo work, PR behavior, deployment, or release behavior and the Plan omits the matching capability-lane decision.
 
 ## Audit Linkage
 
@@ -90,6 +93,7 @@ The Plan-stage delegation section must link or embed:
 - Subagent Need Assessment ID.
 - Delegation Decision Record ID.
 - Audit log path or `plan-local`.
+- Capability-lane audit packet path when a restricted capability is needed.
 - Reviewer requirement.
 - Stop conditions checked.
 
@@ -97,4 +101,4 @@ When a durable audit file is not written, `plan-local` is acceptable for a short
 
 ## Non-Authorization
 
-The Plan-stage delegation section documents planning intent and blockers. It does not authorize subagent invocation, child creation, local writes, validation execution, connector use, secret access, PR behavior, workflow changes, deployment, release, merge, publication, or GitHub Release creation.
+The Plan-stage delegation section documents planning intent and blockers. It does not authorize subagent invocation, child creation, local writes, validation execution, connector use, database access, secret access, PR behavior, workflow changes, deployment, release, merge, publication, or GitHub Release creation.

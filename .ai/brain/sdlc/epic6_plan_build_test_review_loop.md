@@ -20,6 +20,10 @@ Metadata:
 
 The Plan-Build-Test-Review loop is the executable logic model for local implementation work. It is intentionally bounded and audit-first.
 
+## Source Evidence
+
+This model is derived from `epic6_autonomous_sdlc_loop_v1.md`, `epic6_authority_levels.md`, `epic6_sdlc_loop_stop_conditions.md`, `epic6_developer_agents_v1.md`, `epic6_creator_agents_v1.md`, `epic6_knowledge_update_loop.md`, `epic6_retrieval_policy.md`, Checker Gate B, the Phase 08 Secrets Broker governance artifacts, and the Phase 10 prompt. Gate B passed with warnings and the Secrets Broker is governance-only, so remote/secret-capable loop behavior remains blocked without named approvals and broker grants.
+
 ## Sequence
 
 | Step | Required behavior | Stop condition |
@@ -28,6 +32,10 @@ The Plan-Build-Test-Review loop is the executable logic model for local implemen
 | Build | Apply only approved local writes, preserving existing style and scope. | Write outside allowlist, secret/private data, workflow/release mutation, or unapproved dependency change. |
 | Test | Run selected local validation commands and record command/result/key output. | Failed required validation, secret output, destructive side effect, or hidden skipped test. |
 | Review | Produce review packet, unresolved risks, validation evidence, and follow-up. | Missing Checker/human review where required or unresolved P0/P1 issue. |
+
+## Delegation Decision Requirement
+
+Every non-trivial Plan stage must include the Epic 6 Discover-to-Plan delegation decision: task classification, subagent need status, selected and rejected subagents, capability lanes, authority level, invocation mode, child subagent allowance, audit path, stop conditions, and reviewer requirement.
 
 ## Plan Requirements
 

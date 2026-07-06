@@ -1,0 +1,13 @@
+{
+  "database_id": "local-ai-brain-db",
+  "status": "scaffold",
+  "network_required": false,
+  "secrets_required": false,
+  "token_passthrough": "forbidden",
+  "tables": {
+    "connector_approvals": [],
+    "tool_permission_bindings": [],
+    "tool_call_audits": [],
+    "remote_result_validations": []
+  }
+}

@@ -34,6 +34,13 @@
     "brain:impact:validate": "node .ai/brain/scripts/validate-impact-analysis.mjs",
     "brain:context:validate": "node .ai/brain/scripts/validate-context-packet.mjs",
     "brain:automation:check": "node .ai/brain/scripts/validate-automation-activation.mjs",
+    "brain:d2p:validate": "node scripts/validate-d2p-delegation-record.mjs",
+    "brain:autonomy:preflight": "node scripts/check-autonomy-activation-profile.mjs",
+    "brain:subagents:check": "node scripts/check-subagent-authority-boundaries.mjs",
+    "brain:capabilities:check": "node scripts/check-capability-lane-approval.mjs",
+    "brain:integrations:check": "node scripts/check-mcp-api-gateway.mjs",
+    "brain:mcp:scaffold:check": "node .ai/brain/integrations/mcp/local-ai-brain-mcp-server.mjs --self-test",
+    "brain:db:scaffold:check": "node .ai/brain/integrations/db/local-ai-brain-db.mjs validate",
     "brain:memory:update": "node .ai/brain/scripts/update-memory.mjs"
   },
   "dependencies": {

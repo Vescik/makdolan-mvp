@@ -12,5 +12,6 @@ Review:
 - Web hosting build output.
 - Changelog/release notes.
 - Rollback and hotfix path.
+- Capability-lane approvals for PR, deployment, publication, GitHub Release, native release, secrets, MCP/API/DB, or multi-repo behavior.
 
 Do not deploy or publish without explicit approval.

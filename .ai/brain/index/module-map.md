@@ -58,10 +58,10 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 124
+- Files: 129
 - Source: 0
 - Tests: 0
-- Docs: 106
+- Docs: 111
 - Configs: 10
 
 Key files:
@@ -71,12 +71,12 @@ Key files:
 - `.ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md`
 - `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`
 - `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`
+- `.ai/brain/agent_harness/autonomy/epic6_capability_audit_packets.md`
+- `.ai/brain/agent_harness/autonomy/epic6_capability_lane_approval_profile.md`
+- `.ai/brain/agent_harness/autonomy/epic6_capability_stop_condition_matrix.md`
 - `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record_template.md`
 - `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record.md`
 - `.ai/brain/agent_harness/autonomy/epic6_discover_to_plan_delegation_flow.md`
-- `.ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md`
-- `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`
-- `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`
 
 ### `.ai/brain/agent-start.md`
 
@@ -138,6 +138,28 @@ Key files:
 - `.ai/brain/domains/architecture/index.md`
 - `.ai/brain/domains/architecture/open_questions.md`
 
+### `.ai/brain/enterprise`
+
+- Files: 12
+- Source: 0
+- Tests: 0
+- Docs: 8
+- Configs: 0
+
+Key files:
+- `.ai/brain/enterprise/cross_repo_audit_log.schema.json`
+- `.ai/brain/enterprise/epic6_cross_repo_audit_log_model.md`
+- `.ai/brain/enterprise/epic6_cross_repo_dependency_model.md`
+- `.ai/brain/enterprise/epic6_enterprise_workflow_infra.md`
+- `.ai/brain/enterprise/epic6_multi_repo_orchestration.md`
+- `.ai/brain/enterprise/epic6_multi_repo_stop_conditions.md`
+- `.ai/brain/enterprise/epic6_org_policy_model.md`
+- `.ai/brain/enterprise/epic6_repo_registry.md`
+- `.ai/brain/enterprise/epic6_workspace_map.md`
+- `.ai/brain/enterprise/repo_registry.schema.json`
+- `.ai/brain/enterprise/workflow_event.schema.json`
+- `.ai/brain/enterprise/workspace_map.schema.json`
+
 ### `.ai/brain/governance`
 
 - Files: 11
@@ -169,6 +191,28 @@ Key files:
 
 Key files:
 - `.ai/brain/index/README.md`
+
+### `.ai/brain/integrations`
+
+- Files: 19
+- Source: 2
+- Tests: 0
+- Docs: 9
+- Configs: 0
+
+Key files:
+- `.ai/brain/integrations/connector.schema.json`
+- `.ai/brain/integrations/db/local-ai-brain-db.json`
+- `.ai/brain/integrations/db/local-ai-brain-db.mjs`
+- `.ai/brain/integrations/epic6_connector_registry.md`
+- `.ai/brain/integrations/epic6_external_api_gateway.md`
+- `.ai/brain/integrations/epic6_local_mcp_db_scaffold.md`
+- `.ai/brain/integrations/epic6_mcp_authorization_model.md`
+- `.ai/brain/integrations/epic6_mcp_gateway.md`
+- `.ai/brain/integrations/epic6_remote_result_validation_policy.md`
+- `.ai/brain/integrations/epic6_remote_service_policy.md`
+- `.ai/brain/integrations/epic6_tool_call_audit_log_model.md`
+- `.ai/brain/integrations/epic6_tool_permission_manifest.md`
 
 ### `.ai/brain/intelligence`
 
@@ -288,10 +332,10 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 91
+- Files: 92
 - Source: 0
 - Tests: 0
-- Docs: 79
+- Docs: 80
 - Configs: 2
 
 Key files:
@@ -393,6 +437,18 @@ Key files:
 - `.ai/brain/sdlc/release_readiness_packet.schema.json`
 - `.ai/brain/sdlc/review_packet.schema.json`
 
+### `.ai/brain/security`
+
+- Files: 2
+- Source: 0
+- Tests: 0
+- Docs: 2
+- Configs: 0
+
+Key files:
+- `.ai/brain/security/epic6_secret_scope_policy.md`
+- `.ai/brain/security/epic6_secrets_access_broker.md`
+
 ### `.ai/brain/templates`
 
 - Files: 16
@@ -417,18 +473,25 @@ Key files:
 
 ### `.codex/agents`
 
-- Files: 5
+- Files: 14
 - Source: 0
 - Tests: 0
 - Docs: 0
-- Configs: 5
+- Configs: 14
 
 Key files:
+- `.codex/agents/ci_triage.toml`
+- `.codex/agents/code_reviewer.toml`
+- `.codex/agents/connector_operator.toml`
+- `.codex/agents/creator_agent.toml`
+- `.codex/agents/db_operator.toml`
+- `.codex/agents/developer_agent.toml`
 - `.codex/agents/discovery-architect.toml`
+- `.codex/agents/docs_agent.toml`
 - `.codex/agents/executor.toml`
+- `.codex/agents/knowledge_update.toml`
 - `.codex/agents/planner.toml`
 - `.codex/agents/release-engineer.toml`
-- `.codex/agents/verifier.toml`
 
 ### `.codex/automations`
 
@@ -1010,8 +1073,8 @@ Key files:
 
 ### `scripts`
 
-- Files: 20
-- Source: 12
+- Files: 26
+- Source: 17
 - Tests: 0
 - Docs: 0
 - Configs: 0
@@ -1019,16 +1082,16 @@ Key files:
 Key files:
 - `scripts/aggregate-epic-release-readiness.mjs`
 - `scripts/build-release-candidate-packet.mjs`
+- `scripts/check-autonomy-activation-profile.mjs`
+- `scripts/check-capability-lane-approval.mjs`
 - `scripts/check-epic-publication-readiness.mjs`
 - `scripts/check-github-only-release-command-policy.mjs`
+- `scripts/check-mcp-api-gateway.mjs`
 - `scripts/check-phase-certificate.sh`
 - `scripts/check-ral4-merge-eligibility.mjs`
 - `scripts/check-ral6-deployment-readiness.mjs`
 - `scripts/check-release-candidate-preflight.mjs`
 - `scripts/check-release-command-policy.mjs`
-- `scripts/codex-loop.sh`
-- `scripts/collect-context.sh`
-- `scripts/diff-gate.sh`
 
 ### `src/domain/recommendations`
 

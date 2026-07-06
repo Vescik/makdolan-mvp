@@ -20,6 +20,10 @@ Metadata:
 
 CI Repair Loop v1 diagnoses validation failures and proposes or performs bounded local repairs. Remote CI inspection, GitHub check access, PR updates, workflow edits, and automatic pushes are not authorized by this design.
 
+## Source Evidence
+
+This model is derived from `epic6_autonomous_sdlc_loop_v1.md`, `epic6_plan_build_test_review_loop.md`, `epic6_authority_levels.md`, `epic6_sdlc_loop_stop_conditions.md`, the repository validation profiles, Checker Gate B, the Phase 08 Secrets Broker governance artifacts, and the Phase 10 prompt. Gate B passed with warnings and the Secrets Broker is governance-only, so remote/secret-capable CI repair behavior remains blocked without named approvals and broker grants.
+
 ## Modes
 
 | Mode | Behavior | Authority |
@@ -36,6 +40,7 @@ CI Repair Loop v1 diagnoses validation failures and proposes or performs bounded
 - Each iteration must record hypothesis, files changed, validation run, result, and rollback.
 - Stop after iteration budget is exhausted.
 - Stop if the fix requires workflow mutation, dependency installation, network access, secrets, private/production data, PR behavior, deployment, or release.
+- Remote CI repair remains a future gated track; local validation output is the only default input.
 
 ## Forbidden Repairs
 

@@ -20,6 +20,10 @@ Metadata:
 
 Autonomous SDLC Loop v1 may prepare release readiness evidence. Release execution remains `L12` and requires final certification, protected-branch compliance, release owner approval, and platform-specific release gates.
 
+## Source Evidence
+
+This packet model is derived from `epic6_autonomous_sdlc_loop_v1.md`, `epic6_authority_levels.md`, `docs/epic-branch-policy.md`, release readiness policy, and the Phase 10 prompt.
+
 ## Packet Fields
 
 - Release readiness packet ID.
@@ -45,3 +49,7 @@ Autonomous SDLC Loop v1 may prepare release readiness evidence. Release executio
 | Production/native release | Forbidden without `L12` approval. |
 | GitHub Release creation | Forbidden without final release approval. |
 | Merge or protected-branch action | Forbidden without repository gates. |
+
+## Non-Authorization
+
+This packet does not deploy, release, merge, tag, publish, dispatch release workflows, create GitHub Releases, or approve production/native release execution.

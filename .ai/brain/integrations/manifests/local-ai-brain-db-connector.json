@@ -1,0 +1,44 @@
+{
+  "$schema": "../connector.schema.json",
+  "connector_id": "connector-db-local-ai-brain",
+  "connector_type": "database",
+  "purpose": "Provide a local JSON-backed scaffold for connector approvals, tool permission bindings, tool-call audits, and remote result validations.",
+  "owner": "AI Brain maintainers",
+  "authority_level": "L6",
+  "allowed_agents": [
+    "db_operator",
+    "risk_governance",
+    "verifier"
+  ],
+  "allowed_operations": [
+    "validate",
+    "status",
+    "list:connector_approvals",
+    "list:tool_permission_bindings",
+    "list:tool_call_audits",
+    "list:remote_result_validations"
+  ],
+  "forbidden_operations": [
+    "writes without approval",
+    "migrations",
+    "destructive operations",
+    "production data",
+    "private data",
+    "secret storage",
+    "remote database connections"
+  ],
+  "credential_class": "none",
+  "token_handling_model": "none",
+  "network_posture": "disabled",
+  "rate_limits": "local-only; no background polling",
+  "budget_limits": "read-only local JSON scaffold",
+  "audit_log_path": ".ai/brain/integrations/db/local-ai-brain-db.json",
+  "approval_requirement": "Read-only scaffold use allowed for validation; writes require named DB capability-lane approval.",
+  "stop_conditions": [
+    "write requested without approval",
+    "secret/private/production data requested",
+    "remote database connection requested",
+    "migration requested"
+  ],
+  "rollback_disable_path": "Disable package scripts that invoke local DB scaffold and supersede local JSON DB file."
+}

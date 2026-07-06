@@ -35,6 +35,9 @@ Stop immediately when:
 - Multi-repo write, workflow mutation, PR creation/update, deployment, release, merge, publication, or GitHub Release is requested without authority.
 - Subagent or child-agent behavior exceeds registry, capability map, recursive limits, or budget.
 - Release readiness is treated as release execution.
+- Checker Gate B is required for remote/retrieval/MCP/API/secrets-dependent behavior but is missing, stale, failing, or does not cover the requested capability.
+- Secrets Broker access is requested without `L8` approval, scoped broker grant, runtime isolation, redaction, audit, and revocation path.
+- Multi-repo writes are requested without Phase 09 repository allowlist, owner approval, `L9` authority, audit, rollback, and validation evidence.
 
 ## Rollback/Disable Path
 

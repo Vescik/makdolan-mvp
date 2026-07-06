@@ -18,23 +18,23 @@ Metadata:
 
 Makdolan build-loop work often needs discovery, planning, execution, verification, and release-readiness review in one phase-scoped task. This policy grants standing, phase-scoped authorization for the main agent to invoke relevant local subagents when the user has already started a build-loop, checker-gate, validation-gate, full-gate, phase implementation, phase checker, or local certification task.
 
-This is not approval for autonomous SDLC behavior. Subagents are local task assistants. They do not approve scope expansion, start future phases, change product/runtime behavior, publish branches, create releases, alter credentials, or override source-of-truth policy.
+Epic 6 promotes autonomous subagent reasoning to the default project-wide posture. This policy now works with the project-wide activation profile and capability-lane approval profile. Subagents do not approve scope expansion, start future phases, publish branches, create releases, alter credentials, or override source-of-truth policy.
 
 ## Build-Loop Modes
 
 | Mode | Meaning | Subagent authorization |
 | --- | --- | --- |
-| `manual` | Default for small, direct, docs-only, or explicitly user-controlled work. | Do not spawn subagents unless the user asks or the task would otherwise become unsafe without specialist review. |
+| `manual` | Small, direct, docs-only, or explicitly user-controlled work. | D2P decision is still required for non-trivial work; do not invoke subagents unless useful or requested. |
 | `phase-autonomous` | Active when the user starts an epic phase implementation/checker/certification task, invokes build-loop, or asks Codex to proceed through a phase-scoped goal. | The main agent may autonomously invoke relevant local subagents for discovery, planning, execution, verification, checker review, and release-readiness analysis within the approved phase scope. |
 | `full-gate` | Active when running or preparing full local validation, checker-gate, validation-gate, diff-gate, release-readiness gate, or publication-readiness evidence. | The main agent may autonomously invoke verifier/checker/release-readiness subagents to parallelize local evidence gathering and review, while preserving all publication and release approvals. |
-| `restricted` | Active when work touches secrets, credentials, auth, payment, production data, destructive operations, deployment, release execution, remote services, MCP, embeddings, vector DB, CI credentials, or user says not to delegate. | Do not spawn subagents unless the user explicitly approves the restricted delegation and the prompt excludes secrets and unsafe data. |
+| `restricted-capability-lane` | Active when work touches secrets, credentials, auth, payment, production/private data, destructive operations, deployment, release execution, remote services, MCP, APIs, databases, embeddings, vector DB, CI credentials, or user says not to delegate. | Subagents and tools may be used only when the matching capability lane approves exact scope, tool identity, data posture, audit path, rollback path, and stop conditions. |
 
 Default mode recommendations:
 
 - Use `manual` for minor edits, narrow documentation corrections, direct answers, or user-controlled work.
 - Use `phase-autonomous` for phase implementation, phase-scoped maker work, and phase-local certification preparation.
 - Use `full-gate` for checker work, acceptance-gate review, validation-gate review, diff-gate evidence, release-readiness review, and publication-readiness evidence.
-- Use `restricted` for high-risk work, narrow fixes touching sensitive areas, or any task involving secrets, credentials, access control, deployment, production policy, remote services, MCP, embeddings, vector DB, or explicit no-delegation instructions.
+- Use `restricted-capability-lane` for high-risk work, narrow fixes touching sensitive areas, or any task involving secrets, credentials, access control, deployment, production policy, remote services, MCP, APIs, databases, embeddings, vector DB, or explicit no-delegation instructions.
 
 ## When Subagents May Be Used
 
@@ -42,7 +42,7 @@ In `phase-autonomous` or `full-gate` mode, local subagents may be used without r
 
 1. The user has already authorized a phase-scoped build-loop, checker, validation, full-gate, or local certification task.
 2. The delegated work stays inside the current approved phase, goal, or gate.
-3. The delegated work is local-only and does not require network access, remote services, MCP, embeddings, vector DB, credentials, production data, deployment, release execution, or destructive operations.
+3. The delegated work is local-only or uses an approved capability lane for required MCP, API, database, retrieval, secrets-broker, multi-repo, PR, deployment, or release behavior.
 4. The delegated role is relevant to the task, such as discovery, mapping, planning, bounded implementation in a disjoint file set, implementation review, schema validation, scripts/tooling validation, AI Brain governance validation, source-of-truth validation, checker validation, acceptance-gate validation, local test/check review, verification, or release-readiness analysis.
 5. The main agent remains accountable for reading required policy, integrating results, validating the final diff, and reporting subagent usage.
 
@@ -63,7 +63,7 @@ Subagents must not:
 
 - Implement a future phase, Epic 4, or out-of-scope feature without explicit user approval.
 - Change product runtime behavior during governance-only, checker-only, planning-only, or certification-only tasks.
-- Add remote services, MCP, embeddings, vector databases, external APIs, or autonomous SDLC behavior.
+- Use remote services, MCP, embeddings, vector databases, external APIs, databases, secrets, multi-repo writes, PR behavior, deployment, or release behavior without a matching capability-lane approval.
 - Read, print, summarize, or persist `.env.local`, credentials, tokens, authorization headers, private user data, payment data, or production secrets.
 - Push, create or update PRs, merge, deploy, create releases, change branch protection, rotate credentials, run migrations, or perform destructive operations without explicit approval and the applicable repository gates.
 - Overwrite canonical source-of-truth artifacts with generated, advisory, or memory output.
@@ -100,6 +100,7 @@ When subagents are used, the final response or phase/checker report must include
 - Impact on implementation, documentation, validation, or acceptance-gate outcome.
 - Any rejected, ignored, or superseded subagent recommendations.
 - Confirmation that hard limits were preserved.
+- Capability lanes used, blocked, or deferred.
 
 If subagents were available but not used during a major build-loop or full-gate task, report the reason, such as a tiny scope, no disjoint work, tool/runtime restriction, or restricted mode.
 

@@ -34,6 +34,16 @@ startup_timeout_sec = 20
 tool_timeout_sec = 60
 default_tools_approval_mode = "prompt"
 
+# Local AI Brain scaffold MCP server. Disabled by default; enable only after
+# connector approval and capability-lane validation.
+[mcp_servers.local_ai_brain]
+enabled = false
+command = "node"
+args = [".ai/brain/integrations/mcp/local-ai-brain-mcp-server.mjs"]
+startup_timeout_sec = 10
+tool_timeout_sec = 10
+default_tools_approval_mode = "prompt"
+
 # Example placeholders. Configure only the systems you actually use.
 # [mcp_servers.github]
 # enabled = true

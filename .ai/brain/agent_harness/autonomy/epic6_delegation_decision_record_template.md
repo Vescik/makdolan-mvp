@@ -93,6 +93,17 @@ expected_outputs:
 risk_notes:
   - note:
 
+capability_lanes:
+  - lane:
+    need_status:
+    approval_status:
+    authority_level_required:
+    read_write_scope:
+    data_classification:
+    approval_record_path:
+    audit_packet_path:
+    stop_conditions:
+
 stop_conditions:
   checked:
   triggered:
@@ -118,8 +129,10 @@ final_plan_effect:
 - Set `invocation_authorized` to `false` unless a separate valid approval record authorizes the exact invocation mode.
 - Do not copy raw transcripts, secret values, private data, production data, credentials, auth headers, or remote payloads into this template.
 - If `subagent_need_status` is `not-needed`, `reason_for_selection_rejection` must justify why no subagents are needed.
+- If a task may need MCP, external APIs, databases, retrieval, embeddings, vector DB, secrets, multi-repo work, PR behavior, deployment, or release behavior, `capability_lanes` must include the matching lane and approval status.
+- If no high-risk capability is needed, use one `capability_lanes` entry with `lane: none`, `need_status: not-needed`, and `approval_status: not-required`.
 - If `subagent_need_status` is `required`, `blocked-by-authority`, `blocked-by-missing-registry-capability`, or `blocked-by-risk`, `final_plan_effect` must state what is blocked and the safe next step.
 
 ## Non-Authorization
 
-This template creates a decision record. It is not an approval record, does not activate agents, and does not authorize local writes, validation execution, network, MCP, external APIs, remote services, embeddings, vector DB, remote retrieval, secrets, private/production data, PR behavior, workflow changes, deployment, release, merge, publication, or GitHub Release creation.
+This template creates a decision record. It is not an approval record, does not activate agents, and does not authorize local writes, validation execution, network, MCP, external APIs, remote services, databases, embeddings, vector DB, remote retrieval, secrets, private/production data, PR behavior, workflow changes, deployment, release, merge, publication, or GitHub Release creation.

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/integrations/tool_call_audit.schema.json",
+  "title": "Epic 6 Tool Call Audit Event",
+  "description": "Schema-only scaffold for tool-call audit events. This schema does not authorize live use or authorize tool calls; audit events are evidence only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audit_id",
+    "created_at",
+    "event_type",
+    "task_id",
+    "agent_id",
+    "connector_id",
+    "tool_id",
+    "operation",
+    "authority_level",
+    "approval_id",
+    "credential_class",
+    "token_handling_model",
+    "network_posture",
+    "data_sent_summary",
+    "data_received_summary",
+    "data_classification",
+    "input_paths",
+    "output_paths",
+    "rate_budget_usage",
+    "stop_conditions_checked",
+    "stop_conditions_triggered",
+    "remote_result_validation_status",
+    "sanitization_status",
+    "reviewer_requirement",
+    "rollback_disable_path",
+    "outcome"
+  ],
+  "properties": {
+    "audit_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "tool-call-requested",
+        "tool-call-approved",
+        "tool-call-denied",
+        "tool-call-started",
+        "tool-call-completed",
+        "tool-call-failed",
+        "tool-output-sanitized",
+        "tool-result-rejected",
+        "tool-stop-condition",
+        "tool-authorization-revoked"
+      ]
+    },
+    "task_id": { "type": "string", "minLength": 1 },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "parent_agent_id": { "type": "string" },
+    "connector_id": { "type": "string", "minLength": 1 },
+    "tool_id": { "type": "string", "minLength": 1 },
+    "operation": { "type": "string", "minLength": 1 },
+    "authority_level": { "type": "string", "pattern": "^L(6|7|8|9|10|11|12)(-.+)?$" },
+    "approval_id": { "type": "string", "minLength": 1 },
+    "credential_class": {
+      "type": "string",
+      "enum": ["none", "public-read", "scoped-read-token", "scoped-write-token", "production-secret"]
+    },
+    "token_handling_model": {
+      "type": "string",
+      "enum": ["none", "brokered", "runtime-isolated", "forbidden-raw-passthrough"]
+    },
+    "network_posture": { "type": "string", "enum": ["none", "read-only-approved", "write-approved", "production-approved", "disabled"] },
+    "data_sent_summary": { "type": "string", "minLength": 1 },
+    "data_received_summary": { "type": "string", "minLength": 1 },
+    "data_classification": {
+      "type": "string",
+      "enum": ["public-local", "project-internal", "sensitive-project", "private", "production", "secret-bearing"]
+    },
+    "input_paths": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "output_paths": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "rate_budget_usage": { "type": "string", "minLength": 1 },
+    "stop_conditions_checked": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "stop_conditions_triggered": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "remote_result_validation_status": {
+      "type": "string",
+      "enum": ["not-applicable", "pending", "passed", "failed", "sanitized", "rejected"]
+    },
+    "sanitization_status": {
+      "type": "string",
+      "enum": ["not-needed", "pending", "completed", "failed"]
+    },
+    "reviewer_requirement": { "type": "string", "minLength": 1 },
+    "rollback_disable_path": { "type": "string", "minLength": 1 },
+    "outcome": { "type": "string", "enum": ["approved", "denied", "completed", "failed", "blocked", "revoked"] }
+  }
+}

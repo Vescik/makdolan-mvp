@@ -23,13 +23,24 @@ Autonomous SDLC Loop v1 connects Epic 6 authority levels, subagent orchestration
 
 The loop is aggressive but governed. It may plan, propose, write approved local artifacts/source changes, run approved local validation, diagnose failures, perform bounded repairs, prepare review packets, and prepare PR/release readiness packets. It must pause for approval before dangerous actions.
 
+## Final Status
+
+`PHASE 10 AUTONOMOUS SDLC LOOP READY WITH WARNINGS`
+
+Warnings:
+
+- `.ai/brain/agent_harness/validation/epic6_checker_gate_b_retrieval_mcp_api_secrets_report.md` exists and passes with warnings; no named capability-lane approval records exist for live retrieval, MCP/API, remote service, database, or secrets behavior.
+- `.ai/brain/security/epic6_secrets_access_broker.md` and `.ai/brain/security/epic6_secret_scope_policy.md` exist as local governance contracts only; no broker runtime, scoped secret grant, or release-secret approval exists.
+
+These warnings do not block local SDLC loop model and schema scaffolding. They block active MCP/API/remote-service use, secret-capable loop steps, remote-assisted mode, multi-repo write behavior, PR/update behavior, deployment, release, merge, publication, and GitHub Release creation unless later authority and approval records satisfy the relevant gates.
+
 ## Source Files Inspected
 
 | Source | Status | Notes |
 | --- | --- | --- |
 | `.ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md` | inspected | Defines Autonomous SDLC Loop as Epic 6 track. |
 | `.ai/brain/agent_harness/validation/epic6_checker_gate_a_autonomy_subagent_authority_report.md` | inspected | Gate A passed with warnings. |
-| `.ai/brain/agent_harness/validation/epic6_checker_gate_b_retrieval_mcp_api_secrets_report.md` | missing/deferred | Later batch source; Phase 10 records integration hook only. |
+| `.ai/brain/agent_harness/validation/epic6_checker_gate_b_retrieval_mcp_api_secrets_report.md` | inspected | Passed with warnings; activation remains blocked without named capability-lane approvals. |
 | `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md` | inspected | Defines authority and non-self-authorization principles. |
 | `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md` | inspected | Defines `L0` through `L12`. |
 | `.ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md` | inspected | Defines bounded recursion. |
@@ -40,13 +51,14 @@ The loop is aggressive but governed. It may plan, propose, write approved local 
 | `.ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md` | inspected | Defines output contracts. |
 | `.ai/brain/knowledge/epic6_knowledge_update_loop.md` | inspected | Defines knowledge update flow. |
 | `.ai/brain/retrieval/epic6_retrieval_policy.md` | inspected | Defines retrieval query/result governance. |
-| `.ai/brain/integrations/epic6_mcp_gateway.md` | missing/deferred | Later batch source; no MCP use by this phase. |
-| `.ai/brain/integrations/epic6_external_api_gateway.md` | missing/deferred | Later batch source; no API use by this phase. |
-| `.ai/brain/security/epic6_secrets_access_broker.md` | missing/deferred | Later batch source; no secret access by this phase. |
-| `.ai/brain/enterprise/epic6_multi_repo_orchestration.md` | missing/deferred | Later batch source; no multi-repo writes by this phase. |
-| `.ai/brain/enterprise/epic6_enterprise_workflow_infra.md` | missing/deferred | Later batch source; no workflow mutation by this phase. |
-| `.ai/brain/enterprise/epic6_repo_registry.md` | missing/deferred | Later batch source; no cross-repo authority by this phase. |
-| `.ai/brain/enterprise/epic6_multi_repo_stop_conditions.md` | missing/deferred | Later batch source; inherited authority stop rules apply until defined. |
+| `.ai/brain/integrations/epic6_mcp_gateway.md` | inspected | Defines MCP gateway policy; no MCP use is authorized by this phase. |
+| `.ai/brain/integrations/epic6_external_api_gateway.md` | inspected | Defines external API gateway policy; no API use is authorized by this phase. |
+| `.ai/brain/security/epic6_secrets_access_broker.md` | inspected | Defines broker contract; actual secret use remains blocked without `L8` approval, scoped grant, runtime isolation, and audit. |
+| `.ai/brain/security/epic6_secret_scope_policy.md` | inspected | Defines secret scope policy; no secret material or runtime grant is authorized. |
+| `.ai/brain/enterprise/epic6_multi_repo_orchestration.md` | inspected | Defines multi-repo orchestration; no multi-repo writes are authorized by this phase. |
+| `.ai/brain/enterprise/epic6_enterprise_workflow_infra.md` | inspected | Defines enterprise workflow states and audit model. |
+| `.ai/brain/enterprise/epic6_repo_registry.md` | inspected | Defines repository registry requirements and current repo entry. |
+| `.ai/brain/enterprise/epic6_multi_repo_stop_conditions.md` | inspected | Defines multi-repo stop conditions inherited by the loop. |
 
 ## Loop Definition
 
@@ -133,9 +145,9 @@ Default constraints:
 | --- | --- |
 | Knowledge Update Loop | Integrated for proposal and approved memory updates after validation and review. |
 | Retrieval memory | Integrated as future approved source-discovery aid; direct source inspection remains required. |
-| MCP/API gateway | Hook only until Phase 07 artifacts exist and `L6-L7` approval is present. |
-| Secrets Broker | Hook only until Phase 08 artifact exists and `L8` broker approval is present. |
-| Multi-repo infrastructure | Hook only until Phase 09 artifacts exist and `L9` repository approval is present. |
+| MCP/API gateway | Phase 07 artifacts exist; actual use still requires `L6-L7` connector policy, tool allowlist, data exposure review, audit, and approval. |
+| Secrets Broker | Phase 08 broker artifacts exist as governance contracts; actual secret use remains blocked until `L8` broker approval, scoped grant, runtime isolation, redaction, audit, and revocation path exist. |
+| Multi-repo infrastructure | Phase 09 artifacts exist; actual writes still require `L9` repository allowlist, per-repo owner approval, audit, rollback, and validation. |
 
 ## Acceptance Status
 

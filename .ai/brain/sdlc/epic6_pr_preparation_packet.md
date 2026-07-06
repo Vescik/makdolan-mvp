@@ -34,6 +34,10 @@ Metadata:
 - Rollback plan.
 - Non-authorization statement.
 
+## Required Blocker Checks
+
+The packet must list blockers for missing phase certificates, failed validation, stale or absent publication preflight, dirty unrelated worktrees, missing `L10` approval, missing owner review, missing Checker review, and any attempt to treat PR preparation as PR creation.
+
 ## Non-Authorization
 
 This packet can prepare the evidence needed for PR work. It does not push a branch, open a PR, update a PR, comment on a PR, merge, publish, deploy, release, or create a GitHub Release.

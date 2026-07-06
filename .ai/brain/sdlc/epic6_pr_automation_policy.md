@@ -20,6 +20,10 @@ Metadata:
 
 Autonomous SDLC Loop v1 may prepare PR evidence, title/body drafts, review checklists, and publication readiness packets. It must not create, update, comment on, merge, or publish PRs unless `L10` authority and exact approval exist.
 
+## Source Evidence
+
+This policy is derived from `epic6_autonomous_sdlc_loop_v1.md`, `epic6_authority_levels.md`, `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, `epic6_sdlc_loop_stop_conditions.md`, Checker Gate B, the Phase 08 Secrets Broker governance artifacts, and the Phase 10 prompt. Gate B passed with warnings and the Secrets Broker is governance-only, so remote/secret-capable PR assistance remains blocked without named approvals and broker grants.
+
 ## Default PR Posture
 
 | Behavior | Default |
@@ -58,3 +62,7 @@ Stop before PR behavior when:
 - Git working tree has unrelated uncommitted changes.
 - Approval is broad, missing, fake, expired, or ambiguous.
 - PR action would bypass branch protection or required review.
+
+## Non-Authorization
+
+This policy does not push branches, create PRs, update PRs, comment on PRs, merge, publish, deploy, release, modify workflows, or create GitHub Releases.

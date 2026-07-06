@@ -12,5 +12,6 @@ Checklist:
 - Map relevant UI, state, services, persistence, API, routing, platform folders, tests, and CI.
 - Identify platform impact for iOS, Android, and Web.
 - Note security/privacy implications.
+- Classify whether subagents or capability lanes may be needed before Plan.
 - List unknowns and assumptions.
 - Output concise evidence with file paths.
