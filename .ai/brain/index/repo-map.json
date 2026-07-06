@@ -6048,7 +6048,7 @@
     },
     {
       "path": "docs/epics/ui-foundation/certificates/phase-01-certificate.json",
-      "sizeBytes": 6224,
+      "sizeBytes": 6614,
       "categories": [
         "important"
       ],
@@ -6074,7 +6074,7 @@
     },
     {
       "path": "docs/epics/ui-foundation/PHASES.md",
-      "sizeBytes": 4386,
+      "sizeBytes": 4430,
       "categories": [
         "important",
         "doc"

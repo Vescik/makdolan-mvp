@@ -65,9 +65,9 @@ Use this file to track phase planning, local certification status, and GitHub PR
 | --- | --- |
 | Status | `PASS` |
 | Certificate path | `certificates/phase-01-certificate.json` |
-| Certified HEAD SHA | `1f35ab4307b879fad7cdc2022a10851e9b2d4123` |
+| Certified HEAD SHA | `See certificates/phase-01-certificate.json head_sha` |
 | Verdict | `PASS` |
-| Certified at | `2026-07-06T08:44:10Z` |
+| Certified at | `See certificates/phase-01-certificate.json created_at` |
 
 #### GitHub PR Status
 
