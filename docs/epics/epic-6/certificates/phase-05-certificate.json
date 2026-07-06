@@ -4,11 +4,11 @@
   "epic_id": "epic-6",
   "phase": "phase-05",
   "branch": "epic/epic-6-autonomous-ai-brain",
-  "head_sha": "f0fc745ef013a1a2be17f866037d276ef7ef999f",
+  "head_sha": "22da25ead854044f470b86f6828e9b3fa7312ab3",
   "base_branch": "main",
   "base_sha": "c796c902f26bfc17ba4beee4f200646e1266bb4a",
-  "created_at": "2026-07-06T13:35:01Z",
-  "summary": "phase-05 remains certified after explicitly fetching the certificate-only parent commit in the deterministic PR gate.",
+  "created_at": "2026-07-06T13:41:21Z",
+  "summary": "phase-05 remains certified after adding shallow-history fallback for deterministic PR certificate validation.",
   "tests_run": [
     "ruby workflow YAML parse: PASS",
     "npm run lint:workflows: PASS through pinned node-actionlint fallback",
@@ -21,7 +21,7 @@
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
-    "Workflow fix explicitly fetches the PR head first parent commit needed by certificate-only validation.",
+    "Workflow fix falls back to branch-name epic inference when shallow PR history cannot compute origin/main...HEAD.",
     "No OpenAI Codex PR review job is present or authorized.",
     "No product runtime behavior changed."
   ],
