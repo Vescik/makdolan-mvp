@@ -51,10 +51,10 @@ jobs:
       epic_id: ${{ steps.evaluate.outputs.epic_id }}
       certificate_count: ${{ steps.evaluate.outputs.certificate_count }}
     steps:
-      - name: Checkout PR merge commit
+      - name: Checkout PR head commit
         uses: actions/checkout@v5
         with:
-          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -62,8 +62,7 @@ jobs:
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: |
-          git fetch --no-tags origin main
-          git fetch --no-tags origin "+refs/heads/${HEAD_REF}:refs/remotes/origin/${HEAD_REF}"
+          git fetch --no-tags origin main "+refs/heads/${HEAD_REF}:refs/remotes/origin/${HEAD_REF}"
 
       - name: Evaluate local phase certificate evidence
         id: evaluate
