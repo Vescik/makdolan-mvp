@@ -4,11 +4,11 @@
   "epic_id": "ui-foundation",
   "phase": "phase-01",
   "branch": "epic/ui-foundation-mvp-design",
-  "head_sha": "5509337f1655b984f98e956d7d4e00b01c28c6f9",
+  "head_sha": "ee4d1dc9a63f71d58322906800a8768d51941b38",
   "base_branch": "main",
   "base_sha": "d6cbda05e9fe911226cd3180b31b7745d3f329c8",
-  "created_at": "2026-07-06T08:36:55Z",
-  "summary": "Implemented the MVP-safe Appetite UI foundation, shared role tokens and reusable UI primitives, polished the existing budget-first Rzeszow screens, updated design and epic documentation, refreshed AI Brain memory/index artifacts, added the local release-readiness gap report, recorded the GitHub-hosted OpenAI key context without storing a secret, and kept deferred delivery/location/provider concepts out of the MVP UI.",
+  "created_at": "2026-07-06T08:38:32Z",
+  "summary": "Implemented the MVP-safe Appetite UI foundation, shared role tokens and reusable UI primitives, polished the existing budget-first Rzeszow screens, updated design and epic documentation, refreshed AI Brain memory/index artifacts, added the local release-readiness gap report, recorded and verified the GitHub-hosted OpenAI key context without storing a secret, and kept deferred delivery/location/provider concepts out of the MVP UI.",
   "tests_run": [
     {
       "command": "npm run typecheck",
@@ -133,7 +133,7 @@
     "Browser screenshot smoke was limited because Playwright/browser automation was not available in this worktree; the existing Expo server at http://localhost:8081 responded and static/export smoke passed.",
     "Native iOS and Android simulator/device smoke was skipped because this Expo-managed repo has no native ios/ or android/ project folders in the current checkout.",
     "npm install was run to hydrate this isolated worktree; package-lock.json install churn was reverted and no dependency changes are included.",
-    "User clarified that the OpenAI key needed by GitHub/Codex-backed gates is available on GitHub. No secret value was stored in AI Brain, and the local process still does not receive GitHub Actions secrets directly.",
+    "User clarified that the OpenAI key needed by GitHub/Codex-backed gates is available on GitHub; GitHub CLI verified the OPENAI_API_KEY Actions secret name without exposing its value. No secret value was stored in AI Brain, and the local process still does not receive GitHub Actions secrets directly.",
     "No PR update, deployment, release, external API, database, MCP, secret, or production integration capability was used."
   ],
   "push_allowed": true
