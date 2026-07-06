@@ -17,6 +17,7 @@
     ],
     "files": [
       ".DS_Store",
+      ".git",
       "bun.lock",
       "bun.lockb",
       "package-lock.json",
@@ -190,6 +191,8 @@
     "docs/epics/epic-5/certificates",
     "docs/epics/epic-6",
     "docs/epics/epic-6/certificates",
+    "docs/epics/ui-foundation",
+    "docs/epics/ui-foundation/certificates",
     "docs/product",
     "docs/project",
     "docs/reviews",
@@ -4326,7 +4329,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 401649,
+      "sizeBytes": 403758,
       "categories": [
         "important",
         "doc"
@@ -4344,7 +4347,7 @@
     },
     {
       "path": ".ai/brain/memory/open-decisions.md",
-      "sizeBytes": 3418,
+      "sizeBytes": 4371,
       "categories": [
         "important",
         "doc"
@@ -4860,7 +4863,7 @@
     },
     {
       "path": ".ai/brain/release_orchestrator/activation/epic6_ral3_remote_action_log.jsonl",
-      "sizeBytes": 2173,
+      "sizeBytes": 3487,
       "categories": [
         "important"
       ],
@@ -5718,7 +5721,7 @@
     },
     {
       "path": ".ai/brain/scripts/create-repo-index.mjs",
-      "sizeBytes": 10145,
+      "sizeBytes": 10155,
       "categories": [
         "important",
         "source"
@@ -6442,7 +6445,7 @@
     },
     {
       "path": "app/_layout.tsx",
-      "sizeBytes": 865,
+      "sizeBytes": 920,
       "categories": [
         "source"
       ],
@@ -6655,7 +6658,16 @@
     },
     {
       "path": "docs/design/MINIMAL_DESIGN_AUTHORITY.md",
-      "sizeBytes": 3427,
+      "sizeBytes": 3821,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/design"
+    },
+    {
+      "path": "docs/design/MVP_UI_FOUNDATION.md",
+      "sizeBytes": 3795,
       "categories": [
         "important",
         "doc"
@@ -7258,7 +7270,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-01-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7266,7 +7278,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-02-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7274,7 +7286,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-03-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7282,7 +7294,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-04-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7290,7 +7302,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-05-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7298,7 +7310,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-06-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7306,7 +7318,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-07-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7314,7 +7326,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-08-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7322,7 +7334,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-09-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7330,7 +7342,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-10-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7338,7 +7350,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-11-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7346,7 +7358,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-12-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7354,7 +7366,7 @@
     },
     {
       "path": "docs/epics/epic-6/certificates/phase-13-certificate.json",
-      "sizeBytes": 1808,
+      "sizeBytes": 1461,
       "categories": [
         "important"
       ],
@@ -7421,6 +7433,85 @@
         "important",
         "doc",
         "config"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/ACCEPTANCE.md",
+      "sizeBytes": 3717,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/certificates/.gitkeep",
+      "sizeBytes": 1,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/certificates/phase-01-certificate.json",
+      "sizeBytes": 6796,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/certificates/release-readiness-aggregation-report.md",
+      "sizeBytes": 1531,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/EPIC.md",
+      "sizeBytes": 3433,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/PHASES.md",
+      "sizeBytes": 4430,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/RELEASE_NOTES.md",
+      "sizeBytes": 2733,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/RISK_REGISTER.md",
+      "sizeBytes": 1748,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/ROLLBACK.md",
+      "sizeBytes": 2264,
+      "categories": [
+        "important",
+        "doc"
       ],
       "module": "docs/epics"
     },
@@ -7644,7 +7735,7 @@
     },
     {
       "path": "knowledge-base/architecture.md",
-      "sizeBytes": 1390,
+      "sizeBytes": 2126,
       "categories": [
         "important",
         "doc"
@@ -7952,7 +8043,7 @@
     },
     {
       "path": "scripts/smoke-accessibility-static.mjs",
-      "sizeBytes": 5054,
+      "sizeBytes": 5307,
       "categories": [
         "source"
       ],
@@ -8072,7 +8163,7 @@
     },
     {
       "path": "src/screens/HomeBudgetScreen.tsx",
-      "sizeBytes": 2804,
+      "sizeBytes": 2354,
       "categories": [
         "source"
       ],
@@ -8080,7 +8171,7 @@
     },
     {
       "path": "src/screens/PreferencesScreen.tsx",
-      "sizeBytes": 2934,
+      "sizeBytes": 2939,
       "categories": [
         "source"
       ],
@@ -8088,7 +8179,7 @@
     },
     {
       "path": "src/screens/ProfilePreferencesScreen.tsx",
-      "sizeBytes": 875,
+      "sizeBytes": 845,
       "categories": [
         "source"
       ],
@@ -8096,7 +8187,7 @@
     },
     {
       "path": "src/screens/RecommendationDetailsScreen.tsx",
-      "sizeBytes": 3547,
+      "sizeBytes": 3330,
       "categories": [
         "source"
       ],
@@ -8104,7 +8195,7 @@
     },
     {
       "path": "src/screens/RecommendationResultsScreen.tsx",
-      "sizeBytes": 5546,
+      "sizeBytes": 4293,
       "categories": [
         "source"
       ],
@@ -8112,27 +8203,67 @@
     },
     {
       "path": "src/ui/AppShell.tsx",
-      "sizeBytes": 579,
+      "sizeBytes": 720,
       "categories": [
         "source"
       ],
       "module": "src/ui/AppShell.tsx"
     },
     {
+      "path": "src/ui/BudgetInput.tsx",
+      "sizeBytes": 2406,
+      "categories": [
+        "source"
+      ],
+      "module": "src/ui/BudgetInput.tsx"
+    },
+    {
       "path": "src/ui/Button.tsx",
-      "sizeBytes": 1240,
+      "sizeBytes": 2024,
       "categories": [
         "source"
       ],
       "module": "src/ui/Button.tsx"
     },
     {
+      "path": "src/ui/Chip.tsx",
+      "sizeBytes": 2596,
+      "categories": [
+        "source"
+      ],
+      "module": "src/ui/Chip.tsx"
+    },
+    {
+      "path": "src/ui/Panel.tsx",
+      "sizeBytes": 753,
+      "categories": [
+        "source"
+      ],
+      "module": "src/ui/Panel.tsx"
+    },
+    {
+      "path": "src/ui/RecommendationCard.tsx",
+      "sizeBytes": 2802,
+      "categories": [
+        "source"
+      ],
+      "module": "src/ui/RecommendationCard.tsx"
+    },
+    {
       "path": "src/ui/ScreenText.tsx",
-      "sizeBytes": 933,
+      "sizeBytes": 1185,
       "categories": [
         "source"
       ],
       "module": "src/ui/ScreenText.tsx"
+    },
+    {
+      "path": "src/ui/tokens.ts",
+      "sizeBytes": 1623,
+      "categories": [
+        "source"
+      ],
+      "module": "src/ui/tokens.ts"
     },
     {
       "path": "tsconfig.json",
@@ -10105,12 +10236,14 @@
     {
       "name": "docs/design",
       "files": [
-        "docs/design/MINIMAL_DESIGN_AUTHORITY.md"
+        "docs/design/MINIMAL_DESIGN_AUTHORITY.md",
+        "docs/design/MVP_UI_FOUNDATION.md"
       ],
       "sourceFiles": [],
       "testFiles": [],
       "docs": [
-        "docs/design/MINIMAL_DESIGN_AUTHORITY.md"
+        "docs/design/MINIMAL_DESIGN_AUTHORITY.md",
+        "docs/design/MVP_UI_FOUNDATION.md"
       ],
       "configs": []
     },
@@ -10217,7 +10350,16 @@
         "docs/epics/epic-6/RELEASE_NOTES.md",
         "docs/epics/epic-6/RISK_REGISTER.md",
         "docs/epics/epic-6/ROLLBACK.md",
-        "docs/epics/README.md"
+        "docs/epics/README.md",
+        "docs/epics/ui-foundation/ACCEPTANCE.md",
+        "docs/epics/ui-foundation/certificates/.gitkeep",
+        "docs/epics/ui-foundation/certificates/phase-01-certificate.json",
+        "docs/epics/ui-foundation/certificates/release-readiness-aggregation-report.md",
+        "docs/epics/ui-foundation/EPIC.md",
+        "docs/epics/ui-foundation/PHASES.md",
+        "docs/epics/ui-foundation/RELEASE_NOTES.md",
+        "docs/epics/ui-foundation/RISK_REGISTER.md",
+        "docs/epics/ui-foundation/ROLLBACK.md"
       ],
       "sourceFiles": [],
       "testFiles": [],
@@ -10261,7 +10403,14 @@
         "docs/epics/epic-6/RELEASE_NOTES.md",
         "docs/epics/epic-6/RISK_REGISTER.md",
         "docs/epics/epic-6/ROLLBACK.md",
-        "docs/epics/README.md"
+        "docs/epics/README.md",
+        "docs/epics/ui-foundation/ACCEPTANCE.md",
+        "docs/epics/ui-foundation/certificates/release-readiness-aggregation-report.md",
+        "docs/epics/ui-foundation/EPIC.md",
+        "docs/epics/ui-foundation/PHASES.md",
+        "docs/epics/ui-foundation/RELEASE_NOTES.md",
+        "docs/epics/ui-foundation/RISK_REGISTER.md",
+        "docs/epics/ui-foundation/ROLLBACK.md"
       ],
       "configs": [
         "docs/epics/README.md"
@@ -10702,6 +10851,18 @@
       "configs": []
     },
     {
+      "name": "src/ui/BudgetInput.tsx",
+      "files": [
+        "src/ui/BudgetInput.tsx"
+      ],
+      "sourceFiles": [
+        "src/ui/BudgetInput.tsx"
+      ],
+      "testFiles": [],
+      "docs": [],
+      "configs": []
+    },
+    {
       "name": "src/ui/Button.tsx",
       "files": [
         "src/ui/Button.tsx"
@@ -10714,12 +10875,60 @@
       "configs": []
     },
     {
+      "name": "src/ui/Chip.tsx",
+      "files": [
+        "src/ui/Chip.tsx"
+      ],
+      "sourceFiles": [
+        "src/ui/Chip.tsx"
+      ],
+      "testFiles": [],
+      "docs": [],
+      "configs": []
+    },
+    {
+      "name": "src/ui/Panel.tsx",
+      "files": [
+        "src/ui/Panel.tsx"
+      ],
+      "sourceFiles": [
+        "src/ui/Panel.tsx"
+      ],
+      "testFiles": [],
+      "docs": [],
+      "configs": []
+    },
+    {
+      "name": "src/ui/RecommendationCard.tsx",
+      "files": [
+        "src/ui/RecommendationCard.tsx"
+      ],
+      "sourceFiles": [
+        "src/ui/RecommendationCard.tsx"
+      ],
+      "testFiles": [],
+      "docs": [],
+      "configs": []
+    },
+    {
       "name": "src/ui/ScreenText.tsx",
       "files": [
         "src/ui/ScreenText.tsx"
       ],
       "sourceFiles": [
         "src/ui/ScreenText.tsx"
+      ],
+      "testFiles": [],
+      "docs": [],
+      "configs": []
+    },
+    {
+      "name": "src/ui/tokens.ts",
+      "files": [
+        "src/ui/tokens.ts"
+      ],
+      "sourceFiles": [
+        "src/ui/tokens.ts"
       ],
       "testFiles": [],
       "docs": [],

@@ -1,5 +1,5 @@
 import { Link, router, useLocalSearchParams } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { mockRecommendations } from "../domain/recommendations/mockRecommendations";
 import {
@@ -8,10 +8,13 @@ import {
   parsePreferenceTags,
   toRecommendationCard
 } from "../domain/recommendations/scoring";
-import { formatPreferenceTag } from "../domain/recommendations/tagLabels";
 import { AppShell } from "../ui/AppShell";
 import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Panel } from "../ui/Panel";
+import { RecommendationCard } from "../ui/RecommendationCard";
 import { BodyText, Subtitle, Title } from "../ui/ScreenText";
+import { colors, spacing } from "../ui/tokens";
 import { validateBudgetInput } from "./budgetValidation";
 
 export function RecommendationResultsScreen() {
@@ -41,18 +44,26 @@ export function RecommendationResultsScreen() {
 
   return (
     <AppShell>
-      <Title>Propozycje w Twoim budżecie</Title>
-      <Subtitle>Rynek testowy: Rzeszów. Budżet: {safeBudget.toFixed(2)} PLN. Ceny są szacunkowe.</Subtitle>
+      <View style={styles.header}>
+        <View style={styles.summaryRow}>
+          <Chip label={`${safeBudget.toFixed(2)} zł`} tone="accent" />
+          <Chip label="Rzeszów MVP" />
+        </View>
+        <Title>Propozycje w Twoim budżecie</Title>
+        <Subtitle>Szacunkowe ceny pozycji z kontrolowanych danych testowych. Bez dostawy i zamawiania w MVP.</Subtitle>
+      </View>
 
       {results.length === 0 ? (
-        <View style={styles.emptyState}>
+        <Panel>
           <Title>Brak pasujących propozycji</Title>
           <BodyText>
             Nie znaleźliśmy opcji do {safeBudget.toFixed(0)} PLN w obecnych danych testowych dla Rzeszowa.
           </BodyText>
-          <BodyText>- Zwiększ budżet</BodyText>
-          <BodyText>- Usuń część preferencji</BodyText>
-          <BodyText>- Spróbuj prostszego wyboru, np. szybka opcja lub mały posiłek</BodyText>
+          <View style={styles.emptyTips}>
+            <BodyText>• Zwiększ budżet</BodyText>
+            <BodyText>• Usuń część preferencji</BodyText>
+            <BodyText>• Spróbuj prostszego wyboru, np. szybka opcja lub mały posiłek</BodyText>
+          </View>
           <View style={styles.actions}>
             <Button label="Zmień budżet" onPress={() => router.replace("/")} variant="secondary" />
             <Button
@@ -67,10 +78,10 @@ export function RecommendationResultsScreen() {
               }
             />
           </View>
-        </View>
+        </Panel>
       ) : (
         <View style={styles.list}>
-          {results.map((result) => {
+          {results.map((result, index) => {
             const card = toRecommendationCard(result);
             return (
               <Link
@@ -84,27 +95,9 @@ export function RecommendationResultsScreen() {
                   }
                 }}
                 key={result.id}
-                style={styles.card}
+                style={styles.cardLink}
               >
-                <View style={styles.cardContent}>
-                  <Text style={styles.restaurant}>{card.restaurantName}</Text>
-                  <Text style={styles.itemName}>{card.itemName}</Text>
-                  <Text style={styles.price}>Szacowana cena: {card.estimatedPrice}</Text>
-                  <View style={styles.reasonChips}>
-                    {card.reasonChips.map((chip) => (
-                      <Text key={chip} style={styles.reasonChip}>
-                        {chip}
-                      </Text>
-                    ))}
-                  </View>
-                  <View style={styles.tags}>
-                    {card.displayTags.map((tag) => (
-                      <Text key={tag} style={styles.tag}>
-                        {formatPreferenceTag(tag)}
-                      </Text>
-                    ))}
-                  </View>
-                </View>
+                <RecommendationCard card={card} emphasis={index === 0 ? "hero" : "compact"} />
               </Link>
             );
           })}
@@ -115,76 +108,30 @@ export function RecommendationResultsScreen() {
 }
 
 const styles = StyleSheet.create({
-  emptyState: {
-    backgroundColor: "#ffffff",
-    borderColor: "#c8d7d0",
-    borderRadius: 8,
-    borderWidth: 1,
-    gap: 8,
-    padding: 16
+  header: {
+    gap: spacing.sm
+  },
+  summaryRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: spacing.xs
+  },
+  emptyTips: {
+    gap: spacing.xs
   },
   actions: {
-    gap: 10,
-    marginTop: 8
+    gap: spacing.xs,
+    marginTop: spacing.xs
   },
   list: {
-    gap: 12
+    gap: spacing.sm
   },
-  card: {
-    backgroundColor: "#ffffff",
-    borderColor: "#d7e2dc",
-    borderRadius: 8,
-    borderWidth: 1,
+  cardLink: {
+    borderRadius: 16,
     overflow: "hidden",
     textDecorationLine: "none"
   },
-  cardContent: {
-    gap: 8,
-    padding: 16
-  },
-  restaurant: {
-    color: "#40564d",
-    fontSize: 14,
-    fontWeight: "700"
-  },
-  itemName: {
-    color: "#17352b",
-    fontSize: 18,
-    fontWeight: "800"
-  },
-  price: {
-    color: "#233a31",
-    fontSize: 15,
-    fontWeight: "700"
-  },
-  tags: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8
-  },
-  reasonChips: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8
-  },
-  reasonChip: {
-    backgroundColor: "#d9f0e2",
-    borderRadius: 8,
-    color: "#17352b",
-    fontSize: 13,
-    fontWeight: "800",
-    overflow: "hidden",
-    paddingHorizontal: 10,
-    paddingVertical: 6
-  },
-  tag: {
-    backgroundColor: "#e6eee9",
-    borderRadius: 8,
-    color: "#17352b",
-    fontSize: 13,
-    fontWeight: "700",
-    overflow: "hidden",
-    paddingHorizontal: 10,
-    paddingVertical: 6
+  muted: {
+    color: colors.inkSoft
   }
 });

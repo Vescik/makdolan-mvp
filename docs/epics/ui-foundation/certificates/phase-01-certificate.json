@@ -1,0 +1,147 @@
+{
+  "certificate_type": "local_phase_certificate",
+  "verdict": "PASS",
+  "epic_id": "ui-foundation",
+  "phase": "phase-01",
+  "branch": "epic/ui-foundation-mvp-design",
+  "head_sha": "e5dc042f9ef4d357decdb60106e31bfc29e9f18d",
+  "base_branch": "main",
+  "base_sha": "b77e296842860dd9ca65b83be731fe2fdd24d1f4",
+  "created_at": "2026-07-06T08:53:00Z",
+  "summary": "Implemented the MVP-safe Appetite UI foundation, shared role tokens and reusable UI primitives, polished the existing budget-first Rzeszow screens, updated design and epic documentation, refreshed AI Brain memory/index artifacts, added the local release-readiness gap report, recorded and verified the GitHub-hosted OpenAI key context without storing a secret, merged the current main branch into the PR branch, marked phase documentation as locally certified for PR #22, made PHASES.md point to the certificate JSON for exact SHA/timestamp evidence, and kept deferred delivery/location/provider concepts out of the MVP UI.",
+  "tests_run": [
+    {
+      "command": "npm run typecheck",
+      "result": "PASS",
+      "evidence": "TypeScript completed with no errors."
+    },
+    {
+      "command": "npm run lint",
+      "result": "PASS",
+      "evidence": "ESLint completed with no errors."
+    },
+    {
+      "command": "npm test",
+      "result": "PASS",
+      "evidence": "Vitest passed 4 test files and 28 tests."
+    },
+    {
+      "command": "npm run build:web",
+      "result": "PASS",
+      "evidence": "Expo web export completed to dist/."
+    },
+    {
+      "command": "npm run smoke:web-export",
+      "result": "PASS",
+      "evidence": "Web export static smoke passed."
+    },
+    {
+      "command": "npm run smoke:a11y-static",
+      "result": "PASS",
+      "evidence": "Static accessibility and token contrast smoke passed."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS",
+      "evidence": "No whitespace errors."
+    },
+    {
+      "command": "node --check scripts/smoke-accessibility-static.mjs",
+      "result": "PASS",
+      "evidence": "Static smoke script parsed successfully."
+    },
+    {
+      "command": "node --check .ai/brain/scripts/create-repo-index.mjs",
+      "result": "PASS",
+      "evidence": "AI Brain indexer script parsed successfully."
+    },
+    {
+      "command": "npm run brain:index",
+      "result": "PASS",
+      "evidence": "Indexed 754 files across 120 directories after adding release-readiness and AI Brain memory evidence."
+    },
+    {
+      "command": "npm run brain:health",
+      "result": "PASS",
+      "evidence": "0 errors and 0 warnings."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS",
+      "evidence": "No whitespace errors after stale phase documentation updates."
+    },
+    {
+      "command": "bash scripts/diff-gate.sh",
+      "result": "PASS",
+      "evidence": "Diff gate completed all 9 checks successfully on PR head 1f35ab4307b879fad7cdc2022a10851e9b2d4123 after merging current main."
+    },
+    {
+      "command": "npm run epic:preflight -- --epic-id ui-foundation --phase 01",
+      "result": "PASS",
+      "evidence": "Local publication preflight passed without remote branch or OpenAI environment requirements."
+    },
+    {
+      "command": "npm run epic:release-readiness -- --epic-id ui-foundation",
+      "result": "PASS",
+      "evidence": "Release-readiness aggregation mapped 1 expected phase to 1 passing certificate and wrote the gap report."
+    },
+    {
+      "command": "codex review --uncommitted",
+      "result": "PASS",
+      "evidence": "Final checker found no discrete correctness, build, accessibility, or cross-platform regressions after earlier P2/P3 findings were fixed."
+    },
+    {
+      "command": "npm run ios",
+      "result": "SKIPPED",
+      "evidence": "No native ios/ project folder is present in this Expo-managed repo; simulator smoke was not available in this local pass."
+    },
+    {
+      "command": "npm run android",
+      "result": "SKIPPED",
+      "evidence": "No native android/ project folder is present in this Expo-managed repo; emulator/device smoke was not available in this local pass."
+    }
+  ],
+  "files_reviewed": [
+    "docs/design/MVP_UI_FOUNDATION.md",
+    "docs/design/MINIMAL_DESIGN_AUTHORITY.md",
+    "src/ui/tokens.ts",
+    "src/ui/AppShell.tsx",
+    "src/ui/Button.tsx",
+    "src/ui/ScreenText.tsx",
+    "src/ui/Panel.tsx",
+    "src/ui/Chip.tsx",
+    "src/ui/BudgetInput.tsx",
+    "src/ui/RecommendationCard.tsx",
+    "src/screens/HomeBudgetScreen.tsx",
+    "src/screens/PreferencesScreen.tsx",
+    "src/screens/RecommendationResultsScreen.tsx",
+    "src/screens/RecommendationDetailsScreen.tsx",
+    "src/screens/ProfilePreferencesScreen.tsx",
+    "app/_layout.tsx",
+    "scripts/smoke-accessibility-static.mjs",
+    ".ai/brain/scripts/create-repo-index.mjs",
+    ".ai/brain/memory/implementation-history.md",
+    ".ai/brain/memory/open-decisions.md",
+    ".ai/brain/index/file-catalog.md",
+    ".ai/brain/index/module-map.md",
+    ".ai/brain/index/repo-map.json",
+    "docs/epics/ui-foundation/EPIC.md",
+    "docs/epics/ui-foundation/PHASES.md",
+    "docs/epics/ui-foundation/RELEASE_NOTES.md",
+    "docs/epics/ui-foundation/ROLLBACK.md",
+    "docs/epics/ui-foundation/RISK_REGISTER.md",
+    "docs/epics/ui-foundation/certificates/release-readiness-aggregation-report.md",
+    "knowledge-base/architecture.md"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Browser screenshot smoke was limited because Playwright/browser automation was not available in this worktree; the existing Expo server at http://localhost:8081 responded and static/export smoke passed.",
+    "Native iOS and Android simulator/device smoke was skipped because this Expo-managed repo has no native ios/ or android/ project folders in the current checkout.",
+    "npm install was run to hydrate this isolated worktree; package-lock.json install churn was reverted and no dependency changes are included.",
+    "User clarified that the OpenAI key needed by GitHub/Codex-backed gates is available on GitHub; GitHub CLI verified the OPENAI_API_KEY Actions secret name without exposing its value. No secret value was stored in AI Brain, and the local process still does not receive GitHub Actions secrets directly.",
+    "PR branch was fast-forwarded to include the latest main merge commit before this certificate refresh.",
+    "Remote Codex gate previously reported stale active epic phase documentation; EPIC, PHASES, ACCEPTANCE, and RISK_REGISTER were updated, and PHASES.md now delegates exact certified SHA/timestamp evidence to this certificate file to avoid self-referential stale SHA drift.",
+    "No PR update, deployment, release, external API, database, MCP, secret, or production integration capability was used."
+  ],
+  "push_allowed": true
+}

@@ -2065,6 +2065,9 @@ Each entry should include:
 - Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
 - Validation: `git diff --check`: PASS.
 - Validation: `bash scripts/diff-gate.sh`: PASS.
+- Validation: `node --check .ai/brain/scripts/create-repo-index.mjs`: PASS.
+- Validation: `npm run brain:index`: PASS, indexed 752 files across 120 directories.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
 - Review: Local checker review found blocking schema naming gaps, fixed them, and revalidated before recertification.
 - Supersedes: the Phase 01 implementation memory note that said no separate checker review was run.
 - Superseded by: none.
@@ -4122,3 +4125,29 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No app runtime behavior changed. No merge, deployment, workflow dispatch, tag creation, GitHub Release creation, secret access, `.env.local` read, MCP/API use, database write, retrieval query, embedding/vector DB action, or multi-repo write occurred.
 - Follow-ups: If final certification cost also needs removal, replace the OpenAI-backed final certification workflow with a deterministic/human certification workflow in a separately reviewed release-policy change.
+
+## 2026-07-06: MVP UI foundation
+
+- Memory ID: `memory-implementation-2026-07-06-mvp-ui-foundation`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-05.
+- Changed: Added the MVP-safe Appetite UI foundation, shared role tokens and reusable UI primitives, then restyled the existing budget-first Rzeszow screens without expanding product scope.
+- Source evidence: `docs/design/MVP_UI_FOUNDATION.md`.
+- Source evidence: `docs/epics/ui-foundation/PHASES.md`.
+- Files or areas: `src/ui/`, `src/screens/`, `app/_layout.tsx`, `docs/design/`, `scripts/smoke-accessibility-static.mjs`, `.ai/brain/scripts/create-repo-index.mjs`.
+- Validation: `npm run typecheck`: PASS.
+- Validation: `npm run lint`: PASS.
+- Validation: `npm test`: PASS, 4 files and 28 tests.
+- Validation: `npm run build:web`: PASS.
+- Validation: `npm run smoke:web-export`: PASS.
+- Validation: `npm run smoke:a11y-static`: PASS.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS.
+- Review: `codex review --uncommitted`: PASS after addressing P2 decimal budget display, P3 quick-chip accessibility state, and P2 worktree `.git` index exclusion findings.
+- Supersedes: none.
+- Superseded by: none.
+- Scope notes: No recommendation domain model, route params, dependencies, delivery/location/provider UI, auth, payment, production integration, PR update, deployment, release, automation, MCP, external API, database, secret access, or `.env.local` read was introduced. The AI Brain indexer now excludes git worktree `.git` marker files from generated index artifacts.
+- Follow-ups: Commit phase work, create phase certificate, and run `./scripts/check-phase-certificate.sh ui-foundation 01` before any push or PR update.
+- Memory note: captured with `npm run brain:memory:update` and manually tightened with validation/file evidence.

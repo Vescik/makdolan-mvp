@@ -818,14 +818,15 @@ Key files:
 
 ### `docs/design`
 
-- Files: 1
+- Files: 2
 - Source: 0
 - Tests: 0
-- Docs: 1
+- Docs: 2
 - Configs: 0
 
 Key files:
 - `docs/design/MINIMAL_DESIGN_AUTHORITY.md`
+- `docs/design/MVP_UI_FOUNDATION.md`
 
 ### `docs/epic-branch-policy.md`
 
@@ -840,10 +841,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 89
+- Files: 98
 - Source: 0
 - Tests: 0
-- Docs: 40
+- Docs: 47
 - Configs: 1
 
 Key files:
@@ -1198,6 +1199,17 @@ Key files:
 Key files:
 - `src/ui/AppShell.tsx`
 
+### `src/ui/BudgetInput.tsx`
+
+- Files: 1
+- Source: 1
+- Tests: 0
+- Docs: 0
+- Configs: 0
+
+Key files:
+- `src/ui/BudgetInput.tsx`
+
 ### `src/ui/Button.tsx`
 
 - Files: 1
@@ -1209,6 +1221,39 @@ Key files:
 Key files:
 - `src/ui/Button.tsx`
 
+### `src/ui/Chip.tsx`
+
+- Files: 1
+- Source: 1
+- Tests: 0
+- Docs: 0
+- Configs: 0
+
+Key files:
+- `src/ui/Chip.tsx`
+
+### `src/ui/Panel.tsx`
+
+- Files: 1
+- Source: 1
+- Tests: 0
+- Docs: 0
+- Configs: 0
+
+Key files:
+- `src/ui/Panel.tsx`
+
+### `src/ui/RecommendationCard.tsx`
+
+- Files: 1
+- Source: 1
+- Tests: 0
+- Docs: 0
+- Configs: 0
+
+Key files:
+- `src/ui/RecommendationCard.tsx`
+
 ### `src/ui/ScreenText.tsx`
 
 - Files: 1
@@ -1219,6 +1264,17 @@ Key files:
 
 Key files:
 - `src/ui/ScreenText.tsx`
+
+### `src/ui/tokens.ts`
+
+- Files: 1
+- Source: 1
+- Tests: 0
+- Docs: 0
+- Configs: 0
+
+Key files:
+- `src/ui/tokens.ts`
 
 ### `tsconfig.json`
 

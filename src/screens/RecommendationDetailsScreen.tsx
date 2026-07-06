@@ -10,7 +10,10 @@ import {
 } from "../domain/recommendations/scoring";
 import { formatPreferenceTag } from "../domain/recommendations/tagLabels";
 import { AppShell } from "../ui/AppShell";
+import { Chip } from "../ui/Chip";
+import { Panel } from "../ui/Panel";
 import { BodyText, Label, Title } from "../ui/ScreenText";
+import { colors, spacing, typography } from "../ui/tokens";
 import { validateBudgetInput } from "./budgetValidation";
 
 export function RecommendationDetailsScreen() {
@@ -40,88 +43,70 @@ export function RecommendationDetailsScreen() {
 
   return (
     <AppShell>
-      <Title>{details.itemName}</Title>
-      <BodyText>Prosta propozycja z rynku testowego w Rzeszowie.</BodyText>
+      <View style={styles.header}>
+        <Title>{details.itemName}</Title>
+        <BodyText style={styles.muted}>Prosta propozycja z kontrolowanych danych testowych w Rzeszowie.</BodyText>
+      </View>
 
-      <View style={styles.panel}>
+      <Panel>
         <Label>Restauracja</Label>
         <Text style={styles.value}>{details.restaurantName}</Text>
-      </View>
+      </Panel>
 
-      <View style={styles.panel}>
+      <Panel accent>
         <Label>Szacowana cena pozycji</Label>
-        <Text style={styles.value}>{details.estimatedPrice}</Text>
+        <Text style={styles.price}>{details.estimatedPrice}</Text>
         <BodyText>{details.priceNote}</BodyText>
-      </View>
+      </Panel>
 
-      <View style={styles.panel}>
+      <Panel>
         <Label>Dlaczego może pasować?</Label>
         <BodyText>Proste powody pomagające szybko zdecydować.</BodyText>
         <View style={styles.reasonChips}>
           {details.reasonChips.map((chip) => (
-            <Text key={chip} style={styles.reasonChip}>
-              {chip}
-            </Text>
+            <Chip key={chip} label={chip} tone="fit" />
           ))}
         </View>
-      </View>
+      </Panel>
 
-      <View style={styles.panel}>
+      <Panel>
         <Label>Preferencje</Label>
         <View style={styles.tags}>
           {details.displayTags.map((tag) => (
-            <Text key={tag} style={styles.tag}>
-              {formatPreferenceTag(tag)}
-            </Text>
+            <Chip key={tag} label={formatPreferenceTag(tag)} />
           ))}
         </View>
-      </View>
+      </Panel>
     </AppShell>
   );
 }
 
 const styles = StyleSheet.create({
-  panel: {
-    backgroundColor: "#ffffff",
-    borderColor: "#d7e2dc",
-    borderRadius: 8,
-    borderWidth: 1,
-    gap: 8,
-    padding: 16
+  header: {
+    gap: spacing.xs
   },
   value: {
-    color: "#17352b",
-    fontSize: 22,
+    color: colors.ink,
+    fontSize: typography.title.fontSize,
     fontWeight: "800"
+  },
+  price: {
+    color: colors.accentPress,
+    fontSize: typography.price.fontSize,
+    fontWeight: "800",
+    lineHeight: typography.price.lineHeight
+  },
+  muted: {
+    color: colors.inkSoft
   },
   tags: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 8
+    gap: spacing.xs
   },
   reasonChips: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 8
-  },
-  reasonChip: {
-    backgroundColor: "#d9f0e2",
-    borderRadius: 8,
-    color: "#17352b",
-    fontSize: 13,
-    fontWeight: "800",
-    overflow: "hidden",
-    paddingHorizontal: 10,
-    paddingVertical: 6
-  },
-  tag: {
-    backgroundColor: "#e6eee9",
-    borderRadius: 8,
-    color: "#17352b",
-    fontSize: 13,
-    fontWeight: "700",
-    overflow: "hidden",
-    paddingHorizontal: 10,
-    paddingVertical: 6
+    gap: spacing.xs
   }
 });

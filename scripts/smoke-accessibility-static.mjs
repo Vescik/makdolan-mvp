@@ -17,12 +17,18 @@ const sourceChecks = [
     ]
   },
   {
+    file: "src/ui/BudgetInput.tsx",
+    checks: [
+      ["accessibilityLabel=\"Kwota budżetu w złotych\"", "Budget input has accessible name"],
+      ["accessibilityLiveRegion=\"polite\"", "Budget error uses polite live region"],
+      ["accessibilityState={{ selected: value === quickValue }}", "Quick budget chips expose selected state"],
+      ["minHeight: 82", "Budget input has 48px minimum touch target height"]
+    ]
+  },
+  {
     file: "src/screens/HomeBudgetScreen.tsx",
     checks: [
-      ["accessibilityLabel=\"Kwota budżetu\"", "Budget input has accessible name"],
-      ["accessibilityLiveRegion=\"polite\"", "Budget error uses polite live region"],
-      ["accessibilityLabel=\"Dalej do wyboru preferencji\"", "Primary continue action has explicit accessible name"],
-      ["minHeight: 48", "Budget input has 48px minimum touch target height"]
+      ["accessibilityLabel=\"Dalej do wyboru preferencji\"", "Primary continue action has explicit accessible name"]
     ]
   },
   {
@@ -61,14 +67,15 @@ const sourceChecks = [
 ];
 
 const contrastChecks = [
-  ["#ffffff", "#1f6f4a", "primary button label on primary background"],
-  ["#17352b", "#e6eee9", "secondary button label on secondary background"],
-  ["#17352b", "#ffffff", "primary dark text on white panels"],
-  ["#51645c", "#f7faf8", "subtitle text on app background"],
-  ["#233a31", "#ffffff", "body text on white panels"],
-  ["#b42318", "#ffffff", "error text on white background"],
-  ["#17352b", "#d9f0e2", "reason chip text on reason chip background"],
-  ["#17352b", "#e6eee9", "tag chip text on tag chip background"]
+  ["#ffffff", "#B5451F", "primary button label on primary background"],
+  ["#1C1815", "#FFFFFF", "secondary button label on secondary background"],
+  ["#1C1815", "#FFFFFF", "primary dark text on white panels"],
+  ["#6B6155", "#FBF8F3", "subtitle text on app background"],
+  ["#1C1815", "#FFFFFF", "body text on white panels"],
+  ["#B23B3B", "#FFFFFF", "error text on white background"],
+  ["#1C1815", "#E6EFE7", "reason chip text on reason chip background"],
+  ["#1C1815", "#FFFFFF", "tag chip text on tag chip background"],
+  ["#B5451F", "#FBEFE8", "accent text on accent soft background"]
 ];
 
 function fail(message) {
