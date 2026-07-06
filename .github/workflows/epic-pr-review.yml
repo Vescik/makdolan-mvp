@@ -61,7 +61,9 @@ jobs:
       - name: Ensure base and head refs are available
         env:
           HEAD_REF: ${{ github.head_ref }}
-        run: git fetch --no-tags origin main "$HEAD_REF"
+        run: |
+          git fetch --no-tags origin main
+          git fetch --no-tags origin "+refs/heads/${HEAD_REF}:refs/remotes/origin/${HEAD_REF}"
 
       - name: Evaluate local phase certificate evidence
         id: evaluate
