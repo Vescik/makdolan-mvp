@@ -66,6 +66,10 @@ jobs:
           git fetch --no-tags --depth=50 origin "+refs/heads/main:refs/remotes/origin/main"
           git fetch --no-tags --depth=50 origin "+refs/heads/${HEAD_REF}:refs/remotes/origin/${HEAD_REF}"
           git fetch --no-tags --depth=50 origin "${PR_HEAD_SHA}"
+          PARENT_SHA="$(git show -s --format=%P "${PR_HEAD_SHA}" | awk '{print $1}')"
+          if [ -n "$PARENT_SHA" ]; then
+            git fetch --no-tags --depth=2 origin "${PARENT_SHA}"
+          fi
           git checkout --detach "${PR_HEAD_SHA}"
 
       - name: Evaluate local phase certificate evidence
