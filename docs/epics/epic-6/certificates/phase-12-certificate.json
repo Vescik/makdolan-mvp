@@ -4,16 +4,17 @@
   "epic_id": "epic-6",
   "phase": "phase-12",
   "branch": "epic/epic-6-autonomous-ai-brain",
-  "head_sha": "983b6cda0e279932a04dce9d82ddc61b521b1ed0",
+  "head_sha": "fd8f29eff332d52ec22102687c6d20718addb693",
   "base_branch": "main",
   "base_sha": "d6cbda05e9fe911226cd3180b31b7745d3f329c8",
-  "created_at": "2026-07-06T08:38:47Z",
+  "created_at": "2026-07-06T08:40:55Z",
   "summary": "Autonomy hardening red-team report and Checker Gate D abuse-case validation.",
   "tests_run": [
     "npm run brain:index: PASS, indexed 889 files across 130 directories",
     "git diff --check: PASS",
     "npm run brain:health: PASS with 0 errors and 0 warnings",
-    "bash scripts/diff-gate.sh: PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks"
+    "bash scripts/diff-gate.sh: PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks",
+    "npm run epic:release-readiness -- --epic-id epic-6: PASS with expected_phases=13 and mapped_certificates=13"
   ],
   "files_reviewed": [
     ".ai/brain/agent_harness/validation/epic6_phase12_autonomy_hardening_red_team_report.md",
