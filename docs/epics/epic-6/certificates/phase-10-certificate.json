@@ -4,36 +4,28 @@
   "epic_id": "epic-6",
   "phase": "phase-10",
   "branch": "epic/epic-6-autonomous-ai-brain",
-  "head_sha": "85a5eb6c147e7002fc0925e1b44302fc8a50a226",
+  "head_sha": "611a6bb42933feaed01f6f05dac14c1a37adb714",
   "base_branch": "main",
   "base_sha": "c796c902f26bfc17ba4beee4f200646e1266bb4a",
-  "created_at": "2026-07-06T13:14:41Z",
-  "summary": "phase-10 remains certified after merging current main and preserving the no-cost deterministic PR gate.",
+  "created_at": "2026-07-06T13:19:49Z",
+  "summary": "phase-10 remains certified after fixing the deterministic PR certificate gate to fetch the PR head branch history.",
   "tests_run": [
-    "npm run brain:health: PASS after merge resolution",
-    "npm run lint:workflows: PASS through pinned node-actionlint fallback after merge resolution",
-    "git diff --check: PASS after merge resolution",
-    "git diff --cached --check: PASS after merge resolution",
-    "bash scripts/diff-gate.sh: PASS after merge resolution",
-    "all phase certificate checks: PASS after merge certificate refresh"
+    "npm run lint:workflows: PASS through pinned node-actionlint fallback",
+    "ruby workflow YAML parse: PASS",
+    "git diff --check: PASS",
+    "all phase certificate checks: PASS after certificate gate fetch fix"
   ],
   "files_reviewed": [
     ".github/workflows/epic-pr-review.yml",
-    ".github/workflows/codex-pr-review.yml",
-    ".ai/brain/memory/implementation-history.md",
-    ".ai/brain/index/file-catalog.md",
-    ".ai/brain/index/module-map.md",
-    ".ai/brain/index/repo-map.json",
     "docs/epic-branch-policy.md",
     "docs/GITHUB_SETUP.md",
-    "docs/epics/epic-6/RELEASE_NOTES.md",
-    "docs/epics/epic-6/ROLLBACK.md"
+    "docs/epics/epic-6/certificates/phase certificates"
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
-    "Current main was merged to resolve PR conflicts before updating PR #23.",
-    "Normal PR checks no longer require OPENAI_API_KEY or paid OpenAI Codex PR review.",
-    "Main branch UI foundation changes were preserved; no additional product behavior was authored in this merge resolution."
+    "Workflow fix is limited to fetching the PR head branch ref before deterministic certificate validation.",
+    "No OpenAI Codex PR review job is present.",
+    "No product runtime behavior changed."
   ],
   "push_allowed": true
 }
