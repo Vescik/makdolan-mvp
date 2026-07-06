@@ -4,27 +4,32 @@ Use this file as the draft source for the final GitHub Release notes after Epic 
 
 ## Summary
 
-Epic 6 starts Makdolan's aggressive autonomous AI Brain expansion with gated implementation tracks for broad subagent execution, Developer/Creator agents, knowledge update loops, MCP/API connectors, retrieval memory, secrets broker design, multi-repo orchestration, enterprise workflow infrastructure, autonomous SDLC loop v1, and deployment/native release readiness.
+Epic 6 delivers local AI Brain governance infrastructure for aggressive autonomous execution: authority levels, subagent governance, Developer/Creator agent controls, knowledge update loops, retrieval policy, MCP/API gateway scaffolding, secrets broker governance, multi-repo enterprise workflow models, bounded Autonomous SDLC Loop v1, release-readiness evidence, red-team hardening, and final certification handoff.
 
 ## User-Facing Changes
 
 | Change | Impact | Notes |
 | --- | --- | --- |
-| None in Phase 01 | No product runtime behavior changed. | Epic 6 start work is AI Brain and governance infrastructure. |
+| None | No product runtime behavior changed. | Epic 6 is AI Brain and governance infrastructure only. |
 
 ## Developer-Facing Changes
 
 | Change | Impact | Notes |
 | --- | --- | --- |
 | Epic 6 branch and workspace created | Establishes local delivery branch and workspace for `v0.6.0`. | Branch `epic/epic-6-autonomous-ai-brain`; workspace `docs/epics/epic-6/`. |
-| Aggressive autonomy plan added | Defines gated implementation tracks and authority levels. | `.ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md` |
-| Authority and constitution docs added | Defines autonomy levels, deny rules, audit, rollback, and stop principles. | `.ai/brain/agent_harness/autonomy/` |
+| Autonomy governance expanded | Defines authority levels, approval boundaries, subagent policies, capability lanes, audit packets, and stop conditions. | `.ai/brain/agent_harness/` |
+| Knowledge and retrieval governance added | Defines memory writes, review queues, indexing scope, vector posture, retrieval audit, and poisoning safeguards. | `.ai/brain/knowledge/`; `.ai/brain/retrieval/` |
+| MCP/API and local scaffold controls added | Defines gateway policy, connector registry, tool manifests, disabled local MCP scaffold, and read-only local DB scaffold. | `.ai/brain/integrations/` |
+| Secrets broker governance added | Defines `L8` broker request, redaction, audit, revocation, and secret scope policy. | `.ai/brain/security/` |
+| Multi-repo enterprise workflow governance added | Defines repo registry, workspace mapping, dependency reasoning, org policy, workflow states, audit log, and stop conditions. | `.ai/brain/enterprise/` |
+| Autonomous SDLC loop added | Defines bounded plan/build/test/review, CI repair, PR preparation, release readiness, audit packets, and stop conditions. | `.ai/brain/sdlc/` |
+| Release and final-certification direction added | Defines local readiness and the required GitHub release path without bypassing remote gates. | `.ai/brain/release_orchestrator/validation/` |
 
 ## Breaking Changes
 
 | Breaking change | Impact | Required action |
 | --- | --- | --- |
-| None in Phase 01 | None | None |
+| None | None | None |
 
 ## Migration Notes
 
@@ -32,22 +37,25 @@ Epic 6 starts Makdolan's aggressive autonomous AI Brain expansion with gated imp
 | --- | --- | --- |
 | Database migration | no | None |
 | Product data migration | no | None |
-| Runtime configuration migration | no | None in Phase 01 |
+| Runtime configuration migration | no | No product runtime configuration migration. |
 
 ## Known Limitations
 
 | Limitation | Impact | Follow-up |
 | --- | --- | --- |
-| No Phase 01 certificate yet | Branch cannot be published. | Validate and certify Phase 01 before push/PR. |
-| No runtime autonomy is activated by Phase 01 | High-risk tracks are scoped but not yet implemented or invoked. | Proceed phase by phase through authority gates. |
-| No connector, indexing, or secret broker approval exists yet | MCP/API/retrieval/secrets tracks cannot execute. | Complete dedicated phases and Checker gates. |
-| Release readiness is not release execution | Deployment/native release execution remains approval-gated. | Complete Phase 11, Checker Gate C, final certification, and release approval. |
+| Local phase certificates are still required before publication | Branch cannot be pushed or used for PR publication until certificates pass. | Create and check phase certificates for every expected phase. |
+| No live capability approvals exist | MCP/API/retrieval/secrets/multi-repo/deployment/release capabilities cannot execute. | Create named capability-lane approvals and broker grants before live use. |
+| Native production release is not configured | iOS/Android store release cannot happen from this epic alone. | Add native project/signing/store path in a future approved release track. |
+| Release readiness is not release execution | GitHub Release remains blocked until post-merge final certification and certificate storage. | Follow `docs/epic-branch-policy.md`. |
 
 ## Validation Summary
 
 | Evidence | Result |
 | --- | --- |
-| `pending` | Validation has not run yet for Phase 01. |
+| `npm run brain:health` | PASS before release-path docs update; rerun before publication. |
+| `npm run brain:index` | PASS before release-path docs update; rerun before publication. |
+| `git diff --check` | PASS before release-path docs update; rerun before publication. |
+| `bash scripts/diff-gate.sh` | PASS before release-path docs update; rerun before publication. |
 
 ## Release Readiness
 
@@ -55,4 +63,4 @@ Epic 6 starts Makdolan's aggressive autonomous AI Brain expansion with gated imp
 | --- | --- |
 | Final certificate path | `certificates/final-release-certificate.json` |
 | GitHub Release allowed? | `no` |
-| Reason | `Epic 6 has just started; phase certificates and final release certificate do not exist yet.` |
+| Reason | `Phase certificates, PR merge, final certification PASS, and final certificate storage on main are still required.` |

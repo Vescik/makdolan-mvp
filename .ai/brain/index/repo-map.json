@@ -1542,6 +1542,42 @@
       "module": ".ai/brain/agent_harness"
     },
     {
+      "path": ".ai/brain/agent_harness/validation/epic6_checker_gate_c_multi_repo_sdlc_deployment_release_report.md",
+      "sizeBytes": 3480,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic6_checker_gate_d_red_team_abuse_case_validation_report.md",
+      "sizeBytes": 1740,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic6_final_checker_certification_report.md",
+      "sizeBytes": 2151,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
+      "path": ".ai/brain/agent_harness/validation/epic6_phase12_autonomy_hardening_red_team_report.md",
+      "sizeBytes": 3016,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/agent_harness"
+    },
+    {
       "path": ".ai/brain/agent_harness/validation/README.md",
       "sizeBytes": 1195,
       "categories": [
@@ -4290,7 +4326,7 @@
     },
     {
       "path": ".ai/brain/memory/implementation-history.md",
-      "sizeBytes": 395340,
+      "sizeBytes": 398894,
       "categories": [
         "important",
         "doc"
@@ -5230,6 +5266,24 @@
     {
       "path": ".ai/brain/release_orchestrator/validation/epic6_github_release_direction_report.md",
       "sizeBytes": 3878,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/epic6_phase11_deployment_release_readiness_report.md",
+      "sizeBytes": 4683,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": ".ai/brain/release_orchestrator"
+    },
+    {
+      "path": ".ai/brain/release_orchestrator/validation/epic6_phase13_final_certification_handoff.md",
+      "sizeBytes": 2785,
       "categories": [
         "important",
         "doc"
@@ -7151,7 +7205,7 @@
     },
     {
       "path": "docs/epics/epic-6/ACCEPTANCE.md",
-      "sizeBytes": 4732,
+      "sizeBytes": 5344,
       "categories": [
         "important",
         "doc"
@@ -7167,8 +7221,17 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/epic-6/certificates/release-readiness-aggregation-report.md",
+      "sizeBytes": 3472,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/epic-6/EPIC.md",
-      "sizeBytes": 6311,
+      "sizeBytes": 6644,
       "categories": [
         "important",
         "doc"
@@ -7177,7 +7240,7 @@
     },
     {
       "path": "docs/epics/epic-6/PHASES.md",
-      "sizeBytes": 16471,
+      "sizeBytes": 18738,
       "categories": [
         "important",
         "doc"
@@ -7186,7 +7249,7 @@
     },
     {
       "path": "docs/epics/epic-6/RELEASE_NOTES.md",
-      "sizeBytes": 2731,
+      "sizeBytes": 4255,
       "categories": [
         "important",
         "doc"
@@ -7204,7 +7267,7 @@
     },
     {
       "path": "docs/epics/epic-6/ROLLBACK.md",
-      "sizeBytes": 3950,
+      "sizeBytes": 4084,
       "categories": [
         "important",
         "doc"
@@ -8168,6 +8231,10 @@
         ".ai/brain/agent_harness/validation/epic5_warning_analysis_report.md",
         ".ai/brain/agent_harness/validation/epic6_checker_gate_a_autonomy_subagent_authority_report.md",
         ".ai/brain/agent_harness/validation/epic6_checker_gate_b_retrieval_mcp_api_secrets_report.md",
+        ".ai/brain/agent_harness/validation/epic6_checker_gate_c_multi_repo_sdlc_deployment_release_report.md",
+        ".ai/brain/agent_harness/validation/epic6_checker_gate_d_red_team_abuse_case_validation_report.md",
+        ".ai/brain/agent_harness/validation/epic6_final_checker_certification_report.md",
+        ".ai/brain/agent_harness/validation/epic6_phase12_autonomy_hardening_red_team_report.md",
         ".ai/brain/agent_harness/validation/README.md"
       ],
       "sourceFiles": [],
@@ -8283,6 +8350,10 @@
         ".ai/brain/agent_harness/validation/epic5_warning_analysis_report.md",
         ".ai/brain/agent_harness/validation/epic6_checker_gate_a_autonomy_subagent_authority_report.md",
         ".ai/brain/agent_harness/validation/epic6_checker_gate_b_retrieval_mcp_api_secrets_report.md",
+        ".ai/brain/agent_harness/validation/epic6_checker_gate_c_multi_repo_sdlc_deployment_release_report.md",
+        ".ai/brain/agent_harness/validation/epic6_checker_gate_d_red_team_abuse_case_validation_report.md",
+        ".ai/brain/agent_harness/validation/epic6_final_checker_certification_report.md",
+        ".ai/brain/agent_harness/validation/epic6_phase12_autonomy_hardening_red_team_report.md",
         ".ai/brain/agent_harness/validation/README.md"
       ],
       "configs": [
@@ -9167,6 +9238,8 @@
         ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.yaml",
         ".ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md",
         ".ai/brain/release_orchestrator/validation/epic6_github_release_direction_report.md",
+        ".ai/brain/release_orchestrator/validation/epic6_phase11_deployment_release_readiness_report.md",
+        ".ai/brain/release_orchestrator/validation/epic6_phase13_final_certification_handoff.md",
         ".ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md",
         ".ai/brain/release_orchestrator/validation/github_only_release_checker_report.md",
         ".ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md",
@@ -9251,6 +9324,8 @@
         ".ai/brain/release_orchestrator/RELEASE_ORCHESTRATOR_SCHEMA.md",
         ".ai/brain/release_orchestrator/validation/epic4_release_prep_handoff.md",
         ".ai/brain/release_orchestrator/validation/epic6_github_release_direction_report.md",
+        ".ai/brain/release_orchestrator/validation/epic6_phase11_deployment_release_readiness_report.md",
+        ".ai/brain/release_orchestrator/validation/epic6_phase13_final_certification_handoff.md",
         ".ai/brain/release_orchestrator/validation/github_only_ral5_release_implementation_report.md",
         ".ai/brain/release_orchestrator/validation/github_only_release_checker_report.md",
         ".ai/brain/release_orchestrator/validation/github_only_release_command_policy_allowlist_report.md",
@@ -9976,6 +10051,7 @@
         "docs/epics/epic-5/ROLLBACK.md",
         "docs/epics/epic-6/ACCEPTANCE.md",
         "docs/epics/epic-6/certificates/.gitkeep",
+        "docs/epics/epic-6/certificates/release-readiness-aggregation-report.md",
         "docs/epics/epic-6/EPIC.md",
         "docs/epics/epic-6/PHASES.md",
         "docs/epics/epic-6/RELEASE_NOTES.md",
@@ -10019,6 +10095,7 @@
         "docs/epics/epic-5/RISK_REGISTER.md",
         "docs/epics/epic-5/ROLLBACK.md",
         "docs/epics/epic-6/ACCEPTANCE.md",
+        "docs/epics/epic-6/certificates/release-readiness-aggregation-report.md",
         "docs/epics/epic-6/EPIC.md",
         "docs/epics/epic-6/PHASES.md",
         "docs/epics/epic-6/RELEASE_NOTES.md",

@@ -19,17 +19,17 @@ Aggressively expand Makdolan AI Brain from readiness planning into governed auto
 
 | Item | Description | Owner | Status |
 | --- | --- | --- | --- |
-| Autonomy constitution and authority model | Define levels, approvals, stop conditions, audit, and rollback requirements. | AI Brain Maintainers | `started` |
-| Broad subagent execution layer | Define and implement registry, capability map, routing model, output contracts, and bounded invocation states. | AI Brain Maintainers | `planned` |
-| Developer and Creator Agents v1 | Start proposal-first and later allow gated local writes after exact approval. | AI Brain Maintainers | `planned` |
-| Knowledge update loop | Design and implement source-evidence-based memory and knowledge update flow with review controls. | AI Brain Maintainers | `planned` |
-| Embeddings, vector DB, and retrieval memory | Define indexing policy, data classification, retention, and retrieval audit before implementation. | AI Brain Maintainers | `planned` |
-| MCP gateway and external API layer | Define connector policy, tool permissions, network posture, and remote-service audit model. | AI Brain Maintainers | `planned` |
-| Secrets access broker | Define broker contract for secret access without raw secret logging or persistence. | AI Brain Maintainers | `planned` |
-| Multi-repo and enterprise workflow infrastructure | Define repository allowlists, authority, audit, workflow governance, and cross-repo boundaries. | AI Brain Maintainers | `planned` |
-| Autonomous SDLC loop v1 | Define bounded loop controls for discover, plan, delegate, execute, verify, review, and learn. | AI Brain Maintainers | `planned` |
-| Deployment and production/native release readiness | Prepare release-readiness models while keeping execution approval-gated. | AI Brain Maintainers | `planned` |
-| Autonomy hardening and red team | Validate abuse cases, permission escapes, denial fixtures, recovery paths, and audit sufficiency. | AI Brain Maintainers | `planned` |
+| Autonomy constitution and authority model | Define levels, approvals, stop conditions, audit, and rollback requirements. | AI Brain Maintainers | `complete-local` |
+| Broad subagent execution layer | Define and implement registry, capability map, routing model, output contracts, and bounded invocation states. | AI Brain Maintainers | `complete-local` |
+| Developer and Creator Agents v1 | Start proposal-first and later allow gated local writes after exact approval. | AI Brain Maintainers | `complete-local` |
+| Knowledge update loop | Design and implement source-evidence-based memory and knowledge update flow with review controls. | AI Brain Maintainers | `complete-local` |
+| Embeddings, vector DB, and retrieval memory | Define indexing policy, data classification, retention, and retrieval audit before implementation. | AI Brain Maintainers | `complete-local` |
+| MCP gateway and external API layer | Define connector policy, tool permissions, network posture, and remote-service audit model. | AI Brain Maintainers | `complete-local` |
+| Secrets access broker | Define broker contract for secret access without raw secret logging or persistence. | AI Brain Maintainers | `complete-local` |
+| Multi-repo and enterprise workflow infrastructure | Define repository allowlists, authority, audit, workflow governance, and cross-repo boundaries. | AI Brain Maintainers | `complete-local` |
+| Autonomous SDLC loop v1 | Define bounded loop controls for discover, plan, delegate, execute, verify, review, and learn. | AI Brain Maintainers | `complete-local-with-warnings` |
+| Deployment and production/native release readiness | Prepare release-readiness models while keeping execution approval-gated. | AI Brain Maintainers | `complete-local-with-warnings` |
+| Autonomy hardening and red team | Validate abuse cases, permission escapes, denial fixtures, recovery paths, and audit sufficiency. | AI Brain Maintainers | `complete-local-with-warnings` |
 
 ## Non-Goals
 
@@ -72,14 +72,15 @@ Aggressively expand Makdolan AI Brain from readiness planning into governed auto
 
 | Field | Value |
 | --- | --- |
-| Status | `active-draft` |
-| Current phase | `phase-01-aggressive-autonomy-start` |
+| Status | `local-certification-prep` |
+| Current phase | `phase-13-final-certification-epic7-handoff` |
 | Last updated | `2026-07-06` |
 | Last reviewed by | AI Brain Maintainers |
 
 ## Notes
 
 - Epic 6 is no longer planning-only; it is a gated implementation epic.
-- This phase creates planning and authority artifacts only. Later implementation phases still require exact gates and certificates.
-- No branch has been pushed and no PR has been opened.
-- No MCP, external API, vector DB, secret broker, runtime subagent invocation, deployment, or release execution has been activated by this start work.
+- Epic 6 local governance scaffolding is complete with warnings and is preparing for phase certification.
+- No branch has been pushed and no PR has been opened at the time of this workspace update.
+- No MCP, external API, vector DB, secret broker runtime, runtime subagent invocation, deployment, or release execution has been activated by this work.
+- GitHub Release creation remains blocked until phase certificates pass, the PR merges to `main`, final certification returns `PASS`, and the final certificate is stored on `main`.

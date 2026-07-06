@@ -4,7 +4,7 @@
 
 | Scenario | Rollback action | Owner | Expected time |
 | --- | --- | --- | --- |
-| Phase 01 planning artifact issue | Patch or revert affected AI Brain and workspace docs, then rerun validation. | AI Brain Maintainers | `<1 hour` |
+| Epic 6 governance artifact issue | Patch or revert affected AI Brain and workspace docs, then rerun validation. | AI Brain Maintainers | `<1 hour` |
 | Authority model over-authorizes a capability | Lower the authority level, add deny rule, update risk register, rerun Checker review. | AI Brain Maintainers | `<1 day` |
 | Subagent execution layer behaves beyond scope | Disable invocation path, revoke approval, preserve audit evidence, revert local writes if any. | AI Brain Maintainers | `<1 day` |
 | Developer/Creator agent writes unsafe files | Revert approved file changes, invalidate approval, rerun tests and Checker review. | AI Brain Maintainers | `<1 day` |
@@ -17,23 +17,23 @@
 
 | Item | Applies? | Notes |
 | --- | --- | --- |
-| Database migration rollback | no for Phase 01 | No database schema changes. |
-| Data repair or backfill reversal | no for Phase 01 | No product data changes. |
-| Data backup needed | no for Phase 01 | No data migration. |
+| Database migration rollback | no | No product database schema changes. Local AI Brain DB scaffold is JSON-only and read-only through its CLI. |
+| Data repair or backfill reversal | no | No product data changes. |
+| Data backup needed | no | No data migration. |
 
 ## Feature Flag Rollback Notes
 
 | Flag | Applies? | Rollback value | Notes |
 | --- | --- | --- | --- |
-| None in Phase 01 | no | None | No runtime feature flags changed. |
+| None | no | None | No runtime feature flags changed. |
 
 ## Deployment Rollback Notes
 
 | Platform | Rollback action | Notes |
 | --- | --- | --- |
-| Web | Not applicable in Phase 01. | No web runtime deployment. |
-| iOS | Not applicable in Phase 01. | No native runtime change. |
-| Android | Not applicable in Phase 01. | No native runtime change. |
+| Web | Revert release branch or release tag only after certified release path exists. | No web runtime deployment is performed by Epic 6 local governance work. |
+| iOS | Not applicable. | No native runtime change or store release. |
+| Android | Not applicable. | No native runtime change or store release. |
 
 ## Autonomy Disable Notes
 

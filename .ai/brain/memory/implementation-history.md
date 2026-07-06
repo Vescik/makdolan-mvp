@@ -4058,3 +4058,37 @@ Each entry should include:
 - Superseded by: None.
 - Scope notes: No branch push, PR creation/update, merge, deployment, workflow dispatch, tag creation, GitHub Release creation, secret access, `.env.local` read, live MCP/API use, remote service use, database write, retrieval query, embedding/vector DB action, multi-repo write, or app runtime behavior change occurred.
 - Follow-ups: Create named capability-lane approvals and scoped broker grants before live capability use; complete phase certificates and release readiness gates before any PR publication, merge, final certification, deployment, or GitHub Release path is executed.
+
+## 2026-07-06: Epic 6 Release Path Local Completion Evidence
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-release-path-local-completion-evidence`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Phase 11 deployment and production/native release readiness evidence with explicit blockers for deployment, native release, workflow dispatch, and GitHub Release execution.
+- Changed: Added Checker Gate C for Phase 09 multi-repo, Phase 10 SDLC, and Phase 11 deployment/release readiness.
+- Changed: Added Phase 12 red-team hardening and Checker Gate D abuse-case validation.
+- Changed: Added Phase 13 final certification handoff and the final local Checker certification report.
+- Changed: Updated the Epic 6 workspace to move from Phase 01 draft language to local certification-prep state, with release notes, rollback, acceptance, phase status, and final release blockers aligned.
+- Why it matters: Epic 6 now has local evidence for every expected phase and checker gate, making the next legitimate release-path step local phase certification rather than direct GitHub Release creation.
+- Source evidence: `.ai/brain/release_orchestrator/validation/epic6_phase11_deployment_release_readiness_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_checker_gate_c_multi_repo_sdlc_deployment_release_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_phase12_autonomy_hardening_red_team_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_checker_gate_d_red_team_abuse_case_validation_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/epic6_phase13_final_certification_handoff.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_final_checker_certification_report.md`.
+- Source evidence: `docs/epics/epic-6/EPIC.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Source evidence: `docs/epics/epic-6/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-6/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-6/ROLLBACK.md`.
+- Validation: `npm run brain:index`: PASS, indexed 889 files across 130 directories.
+- Validation: `git diff --check`: PASS.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `bash scripts/diff-gate.sh`: PASS including diff hygiene, staged diff hygiene, untracked-file hygiene, typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, Release Orchestrator gates, Phase 11-13 rows in `PHASES.md`, and the active user objective to proceed toward actual GitHub Release.
+- Supersedes: Phase 01-only Epic 6 workspace release notes and draft state.
+- Superseded by: None.
+- Scope notes: No branch push, PR creation/update, merge, deployment, workflow dispatch, tag creation, GitHub Release creation, secret access, `.env.local` read, live MCP/API use, remote service use, database write, retrieval query, embedding/vector DB action, multi-repo write, or app runtime behavior change occurred.
+- Follow-ups: Run validation, commit local completion evidence, create phase certificates for the exact release-path `HEAD`, publish the certified branch, open PR, wait for remote gates, merge, run final certification, store final certificate, then run the GitHub Release workflow only after policy gates pass.

@@ -58,10 +58,10 @@ Key files:
 
 ### `.ai/brain/agent_harness`
 
-- Files: 129
+- Files: 133
 - Source: 0
 - Tests: 0
-- Docs: 111
+- Docs: 115
 - Configs: 10
 
 Key files:
@@ -332,10 +332,10 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 92
+- Files: 94
 - Source: 0
 - Tests: 0
-- Docs: 80
+- Docs: 82
 - Configs: 2
 
 Key files:
@@ -841,10 +841,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 75
+- Files: 76
 - Source: 0
 - Tests: 0
-- Docs: 39
+- Docs: 40
 - Configs: 1
 
 Key files:
