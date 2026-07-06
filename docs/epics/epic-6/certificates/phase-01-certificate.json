@@ -4,32 +4,43 @@
   "epic_id": "epic-6",
   "phase": "phase-01",
   "branch": "epic/epic-6-autonomous-ai-brain",
-  "head_sha": "1f03c3aa484c44f4b6c6b3c9b73e53c281f03a59",
+  "head_sha": "b55502f5426a77a58bf0d402a3d1067ed426fad4",
   "base_branch": "main",
-  "base_sha": "d6cbda05e9fe911226cd3180b31b7745d3f329c8",
-  "created_at": "2026-07-06T08:46:04Z",
-  "summary": "Epic 6 phase-01 local governance and release-path evidence certified after RAL-3 PR creation logging.",
+  "base_sha": "b77e296842860dd9ca65b83be731fe2fdd24d1f4",
+  "created_at": "2026-07-06T13:09:44Z",
+  "summary": "Epic 6 phase-01 remains certified after replacing paid OpenAI Codex PR review with deterministic CI plus phase certificate validation.",
   "tests_run": [
+    "ruby workflow YAML parse: PASS",
+    "Operations JSON parse checks: PASS",
+    "npm run lint:workflows: PASS through pinned node-actionlint fallback",
     "npm run brain:health: PASS",
+    "npm run brain:index: PASS, indexed 906 files across 130 directories",
+    "git diff --check: PASS",
     "bash scripts/diff-gate.sh: PASS",
-    "all phase certificate checks: PASS",
-    "npm run epic:release-readiness -- --epic-id epic-6: PASS",
-    "npm run release:preflight -- --epic epic-6 --json: PASS with warnings and zero blockers",
-    "npm run release:candidate -- --epic epic-6 --json: zero blockers",
-    "npm run release:pr-plan -- --epic epic-6 --json: dry_run_pass with zero blockers",
-    "git push -u origin epic/epic-6-autonomous-ai-brain: PASS",
-    "gh pr create for PR #23: PASS"
+    "all phase certificate checks: PASS"
   ],
   "files_reviewed": [
-    "docs/epics/epic-6/PHASES.md",
+    ".github/workflows/epic-pr-review.yml",
+    ".github/workflows/codex-pr-review.yml",
+    "docs/epic-branch-policy.md",
+    "docs/GITHUB_SETUP.md",
+    ".ai/brain/knowledge/sdlc-flow.md",
+    ".ai/brain/domains/operations/index.md",
+    ".ai/brain/domains/operations/source-map.md",
+    ".ai/brain/domains/operations/environment_map.md",
+    ".ai/brain/domains/operations/observability_map.md",
+    ".ai/brain/domains/operations/operational_risk_report.md",
+    ".ai/brain/domains/operations/decisions.md",
+    ".ai/brain/memory/implementation-history.md",
     "docs/epics/epic-6/RELEASE_NOTES.md",
-    "docs/epics/epic-6/ROLLBACK.md",
-    ".ai/brain/release_orchestrator/activation/epic6_ral3_remote_action_log.jsonl"
+    "docs/epics/epic-6/ROLLBACK.md"
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
-    "Local certificate allows branch/PR publication only; it does not authorize merge, deployment, workflow dispatch, final certification acceptance, tag creation, GitHub Release creation, secret access, MCP/API use, database writes, retrieval, embeddings/vector DB, or multi-repo writes.",
-    "Remote GitHub checks, remote Codex review, branch protection, human review, merge to main, final certification, final certificate storage, and GitHub Release workflow remain required."
+    "Normal PR checks no longer require OPENAI_API_KEY or paid OpenAI Codex PR review.",
+    "The required check name epic_pr_codex_gate is retained for branch-protection continuity but now runs deterministic validation.",
+    "Final certification and nightly discovery remain separate OpenAI-backed workflows unless changed later.",
+    "No product runtime behavior changed."
   ],
   "push_allowed": true
 }
