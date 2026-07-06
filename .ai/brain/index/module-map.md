@@ -332,10 +332,10 @@ Key files:
 
 ### `.ai/brain/release_orchestrator`
 
-- Files: 94
+- Files: 98
 - Source: 0
 - Tests: 0
-- Docs: 82
+- Docs: 86
 - Configs: 2
 
 Key files:
@@ -841,7 +841,7 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 76
+- Files: 89
 - Source: 0
 - Tests: 0
 - Docs: 40
