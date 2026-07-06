@@ -3519,7 +3519,7 @@
     },
     {
       "path": ".ai/brain/memory/open-decisions.md",
-      "sizeBytes": 4179,
+      "sizeBytes": 4371,
       "categories": [
         "important",
         "doc"
@@ -6048,7 +6048,7 @@
     },
     {
       "path": "docs/epics/ui-foundation/certificates/phase-01-certificate.json",
-      "sizeBytes": 4895,
+      "sizeBytes": 5885,
       "categories": [
         "important"
       ],
