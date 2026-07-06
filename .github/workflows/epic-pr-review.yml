@@ -213,11 +213,11 @@ jobs:
             }
             if (!Array.isArray(cert.non_blocking_notes)) fail(`${certPath} non_blocking_notes must be an array.`);
             if (!/^[0-9a-f]{40}$/i.test(cert.head_sha)) fail(`${certPath} head_sha must be a commit SHA.`);
-            if (!gitMaybe(["cat-file", "-e", `${cert.head_sha}^{commit}`])) {
+            const parent = certOnlyHead ? git(["rev-parse", `${prHeadSha}^`]) : "";
+            if (!gitMaybe(["cat-file", "-e", `${cert.head_sha}^{commit}`]) && cert.head_sha !== parent) {
               fail(`${certPath} head_sha is not present in git history: ${cert.head_sha}`);
             }
 
-            const parent = certOnlyHead ? git(["rev-parse", `${prHeadSha}^`]) : "";
             if (cert.head_sha !== prHeadSha && cert.head_sha !== parent) {
               fail(`${certPath} head_sha must match PR head or certificate-only parent.`);
             }
