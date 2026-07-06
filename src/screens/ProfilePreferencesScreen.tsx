@@ -1,7 +1,9 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
 
 import { AppShell } from "../ui/AppShell";
+import { Panel } from "../ui/Panel";
 import { BodyText, Label, Subtitle, Title } from "../ui/ScreenText";
+import { spacing } from "../ui/tokens";
 
 export function ProfilePreferencesScreen() {
   return (
@@ -9,23 +11,18 @@ export function ProfilePreferencesScreen() {
       <Title>Lokalne preferencje</Title>
       <Subtitle>Ta sekcja jest ukryta z głównego przepływu, dopóki nie daje realnej wartości użytkownikowi.</Subtitle>
 
-      <View style={styles.panel}>
+      <Panel style={styles.panel}>
         <Label>Możliwe ustawienia później</Label>
-        <BodyText>- Domyślny budżet</BodyText>
-        <BodyText>- Ulubione proste preferencje</BodyText>
-        <BodyText>- Mały lub sycący posiłek</BodyText>
-      </View>
+        <BodyText>• Domyślny budżet</BodyText>
+        <BodyText>• Ulubione proste preferencje</BodyText>
+        <BodyText>• Mały lub sycący posiłek</BodyText>
+      </Panel>
     </AppShell>
   );
 }
 
 const styles = StyleSheet.create({
   panel: {
-    backgroundColor: "#ffffff",
-    borderColor: "#d7e2dc",
-    borderRadius: 8,
-    borderWidth: 1,
-    gap: 6,
-    padding: 16
+    gap: spacing.xs
   }
 });

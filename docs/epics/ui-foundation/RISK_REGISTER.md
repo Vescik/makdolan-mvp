@@ -6,7 +6,9 @@ Track active epic risks here. Keep resolved risks for traceability.
 
 | Risk | Severity | Impact | Mitigation | Status |
 | --- | --- | --- | --- | --- |
-| `<risk>` | `Low/Medium/High/Critical` | `<impact>` | `<mitigation>` | `open` |
+| Uploaded handoff contains future delivery/location/provider concepts | `Medium` | UI could accidentally expand MVP scope beyond canonical product decisions. | Adapt only visual language and MVP-safe components; document deferred concepts in `docs/design/MVP_UI_FOUNDATION.md`. | `mitigated` |
+| Shared UI primitives introduce cross-platform layout regressions | `Medium` | Budget chips, result cards, or panels could overflow on small screens or web. | Run typecheck, lint, tests, web build, diff gate, and responsive web smoke. | `mitigated` |
+| Accessibility evidence is manual-first | `Low` | Claims could exceed actual verified behavior. | Keep claims limited to labels/states/touch targets and record skipped native/device validation explicitly. | `accepted` |
 
 ## Risk Status Values
 
@@ -23,9 +25,9 @@ Track active epic risks here. Keep resolved risks for traceability.
 | Field | Value |
 | --- | --- |
 | Review cadence | `Every phase certification` |
-| Last reviewed | `<date>` |
-| Next review | `<date>` |
-| Owner | `<owner-or-role>` |
+| Last reviewed | `2026-07-06` |
+| Next review | `Phase 01 certification` |
+| Owner | `Design system owner` |
 
 ## Notes
 

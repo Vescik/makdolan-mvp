@@ -1,5 +1,7 @@
 import { StyleSheet, Text, TextProps } from "react-native";
 
+import { colors, typography } from "./tokens";
+
 export function Title({ style, ...props }: TextProps) {
   return <Text {...props} style={[styles.title, style]} />;
 }
@@ -18,26 +20,25 @@ export function Label({ style, ...props }: TextProps) {
 
 const styles = StyleSheet.create({
   title: {
-    color: "#17352b",
-    fontSize: 32,
-    fontWeight: "800",
-    lineHeight: 38
+    color: colors.ink,
+    fontSize: typography.display.fontSize,
+    fontWeight: typography.display.fontWeight,
+    lineHeight: typography.display.lineHeight
   },
   subtitle: {
-    color: "#51645c",
-    fontSize: 16,
-    lineHeight: 23
+    color: colors.inkSoft,
+    fontSize: typography.heading.fontSize,
+    lineHeight: typography.heading.lineHeight
   },
   body: {
-    color: "#233a31",
-    fontSize: 15,
-    lineHeight: 22
+    color: colors.ink,
+    fontSize: typography.body.fontSize,
+    lineHeight: typography.body.lineHeight
   },
   label: {
-    color: "#17352b",
-    fontSize: 14,
+    color: colors.ink,
+    fontSize: typography.small.fontSize,
     fontWeight: "700",
     marginBottom: 6
   }
 });
-

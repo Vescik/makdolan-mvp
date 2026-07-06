@@ -1,29 +1,32 @@
 # Minimal Design Authority
 
-Status: Approved for current MVP baseline
-Date: 2026-07-02
+Status: Superseded by MVP UI Foundation for `ui-foundation` and later branches
+Date: 2026-07-06
 Owner role: Design system owner
 
-This document defines the current minimal Design authority for the Makdolan MVP. It does not create a full design system. It tells future agents which checked-in implementation sources are authoritative for current visual behavior until a formal design system, tokens, component specs, and visual QA baseline are approved.
+This document records the legacy minimal design authority and points to the current MVP UI foundation. The current implementation authority for the `ui-foundation` epic is `docs/design/MVP_UI_FOUNDATION.md`.
 
 ## Current Authority
 
-For the current MVP, these checked-in sources define implemented visual behavior:
+For the MVP UI foundation, these checked-in sources define implemented visual behavior:
 
 | Area | Current authority | Scope |
 | --- | --- | --- |
+| Design foundation | `docs/design/MVP_UI_FOUNDATION.md` | Appetite direction adaptation, MVP-safe design principles, component rules, token policy, accessibility expectations, and deferred concepts. |
+| Role tokens | `src/ui/tokens.ts` | Current color, spacing, radius, typography, shadow, and layout token values. |
 | App shell and responsive content width | `src/ui/AppShell.tsx` | Scroll shell, page padding, vertical rhythm, max content width, and web/mobile content constraint. |
-| Buttons | `src/ui/Button.tsx` | Current primary/secondary button variants, minimum height, radius, pressed state, text styling, and accessibility role defaults. |
+| Buttons | `src/ui/Button.tsx` | Current primary, secondary, ghost, disabled, minimum height, radius, pressed state, text styling, and accessibility role defaults. |
 | Text primitives | `src/ui/ScreenText.tsx` | Current title, subtitle, body, and label typography styles. |
-| Screen-local patterns | `src/screens/` | Current cards, panels, chips, inputs, empty states, error states, result cards, and detail panels. |
+| Shared panels, chips, budget input, and recommendation cards | `src/ui/Panel.tsx`, `src/ui/Chip.tsx`, `src/ui/BudgetInput.tsx`, `src/ui/RecommendationCard.tsx` | Current reusable MVP components promoted from screen-local patterns. |
+| Screen-local composition | `src/screens/` | Current arrangement of shared components, empty states, and route-specific copy. |
 | Route shell | `app/_layout.tsx` | Current navigation header colors, title styling, background, and status bar style. |
 | Release assets | `app.json` and `assets/` | Current app icon, Android adaptive icon, monochrome icon, and web favicon paths. |
 
 ## Token Policy
 
-Current color, spacing, radius, typography, and state values are implementation values. They may be documented as token candidates, but they are not a formal reusable token system until a later design-system decision approves names, semantic purpose, and migration rules.
+Current color, spacing, radius, typography, shadow, and layout values are role-named implementation tokens in `src/ui/tokens.ts`.
 
-Agents may use the current implementation values to preserve existing UI behavior. Agents must not claim that a complete token system, Storybook-style component library, brand system, or visual regression baseline exists.
+Agents may use these tokens to preserve existing UI behavior. Agents must not claim that a Storybook-style component library, final brand system, custom font system, dark mode system, or visual regression baseline exists.
 
 ## Component Policy
 
@@ -35,8 +38,12 @@ Current shared primitives are:
 - `Subtitle`
 - `BodyText`
 - `Label`
+- `Panel`
+- `Chip`
+- `BudgetInput`
+- `RecommendationCard`
 
-Screen-local card, chip, panel, and input styles are current implementation patterns only. They may be reused conservatively inside existing screens, but promoting them into shared components requires a separate design/development decision and tests.
+Future components should reuse tokens and existing primitives before introducing new style values. Promoting additional screen-local patterns into shared components requires a clear reuse need and UI validation.
 
 ## Accessibility And Visual Evidence Policy
 
@@ -55,8 +62,8 @@ Clean accessibility or visual-readiness claims require separate Testing or Desig
 
 ## Non-Goals
 
-- This document does not approve a full brand system.
-- This document does not approve a complete design-token taxonomy.
+- This document does not approve a full brand system or custom font loading.
+- This document does not approve delivery/location/provider UI beyond the current MVP scope.
 - This document does not prove visual regression coverage.
 - This document does not prove WCAG compliance.
 - This document does not approve native store release assets beyond documenting the current checked-in files.
