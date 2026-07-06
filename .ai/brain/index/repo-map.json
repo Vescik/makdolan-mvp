@@ -3519,7 +3519,7 @@
     },
     {
       "path": ".ai/brain/memory/open-decisions.md",
-      "sizeBytes": 3418,
+      "sizeBytes": 4179,
       "categories": [
         "important",
         "doc"
@@ -6047,6 +6047,23 @@
       "module": "docs/epics"
     },
     {
+      "path": "docs/epics/ui-foundation/certificates/phase-01-certificate.json",
+      "sizeBytes": 4895,
+      "categories": [
+        "important"
+      ],
+      "module": "docs/epics"
+    },
+    {
+      "path": "docs/epics/ui-foundation/certificates/release-readiness-aggregation-report.md",
+      "sizeBytes": 1531,
+      "categories": [
+        "important",
+        "doc"
+      ],
+      "module": "docs/epics"
+    },
+    {
       "path": "docs/epics/ui-foundation/EPIC.md",
       "sizeBytes": 3340,
       "categories": [
@@ -6075,7 +6092,7 @@
     },
     {
       "path": "docs/epics/ui-foundation/RISK_REGISTER.md",
-      "sizeBytes": 1734,
+      "sizeBytes": 1739,
       "categories": [
         "important",
         "doc"
@@ -8556,6 +8573,8 @@
         "docs/epics/README.md",
         "docs/epics/ui-foundation/ACCEPTANCE.md",
         "docs/epics/ui-foundation/certificates/.gitkeep",
+        "docs/epics/ui-foundation/certificates/phase-01-certificate.json",
+        "docs/epics/ui-foundation/certificates/release-readiness-aggregation-report.md",
         "docs/epics/ui-foundation/EPIC.md",
         "docs/epics/ui-foundation/PHASES.md",
         "docs/epics/ui-foundation/RELEASE_NOTES.md",
@@ -8599,6 +8618,7 @@
         "docs/epics/epic-5/ROLLBACK.md",
         "docs/epics/README.md",
         "docs/epics/ui-foundation/ACCEPTANCE.md",
+        "docs/epics/ui-foundation/certificates/release-readiness-aggregation-report.md",
         "docs/epics/ui-foundation/EPIC.md",
         "docs/epics/ui-foundation/PHASES.md",
         "docs/epics/ui-foundation/RELEASE_NOTES.md",

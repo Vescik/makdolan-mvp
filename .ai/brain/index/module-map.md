@@ -720,10 +720,10 @@ Key files:
 
 ### `docs/epics`
 
-- Files: 75
+- Files: 77
 - Source: 0
 - Tests: 0
-- Docs: 39
+- Docs: 40
 - Configs: 1
 
 Key files:
