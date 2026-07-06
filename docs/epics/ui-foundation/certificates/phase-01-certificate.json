@@ -1,0 +1,127 @@
+{
+  "certificate_type": "local_phase_certificate",
+  "verdict": "PASS",
+  "epic_id": "ui-foundation",
+  "phase": "phase-01",
+  "branch": "epic/ui-foundation-mvp-design",
+  "head_sha": "30a8e389496dac6999952c8d67f230f95b5937ac",
+  "base_branch": "main",
+  "base_sha": "d6cbda05e9fe911226cd3180b31b7745d3f329c8",
+  "created_at": "2026-07-06T08:32:29Z",
+  "summary": "Implemented the MVP-safe Appetite UI foundation, shared role tokens and reusable UI primitives, polished the existing budget-first Rzeszow screens, updated design and epic documentation, refreshed AI Brain memory/index artifacts, and kept deferred delivery/location/provider concepts out of the MVP UI.",
+  "tests_run": [
+    {
+      "command": "npm run typecheck",
+      "result": "PASS",
+      "evidence": "TypeScript completed with no errors."
+    },
+    {
+      "command": "npm run lint",
+      "result": "PASS",
+      "evidence": "ESLint completed with no errors."
+    },
+    {
+      "command": "npm test",
+      "result": "PASS",
+      "evidence": "Vitest passed 4 test files and 28 tests."
+    },
+    {
+      "command": "npm run build:web",
+      "result": "PASS",
+      "evidence": "Expo web export completed to dist/."
+    },
+    {
+      "command": "npm run smoke:web-export",
+      "result": "PASS",
+      "evidence": "Web export static smoke passed."
+    },
+    {
+      "command": "npm run smoke:a11y-static",
+      "result": "PASS",
+      "evidence": "Static accessibility and token contrast smoke passed."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS",
+      "evidence": "No whitespace errors."
+    },
+    {
+      "command": "node --check scripts/smoke-accessibility-static.mjs",
+      "result": "PASS",
+      "evidence": "Static smoke script parsed successfully."
+    },
+    {
+      "command": "node --check .ai/brain/scripts/create-repo-index.mjs",
+      "result": "PASS",
+      "evidence": "AI Brain indexer script parsed successfully."
+    },
+    {
+      "command": "npm run brain:index",
+      "result": "PASS",
+      "evidence": "Indexed 752 files across 120 directories."
+    },
+    {
+      "command": "npm run brain:health",
+      "result": "PASS",
+      "evidence": "0 errors and 0 warnings."
+    },
+    {
+      "command": "bash scripts/diff-gate.sh",
+      "result": "PASS",
+      "evidence": "Diff gate completed all 9 checks successfully."
+    },
+    {
+      "command": "codex review --uncommitted",
+      "result": "PASS",
+      "evidence": "Final checker found no discrete correctness, build, accessibility, or cross-platform regressions after earlier P2/P3 findings were fixed."
+    },
+    {
+      "command": "npm run ios",
+      "result": "SKIPPED",
+      "evidence": "No native ios/ project folder is present in this Expo-managed repo; simulator smoke was not available in this local pass."
+    },
+    {
+      "command": "npm run android",
+      "result": "SKIPPED",
+      "evidence": "No native android/ project folder is present in this Expo-managed repo; emulator/device smoke was not available in this local pass."
+    }
+  ],
+  "files_reviewed": [
+    "docs/design/MVP_UI_FOUNDATION.md",
+    "docs/design/MINIMAL_DESIGN_AUTHORITY.md",
+    "src/ui/tokens.ts",
+    "src/ui/AppShell.tsx",
+    "src/ui/Button.tsx",
+    "src/ui/ScreenText.tsx",
+    "src/ui/Panel.tsx",
+    "src/ui/Chip.tsx",
+    "src/ui/BudgetInput.tsx",
+    "src/ui/RecommendationCard.tsx",
+    "src/screens/HomeBudgetScreen.tsx",
+    "src/screens/PreferencesScreen.tsx",
+    "src/screens/RecommendationResultsScreen.tsx",
+    "src/screens/RecommendationDetailsScreen.tsx",
+    "src/screens/ProfilePreferencesScreen.tsx",
+    "app/_layout.tsx",
+    "scripts/smoke-accessibility-static.mjs",
+    ".ai/brain/scripts/create-repo-index.mjs",
+    ".ai/brain/memory/implementation-history.md",
+    ".ai/brain/index/file-catalog.md",
+    ".ai/brain/index/module-map.md",
+    ".ai/brain/index/repo-map.json",
+    "docs/epics/ui-foundation/EPIC.md",
+    "docs/epics/ui-foundation/PHASES.md",
+    "docs/epics/ui-foundation/RELEASE_NOTES.md",
+    "docs/epics/ui-foundation/ROLLBACK.md",
+    "docs/epics/ui-foundation/RISK_REGISTER.md",
+    "knowledge-base/architecture.md"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Browser screenshot smoke was limited because Playwright/browser automation was not available in this worktree; the existing Expo server at http://localhost:8081 responded and static/export smoke passed.",
+    "Native iOS and Android simulator/device smoke was skipped because this Expo-managed repo has no native ios/ or android/ project folders in the current checkout.",
+    "npm install was run to hydrate this isolated worktree; package-lock.json install churn was reverted and no dependency changes are included.",
+    "No push, PR update, deployment, release, external API, database, MCP, secret, or production integration capability was used."
+  ],
+  "push_allowed": true
+}
