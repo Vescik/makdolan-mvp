@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/integrations/tool_permission.schema.json",
+  "title": "Epic 6 Tool Permission Entry",
+  "description": "Schema-only scaffold for tool permission manifest entries. This schema does not authorize tool calls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool_id",
+    "tool_type",
+    "connector_id",
+    "purpose",
+    "owner",
+    "authority_level",
+    "allowed_agents",
+    "allowed_operations",
+    "forbidden_operations",
+    "credential_class",
+    "token_handling_model",
+    "network_posture",
+    "data_classification_ceiling",
+    "input_allowlist",
+    "output_allowlist",
+    "rate_limit",
+    "budget_limit",
+    "timeout",
+    "approval_requirement",
+    "audit_log_path",
+    "rollback_disable_path",
+    "stop_conditions"
+  ],
+  "properties": {
+    "tool_id": { "type": "string", "minLength": 1 },
+    "tool_type": {
+      "type": "string",
+      "enum": ["mcp-tool", "api-operation", "remote-service-operation", "database-operation", "retrieval-operation", "release-operation"]
+    },
+    "connector_id": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "minLength": 1 },
+    "authority_level": { "type": "string", "pattern": "^L(6|7|8|9|10|11|12)(-.+)?$" },
+    "allowed_agents": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "allowed_operations": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "forbidden_operations": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "credential_class": {
+      "type": "string",
+      "enum": ["none", "public-read", "scoped-read-token", "scoped-write-token", "production-secret"]
+    },
+    "token_handling_model": {
+      "type": "string",
+      "enum": ["none", "brokered", "runtime-isolated", "forbidden-raw-passthrough"]
+    },
+    "network_posture": { "type": "string", "enum": ["none", "read-only-approved", "write-approved", "production-approved", "disabled"] },
+    "data_classification_ceiling": {
+      "type": "string",
+      "enum": ["public-local", "project-internal", "sensitive-project", "private", "production", "secret-bearing"]
+    },
+    "input_allowlist": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "output_allowlist": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "rate_limit": { "type": "string", "minLength": 1 },
+    "budget_limit": { "type": "string", "minLength": 1 },
+    "timeout": { "type": "string", "minLength": 1 },
+    "approval_requirement": { "type": "string", "minLength": 1 },
+    "audit_log_path": { "type": "string", "minLength": 1 },
+    "rollback_disable_path": { "type": "string", "minLength": 1 },
+    "stop_conditions": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  }
+}

@@ -14,7 +14,7 @@ This policy defines the official repository rules for:
 - Final epic release certification.
 - GitHub Release creation.
 
-The policy is anchored in AI Brain workflow rules: local certificates are created by Codex/AI Brain review of the local branch state, while GitHub Actions and remote Codex review remain the authoritative merge gates.
+The policy is anchored in AI Brain workflow rules: local certificates are created by Codex/AI Brain review of the local branch state, while GitHub Actions, deterministic PR gates, branch protection, and required repository review remain the authoritative merge gates.
 
 ## Naming Conventions
 
@@ -219,15 +219,14 @@ Use `--require-remote-branch` when the next action assumes the epic branch alrea
 git push -u origin <epic-branch>
 ```
 
-Use `--require-openai-env` only in environments where the Codex-backed gate runs from `OPENAI_API_KEY`. GitHub workflows still validate their own repository secret availability and should fail early with a clear message when the secret is missing or quota is exhausted.
+Do not use `--require-openai-env` for the normal PR path. The epic PR gate is deterministic and does not require `OPENAI_API_KEY`. Reserve OpenAI environment checks for workflows that explicitly still use Codex, such as final release certification while that workflow remains enabled.
 
 ### 5. Run Remote GitHub Gates
 
 After GitHub receives the branch:
 
 - GitHub Actions must run CI.
-- Remote Codex review must run when configured.
-- Epic PRs use `.github/workflows/epic-pr-review.yml` for the remote `epic_pr_codex_gate`.
+- Epic PRs use `.github/workflows/epic-pr-review.yml` for the remote `epic_pr_codex_gate`. The check name is retained for branch-protection continuity, but the workflow no longer runs OpenAI Codex PR review.
 - Required repository checks must pass.
 - Required human review or branch protection rules must pass.
 
@@ -235,9 +234,8 @@ Remote PR certificate meaning:
 
 - GitHub received the branch.
 - GitHub Actions ran CI against the PR merge commit.
-- GitHub Actions ran Codex review with `openai/codex-action@v1`.
-- The remote gate checked branch policy, committed phase certificate evidence, CI status, security risk, migration risk, deployment risk, release notes, and rollback notes.
-- The remote gate produced a structured verdict with `verdict`, `blocking_findings`, and `merge_allowed`.
+- GitHub Actions validated committed phase certificate evidence for the active epic workspace.
+- The remote gate checked CI status and local phase certificate freshness for the PR head or certificate-only parent commit.
 - Required checks passed, including `epic_pr_codex_gate`.
 
 GitHub checks are authoritative merge gates. A local phase certificate can allow a push/PR update, but it cannot approve a merge by itself.
@@ -252,7 +250,7 @@ Bootstrap sequencing:
 - If `epic_pr_codex_gate` is being introduced for the first time, merge `.github/workflows/epic-pr-review.yml` to `main` under the existing protected branch process before adding `epic_pr_codex_gate` to required branch protection checks.
 - Do not require a GitHub check before the workflow that creates that check exists on `main`; doing so can block the PR that introduces the gate.
 
-The `epic_pr_codex_gate` check fails unless CI passes, Codex review completes, Codex returns `PASS`, `merge_allowed` is `true`, and `blocking_findings` is empty. The workflow intentionally does not use `pull_request_target`, create a GitHub Release, merge the PR, push commits, bypass branch protection, or replace required human review.
+The `epic_pr_codex_gate` check fails unless CI passes and the phase certificate gate validates the active epic's expected phase certificates. The workflow intentionally does not call OpenAI, require `OPENAI_API_KEY`, use `pull_request_target`, create a GitHub Release, merge the PR, push commits, bypass branch protection, or replace required human review.
 
 ### 6. Merge PR
 
@@ -260,7 +258,7 @@ Merge only when:
 
 - Local phase certificates for included phase work exist and returned `PASS`.
 - GitHub Actions required checks passed.
-- Remote Codex review passed when configured.
+- The deterministic epic PR gate passed.
 - Branch protection requirements are satisfied.
 - Required human review, if any, is complete.
 
@@ -401,7 +399,7 @@ Codex must not:
 - Treat a stale local phase certificate as valid for a new `HEAD` SHA.
 - Merge a PR when required GitHub gates have not passed.
 - Bypass branch protection.
-- Disable tests, lint, CI, Codex review, or branch protection to make a PR mergeable.
+- Disable tests, lint, CI, deterministic PR gates, or branch protection to make a PR mergeable.
 - Create a GitHub Release from an uncertified branch.
 - Create a GitHub Release before final release certification returns `PASS`.
 - Create a GitHub Release per commit or per phase.
@@ -410,7 +408,7 @@ Codex must not:
 
 Local phase certificates are advisory gates for publication readiness. They prove Codex reviewed the local branch state and found it safe to publish.
 
-GitHub Actions, remote Codex review, branch protection, and required repository review are authoritative merge gates.
+GitHub Actions, deterministic PR gates, branch protection, and required repository review are authoritative merge gates.
 
 Final release certification is the release readiness gate. It is required before a GitHub Release, but it does not bypass repository permissions or owner approval.
 

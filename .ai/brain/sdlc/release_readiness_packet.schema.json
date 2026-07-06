@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/sdlc/release_readiness_packet.schema.json",
+  "title": "Epic 6 Release Readiness Packet",
+  "description": "Schema-only scaffold for release readiness packets. This schema does not authorize deployment, production/native release execution, merge, publication, tag creation, or GitHub Release creation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packet_id", "epic_id", "target_version", "scope_summary", "validation_evidence", "phase_certificate_summary", "checker_gate_summary", "known_warnings_blockers", "rollback_notes", "platform_readiness_notes", "required_approvals", "release_execution_authorized"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "packet_id": { "type": "string", "minLength": 3 },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "target_version": { "type": "string", "minLength": 1 },
+    "scope_summary": { "type": "string", "minLength": 1 },
+    "validation_evidence": { "type": "array", "items": { "type": "string" } },
+    "phase_certificate_summary": { "type": "array", "items": { "type": "string" } },
+    "checker_gate_summary": { "type": "array", "items": { "type": "string" } },
+    "known_warnings_blockers": { "type": "array", "items": { "type": "string" } },
+    "rollback_notes": { "type": "string", "minLength": 1 },
+    "platform_readiness_notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ios", "android", "web"],
+      "properties": {
+        "ios": { "type": "string", "minLength": 1 },
+        "android": { "type": "string", "minLength": 1 },
+        "web": { "type": "string", "minLength": 1 }
+      }
+    },
+    "required_approvals": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "release_execution_authorized": { "type": "boolean", "const": false }
+  }
+}

@@ -3440,6 +3440,727 @@ Each entry should include:
 - Scope notes: No non-expected unresolved warning was found. No automation implementation, automation activation, dry-run implementation, dry-run execution, approval creation, subagent invocation, workflow modification, PR/worktree behavior, deployment, release, publication, merge, GitHub Release, network use, secret access, external API, remote service, MCP, embeddings, vector DB, remote retrieval, connector use, multi-repository write, or `.env.local` read occurred.
 - Follow-ups: Run the recommended final Checker prompt before treating Epic 5 as reviewed for closure or starting Epic 6 work.
 
+## 2026-07-06: Epic 6 Aggressive Autonomy Plan Started
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-aggressive-autonomy-plan-started`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Started local Epic 6 branch `epic/epic-6-autonomous-ai-brain` from `main` with target version `v0.6.0`.
+- Changed: Created the official aggressive Epic 6 AI Brain plan for Autonomous AI Brain Expansion and Enterprise Agentic Execution Infrastructure.
+- Changed: Added Epic 6 autonomy support artifacts for the start record, authority levels, and autonomy constitution.
+- Changed: Updated `docs/epics/epic-6/` workspace files to reflect the new aggressive gated autonomy scope, phases, acceptance criteria, risks, release notes, and rollback model.
+- Why it matters: Epic 6 supersedes the earlier controlled-only start direction. It promotes MCP, embeddings, vector DB, remote retrieval, remote services, external APIs, enterprise workflow infrastructure, multi-repo infrastructure, deployment readiness, production/native release readiness, secrets broker, knowledge loop, Developer/Creator agents, broad subagent execution, main-agent-created subagents, bounded recursive child subagents, and autonomous SDLC loop v1 into gated implementation tracks.
+- Source evidence: `.ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`.
+- Source evidence: `docs/epics/epic-6/EPIC.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 751 files across 122 directories.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS, including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-MEMORY-BRAIN-OVERVIEW-AGGRESSIVE-AUTONOMY-001`, Epic 5 certification, Epic 6 handoff, Epic 5 readiness contract, risk register, stop conditions, activation gate, delegation readiness, and subagent reliability plan.
+- Supersedes: `memory-implementation-2026-07-05-epic6-focus-autonomous-delegation-infrastructure` in part, by replacing controlled/future-gated-only treatment with aggressive gated implementation tracks for Epic 6.
+- Superseded by: None.
+- Scope notes: No runtime subagent invocation, autonomous SDLC loop, MCP use, external API call, remote service use, vector DB, embedding generation, remote retrieval, secret access, secret broker implementation, multi-repository write, workflow modification, deployment, production/native release execution, protected-branch merge, PR creation/update, push, or GitHub Release was performed. `bash scripts/diff-gate.sh` ran the normal web export path, which reported environment variable names but did not print or persist secret values.
+- Follow-ups: Create Phase 01 local certificate before any push/PR. Recommended next prompt is `MIP-E6-PHASE01-AGGRESSIVE-AUTONOMY-START-001`.
+
+## 2026-07-06: Epic 6 Phase 01 Guardrail Intake
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase01-guardrail-intake`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Completed Epic 6 Phase 01 guardrail intake from Epic 5 readiness, risk, stop-condition, activation, delegation, and subagent reliability artifacts.
+- Changed: Updated the Epic 6 aggressive autonomy start record to use the Phase 01 prompt, source intake, promoted capability table, hard boundaries, and immediate next implementation sequence.
+- Changed: Added `.ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md`.
+- Why it matters: Epic 6 is confirmed as an aggressive gated implementation epic, while Epic 5 controls remain active as authority gates rather than being loosened or ignored.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_aggressive_autonomy_start_record.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_guardrail_intake_from_epic5.md`.
+- Source evidence: `.ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic5_certification_report.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 752 files across 122 directories before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS before memory entry.
+- Review: Self-review against `MIP-E6-PHASE01-AGGRESSIVE-AUTONOMY-START-001`.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No MCP, vector DB, embeddings, remote retrieval, external API, remote service, secrets broker implementation, secret access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, runtime subagent invocation, recursive subagent execution, or workflow modification occurred.
+- Follow-ups: Phase 02 should implement the Autonomy Constitution and Authority Model; create Phase 01 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Phase 02 Autonomy Constitution And Authority Model
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase02-autonomy-constitution-authority-model`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Replaced the coarse Epic 6 authority ladder with explicit `L0` through `L12` authority levels covering observe/read, plan/recommend, local artifact write, local source/test/docs write, local validation execution, local autonomous SDLC loop, remote retrieval/API use, MCP tool use, secrets broker access, multi-repo write coordination, PR creation/update, deployment/release candidate automation, and production/native release execution.
+- Changed: Updated the Epic 6 Autonomy Constitution to define main agent, subagent, Developer agent, Creator agent, retrieval/external tool, secret, child-inheritance, approval, audit, and emergency stop authority.
+- Changed: Added bounded recursive delegation policy with max depth `2`, max total agents `12`, max child agents per parent `4`, max developer agents `4`, max creator agents `2`, max remote-tool-enabled agents `2`, and max secret-capable agents `0` by default.
+- Changed: Added stop and kill switch model covering fake approvals, emergency stop, authority escalation/downgrade, and disable paths for loops, subagents, connectors, MCP, retrieval/vector memory, secrets broker, multi-repo writes, PR automation, and release automation.
+- Why it matters: Epic 6 can now proceed aggressively through gated autonomy levels without silently enabling dangerous capabilities.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_stop_and_kill_switch_model.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 754 files across 122 directories before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS before memory entry.
+- Review: Self-review against `MIP-E6-PHASE02-AUTONOMY-CONSTITUTION-001`.
+- Supersedes: Earlier coarse `L0-L7` authority model in `epic6_authority_levels.md`.
+- Superseded by: None.
+- Scope notes: No runtime execution, MCP use, external API call, remote service use, embeddings, vector DB, remote retrieval, secret access, secrets broker implementation, private/production data access, deployment, release, publication, merge, GitHub Release, PR creation/update, multi-repo write, recursive subagent execution, or workflow modification occurred.
+- Follow-ups: Run Checker Gate A after Phases 03 and 04; recommended next prompt is `MIP-E6-PHASE03-BROAD-SUBAGENT-EXECUTION-LAYER-001`.
+
+## 2026-07-06: Epic 6 Phase 03 Broad Subagent Execution Layer
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase03-broad-subagent-execution-layer`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Epic 6 Broad Subagent Execution Layer architecture defining main-agent task intake, complexity/risk/domain analysis, authority checks, registry lookup, subagent selection, task-specific subagent creation, delegation budget checks, execution/audit planning, output merge, and final review.
+- Changed: Added Epic 6 subagent registry, dynamic capability map, lifecycle model, audit log schema documentation, delegation budget manager, and output merge model.
+- Changed: Added schema-only local scaffolds for registry entries, audit logs, and delegation requests under `.ai/brain/agent_harness/subagents/`.
+- Changed: Updated `docs/epics/epic-6/PHASES.md` so Phase 03 lists the concrete artifacts, validation profile, current phase, and publication-certificate boundary.
+- Why it matters: Epic 6 now has a concrete broad subagent execution-layer contract for main-agent-selected subagents, main-agent-created task-specific subagents, and bounded child subagent requests without activating uncontrolled runtime autonomy.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_lifecycle.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_audit_log_schema.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_delegation_budget_manager.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_output_merge_model.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/registry.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/audit_log.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/delegation_request.schema.json`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node -e "..."` JSON parse check for the three new schema files: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings after memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 764 files across 122 directories after memory entry.
+- Validation: `git diff --check`: PASS after memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS after memory entry, including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-PHASE03-BROAD-SUBAGENT-EXECUTION-LAYER-001`, Phase 02 authority model, recursive delegation policy, stop and kill switch model, existing subagent harness contracts, and Epic 5 delegation reliability handoff.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No runtime subagent invocation, automatic invocation, uncontrolled autonomous execution, MCP use, external API call, remote service use, embeddings, vector DB, remote retrieval, secret access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, workflow modification, worktree orchestration, or unbounded recursive subagent creation occurred.
+- Follow-ups: Run Checker Gate A after Phase 04 Developer/Creator agent planning; create Phase 03 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Phase 04 Developer And Creator Agents v1
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase04-developer-creator-agents-v1`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Developer Agents v1 as first-class Epic 6 proposal-first capabilities for code reasoning, implementation plans, patch proposals, test proposals, docs update proposals, validation requests, and reviewer subagent requests.
+- Changed: Added Creator Agents v1 as first-class Epic 6 proposal-first capabilities for task-specific subagent specs, prompt templates, output contracts, review checklists, brain update proposals, and specialized child-agent requests.
+- Changed: Defined the initial developer/creator-capable agent set: Developer Agent, Refactor Agent, Test Agent, QA Agent, Architecture Agent, Docs Agent, Creator Agent, Prompt/Brain Design Agent, Governance Agent, and Release Readiness Agent.
+- Changed: Added Developer/Creator output contracts, permissions, gated behavior model, audit packet requirements, and schema-only local scaffolds for developer agent profiles, creator agent profiles, and agent output contracts.
+- Changed: Updated `docs/epics/epic-6/PHASES.md` so Phase 04 lists concrete artifacts, validation profile, current phase, and publication-certificate boundary.
+- Why it matters: Epic 6 now has first-class Developer and Creator agent definitions without granting unrestricted code-writing power or activating dangerous behaviors.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_developer_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_creator_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_developer_creator_agent_permissions.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_audit_packet.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/developer_agent.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/creator_agent.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/subagents/agent_output_contract.schema.json`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node -e "..."` JSON parse check for the three new schema files: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings after memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 772 files across 122 directories after memory entry.
+- Validation: `git diff --check`: PASS after memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS after memory entry, including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-PHASE04-DEVELOPER-CREATOR-AGENTS-V1-001`, Phase 02 authority model, recursive delegation policy, Phase 03 execution layer, registry, dynamic capability map, lifecycle model, budget manager, and output merge model.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No unrestricted code writes, runtime subagent invocation, automatic invocation, MCP use, external API call, remote service use, embeddings, vector DB, remote retrieval, secret access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, CI/CD workflow modification, worktree orchestration, test deletion/weakening, or unbounded recursive subagent creation occurred.
+- Follow-ups: Run Checker Gate A for Phases 02-04; create Phase 04 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Phase 05 Knowledge Update Loop v1
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase05-knowledge-update-loop-v1`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Epic 6 Knowledge Update Loop v1 for controlled local learning from project artifacts, agent outputs, validation results, handoffs, design decisions, implementation outcomes, and review findings.
+- Changed: Added memory write policy, knowledge review queue, knowledge conflict resolution, knowledge rollback policy, and Brain Update Agent v1.
+- Changed: Added schema-only local scaffolds for knowledge update packets, knowledge review queue items, and Brain Update Agent profiles.
+- Changed: Updated `docs/epics/epic-6/PHASES.md` so Phase 05 lists concrete artifacts, validation profile, current phase, and Checker Gate A warning status.
+- Why it matters: Epic 6 now has a controlled self-improvement loop that separates durable memory from temporary context, requires evidence-linked updates, routes conflicts to review, excludes secrets/private/production data, prevents silent governance weakening, and makes knowledge updates auditable and reversible.
+- Source evidence: `.ai/brain/knowledge/epic6_knowledge_update_loop.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_memory_write_policy.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_knowledge_review_queue.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_knowledge_conflict_resolution.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_knowledge_rollback_policy.md`.
+- Source evidence: `.ai/brain/knowledge/epic6_brain_update_agent_v1.md`.
+- Source evidence: `.ai/brain/knowledge/knowledge_update.schema.json`.
+- Source evidence: `.ai/brain/knowledge/knowledge_review_queue.schema.json`.
+- Source evidence: `.ai/brain/knowledge/brain_update_agent.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_checker_gate_a_autonomy_subagent_authority_report.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node -e "..."` JSON parse check for the three new schema files: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings after memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 782 files across 122 directories after memory entry.
+- Validation: `git diff --check`: PASS after memory entry.
+- Validation: `bash scripts/diff-gate.sh`: PASS after memory entry, including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-PHASE05-KNOWLEDGE-UPDATE-LOOP-001`, Checker Gate A, memory integrity model, memory update checklist, source-of-truth map, authority model, Developer/Creator agent controls, and Epic 5 stop conditions.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No embeddings, vector DB, remote retrieval, MCP, external API call, remote service use, secret ingestion, secret access, private/production data storage, silent governance weakening, stop-condition weakening, deployment, release, publication, merge, GitHub Release, PR behavior, workflow modification, runtime subagent invocation, background learning, or autonomous memory runner was introduced.
+- Follow-ups: Run Checker Gate B after Phases 05-08; create Phase 05 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Phase 06 Embeddings, Vector DB, And Retrieval Memory
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase06-embeddings-vector-db-retrieval-memory`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Epic 6 embeddings strategy to promote embeddings into a gated retrieval-memory implementation track while keeping Phase 06 provider-neutral and non-executing.
+- Changed: Added vector DB strategy covering local JSON/SQLite prototype options, local vector DB posture, remote vector DB gating, provider-neutral adapter boundaries, retention, deletion, and re-indexing requirements.
+- Changed: Added retrieval policy defining query contracts, result contracts, ranking, internal citation, agent use rules, forbidden retrieval behavior, and governance precedence.
+- Changed: Added indexing scope, vector security model, retrieval audit log model, stale knowledge policy, and retrieval poisoning safeguards.
+- Changed: Added schema-only local scaffolds for vector records, retrieval queries, retrieval results, retrieval audit log events, and indexing scope decisions.
+- Changed: Updated `docs/epics/epic-6/PHASES.md` so Phase 06 lists concrete artifacts, validation profile, current phase, and the boundary that indexing policy is not activation approval.
+- Why it matters: Epic 6 now has a controlled retrieval-memory policy layer that promotes embeddings, vector DB, and retrieval memory into gated scope while excluding secrets/private/production data by default and requiring source traceability, audit, deletion, re-indexing, stale detection, and governance precedence.
+- Source evidence: `.ai/brain/retrieval/epic6_embeddings_strategy.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_vector_db_strategy.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_retrieval_policy.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_indexing_scope.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_vector_security_model.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_retrieval_audit_log_model.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_stale_knowledge_policy.md`.
+- Source evidence: `.ai/brain/retrieval/epic6_retrieval_poisoning_safeguards.md`.
+- Source evidence: `.ai/brain/retrieval/vector_record.schema.json`.
+- Source evidence: `.ai/brain/retrieval/retrieval_query.schema.json`.
+- Source evidence: `.ai/brain/retrieval/retrieval_result.schema.json`.
+- Source evidence: `.ai/brain/retrieval/retrieval_audit_log.schema.json`.
+- Source evidence: `.ai/brain/retrieval/indexing_scope.schema.json`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node -e "..."` JSON parse check for the five new retrieval schema files: PASS before memory entry.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 795 files across 123 directories before memory entry.
+- Validation: `git diff --check`: PASS before memory entry.
+- Validation: `node -e "..."` JSON parse check for the five new retrieval schema files: PASS after EOF formatting cleanup.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings after memory entry.
+- Validation: `npm run brain:index`: PASS, indexed 795 files across 123 directories after memory entry.
+- Validation: `git diff --check`: PASS after memory entry.
+- Validation: `bash scripts/diff-gate.sh`: initial run failed on untracked-file hygiene for extra EOF blank lines in new retrieval files; after mechanical EOF cleanup, rerun PASS including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-PHASE06-EMBEDDINGS-VECTOR-RETRIEVAL-001`, Checker Gate A, Phase 05 knowledge-loop controls, Epic 6 authority levels, and Epic 5 stop/risk boundaries.
+- Supersedes: Epic 5 treatment of embeddings, vector DB, and remote retrieval as forbidden-only deferred capabilities for this branch's active Epic 6 planning context.
+- Superseded by: None.
+- Scope notes: No embedding model call, vectorization job, vector DB creation, live retrieval, remote retrieval, MCP use, external API call, remote service use, secret access, private/production data access, source indexing, background scanner, scheduled process, deployment, release, publication, merge, GitHub Release, PR behavior, workflow modification, or runtime subagent invocation occurred.
+- Follow-ups: Run Checker Gate B after Phases 05-08; create Phase 06 local certificate before any push/PR publication; require named approval and Checker review before any indexing, retrieval query, local vector DB, remote vector DB, or retrieval-backed agent use.
+
+## 2026-07-06: Epic 6 Phase 10 Autonomous SDLC Loop v1
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase10-autonomous-sdlc-loop-v1`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Autonomous SDLC Loop v1 as a bounded `L5` local loop model that connects intake, classification, authority checks, context gathering, subagent planning, implementation planning, gated local writes, validation, bounded repair, docs/test updates, knowledge update proposals, risk review, Checker review, review packets, PR preparation packets, and release readiness packets.
+- Changed: Added Plan-Build-Test-Review loop model, gated CI Repair Loop design, gated PR Automation Policy, SDLC loop audit packet model, review packet model, PR preparation packet, release readiness packet, and SDLC loop stop conditions.
+- Changed: Added schema-only local scaffolds for SDLC loop runs, audit packets, review packets, PR preparation packets, and release readiness packets.
+- Changed: Updated `docs/epics/epic-6/PHASES.md` so Phase 10 lists concrete artifacts, validation profile, current phase, and warning status.
+- Changed: Refreshed Phase 10 after Phase 07 MCP/API and Phase 09 multi-repo artifacts were added, so the SDLC loop now treats those as present gated integration points while preserving Checker Gate B and Phase 08 Secrets Broker as activation blockers.
+- Changed: Tightened schema-only packet scaffolds so SDLC audit, review, PR preparation, and release readiness records include agents used, child agents, retrieval use, knowledge update decisions, risks, blockers, rollback, required reviewers, and non-authorization fields.
+- Why it matters: Epic 6 now has a governed autonomous SDLC loop contract that can guide future local plan/build/test/review automation without granting automatic PR, release, deployment, MCP/API, secrets, or multi-repo authority.
+- Source evidence: `.ai/brain/sdlc/epic6_autonomous_sdlc_loop_v1.md`.
+- Source evidence: `.ai/brain/sdlc/epic6_plan_build_test_review_loop.md`.
+- Source evidence: `.ai/brain/sdlc/epic6_ci_repair_loop_design.md`.
+- Source evidence: `.ai/brain/sdlc/epic6_pr_automation_policy.md`.
+- Source evidence: `.ai/brain/sdlc/epic6_sdlc_loop_audit_packet.md`.
+- Source evidence: `.ai/brain/sdlc/epic6_review_packet_model.md`.
+- Source evidence: `.ai/brain/sdlc/epic6_pr_preparation_packet.md`.
+- Source evidence: `.ai/brain/sdlc/epic6_release_readiness_packet.md`.
+- Source evidence: `.ai/brain/sdlc/epic6_sdlc_loop_stop_conditions.md`.
+- Source evidence: `.ai/brain/sdlc/sdlc_loop_run.schema.json`.
+- Source evidence: `.ai/brain/sdlc/sdlc_audit_packet.schema.json`.
+- Source evidence: `.ai/brain/sdlc/review_packet.schema.json`.
+- Source evidence: `.ai/brain/sdlc/pr_preparation_packet.schema.json`.
+- Source evidence: `.ai/brain/sdlc/release_readiness_packet.schema.json`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node -e "..."` JSON parse check for the five new SDLC schema files: PASS before and after EOF formatting cleanup.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before final index refresh.
+- Validation: `npm run brain:index`: PASS, indexed 809 files across 124 directories.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: initial run failed on untracked-file hygiene for extra EOF blank lines in new SDLC files; after mechanical EOF cleanup, rerun PASS including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-PHASE10-AUTONOMOUS-SDLC-LOOP-V1-001`, authority model, stop/kill switch model, subagent execution layer, Developer/Creator agent controls, knowledge update loop, retrieval policy, Phase 07 MCP/API gateway, and Phase 09 multi-repo enterprise workflow artifacts.
+- Supersedes: None.
+- Superseded by: None.
+- Scope notes: No autonomous runner, scheduled/background behavior, production/native release execution, deployment, merge, GitHub Release, automatic PR behavior, secret access, MCP/API/remote service use, uncontrolled multi-repo write, unbounded recursive subagent behavior, test weakening, hidden validation failure, or governance weakening was introduced.
+- Follow-ups: After Phase 08 and Checker Gate B exist, create named capability-lane approval records and scoped broker grants before any remote-assisted, secret-capable, connector-backed, retrieval-backed, multi-repo, PR/update, deployment, or release use; create Phase 10 local certificate before any push/PR publication.
+
+## 2026-07-06: Epic 6 Supplemental D2P Subagent Reasoning Policy Patch
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-subagent-reasoning-policy`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added mandatory Discovery-to-Plan Subagent Reasoning policy requiring the Codex main agent to assess subagent need during every Discover to Plan transition, even when the user does not explicitly request subagents.
+- Changed: Added explicit assessment outputs: `no-subagents-needed`, `subagents-recommended`, `subagents-required`, `task-specific-subagent-creation-recommended`, `child-subagents-allowed`, and `delegation-blocked-by-authority`.
+- Changed: Updated the Epic 6 Autonomy Constitution, Subagent Execution Layer, and Dynamic Capability Map with additive cross-references to the mandatory D2P assessment.
+- Why it matters: Future plans must include an auditable subagent need decision before finalization while preserving authority-gated invocation and bounded task-specific/child subagent behavior.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_autonomy_constitution.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Source evidence: `.ai/brain/planning/MIP_E6_PLANNING_AUTONOMOUS_AI_BRAIN_EXPANSION.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_developer_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_creator_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/epic5_dynamic_subagent_delegation_readiness.md`.
+- Source evidence: `.ai/brain/agent_harness/orchestration/epic5_stop_conditions.md`.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before final memory evidence patch.
+- Validation: `git diff --check`: PASS.
+- Validation: `rg -n "no-subagents-needed|delegation-blocked-by-authority|Discovery-to-Plan|Subagent Need Assessment" ...`: PASS, required policy terms present in new policy and additive cross-references.
+- Validation: `npm run brain:index`: PASS, indexed 810 files across 124 directories.
+- Validation: `bash scripts/diff-gate.sh`: PASS including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-SUPP-D2P-BRAIN-POLICY-PATCH-001`, Epic 6 authority model, recursive delegation policy, subagent registry, dynamic capability map, Developer/Creator controls, Epic 5 delegation readiness, and Epic 5 stop conditions.
+- Supersedes: Prior implicit behavior where subagent reasoning could be omitted unless the user asked for subagents.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, unbounded recursive subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, or remote retrieval occurred.
+- Follow-ups: Create the Discovery Intake Classification Model so the mandatory D2P assessment has a structured classification output contract.
+
+## 2026-07-06: Epic 6 Supplemental D2P Discovery Intake Classification Model
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-discovery-intake-classification-model`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Discovery Intake Classification Model requiring every Discover to Plan transition to classify task type, complexity, risk, affected domains, required expertise, file scope, repo scope, uncertainty, validation needs, security sensitivity, release/deployment relevance, cross-functional impact, and independent review need.
+- Changed: Added Discovery Classification Output Contract defining required auditable fields, allowed task types, validation needs, subagent decisions, and failure cases.
+- Changed: Added schema-only scaffold `discovery_classification.schema.json` for lightweight classification packets.
+- Why it matters: The mandatory D2P Subagent Need Assessment now has a structured classifier and output contract, so subagent reasoning can be triggered without explicit user instruction while invocation remains authority-gated.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/discovery_classification.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Validation: `node -e "..."` JSON parse check for `discovery_classification.schema.json`: PASS.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before final memory evidence patch.
+- Validation: `git diff --check`: PASS.
+- Validation: `rg -n "task type|task complexity|risk level|uncertainty|subagent_assessment_triggered|subagents-recommended|delegation-blocked-by-authority" ...`: PASS, required classification terms present.
+- Validation: `npm run brain:index`: PASS, indexed 813 files across 124 directories.
+- Validation: `bash scripts/diff-gate.sh`: PASS including typecheck, lint, test, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `MIP-E6-SUPP-D2P-DISCOVERY-INTAKE-CLASSIFICATION-001`, mandatory D2P subagent reasoning policy, Epic 6 authority model, subagent registry, dynamic capability map, Developer/Creator controls, and agent output contracts.
+- Supersedes: Unstructured D2P assessment output after the policy patch.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, or remote retrieval occurred.
+- Follow-ups: Use this classifier in future D2P planning prompts and, when needed, create task-specific subagent proposals only through the authority-gated Subagent Factory path.
+
+## 2026-07-06: Epic 6 Supplemental D2P Subagent Need Assessment Matrix
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-subagent-need-assessment-matrix`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Subagent Need Assessment Matrix that turns Discovery Intake Classification into a mandatory pre-plan delegation assessment with statuses `not-needed`, `optional`, `recommended`, `required`, `blocked-by-authority`, `blocked-by-missing-registry-capability`, and `blocked-by-risk`.
+- Changed: Added the Subagent Need Assessment Output Contract with required auditable fields for triggers, candidate/required/rejected/blocked subagents, child subagent consideration, confidence score, authority blockers, registry gaps, risk blockers, stop checks, and final decision.
+- Changed: Added the Subagent Trigger To Agent Map covering architecture, code change, risk/security, tests/validation, documentation, prompt/brain/process, knowledge update, release/deployment, multi-repo, and MCP/API/secrets triggers.
+- Changed: Added schema-only local scaffolds for subagent need assessment packets and trigger maps.
+- Why it matters: Future Discover to Plan work now has a concrete matrix for deciding when subagents are unnecessary, optional, recommended, required, or blocked, while preserving authority-gated invocation and preventing uncontrolled runtime delegation.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_trigger_to_agent_map.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/subagent_need_assessment.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/subagent_trigger_map.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_developer_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_creator_agents_v1.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md`.
+- Validation: `node -e "..."` JSON parse check for `subagent_need_assessment.schema.json` and `subagent_trigger_map.schema.json`: PASS.
+- Validation: `rg -n ... epic6_subagent_need_assessment_matrix.md epic6_subagent_need_assessment_output_contract.md`: PASS, required statuses, recommendation triggers, required-subagent triggers, no-subagent conditions, and output fields present.
+- Validation: `rg -n ... epic6_subagent_trigger_to_agent_map.md`: PASS, required trigger-to-agent mappings present.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before full diff gate.
+- Validation: `npm run brain:index`: PASS, indexed 818 files across 124 directories before full diff gate.
+- Validation: `git diff --check`: PASS before full diff gate.
+- Validation: `bash scripts/diff-gate.sh`: initial run failed only on untracked-file EOF blank-line hygiene in the five new assessment files; after mechanical EOF normalization, rerun PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `MIP-E6-SUPP-D2P-SUBAGENT-NEED-ASSESSMENT-001`, mandatory D2P subagent reasoning policy, Discovery Intake Classification Model, Epic 6 authority model, recursive delegation policy, subagent registry, dynamic capability map, Developer/Creator controls, and agent output contracts.
+- Supersedes: Unscored, unmatrixed D2P subagent need decisions after the classification model.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, child subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, remote retrieval, workflow modification, or multi-repo write occurred.
+- Follow-ups: Use this matrix in future D2P planning prompts and run the next Checker gate to audit the complete D2P classifier, assessment matrix, output contract, and trigger mapping.
+
+## 2026-07-06: Epic 6 Supplemental D2P Delegation Decision Record
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-delegation-decision-record`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Delegation Decision Record model requiring every Plan produced after Discovery to include an explicit, justified, authority-aware delegation decision.
+- Changed: Added the Plan-Stage Delegation Section that every Plan must include before implementation steps, including task ID, classification, subagent need status, invocation mode, selected/rejected candidates, authority, child allowance, stop checks, audit reference, and reviewer requirement.
+- Changed: Added the Delegation Decision Record Template and schema-only local scaffolds for delegation decision records and Plan delegation sections.
+- Why it matters: Future Discover to Plan workflows now have an auditable bridge from classification and subagent need assessment into the actual Plan, including explicit `no subagents needed` decisions and explicit authority blockers when delegation is recommended but blocked.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_plan_stage_delegation_section.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record_template.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/delegation_decision_record.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/plan_delegation_section.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_classification_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_output_contract.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_trigger_to_agent_map.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_audit_log_schema.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md`.
+- Validation: `node -e "..."` JSON parse check for `delegation_decision_record.schema.json` and `plan_delegation_section.schema.json`: PASS before full diff gate.
+- Validation: `rg -n ... epic6_delegation_decision_record.md delegation_decision_record.schema.json`: PASS, required record fields present.
+- Validation: `rg -n ... epic6_delegation_decision_record.md epic6_plan_stage_delegation_section.md epic6_delegation_decision_record_template.md`: PASS, invocation modes, explicit no-subagent behavior, blocked-by-authority handling, and Plan-stage requirement present.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before full diff gate.
+- Validation: `npm run brain:index`: PASS, indexed 823 files across 124 directories before full diff gate.
+- Validation: `git diff --check`: PASS before full diff gate.
+- Validation: `bash scripts/diff-gate.sh`: initial run failed only on untracked-file EOF blank-line hygiene in the three new markdown files; after mechanical EOF normalization, rerun PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `MIP-E6-SUPP-D2P-DELEGATION-DECISION-RECORD-001`, D2P subagent reasoning policy, Discovery Intake Classification Model, Subagent Need Assessment Matrix, authority levels, subagent audit schema, and agent output contracts.
+- Supersedes: Plans that could carry a classification or assessment without an explicit Plan-stage delegation decision section.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, child subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, remote retrieval, workflow modification, or multi-repo write occurred.
+- Follow-ups: Run a D2P Checker gate over the reasoning policy, classification model, assessment matrix, delegation decision record, and Plan-stage section before relying on the bundle for higher-authority automation.
+
+## 2026-07-06: Epic 6 Supplemental D2P Main-Agent Runtime Behavior
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-supp-d2p-main-agent-runtime-behavior`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Codex main-agent Discover to Plan behavior expectations requiring automatic subagent reasoning without explicit user subagent instructions.
+- Changed: Added the Discover to Plan Delegation Flow with the required sequence: receive task, enter Discover, classify task, perform Subagent Need Assessment, check authority, check registry/capability map, check budget, decide invocation mode, create Delegation Decision Record, and enter Plan with delegation section.
+- Changed: Added main-agent delegation decision rules for assessment statuses, authority handling, registry/capability fit, budget handling, Governance/Risk review, Developer/Creator use, dangerous capability stops, audit behavior, and stop behavior.
+- Changed: Added schema-only local scaffolds for Discover to Plan delegation flow and main-agent delegation decision rules.
+- Why it matters: Future Plans must now follow a clear main-agent behavior contract that reasons about subagents automatically, creates/includes a Delegation Decision Record before Plan finalization, and uses authority to determine recommendation versus invocation.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_main_agent_discover_to_plan_behavior.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discover_to_plan_delegation_flow.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_main_agent_delegation_decision_rules.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/discover_to_plan_flow.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/main_agent_delegation_decision_rules.schema.json`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_to_plan_subagent_reasoning_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_discovery_intake_classification_model.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_subagent_need_assessment_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_delegation_decision_record.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_plan_stage_delegation_section.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_authority_levels.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_recursive_delegation_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_execution_layer.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_registry.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_dynamic_capability_map.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_delegation_budget_manager.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_subagent_output_merge_model.md`.
+- Source evidence: `.ai/brain/agent_harness/subagents/epic6_agent_output_contracts.md`.
+- Validation: `node -e "..."` JSON parse check for `discover_to_plan_flow.schema.json` and `main_agent_delegation_decision_rules.schema.json`: PASS before full diff gate.
+- Validation: `rg -n ... epic6_main_agent_discover_to_plan_behavior.md epic6_discover_to_plan_delegation_flow.md epic6_main_agent_delegation_decision_rules.md`: PASS, required sequence, behavior by status, authority handling, task-specific handling, child handling, Governance/Risk handling, dangerous capability stops, audit behavior, and stop behavior present.
+- Validation: `npm run brain:health`: PASS, 0 errors and 0 warnings before full diff gate.
+- Validation: `npm run brain:index`: PASS, indexed 828 files across 124 directories before full diff gate.
+- Validation: `git diff --check`: PASS before full diff gate.
+- Validation: `bash scripts/diff-gate.sh`: initial run failed only on untracked-file EOF blank-line hygiene in four new files; after mechanical EOF normalization, rerun PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `MIP-E6-SUPP-D2P-MAIN-AGENT-RUNTIME-BEHAVIOR-001`, D2P subagent reasoning policy, Discovery Intake Classification Model, Subagent Need Assessment Matrix, Delegation Decision Record, Plan-stage delegation section, authority levels, recursive delegation policy, subagent execution layer, registry, capability map, budget manager, output merge model, and agent output contracts.
+- Supersedes: D2P behavior being implied only through separate classifier, assessment, decision-record, and Plan-section artifacts.
+- Superseded by: None.
+- Scope notes: No uncontrolled runtime behavior, actual subagent invocation, child subagent creation, secrets access, private/production data access, deployment, release, publication, merge, GitHub Release, automatic PR behavior, MCP, external API, remote service, embeddings, vector DB, remote retrieval, workflow modification, or multi-repo write occurred.
+- Follow-ups: Run the recommended D2P Checker gate over the reasoning policy, classification model, assessment matrix, decision record, Plan-stage section, and main-agent behavior artifacts.
+
+## 2026-07-06: Epic 6 Project-Wide Autonomous Subagent Workflow Activation
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-project-wide-autonomy-activation`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Project-Wide Autonomy Activation Profile that makes Epic 6 D2P classification, subagent assessment, Delegation Decision Records, Plan-stage delegation sections, and governed subagent selection the default for non-trivial AI Brain, product, release, and SDLC work.
+- Changed: Added the Capability Lane Approval Profile, Capability Stop Condition Matrix, and Capability Audit Packets so MCP, external APIs, databases, retrieval, embeddings/vector DB, secrets broker, multi-repo, PR/update, deployment, and release behavior can be used when needed through named restricted lanes instead of blanket prohibition.
+- Changed: Extended the Delegation Decision Record schema, template, Plan-stage delegation section, and main-agent behavior docs with required `capability_lanes` decisions.
+- Changed: Added local validators and npm scripts: `brain:d2p:validate`, `brain:autonomy:preflight`, `brain:subagents:check`, and `brain:capabilities:check`.
+- Changed: Added `scripts/codex-autonomy-loop.sh` and routed the legacy `scripts/codex-loop.sh` through it so future local loops start with D2P and capability-lane validation.
+- Changed: Added bounded Codex subagent profiles for risk governance, code review, docs, knowledge update, Developer Agent, Creator Agent, CI triage, connector operation, and database operation.
+- Changed: Updated `AGENTS.md`, the Codex adapter, build-loop subagent policy, relevant skills, `.codex/README.md`, and Epic 6 phase tracking to reflect project-wide autonomy and restricted capability lanes.
+- Why it matters: Autonomous subagent workflow is now an enforceable project-wide operating model rather than only planning text. High-risk capabilities are available through explicit lane approvals, audit packets, and stop conditions.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_project_wide_autonomy_activation_profile.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_capability_lane_approval_profile.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_capability_stop_condition_matrix.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/epic6_capability_audit_packets.md`.
+- Source evidence: `.ai/brain/agent_harness/autonomy/delegation_decision_record.schema.json`.
+- Source evidence: `scripts/validate-d2p-delegation-record.mjs`.
+- Source evidence: `scripts/check-autonomy-activation-profile.mjs`.
+- Source evidence: `scripts/check-subagent-authority-boundaries.mjs`.
+- Source evidence: `scripts/check-capability-lane-approval.mjs`.
+- Source evidence: `scripts/codex-autonomy-loop.sh`.
+- Source evidence: `.codex/agents/risk_governance.toml`.
+- Source evidence: `.codex/agents/connector_operator.toml`.
+- Source evidence: `.codex/agents/db_operator.toml`.
+- Validation: `npm run brain:d2p:validate`: PASS.
+- Validation: `npm run brain:autonomy:preflight`: PASS.
+- Validation: `npm run brain:subagents:check`: PASS.
+- Validation: `npm run brain:capabilities:check`: PASS.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings before full diff gate.
+- Validation: `npm run brain:index`: PASS, indexed 847 files across 124 directories before full diff gate.
+- Validation: `git diff --check`: PASS before full diff gate.
+- Review: Self-review against the revised project-wide autonomy activation plan, Epic 6 authority levels, recursive delegation policy, D2P behavior docs, subagent registry, capability map, and build-loop policy.
+- Supersedes: D2P and subagent routing being advisory-only for project-wide work.
+- Superseded by: None.
+- Scope notes: This change activates local policy, validators, and a governed local loop wrapper. It does not create PRs, deploy, release, publish, merge, create GitHub Releases, bypass branch protection, read secrets, access production/private data, or use MCP/API/DB/retrieval by itself.
+- Follow-ups: Run a dedicated autonomy Checker gate and create named capability-lane approval records before first real MCP/API/DB/retrieval/secrets/multi-repo/PR/deployment/release use.
+
+## 2026-07-06: Epic 6 Phase 07 MCP Gateway and External API Layer
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase07-mcp-api-gateway`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Epic 6 MCP Gateway model, External API Gateway model, Remote Service Policy, Tool Permission Manifest, MCP Authorization Model, Connector Registry, Tool Call Audit Log Model, and Remote Result Validation Policy under `.ai/brain/integrations/`.
+- Changed: Added schema-only scaffolds for connectors, MCP servers, tool permissions, and tool-call audit events.
+- Changed: Added `scripts/check-mcp-api-gateway.mjs` and `npm run brain:integrations:check` for local Phase 07 contract validation.
+- Changed: Updated Epic 6 phase tracking to mark Phase 07 `complete-local` while preserving blockers for actual named connector approvals, live external-service use, secrets, PR behavior, deployment, and release execution.
+- Why it matters: MCP, external APIs, remote services, and remote retrieval/tooling are now promoted into gated in-scope implementation tracks with connector registry, tool permissions, token isolation, child-agent non-inheritance, dangerous tool approval, audit logs, rollback, and remote result validation.
+- Source evidence: `.ai/brain/integrations/epic6_mcp_gateway.md`.
+- Source evidence: `.ai/brain/integrations/epic6_external_api_gateway.md`.
+- Source evidence: `.ai/brain/integrations/epic6_remote_service_policy.md`.
+- Source evidence: `.ai/brain/integrations/epic6_tool_permission_manifest.md`.
+- Source evidence: `.ai/brain/integrations/epic6_mcp_authorization_model.md`.
+- Source evidence: `.ai/brain/integrations/epic6_connector_registry.md`.
+- Source evidence: `.ai/brain/integrations/epic6_tool_call_audit_log_model.md`.
+- Source evidence: `.ai/brain/integrations/epic6_remote_result_validation_policy.md`.
+- Source evidence: `.ai/brain/integrations/connector.schema.json`.
+- Source evidence: `.ai/brain/integrations/mcp_server.schema.json`.
+- Source evidence: `.ai/brain/integrations/tool_permission.schema.json`.
+- Source evidence: `.ai/brain/integrations/tool_call_audit.schema.json`.
+- Source evidence: `scripts/check-mcp-api-gateway.mjs`.
+- Validation: `npm run brain:integrations:check`: PASS before full diff gate.
+- Review: Self-review against `MIP-E6-PHASE07-MCP-API-GATEWAY-001`, Epic 6 authority levels, recursive delegation policy, retrieval policy, vector security model, retrieval audit model, Epic 5 stop conditions, and the project-wide capability-lane activation profile.
+- Supersedes: MCP/API/remote service scope being represented only by generic capability-lane policy and future placeholders.
+- Superseded by: None.
+- Scope notes: No live external service was connected, no MCP tool was called, no API request was made, no secrets were accessed, no raw token passthrough was introduced, no remote retrieval was performed, no PR/deployment/release behavior occurred, and no GitHub Release was created.
+- Follow-ups: Run Checker Gate B over knowledge, retrieval, MCP/API, remote service, and secrets broker controls after Phase 08 is complete; create named connector approval records before any live connector use.
+
+## 2026-07-06: Epic 6 Local MCP And DB Scaffold
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-local-mcp-db-scaffold`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added a concrete local MCP server scaffold at `.ai/brain/integrations/mcp/local-ai-brain-mcp-server.mjs` with read-only tools `ai_brain_integration_status` and `ai_brain_validate_integrations`.
+- Changed: Added a local JSON-backed DB scaffold at `.ai/brain/integrations/db/local-ai-brain-db.json` plus a read-only CLI at `.ai/brain/integrations/db/local-ai-brain-db.mjs`.
+- Changed: Added local MCP and DB connector manifests and local tool permission bindings under `.ai/brain/integrations/manifests/`.
+- Changed: Added disabled Codex MCP config entry `mcp_servers.local_ai_brain` and npm checks `brain:mcp:scaffold:check` and `brain:db:scaffold:check`.
+- Changed: Extended the integration validator to require the local scaffold files, manifests, and disabled MCP config.
+- Why it matters: Phase 07 now has runnable local MCP and DB scaffolds for validation and future connector approval rehearsal without using live external services, secrets, remote DBs, or network access.
+- Source evidence: `.ai/brain/integrations/mcp/local-ai-brain-mcp-server.mjs`.
+- Source evidence: `.ai/brain/integrations/db/local-ai-brain-db.mjs`.
+- Source evidence: `.ai/brain/integrations/db/local-ai-brain-db.json`.
+- Source evidence: `.ai/brain/integrations/manifests/local-ai-brain-mcp-connector.json`.
+- Source evidence: `.ai/brain/integrations/manifests/local-ai-brain-db-connector.json`.
+- Source evidence: `.ai/brain/integrations/manifests/local-ai-brain-tool-permissions.json`.
+- Source evidence: `.ai/brain/integrations/epic6_local_mcp_db_scaffold.md`.
+- Source evidence: `.codex/config.toml`.
+- Validation: `npm run brain:mcp:scaffold:check`: PASS before full diff gate.
+- Validation: `npm run brain:db:scaffold:check`: PASS before full diff gate.
+- Validation: `npm run brain:integrations:check`: PASS before full diff gate.
+- Review: Self-review against Epic 6 Phase 07 gateway policy, capability-lane approval profile, no-token-passthrough rule, and DB connector stop conditions.
+- Supersedes: Phase 07 having only policy and schema scaffolds for MCP and DB connectors.
+- Superseded by: None.
+- Scope notes: The MCP scaffold is disabled by default, local-only, and secret-free. The DB scaffold is read-only through its CLI and stores empty governance/audit arrays only. No live MCP client use, external API call, remote service call, remote DB connection, DB write, secret access, PR behavior, deployment, release, or GitHub Release occurred.
+- Follow-ups: Create named MCP and DB capability-lane approval records before enabling live MCP client use or DB writes.
+
+## 2026-07-06: Epic 6 Phase 09 Multi-Repo Enterprise Workflow Infrastructure
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase09-multi-repo-enterprise-workflow`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added `.ai/brain/enterprise/` with Phase 09 multi-repo orchestration, workspace map, cross-repo dependency, enterprise workflow, organization policy, repository registry, cross-repo audit log, and multi-repo stop-condition models.
+- Changed: Added schema-only scaffolds for repository registry entries, workspace map entries, enterprise workflow events, and cross-repo audit log events.
+- Why it matters: Multi-repo scale infrastructure and enterprise workflow infrastructure are now promoted into gated local AI Brain governance scope while cross-repo writes, remote repo access, connector use, secrets, PR updates, CI/CD changes, deployment, and release execution remain blocked without matching authority and approval.
+- Source evidence: `.ai/brain/enterprise/epic6_multi_repo_orchestration.md`.
+- Source evidence: `.ai/brain/enterprise/epic6_workspace_map.md`.
+- Source evidence: `.ai/brain/enterprise/epic6_cross_repo_dependency_model.md`.
+- Source evidence: `.ai/brain/enterprise/epic6_enterprise_workflow_infra.md`.
+- Source evidence: `.ai/brain/enterprise/epic6_org_policy_model.md`.
+- Source evidence: `.ai/brain/enterprise/epic6_repo_registry.md`.
+- Source evidence: `.ai/brain/enterprise/epic6_cross_repo_audit_log_model.md`.
+- Source evidence: `.ai/brain/enterprise/epic6_multi_repo_stop_conditions.md`.
+- Source evidence: `.ai/brain/enterprise/repo_registry.schema.json`.
+- Source evidence: `.ai/brain/enterprise/workspace_map.schema.json`.
+- Source evidence: `.ai/brain/enterprise/workflow_event.schema.json`.
+- Source evidence: `.ai/brain/enterprise/cross_repo_audit_log.schema.json`.
+- Validation: enterprise schema parse command: PASS before final diff gate.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings before final diff gate.
+- Validation: `npm run brain:index`: PASS, indexed 878 files across 129 directories before final diff gate.
+- Validation: `git diff --check`: PASS before final diff gate.
+- Review: Self-review against `MIP-E6-PHASE09-MULTI-REPO-ENTERPRISE-WORKFLOW-001`, Epic 6 authority levels, autonomy constitution, recursive delegation policy, external API gateway, remote service policy, connector registry, and Epic 5 stop conditions.
+- Supersedes: Multi-repo and enterprise workflow infrastructure being only a deferred Track H item in Epic 6 planning.
+- Superseded by: None.
+- Scope notes: Final status was `PHASE 09 MULTI-REPO ENTERPRISE WORKFLOW READY WITH WARNINGS` at implementation time because Checker Gate B and the Phase 08 secrets broker/scope files were missing at the requested paths. No cross-repo writes, remote repository access, MCP/API/DB/retrieval use, secret access, PR updates, CI/CD workflow changes, deployment, release, merge, publication, or GitHub Release creation occurred.
+- Follow-ups: After Phase 08 and Checker Gate B are present, create named capability-lane approval records and scoped broker grants before any connector, secret-capable, remote-repo, multi-repo write, PR/update, deployment, or release behavior is activated.
+
+## 2026-07-06: Epic 6 Phase 08 Secrets Broker, Checker Gate B, and GitHub Release Direction
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-phase08-checker-b-release-direction`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added the Phase 08 Secrets Access Broker governance contract and secret scope policy under `.ai/brain/security/`.
+- Changed: Added Checker Gate B for retrieval, MCP/API, remote service, database, and secrets controls with final status `CHECKER GATE B PASSED WITH WARNINGS`.
+- Changed: Added the local GitHub Release Direction Report that maps the eventual release path while explicitly blocking PR, merge, workflow dispatch, deployment, tag creation, GitHub Release creation, secret use, MCP/API use, and multi-repo writes.
+- Changed: Updated Phase 10 SDLC loop references and Epic 6 phase tracking so they no longer treat Phase 08 and Checker Gate B as missing, while preserving blockers for live capability activation without named approvals and scoped broker grants.
+- Why it matters: Epic 6 can now reference Phase 08 and Checker Gate B as local governance scaffolding, but live retrieval/MCP/API/database/secrets behavior and release publication remain blocked by capability-lane approval, broker-grant, certification, and release gates.
+- Source evidence: `.ai/brain/security/epic6_secrets_access_broker.md`.
+- Source evidence: `.ai/brain/security/epic6_secret_scope_policy.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_checker_gate_b_retrieval_mcp_api_secrets_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/epic6_github_release_direction_report.md`.
+- Source evidence: `.ai/brain/sdlc/epic6_autonomous_sdlc_loop_v1.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: Enterprise schema parse check: PASS.
+- Validation: `npm run brain:mcp:scaffold:check`: PASS.
+- Validation: `npm run brain:db:scaffold:check`: PASS.
+- Validation: `npm run brain:integrations:check`: PASS.
+- Validation: `npm run brain:capabilities:check`: PASS.
+- Validation: `npm run brain:index`: PASS, indexed 882 files across 130 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS including diff hygiene, staged diff hygiene, untracked-file hygiene, typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against the active goal, Epic 6 authority levels, capability-lane approval profile, Phase 07 MCP/API controls, Phase 09 enterprise controls, Phase 10 SDLC loop, and release policy.
+- Supersedes: Phase 09 and Phase 10 follow-ups that treated Phase 08 and Checker Gate B as missing files.
+- Superseded by: None.
+- Scope notes: No branch push, PR creation/update, merge, deployment, workflow dispatch, tag creation, GitHub Release creation, secret access, `.env.local` read, live MCP/API use, remote service use, database write, retrieval query, embedding/vector DB action, multi-repo write, or app runtime behavior change occurred.
+- Follow-ups: Create named capability-lane approvals and scoped broker grants before live capability use; complete phase certificates and release readiness gates before any PR publication, merge, final certification, deployment, or GitHub Release path is executed.
+
+## 2026-07-06: Epic 6 Release Path Local Completion Evidence
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-release-path-local-completion-evidence`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Added Phase 11 deployment and production/native release readiness evidence with explicit blockers for deployment, native release, workflow dispatch, and GitHub Release execution.
+- Changed: Added Checker Gate C for Phase 09 multi-repo, Phase 10 SDLC, and Phase 11 deployment/release readiness.
+- Changed: Added Phase 12 red-team hardening and Checker Gate D abuse-case validation.
+- Changed: Added Phase 13 final certification handoff and the final local Checker certification report.
+- Changed: Updated the Epic 6 workspace to move from Phase 01 draft language to local certification-prep state, with release notes, rollback, acceptance, phase status, and final release blockers aligned.
+- Why it matters: Epic 6 now has local evidence for every expected phase and checker gate, making the next legitimate release-path step local phase certification rather than direct GitHub Release creation.
+- Source evidence: `.ai/brain/release_orchestrator/validation/epic6_phase11_deployment_release_readiness_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_checker_gate_c_multi_repo_sdlc_deployment_release_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_phase12_autonomy_hardening_red_team_report.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_checker_gate_d_red_team_abuse_case_validation_report.md`.
+- Source evidence: `.ai/brain/release_orchestrator/validation/epic6_phase13_final_certification_handoff.md`.
+- Source evidence: `.ai/brain/agent_harness/validation/epic6_final_checker_certification_report.md`.
+- Source evidence: `docs/epics/epic-6/EPIC.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Source evidence: `docs/epics/epic-6/ACCEPTANCE.md`.
+- Source evidence: `docs/epics/epic-6/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-6/ROLLBACK.md`.
+- Validation: `npm run brain:index`: PASS, indexed 889 files across 130 directories.
+- Validation: `git diff --check`: PASS.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `bash scripts/diff-gate.sh`: PASS including diff hygiene, staged diff hygiene, untracked-file hygiene, typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, Release Orchestrator gates, Phase 11-13 rows in `PHASES.md`, and the active user objective to proceed toward actual GitHub Release.
+- Supersedes: Phase 01-only Epic 6 workspace release notes and draft state.
+- Superseded by: None.
+- Scope notes: No branch push, PR creation/update, merge, deployment, workflow dispatch, tag creation, GitHub Release creation, secret access, `.env.local` read, live MCP/API use, remote service use, database write, retrieval query, embedding/vector DB action, multi-repo write, or app runtime behavior change occurred.
+- Follow-ups: Run validation, commit local completion evidence, create phase certificates for the exact release-path `HEAD`, publish the certified branch, open PR, wait for remote gates, merge, run final certification, store final certificate, then run the GitHub Release workflow only after policy gates pass.
+
+## 2026-07-06: Paid OpenAI Codex PR Review Removed
+
+- Memory ID: `memory-implementation-2026-07-06-paid-codex-pr-review-removed`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Removed the standalone paid OpenAI Codex PR review workflow from normal pull request execution.
+- Changed: Reworked `.github/workflows/epic-pr-review.yml` so the required `epic_pr_codex_gate` check no longer calls OpenAI or requires `OPENAI_API_KEY`; it now requires CI plus deterministic phase certificate validation for `epic/*` PRs.
+- Changed: Updated GitHub setup, epic branch policy, SDLC flow memory, Operations domain maps, Epic 6 release notes, and rollback notes to reflect that normal PR checks are no-cost and deterministic.
+- Why it matters: PR checks no longer consume OpenAI API quota for Codex review while preserving CI, phase certificate evidence, branch protection, and required human review as merge gates.
+- Source evidence: `.github/workflows/epic-pr-review.yml`.
+- Source evidence: `docs/epic-branch-policy.md`.
+- Source evidence: `docs/GITHUB_SETUP.md`.
+- Source evidence: `.ai/brain/domains/operations/index.md`.
+- Source evidence: `docs/epics/epic-6/RELEASE_NOTES.md`.
+- Source evidence: `docs/epics/epic-6/ROLLBACK.md`.
+- Validation: `ruby -e 'require "yaml"; ...'`: PASS for workflow YAML parse.
+- Validation: Operations JSON parse checks: PASS.
+- Validation: `git diff --check`: PASS.
+- Validation: `npm run lint:workflows`: PASS through pinned node-actionlint fallback.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `npm run brain:index`: PASS, indexed 906 files across 130 directories.
+- Validation: `bash scripts/diff-gate.sh`: PASS including diff hygiene, staged diff hygiene, untracked-file hygiene, typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks. Web export printed the `OPENAI_API_KEY` environment variable name but not its value.
+- Review: Self-review against `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, Operations source maps, and the user request to remove costly OpenAI Codex PR review.
+- Supersedes: Remote OpenAI Codex PR review as a required normal PR gate.
+- Superseded by: None.
+- Scope notes: No app runtime behavior changed. No merge, deployment, workflow dispatch, tag creation, GitHub Release creation, secret access, `.env.local` read, MCP/API use, database write, retrieval query, embedding/vector DB action, or multi-repo write occurred.
+- Follow-ups: If final certification cost also needs removal, replace the OpenAI-backed final certification workflow with a deterministic/human certification workflow in a separately reviewed release-policy change.
+
+## 2026-07-06: Epic 6 RAL-4/RAL-6 Blocker Alignment
+
+- Memory ID: `memory-implementation-2026-07-06-epic6-ral4-ral6-blocker-alignment`.
+- Status: `active`.
+- Created: 2026-07-06.
+- Last reviewed: 2026-07-06.
+- Review after: 2026-08-06.
+- Changed: Updated `scripts/check-ral4-merge-eligibility.mjs` so merge-eligibility evidence is derived from the requested epic workspace instead of hardcoded Epic 4 branch/profile paths.
+- Changed: Updated `scripts/check-ral6-deployment-readiness.mjs` so deployment-readiness evidence uses the requested epic metadata and Epic-specific RAL-6 profile/inventory paths.
+- Changed: Added Epic 6 RAL-4 and RAL-6 activation profiles plus an Epic 6 RAL-6 environment inventory that preserves dry-run/readiness boundaries and keeps merge/deployment/release execution forbidden.
+- Changed: Updated the Epic 6 workspace to reflect PR #23 readiness, deterministic remote PR checks, RAL-4 dry-run eligibility, and true RAL-6 deployment blockers.
+- Why it matters: Epic 6 no longer reports false Epic 4 branch/profile blockers during release-readiness dry runs, while real blockers for final certification, GitHub Release, deployment providers, hosted smoke checks, monitoring, incident response, native release, secrets, and release approvals remain explicit.
+- Source evidence: `scripts/check-ral4-merge-eligibility.mjs`.
+- Source evidence: `scripts/check-ral6-deployment-readiness.mjs`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic6_ral4_merge_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic6_ral6_deployment_autonomy_profile.md`.
+- Source evidence: `.ai/brain/release_orchestrator/activation/epic6_ral6_environment_inventory.md`.
+- Source evidence: `docs/epics/epic-6/EPIC.md`.
+- Source evidence: `docs/epics/epic-6/PHASES.md`.
+- Validation: `node --check scripts/check-ral4-merge-eligibility.mjs`: PASS.
+- Validation: `node --check scripts/check-ral6-deployment-readiness.mjs`: PASS.
+- Validation: `npm run release:preflight -- --epic epic-6 --json`: PASS with expected warnings for uncommitted worktree and absent post-merge final certificate.
+- Validation: `npm run release:merge-eligibility -- --epic epic-6 --pr 23 --json`: PASS command, `merge_eligible: true` in dry-run, zero blockers, merge execution still forbidden.
+- Validation: `npm run release:deployment-readiness -- --epic epic-6 --json`: PASS command, `deployment_ready: false` with true blockers preserved for final certificate, GitHub Release, deployment provider/workflow, hosted smoke checks, monitoring, incident response, and native release path.
+- Validation: `npm run brain:index`: PASS, indexed 924 files across 132 directories.
+- Validation: `npm run brain:health`: PASS with 0 errors and 0 warnings.
+- Validation: `npm run brain:capabilities:check`: PASS.
+- Validation: `git diff --check`: PASS.
+- Validation: `bash scripts/diff-gate.sh`: PASS including typecheck, lint, 28 tests, web export, web export smoke, and static accessibility smoke checks.
+- Review: Self-review against `docs/epic-branch-policy.md`, release-readiness skill guidance, Epic 6 capability-lane approval profile, RAL-4/RAL-6 stop conditions, and the active objective to finish deployment only as far as approved gates allow.
+- Supersedes: Epic 6 release-readiness dry runs that incorrectly expected `epic/epic-4-agent-harness` and Epic 4 RAL profiles.
+- Superseded by: None.
+- Scope notes: No merge, deployment, workflow dispatch, final certification workflow run, tag creation, GitHub Release creation, provider mutation, secret access, `.env.local` read, MCP/API use, database write, retrieval query, embedding/vector DB action, or app runtime behavior change occurred.
+- Follow-ups: Refresh phase certificates after the source commit, push the certified PR update, then complete human review/merge/final-certification/deployment-provider work only after explicit approval and required gates.
+
 ## 2026-07-06: MVP UI foundation
 
 - Memory ID: `memory-implementation-2026-07-06-mvp-ui-foundation`.

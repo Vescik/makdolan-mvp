@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/enterprise/workflow_event.schema.json",
+  "title": "Epic 6 Enterprise Workflow Event",
+  "description": "Schema-only scaffold for enterprise workflow events. This schema does not activate workflow automation or authorize PR, deployment, release, remote, or secret-capable actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "created_at",
+    "workflow_id",
+    "task_id",
+    "state_from",
+    "state_to",
+    "actor_id",
+    "authority_level",
+    "repository_ids",
+    "capability_lanes",
+    "data_classification",
+    "network_posture",
+    "secrets_posture",
+    "stop_conditions_checked",
+    "stop_conditions_triggered",
+    "audit_log_path",
+    "rollback_disable_path",
+    "outcome"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "workflow_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "state_from": {
+      "type": "string",
+      "enum": ["intake", "triage", "planning", "active-autonomous-work", "human-review", "checker-review", "ready-for-pr", "ready-for-release-candidate", "blocked", "rolled-back", "completed"]
+    },
+    "state_to": {
+      "type": "string",
+      "enum": ["intake", "triage", "planning", "active-autonomous-work", "human-review", "checker-review", "ready-for-pr", "ready-for-release-candidate", "blocked", "rolled-back", "completed"]
+    },
+    "actor_id": { "type": "string", "minLength": 1 },
+    "authority_level": { "type": "string", "pattern": "^L(0|1|2|3|4|5|6|7|8|9|10|11|12)(-.+)?$" },
+    "approval_id": { "type": "string" },
+    "repository_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "affected_paths": { "type": "array", "items": { "type": "string" } },
+    "capability_lanes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "data_classification": {
+      "type": "string",
+      "enum": ["public-local", "project-internal", "sensitive-project", "private", "production", "secret-bearing"]
+    },
+    "network_posture": { "type": "string", "enum": ["none", "read-only-approved", "write-approved", "production-approved", "disabled"] },
+    "secrets_posture": { "type": "string", "enum": ["none", "broker-required", "broker-approved", "blocked"] },
+    "validation_evidence": { "type": "array", "items": { "type": "string" } },
+    "review_evidence": { "type": "array", "items": { "type": "string" } },
+    "stop_conditions_checked": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "stop_conditions_triggered": { "type": "array", "items": { "type": "string" } },
+    "audit_log_path": { "type": "string", "minLength": 1 },
+    "rollback_disable_path": { "type": "string", "minLength": 1 },
+    "outcome": { "type": "string", "minLength": 1 }
+  }
+}

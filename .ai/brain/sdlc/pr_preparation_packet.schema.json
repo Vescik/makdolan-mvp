@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/sdlc/pr_preparation_packet.schema.json",
+  "title": "Epic 6 PR Preparation Packet",
+  "description": "Schema-only scaffold for PR preparation packets. This schema does not authorize branch push, PR creation, PR update, merge, deployment, release, or GitHub Release creation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packet_id", "epic_id", "phase", "branch", "head_sha", "changed_files", "validation_results", "phase_certificate_status", "publication_blockers", "pr_title_draft", "pr_body_draft", "required_reviewers", "rollback_plan", "non_authorization"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "packet_id": { "type": "string", "minLength": 3 },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "phase": { "type": "string", "minLength": 1 },
+    "branch": { "type": "string", "minLength": 1 },
+    "head_sha": { "type": "string", "minLength": 7 },
+    "changed_files": { "type": "array", "items": { "type": "string" } },
+    "validation_results": { "type": "array", "items": { "type": "string" } },
+    "phase_certificate_status": { "type": "string", "minLength": 1 },
+    "publication_blockers": { "type": "array", "items": { "type": "string" } },
+    "pr_title_draft": { "type": "string", "minLength": 1 },
+    "pr_body_draft": { "type": "string", "minLength": 1 },
+    "required_reviewers": { "type": "array", "items": { "type": "string" } },
+    "rollback_plan": { "type": "string", "minLength": 1 },
+    "non_authorization": { "type": "boolean", "const": true }
+  }
+}

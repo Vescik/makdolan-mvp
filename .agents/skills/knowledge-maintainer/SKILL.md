@@ -13,3 +13,4 @@ Update only stable knowledge:
 - `AGENTS.md` only for durable workflow rules or repeated mistakes.
 
 Do not dump chat transcripts into knowledge files. Summarize facts.
+Do not ingest or persist secrets, private/production data, raw remote payloads, or unapproved retrieval output.

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/retrieval/epic6-retrieval-query.schema.json",
+  "title": "Epic 6 Retrieval Query",
+  "description": "Schema-only scaffold for future retrieval query contracts. It does not implement a retriever or authorize live retrieval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "query_id",
+    "requesting_agent_id",
+    "task_id",
+    "purpose",
+    "authority_level",
+    "allowed_source_types",
+    "allowed_source_paths",
+    "forbidden_source_patterns",
+    "sensitivity_ceiling",
+    "max_results",
+    "freshness_requirement",
+    "conflict_handling_mode",
+    "audit_id"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "query_id": { "type": "string", "minLength": 3 },
+    "requesting_agent_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "authority_level": { "type": "string", "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$" },
+    "allowed_source_types": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "allowed_source_paths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "forbidden_source_patterns": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sensitivity_ceiling": {
+      "type": "string",
+      "enum": ["public-project-knowledge", "internal-project-knowledge", "sensitive-project-knowledge"]
+    },
+    "max_results": { "type": "integer", "minimum": 1, "maximum": 50 },
+    "freshness_requirement": {
+      "type": "string",
+      "enum": ["current-only", "current-or-review-due-with-warning", "historical-with-review"]
+    },
+    "conflict_handling_mode": {
+      "type": "string",
+      "enum": ["withhold-conflicts", "return-with-warning", "route-to-review"]
+    },
+    "audit_id": { "type": "string", "minLength": 1 }
+  }
+}

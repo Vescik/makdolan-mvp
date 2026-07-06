@@ -44,6 +44,16 @@ If `AGENTS.md` and AI Brain docs appear to conflict, use `../governance/source-o
 | Permissions | Treat sandbox mode and approval policy as runtime constraints. Never escalate destructive, release, credential, automation, or networked work without explicit user approval. |
 | Hooks | Treat `.codex/hooks.json` as adapter-level automation. Hooks remain subject to `../loop-harness/automation-policy.md` and `../governance/security-preflight.md`. |
 | Handoff | Use `../templates/agent-handoff-packet-template.md` before pausing or transferring a Codex task. |
+| Project-wide autonomy | Use `../agent_harness/autonomy/epic6_project_wide_autonomy_activation_profile.md` as the default D2P and subagent-routing posture. |
+| Capability lanes | Use `../agent_harness/autonomy/epic6_capability_lane_approval_profile.md` and `../agent_harness/autonomy/epic6_capability_stop_condition_matrix.md` before MCP, API, DB, retrieval, secrets, multi-repo, PR, deployment, or release capability use. |
+
+## Epic 6 D2P Requirement
+
+For every non-trivial Codex Discover to Plan transition, include the Epic 6 delegation decision before implementation steps. The decision must cover classification, subagent need status, selected/rejected subagents, capability lanes, authority level, invocation mode, child subagent allowance, audit path, stop conditions, and reviewer requirement.
+
+If no subagents are needed, state that explicitly and justify it. If a capability lane is needed but missing approval, set the capability to blocked or deferred and narrow the plan.
+
+MCP, external APIs, databases, retrieval, embeddings/vector DB, secrets, multi-repo writes, PR updates, deployment, and release actions are usable only through approved capability lanes. Direct secrets access, production/private data exposure, unapproved release execution, and branch-protection bypass remain stop conditions.
 
 ## Codex Safety Notes
 

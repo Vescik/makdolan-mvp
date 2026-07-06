@@ -8,22 +8,44 @@
     {
       "id": "OPS-ENV-001",
       "name": "Local developer environment",
-      "type": ["local", "development"],
+      "type": [
+        "local",
+        "development"
+      ],
       "status": "active",
       "purpose": "Run the Expo React Native app locally across web and optional native targets.",
       "owner": "Local developer",
       "url_or_access_method": "Local machine; Expo dev server through npm scripts.",
       "runtime": "Node.js 24 or compatible current LTS; npm; Expo",
-      "commands": ["npm install", "npm run web", "npm run ios", "npm run android", "npm run start"],
+      "commands": [
+        "npm install",
+        "npm run web",
+        "npm run ios",
+        "npm run android",
+        "npm run start"
+      ],
       "deployment_trigger": "Manual npm command",
-      "configuration_source": ["README.md", "package.json", "app.json"],
+      "configuration_source": [
+        "README.md",
+        "package.json",
+        "app.json"
+      ],
       "secrets_source": "Local .env files are repository-ignored; no runtime secret is documented as required for the local MVP.",
       "database_storage_dependencies": "Local mock/seed data only; no database configured.",
-      "external_integrations": ["npm", "Expo toolchain"],
+      "external_integrations": [
+        "npm",
+        "Expo toolchain"
+      ],
       "monitoring": "Command output only; no runtime monitor configured.",
       "logging": "Console/terminal output only.",
       "access_rules": "Local machine access; no shared environment access rules documented.",
-      "source": ["README.md", "package.json", "app.json", ".ai/brain/governance/security-preflight.md", ".gitignore"],
+      "source": [
+        "README.md",
+        "package.json",
+        "app.json",
+        ".ai/brain/governance/security-preflight.md",
+        ".gitignore"
+      ],
       "confidence": "High",
       "freshness": "Current",
       "open_questions": []
@@ -31,22 +53,50 @@
     {
       "id": "OPS-ENV-002",
       "name": "Local validation/test environment",
-      "type": ["test"],
+      "type": [
+        "test"
+      ],
       "status": "active",
       "purpose": "Run typecheck, tests, lint, web export, AI Brain index, AI Brain health, and full diff gate.",
       "owner": "Local developer; Quality lead",
       "url_or_access_method": "Local shell",
       "runtime": "Node.js/npm shell environment",
-      "commands": ["npm run typecheck", "npm test", "npm run lint", "npm run build:web", "npm run brain:index", "npm run brain:health", "bash scripts/diff-gate.sh", "bash scripts/verify-local.sh"],
+      "commands": [
+        "npm run typecheck",
+        "npm test",
+        "npm run lint",
+        "npm run build:web",
+        "npm run brain:index",
+        "npm run brain:health",
+        "bash scripts/diff-gate.sh",
+        "bash scripts/verify-local.sh"
+      ],
       "deployment_trigger": "Manual validation commands",
-      "configuration_source": ["package.json", "scripts/diff-gate.sh", "scripts/verify-local.sh", ".ai/brain/governance/validation-profiles.md"],
+      "configuration_source": [
+        "package.json",
+        "scripts/diff-gate.sh",
+        "scripts/verify-local.sh",
+        ".ai/brain/governance/validation-profiles.md"
+      ],
       "secrets_source": "No validation secret required by package scripts; brain:health must not read .env.local.",
       "database_storage_dependencies": "Test fixtures and source files only; no database configured.",
-      "external_integrations": ["TypeScript", "ESLint", "Vitest", "Expo export", "AI Brain scripts"],
+      "external_integrations": [
+        "TypeScript",
+        "ESLint",
+        "Vitest",
+        "Expo export",
+        "AI Brain scripts"
+      ],
       "monitoring": "Command output only.",
       "logging": "Command output and generated health/index output.",
       "access_rules": "Local machine access; no shared environment access rules documented.",
-      "source": ["package.json", "scripts/diff-gate.sh", "scripts/verify-local.sh", ".ai/brain/governance/validation-profiles.md", ".ai/brain/governance/health-checks.md"],
+      "source": [
+        "package.json",
+        "scripts/diff-gate.sh",
+        "scripts/verify-local.sh",
+        ".ai/brain/governance/validation-profiles.md",
+        ".ai/brain/governance/health-checks.md"
+      ],
       "confidence": "High",
       "freshness": "Current",
       "open_questions": []
@@ -54,91 +104,154 @@
     {
       "id": "OPS-ENV-003",
       "name": "Local web export artifact",
-      "type": ["preview"],
+      "type": [
+        "preview"
+      ],
       "status": "active_local_artifact",
       "purpose": "Produce static Expo web export output for local verification.",
       "owner": "Local developer; Operations owner",
       "url_or_access_method": "Local dist/ output after npm run build:web; no hosted URL documented.",
       "runtime": "Expo Metro web export",
-      "commands": ["npm run build:web"],
+      "commands": [
+        "npm run build:web"
+      ],
       "deployment_trigger": "Manual command or CI workflow step",
-      "configuration_source": ["package.json", "AGENTS.md"],
+      "configuration_source": [
+        "package.json",
+        "AGENTS.md"
+      ],
       "secrets_source": "Build output may name .env.local and OPENAI_API_KEY without exposing values; no production secret source documented.",
       "database_storage_dependencies": "Static web export files; no database configured.",
-      "external_integrations": ["Expo Metro web export"],
+      "external_integrations": [
+        "Expo Metro web export"
+      ],
       "monitoring": "Build command output only.",
       "logging": "Build command output.",
       "access_rules": "Local filesystem access; no deployed preview access rules documented.",
-      "source": ["package.json", "AGENTS.md", "Validation evidence from OPS-001/OPS-002"],
+      "source": [
+        "package.json",
+        "AGENTS.md",
+        "Validation evidence from OPS-001/OPS-002"
+      ],
       "confidence": "High",
       "freshness": "Current",
-      "open_questions": ["OPS-Q010"]
+      "open_questions": [
+        "OPS-Q010"
+      ]
     },
     {
       "id": "OPS-ENV-004",
       "name": "GitHub Actions CI",
-      "type": ["CI"],
+      "type": [
+        "CI"
+      ],
       "status": "active",
       "purpose": "Verify pull requests and pushes to main.",
       "owner": "Repository owner; Quality lead",
       "url_or_access_method": "GitHub Actions workflow UI",
       "runtime": "ubuntu-latest; Node 24; npm ci",
-      "commands": ["npm ci", "npm run typecheck", "npm test", "npm run lint", "npm run build:web"],
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm test",
+        "npm run lint",
+        "npm run build:web"
+      ],
       "deployment_trigger": "pull_request; push to main",
-      "configuration_source": [".github/workflows/verify-mobile-web.yml"],
+      "configuration_source": [
+        ".github/workflows/verify-mobile-web.yml"
+      ],
       "secrets_source": "None for verify-mobile-web workflow.",
       "database_storage_dependencies": "Source checkout and npm dependency cache; no database configured.",
-      "external_integrations": ["GitHub Actions", "actions/checkout", "actions/setup-node", "npm registry during npm ci"],
+      "external_integrations": [
+        "GitHub Actions",
+        "actions/checkout",
+        "actions/setup-node",
+        "npm registry during npm ci"
+      ],
       "monitoring": "GitHub Actions job status.",
       "logging": "GitHub Actions logs.",
       "access_rules": "GitHub repository workflow permissions; branch protection state remains unproven locally.",
-      "source": [".github/workflows/verify-mobile-web.yml", "docs/GITHUB_SETUP.md", "docs/epic-branch-policy.md"],
+      "source": [
+        ".github/workflows/verify-mobile-web.yml",
+        "docs/GITHUB_SETUP.md",
+        "docs/epic-branch-policy.md"
+      ],
       "confidence": "High",
       "freshness": "Current",
-      "open_questions": ["OPS-Q006"]
+      "open_questions": [
+        "OPS-Q006"
+      ]
     },
     {
       "id": "OPS-ENV-005",
-      "name": "Epic PR Codex gate",
-      "type": ["CI"],
+      "name": "Epic PR gate",
+      "type": [
+        "CI"
+      ],
       "status": "active_for_epic_prs",
-      "purpose": "Run epic PR CI and remote Codex review for epic branches targeting main.",
+      "purpose": "Run epic PR CI and deterministic phase certificate validation for epic branches targeting main; required check name remains epic_pr_codex_gate.",
       "owner": "Repository owner; Operations owner",
       "url_or_access_method": "GitHub Actions workflow UI on qualifying PRs",
-      "runtime": "ubuntu-latest; Node 24; openai/codex-action@v1",
-      "commands": ["npm ci", "npm run typecheck", "npm run lint", "npm run test", "npm run build:web"],
+      "runtime": "ubuntu-latest; Node 24",
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm run lint",
+        "npm run test",
+        "npm run build:web",
+        "phase certificate validation"
+      ],
       "deployment_trigger": "pull_request targeting main when source branch starts with epic/",
-      "configuration_source": [".github/workflows/epic-pr-review.yml", "docs/epic-branch-policy.md"],
-      "secrets_source": "OPENAI_API_KEY repository secret.",
+      "configuration_source": [
+        ".github/workflows/epic-pr-review.yml",
+        "docs/epic-branch-policy.md"
+      ],
+      "secrets_source": "None for PR checks.",
       "database_storage_dependencies": "Source checkout and npm dependency cache; no database configured.",
-      "external_integrations": ["GitHub Actions", "OpenAI Codex Action", "npm registry during npm ci"],
-      "monitoring": "GitHub Actions job status and Codex review verdict output.",
-      "logging": "GitHub Actions logs and Codex JSON output artifact.",
+      "external_integrations": [
+        "GitHub Actions",
+        "npm registry during npm ci"
+      ],
+      "monitoring": "GitHub Actions job status and phase certificate validation output.",
+      "logging": "GitHub Actions logs and PR gate comment.",
       "access_rules": "GitHub workflow permissions; remote branch protection and required-check settings are not proven by local files.",
-      "source": [".github/workflows/epic-pr-review.yml", "docs/epic-branch-policy.md", "docs/GITHUB_SETUP.md"],
+      "source": [
+        ".github/workflows/epic-pr-review.yml",
+        "docs/epic-branch-policy.md",
+        "docs/GITHUB_SETUP.md"
+      ],
       "confidence": "High",
       "freshness": "Current",
-      "open_questions": ["OPS-Q006"]
+      "open_questions": [
+        "OPS-Q006"
+      ]
     },
     {
       "id": "OPS-ENV-006",
       "name": "General Codex PR review",
-      "type": ["CI"],
-      "status": "active_when_secret_exists",
-      "purpose": "Run general Codex PR review for pull requests.",
+      "type": [
+        "CI"
+      ],
+      "status": "removed",
+      "purpose": "Paid OpenAI Codex PR review workflow removed from normal PR execution.",
       "owner": "Repository owner; Operations owner",
-      "url_or_access_method": "GitHub Actions workflow UI on PRs",
-      "runtime": "ubuntu-latest; openai/codex-action@v1",
-      "commands": ["Codex PR review action"],
-      "deployment_trigger": "pull_request opened, synchronized, or reopened",
-      "configuration_source": [".github/workflows/codex-pr-review.yml"],
-      "secrets_source": "OPENAI_API_KEY repository secret; workflow skips review when absent.",
-      "database_storage_dependencies": "Source checkout only; no database configured.",
-      "external_integrations": ["GitHub Actions", "OpenAI Codex Action"],
-      "monitoring": "GitHub Actions job status.",
-      "logging": "GitHub Actions logs.",
+      "url_or_access_method": "Historical GitHub Actions workflow logs only.",
+      "runtime": "not applicable",
+      "commands": [],
+      "deployment_trigger": "not applicable",
+      "configuration_source": [
+        "standalone paid PR review workflow removed"
+      ],
+      "secrets_source": "None.",
+      "database_storage_dependencies": "None.",
+      "external_integrations": [],
+      "monitoring": "Historical GitHub Actions job status only.",
+      "logging": "Historical GitHub Actions logs.",
       "access_rules": "GitHub workflow permissions; no merge gate claim is made by this file.",
-      "source": [".github/workflows/codex-pr-review.yml"],
+      "source": [
+        "standalone paid PR review workflow removed"
+      ],
       "confidence": "High",
       "freshness": "Current",
       "open_questions": []
@@ -146,45 +259,84 @@
     {
       "id": "OPS-ENV-007",
       "name": "Codex nightly discovery",
-      "type": ["other", "scheduled_automation"],
+      "type": [
+        "other",
+        "scheduled_automation"
+      ],
       "status": "active_workflow_gated_by_secret",
       "purpose": "Run read-only architecture drift discovery on schedule or manual dispatch when enabled by secret.",
       "owner": "Operations owner; AI Brain maintainers",
       "url_or_access_method": "GitHub Actions workflow UI",
       "runtime": "ubuntu-latest; openai/codex-action@v1",
-      "commands": ["Read-only Codex architecture drift report"],
+      "commands": [
+        "Read-only Codex architecture drift report"
+      ],
       "deployment_trigger": "weekly cron and workflow_dispatch",
-      "configuration_source": [".github/workflows/codex-nightly-discovery.yml", ".codex/automations/README.md", ".ai/brain/governance/automation-activation-validation.md"],
+      "configuration_source": [
+        ".github/workflows/codex-nightly-discovery.yml",
+        ".codex/automations/README.md",
+        ".ai/brain/governance/automation-activation-validation.md"
+      ],
       "secrets_source": "OPENAI_API_KEY repository secret; workflow skips when absent.",
       "database_storage_dependencies": "Source checkout only; no database configured.",
-      "external_integrations": ["GitHub Actions", "OpenAI Codex Action"],
+      "external_integrations": [
+        "GitHub Actions",
+        "OpenAI Codex Action"
+      ],
       "monitoring": "GitHub Actions job status.",
       "logging": "GitHub Actions logs and read-only Codex report output.",
       "access_rules": "Workflow permissions are read-only; ownership/activation expectations remain TBD.",
-      "source": [".github/workflows/codex-nightly-discovery.yml", ".codex/automations/README.md", ".ai/brain/governance/automation-activation-validation.md"],
+      "source": [
+        ".github/workflows/codex-nightly-discovery.yml",
+        ".codex/automations/README.md",
+        ".ai/brain/governance/automation-activation-validation.md"
+      ],
       "confidence": "High",
       "freshness": "Current",
-      "open_questions": ["OPS-Q007"]
+      "open_questions": [
+        "OPS-Q007"
+      ]
     },
     {
       "id": "OPS-ENV-008",
       "name": "Final epic certification workflow",
-      "type": ["CI", "release_gate"],
+      "type": [
+        "CI",
+        "release_gate"
+      ],
       "status": "manual",
       "purpose": "Validate final epic readiness after merge to main.",
       "owner": "Operations owner; Makdolan maintainers",
       "url_or_access_method": "GitHub Actions workflow dispatch",
       "runtime": "ubuntu-latest; Node 24; openai/codex-action@v1",
-      "commands": ["npm ci", "npm run typecheck", "npm run lint", "npm run test", "npm run build:web", "Codex final epic certification"],
+      "commands": [
+        "npm ci",
+        "npm run typecheck",
+        "npm run lint",
+        "npm run test",
+        "npm run build:web",
+        "Codex final epic certification"
+      ],
       "deployment_trigger": "manual workflow_dispatch",
-      "configuration_source": [".github/workflows/final-epic-certification.yml", "docs/epic-branch-policy.md"],
+      "configuration_source": [
+        ".github/workflows/final-epic-certification.yml",
+        "docs/epic-branch-policy.md"
+      ],
       "secrets_source": "OPENAI_API_KEY repository secret.",
       "database_storage_dependencies": "Source checkout and epic certificate files; no database configured.",
-      "external_integrations": ["GitHub Actions", "OpenAI Codex Action", "npm registry during validation"],
+      "external_integrations": [
+        "GitHub Actions",
+        "OpenAI Codex Action",
+        "npm registry during validation"
+      ],
       "monitoring": "GitHub Actions job status and final certificate verdict.",
       "logging": "GitHub Actions logs and certificate JSON.",
       "access_rules": "Manual workflow dispatch; repository permissions read content only.",
-      "source": [".github/workflows/final-epic-certification.yml", "docs/epic-branch-policy.md", "docs/local-phase-certification.md"],
+      "source": [
+        ".github/workflows/final-epic-certification.yml",
+        "docs/epic-branch-policy.md",
+        "docs/local-phase-certification.md"
+      ],
       "confidence": "High",
       "freshness": "Current",
       "open_questions": []
@@ -192,22 +344,39 @@
     {
       "id": "OPS-ENV-009",
       "name": "GitHub Release workflow",
-      "type": ["other", "release"],
+      "type": [
+        "other",
+        "release"
+      ],
       "status": "manual_after_final_certification",
       "purpose": "Create tag and GitHub Release from main after final certificate validation.",
       "owner": "Operations owner; Repository owner",
       "url_or_access_method": "GitHub Actions workflow dispatch; GitHub Release page after success",
       "runtime": "ubuntu-latest; GitHub API through actions/github-script",
-      "commands": ["validate final certificate", "create tag", "create GitHub Release", "upload final certificate asset"],
+      "commands": [
+        "validate final certificate",
+        "create tag",
+        "create GitHub Release",
+        "upload final certificate asset"
+      ],
       "deployment_trigger": "manual workflow_dispatch",
-      "configuration_source": [".github/workflows/create-github-release.yml", "docs/epic-branch-policy.md"],
+      "configuration_source": [
+        ".github/workflows/create-github-release.yml",
+        "docs/epic-branch-policy.md"
+      ],
       "secrets_source": "GITHUB_TOKEN provided by GitHub Actions.",
       "database_storage_dependencies": "Source checkout and final certificate/release-note files; no application database configured.",
-      "external_integrations": ["GitHub Actions", "GitHub REST API"],
+      "external_integrations": [
+        "GitHub Actions",
+        "GitHub REST API"
+      ],
       "monitoring": "GitHub Actions job status and GitHub Release page.",
       "logging": "GitHub Actions logs and release asset upload result.",
       "access_rules": "Manual workflow dispatch; contents: write; releases only from main; refuses existing tags.",
-      "source": [".github/workflows/create-github-release.yml", "docs/epic-branch-policy.md"],
+      "source": [
+        ".github/workflows/create-github-release.yml",
+        "docs/epic-branch-policy.md"
+      ],
       "confidence": "High",
       "freshness": "Current",
       "open_questions": []
@@ -215,7 +384,9 @@
     {
       "id": "OPS-ENV-010",
       "name": "Remote development deployment",
-      "type": ["development"],
+      "type": [
+        "development"
+      ],
       "status": "missing",
       "purpose": "TBD",
       "owner": "TBD",
@@ -223,22 +394,32 @@
       "runtime": "TBD",
       "commands": [],
       "deployment_trigger": "TBD",
-      "configuration_source": ["No deployment config found"],
+      "configuration_source": [
+        "No deployment config found"
+      ],
       "secrets_source": "TBD",
       "database_storage_dependencies": "TBD",
-      "external_integrations": ["TBD"],
+      "external_integrations": [
+        "TBD"
+      ],
       "monitoring": "TBD",
       "logging": "TBD",
       "access_rules": "Missing",
-      "source": ["Repository inspection for hosting/deployment config"],
+      "source": [
+        "Repository inspection for hosting/deployment config"
+      ],
       "confidence": "High",
       "freshness": "Current",
-      "open_questions": ["OPS-Q011"]
+      "open_questions": [
+        "OPS-Q011"
+      ]
     },
     {
       "id": "OPS-ENV-011",
       "name": "Preview deployment",
-      "type": ["preview"],
+      "type": [
+        "preview"
+      ],
       "status": "missing",
       "purpose": "TBD",
       "owner": "TBD",
@@ -246,22 +427,32 @@
       "runtime": "TBD",
       "commands": [],
       "deployment_trigger": "TBD",
-      "configuration_source": ["No Vercel, Netlify, Render, EAS Update, or equivalent preview config found"],
+      "configuration_source": [
+        "No Vercel, Netlify, Render, EAS Update, or equivalent preview config found"
+      ],
       "secrets_source": "TBD",
       "database_storage_dependencies": "TBD",
-      "external_integrations": ["TBD"],
+      "external_integrations": [
+        "TBD"
+      ],
       "monitoring": "TBD",
       "logging": "TBD",
       "access_rules": "Missing",
-      "source": ["Repository inspection for hosting/deployment config"],
+      "source": [
+        "Repository inspection for hosting/deployment config"
+      ],
       "confidence": "High",
       "freshness": "Current",
-      "open_questions": ["OPS-Q010"]
+      "open_questions": [
+        "OPS-Q010"
+      ]
     },
     {
       "id": "OPS-ENV-012",
       "name": "Staging environment",
-      "type": ["staging"],
+      "type": [
+        "staging"
+      ],
       "status": "missing",
       "purpose": "TBD",
       "owner": "TBD",
@@ -269,22 +460,32 @@
       "runtime": "TBD",
       "commands": [],
       "deployment_trigger": "TBD",
-      "configuration_source": ["No staging config found"],
+      "configuration_source": [
+        "No staging config found"
+      ],
       "secrets_source": "TBD",
       "database_storage_dependencies": "TBD",
-      "external_integrations": ["TBD"],
+      "external_integrations": [
+        "TBD"
+      ],
       "monitoring": "TBD",
       "logging": "TBD",
       "access_rules": "Missing",
-      "source": ["Repository inspection for staging/deployment config"],
+      "source": [
+        "Repository inspection for staging/deployment config"
+      ],
       "confidence": "High",
       "freshness": "Current",
-      "open_questions": ["OPS-Q012"]
+      "open_questions": [
+        "OPS-Q012"
+      ]
     },
     {
       "id": "OPS-ENV-013",
       "name": "Production web hosting",
-      "type": ["production"],
+      "type": [
+        "production"
+      ],
       "status": "missing",
       "purpose": "TBD",
       "owner": "TBD",
@@ -292,22 +493,35 @@
       "runtime": "TBD",
       "commands": [],
       "deployment_trigger": "TBD",
-      "configuration_source": ["No production hosting config found"],
+      "configuration_source": [
+        "No production hosting config found"
+      ],
       "secrets_source": "TBD",
       "database_storage_dependencies": "TBD",
-      "external_integrations": ["TBD"],
+      "external_integrations": [
+        "TBD"
+      ],
       "monitoring": "Missing/TBD",
       "logging": "Missing/TBD",
       "access_rules": "Missing",
-      "source": ["Repository inspection for production hosting/deployment config"],
+      "source": [
+        "Repository inspection for production hosting/deployment config"
+      ],
       "confidence": "High",
       "freshness": "Current",
-      "open_questions": ["OPS-Q001", "OPS-Q004", "OPS-Q008"]
+      "open_questions": [
+        "OPS-Q001",
+        "OPS-Q004",
+        "OPS-Q008"
+      ]
     },
     {
       "id": "OPS-ENV-014",
       "name": "Native production release",
-      "type": ["production", "mobile_release"],
+      "type": [
+        "production",
+        "mobile_release"
+      ],
       "status": "missing",
       "purpose": "TBD",
       "owner": "TBD",
@@ -315,17 +529,28 @@
       "runtime": "TBD",
       "commands": [],
       "deployment_trigger": "TBD",
-      "configuration_source": ["Disabled iOS placeholder exists; no native ios/ or android/ project folder is present"],
+      "configuration_source": [
+        "Disabled iOS placeholder exists; no native ios/ or android/ project folder is present"
+      ],
       "secrets_source": "TBD",
       "database_storage_dependencies": "TBD",
-      "external_integrations": ["App stores/EAS/native tooling are TBD"],
+      "external_integrations": [
+        "App stores/EAS/native tooling are TBD"
+      ],
       "monitoring": "Missing/TBD",
       "logging": "Missing/TBD",
       "access_rules": "Missing",
-      "source": [".github/workflows/verify-mobile-web.yml", "AGENTS.md", "Repository inspection"],
+      "source": [
+        ".github/workflows/verify-mobile-web.yml",
+        "AGENTS.md",
+        "Repository inspection"
+      ],
       "confidence": "High",
       "freshness": "Current",
-      "open_questions": ["OPS-Q002", "OPS-Q008"]
+      "open_questions": [
+        "OPS-Q002",
+        "OPS-Q008"
+      ]
     }
   ],
   "undocumented_environment_report": [
@@ -368,25 +593,38 @@
   "environment_drift_report": [
     {
       "item": "README CI guidance aligns with verify-mobile-web workflow.",
-      "evidence": ["README.md", ".github/workflows/verify-mobile-web.yml"],
+      "evidence": [
+        "README.md",
+        ".github/workflows/verify-mobile-web.yml"
+      ],
       "risk": "Low if workflow stays aligned; future script/workflow changes could drift.",
       "status": "no_current_drift_found"
     },
     {
       "item": "Branch protection guidance may be stale relative to newer epic gates.",
-      "evidence": ["docs/GITHUB_SETUP.md", "docs/epic-branch-policy.md"],
+      "evidence": [
+        "docs/GITHUB_SETUP.md",
+        "docs/epic-branch-policy.md"
+      ],
       "risk": "Remote required-check configuration cannot be proven locally and may differ from current policy.",
       "status": "open_TBD"
     },
     {
       "item": "Web export exists without hosted preview or production deployment.",
-      "evidence": ["package.json", "Repository inspection"],
+      "evidence": [
+        "package.json",
+        "Repository inspection"
+      ],
       "risk": "Agents may overstate web deployment readiness from build success alone.",
       "status": "open_TBD"
     },
     {
       "item": "Local .env files are ignored, but no safe source documents required local runtime secret values for the MVP.",
-      "evidence": [".gitignore", "README.md", ".ai/brain/governance/security-preflight.md"],
+      "evidence": [
+        ".gitignore",
+        "README.md",
+        ".ai/brain/governance/security-preflight.md"
+      ],
       "risk": "Agents may infer local secret requirements from ignored local file patterns or local machine state.",
       "status": "open_TBD"
     }
@@ -395,31 +633,45 @@
     {
       "environment": "Local developer environment",
       "missing_access_detail": "Shared operator access rules are not applicable/documented; local machine ownership is assumed.",
-      "evidence": ["README.md", "package.json"],
+      "evidence": [
+        "README.md",
+        "package.json"
+      ],
       "severity": "Low"
     },
     {
       "environment": "GitHub Actions CI",
       "missing_access_detail": "Repository collaborator/branch protection settings are not proven locally.",
-      "evidence": ["docs/GITHUB_SETUP.md", "docs/epic-branch-policy.md"],
+      "evidence": [
+        "docs/GITHUB_SETUP.md",
+        "docs/epic-branch-policy.md"
+      ],
       "severity": "Medium"
     },
     {
       "environment": "Epic PR Codex gate",
       "missing_access_detail": "Required-check enforcement and repository secret access are not proven locally.",
-      "evidence": [".github/workflows/epic-pr-review.yml", "docs/epic-branch-policy.md"],
+      "evidence": [
+        ".github/workflows/epic-pr-review.yml",
+        "docs/epic-branch-policy.md"
+      ],
       "severity": "Medium"
     },
     {
       "environment": "Codex nightly discovery",
       "missing_access_detail": "Human owner and activation expectations need review despite workflow existing.",
-      "evidence": [".github/workflows/codex-nightly-discovery.yml", ".codex/automations/README.md"],
+      "evidence": [
+        ".github/workflows/codex-nightly-discovery.yml",
+        ".codex/automations/README.md"
+      ],
       "severity": "Medium"
     },
     {
       "environment": "Remote development, preview, staging, production web, native production release",
       "missing_access_detail": "Owner, access method, role model, secret access, deployment permissions, and rollback authority are missing.",
-      "evidence": ["Repository inspection"],
+      "evidence": [
+        "Repository inspection"
+      ],
       "severity": "High"
     }
   ],
@@ -433,10 +685,11 @@
     },
     {
       "secret_or_source": "OPENAI_API_KEY",
-      "environment": "Epic PR gate; general Codex PR review; Codex nightly discovery; final epic certification",
+      "environment": "Codex nightly discovery; final epic certification",
       "risk": "Remote Codex workflows require repository secret configuration; absence skips or fails depending on workflow.",
-      "current_handling": "Referenced by workflow YAML only; no value present.",
-      "recommendation": "Keep in GitHub repository/org secrets; never commit value."
+      "current_handling": "Remaining OpenAI-backed workflows reference the repository secret; normal PR checks do not.",
+      "recommendation": "Keep in GitHub repository/org secrets; never commit value.",
+      "mitigation": "Keep only as a repository/org secret if remaining OpenAI-backed workflows stay enabled; never commit the value."
     },
     {
       "secret_or_source": "GITHUB_TOKEN",

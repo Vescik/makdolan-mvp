@@ -6,6 +6,7 @@ description: Execute a planned change with focused code edits and matching tests
 Rules:
 
 - Follow the plan.
+- Preserve the accepted Delegation Decision boundaries, capability-lane approvals, authority level, stop conditions, and reviewer requirements.
 - Touch the minimum set of files.
 - Preserve naming/style conventions.
 - Add tests for changed behavior.

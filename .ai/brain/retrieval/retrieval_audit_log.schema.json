@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/retrieval/epic6-retrieval-audit-log.schema.json",
+  "title": "Epic 6 Retrieval Audit Log Event",
+  "description": "Schema-only scaffold for future retrieval audit events. Audit records must not contain raw secrets, private data, production data, or credentials.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_id",
+    "event_type",
+    "created_at",
+    "actor_id",
+    "authority_level",
+    "approval_id",
+    "source_paths",
+    "input_scope",
+    "output_refs",
+    "sensitivity_class",
+    "network_posture",
+    "secrets_posture",
+    "data_exposure_summary",
+    "allowlist_denylist_decision",
+    "stop_condition_result",
+    "review_requirement",
+    "rollback_disable_path",
+    "warnings",
+    "blockers"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "audit_id": { "type": "string", "minLength": 3 },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "indexing-scope-review",
+        "index-record-created",
+        "index-record-rejected",
+        "retrieval-query",
+        "retrieval-result-returned",
+        "retrieval-result-used",
+        "retrieval-conflict-detected",
+        "record-deleted",
+        "source-reindexed",
+        "retrieval-stop-condition"
+      ]
+    },
+    "created_at": { "type": "string", "minLength": 10 },
+    "actor_id": { "type": "string", "minLength": 1 },
+    "authority_level": { "type": "string", "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$" },
+    "approval_id": { "type": ["string", "null"] },
+    "source_paths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "input_scope": { "type": "string", "minLength": 1 },
+    "output_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sensitivity_class": {
+      "type": "string",
+      "enum": ["public-project-knowledge", "internal-project-knowledge", "sensitive-project-knowledge"]
+    },
+    "network_posture": { "type": "string", "enum": ["none", "local-only", "remote-approved"] },
+    "secrets_posture": { "type": "string", "enum": ["none", "broker-required", "broker-approved"] },
+    "data_exposure_summary": { "type": "string", "minLength": 1 },
+    "allowlist_denylist_decision": {
+      "type": "string",
+      "enum": ["allowed", "denied", "review-required", "blocked"]
+    },
+    "stop_condition_result": {
+      "type": "string",
+      "enum": ["none", "warning", "blocked", "stopped"]
+    },
+    "review_requirement": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "rollback_disable_path": { "type": "string", "minLength": 1 },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

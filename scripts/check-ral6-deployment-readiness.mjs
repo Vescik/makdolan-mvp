@@ -7,19 +7,6 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
-const expectedSourceBranch = "epic/epic-4-agent-harness";
-const expectedTargetBranch = "main";
-
-const requiredFiles = [
-  ".ai/brain/release_orchestrator/contracts/deployment_contract.md",
-  ".ai/brain/release_orchestrator/gates/deployment_gate.md",
-  ".ai/brain/release_orchestrator/policies/ral6_deployment_track_policy.md",
-  ".ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md",
-  ".ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md",
-  ".ai/brain/domains/operations/deployment_runbook.md",
-  ".ai/brain/domains/operations/environment_map.md",
-  ".ai/brain/domains/operations/observability_map.md",
-];
 
 const providerConfigs = [
   { path: "app.json", purpose: "Expo app metadata; not a hosted deployment provider config." },
@@ -112,11 +99,55 @@ function fileStatus(relativePath) {
   return fs.readFileSync(absolutePath, "utf8").trim() ? "present" : "empty";
 }
 
-function inferTargetVersion() {
-  const packageJson = readJson("package.json");
-  if (packageJson?.version) return packageJson.version;
+function stripBackticks(value) {
+  return String(value || "").trim().replace(/^`|`$/g, "");
+}
 
-  return "unknown";
+function extractTableValue(markdown, label) {
+  for (const line of markdown.split(/\r?\n/)) {
+    const cells = line
+      .split("|")
+      .slice(1, -1)
+      .map((cell) => stripBackticks(cell.trim()));
+    if (cells.length >= 2 && cells[0] === label) return cells[1];
+  }
+  return "";
+}
+
+function epicSlug(epicId) {
+  return epicId.replace(/[^a-zA-Z0-9]/g, "");
+}
+
+function epicMetadata(epicId) {
+  const epicPath = path.join(root, "docs", "epics", epicId, "EPIC.md");
+  if (!fs.existsSync(epicPath)) {
+    return {
+      sourceBranch: `epic/${epicId}`,
+      targetBranch: "main",
+      targetVersion: readJson("package.json")?.version || "unknown",
+    };
+  }
+
+  const text = fs.readFileSync(epicPath, "utf8");
+  return {
+    sourceBranch: extractTableValue(text, "Epic branch name") || `epic/${epicId}`,
+    targetBranch: extractTableValue(text, "Target branch") || "main",
+    targetVersion: extractTableValue(text, "Target release version") || readJson("package.json")?.version || "unknown",
+  };
+}
+
+function requiredFiles(epicId) {
+  const slug = epicSlug(epicId);
+  return [
+    ".ai/brain/release_orchestrator/contracts/deployment_contract.md",
+    ".ai/brain/release_orchestrator/gates/deployment_gate.md",
+    ".ai/brain/release_orchestrator/policies/ral6_deployment_track_policy.md",
+    `.ai/brain/release_orchestrator/activation/${slug}_ral6_deployment_autonomy_profile.md`,
+    `.ai/brain/release_orchestrator/activation/${slug}_ral6_environment_inventory.md`,
+    ".ai/brain/domains/operations/deployment_runbook.md",
+    ".ai/brain/domains/operations/environment_map.md",
+    ".ai/brain/domains/operations/observability_map.md",
+  ];
 }
 
 function inspectReleaseState(epicId) {
@@ -233,6 +264,7 @@ function buildProviderScan() {
 
 function buildRequirements({ epicId, releaseState }) {
   const finalCertificatePresent = releaseState.final_certificate === "present";
+  const slug = epicSlug(epicId);
   return [
     {
       name: "deployment_contract",
@@ -246,13 +278,13 @@ function buildRequirements({ epicId, releaseState }) {
     },
     {
       name: "ral6_profile",
-      status: fileStatus(".ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md") === "present" ? "pass" : "missing",
-      evidence: ".ai/brain/release_orchestrator/activation/epic4_ral6_deployment_autonomy_profile.md",
+      status: fileStatus(`.ai/brain/release_orchestrator/activation/${slug}_ral6_deployment_autonomy_profile.md`) === "present" ? "pass" : "missing",
+      evidence: `.ai/brain/release_orchestrator/activation/${slug}_ral6_deployment_autonomy_profile.md`,
     },
     {
       name: "environment_inventory",
-      status: fileStatus(".ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md") === "present" ? "pass" : "missing",
-      evidence: ".ai/brain/release_orchestrator/activation/epic4_ral6_environment_inventory.md",
+      status: fileStatus(`.ai/brain/release_orchestrator/activation/${slug}_ral6_environment_inventory.md`) === "present" ? "pass" : "missing",
+      evidence: `.ai/brain/release_orchestrator/activation/${slug}_ral6_environment_inventory.md`,
     },
     {
       name: "final_certificate",
@@ -312,8 +344,8 @@ function buildRequirements({ epicId, releaseState }) {
   ];
 }
 
-function buildBlockers({ requirements, environmentMatrix }) {
-  const missingRequiredFiles = requiredFiles
+function buildBlockers({ epicId, requirements, environmentMatrix }) {
+  const missingRequiredFiles = requiredFiles(epicId)
     .filter((relativePath) => fileStatus(relativePath) !== "present")
     .map((relativePath) => `Required RAL-6 evidence file is missing or empty: ${relativePath}.`);
 
@@ -330,15 +362,16 @@ function buildBlockers({ requirements, environmentMatrix }) {
 
 function buildReport(epicId) {
   const sourceBranch = git(["branch", "--show-current"]) || null;
+  const metadata = epicMetadata(epicId);
   const releaseState = inspectReleaseState(epicId);
   const environmentMatrix = buildEnvironmentMatrix();
   const providerConfigScan = buildProviderScan();
   const requirements = buildRequirements({ epicId, releaseState });
-  const blockers = buildBlockers({ requirements, environmentMatrix });
+  const blockers = buildBlockers({ epicId, requirements, environmentMatrix });
   const warnings = [];
 
-  if (sourceBranch !== expectedSourceBranch) {
-    warnings.push(`Current branch is ${sourceBranch || "unknown"}, expected ${expectedSourceBranch}.`);
+  if (sourceBranch !== metadata.sourceBranch) {
+    warnings.push(`Current branch is ${sourceBranch || "unknown"}, expected ${metadata.sourceBranch}.`);
   }
 
   return {
@@ -350,8 +383,8 @@ function buildReport(epicId) {
     dry_run: true,
     deployment_ready: false,
     source_branch: sourceBranch,
-    target_branch: expectedTargetBranch,
-    target_version: inferTargetVersion(),
+    target_branch: metadata.targetBranch,
+    target_version: metadata.targetVersion,
     release_state: releaseState,
     environment_matrix: environmentMatrix,
     provider_config_scan: providerConfigScan,

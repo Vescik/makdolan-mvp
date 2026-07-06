@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/agent_harness/autonomy/subagent_trigger_map.schema.json",
+  "title": "Epic 6 Subagent Trigger To Agent Map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["map_id", "created", "entries", "missing_or_future_gated_agents", "non_authorization"],
+  "properties": {
+    "map_id": { "type": "string", "minLength": 1 },
+    "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "missing_or_future_gated_agents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/future_agent" }
+    },
+    "non_authorization": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trigger",
+        "primary_candidate",
+        "supporting_candidates",
+        "registry_posture",
+        "authority_posture",
+        "stop_conditions"
+      ],
+      "properties": {
+        "trigger": { "type": "string", "minLength": 1 },
+        "primary_candidate": { "type": "string", "minLength": 1 },
+        "supporting_candidates": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "registry_posture": {
+          "type": "string",
+          "enum": ["registered", "alias", "creator-profile", "future-gated", "task-specific-required"]
+        },
+        "authority_posture": { "type": "string", "minLength": 1 },
+        "stop_conditions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "future_agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_label", "treatment"],
+      "properties": {
+        "agent_label": { "type": "string", "minLength": 1 },
+        "treatment": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

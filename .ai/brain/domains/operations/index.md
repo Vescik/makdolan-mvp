@@ -20,9 +20,9 @@ Operations owns:
 
 | Area | Ownership rule | Source | Confidence | Freshness |
 | --- | --- | --- | --- | --- |
-| Environments | Maps local developer, local validation/test, local web export, GitHub Actions CI, Codex remote gates, final certification, GitHub Release, scheduled discovery, and missing remote development, hosted preview, staging, production web, and native production environments. | `README.md`, `package.json`, `app.json`, `.github/workflows/*.yml`, `docs/GITHUB_SETUP.md`, `.codex/automations/README.md` | High | Current |
+| Environments | Maps local developer, local validation/test, local web export, GitHub Actions CI, deterministic epic PR gates, final certification, GitHub Release, scheduled discovery, and missing remote development, hosted preview, staging, production web, and native production environments. | `README.md`, `package.json`, `app.json`, `.github/workflows/*.yml`, `docs/GITHUB_SETUP.md`, `.codex/automations/README.md` | High | Current |
 | Deployment runbook | Maps source-backed local setup, validation, local web export, epic publication gates, final certification, GitHub Release, rollback procedures, missing deployment steps, migration safety gaps, smoke-test gaps, production access risks, and release-blocking gaps. | `deployment_runbook.md` | High | Current |
-| CI/CD | Maps GitHub Actions CI, epic PR remote gate, Codex review workflows, and local validation helpers. | `.github/workflows/*.yml`, `scripts/verify-local.sh`, `scripts/diff-gate.sh` | High | Current |
+| CI/CD | Maps GitHub Actions CI, deterministic epic PR remote gate, remaining optional Codex workflows, and local validation helpers. | `.github/workflows/*.yml`, `scripts/verify-local.sh`, `scripts/diff-gate.sh` | High | Current |
 | Release process | Owns release gate routing from local phase certificates through final epic certification and manual GitHub Release creation. | `docs/epic-branch-policy.md`, `docs/local-phase-certification.md`, `.github/workflows/final-epic-certification.yml`, `.github/workflows/create-github-release.yml` | High | Current |
 | Monitoring and logging | Records observed monitoring/logging evidence and gaps. | Repository inspection, `.github/workflows/`, `package.json` | High | Current |
 | Incident response and rollback | Records available rollback/recovery paths and flags missing production incident runbooks. | `docs/epics/epic-2/ROLLBACK.md`, `docs/epic-branch-policy.md`, `.ai/brain/governance/security-preflight.md` | High | Current |
@@ -46,8 +46,8 @@ Use the runbook for local setup, build/test verification, local web export, epic
 | Local validation/test environment | Active | `package.json` defines typecheck/test/lint/build and AI Brain scripts; `scripts/diff-gate.sh` and `scripts/verify-local.sh` define validation behavior. | High | Current | Full local gate is available through `bash scripts/diff-gate.sh`. |
 | Local web export artifact | Active local artifact | `npm run build:web` runs `expo export --platform web`. | High | Current | This is local artifact evidence, not hosted preview or production deployment evidence. |
 | GitHub Actions CI | Active | `.github/workflows/verify-mobile-web.yml` runs npm CI, typecheck, tests, lint, and web build on PRs and pushes to `main`. | High | Current | Branch protection state remains unproven locally. |
-| Epic PR Codex gate | Active for `epic/*` PRs | `.github/workflows/epic-pr-review.yml` runs CI and remote Codex review for epic branches targeting `main`. | High | Current | Requires repository secret `OPENAI_API_KEY`. |
-| General Codex PR review | Active when secret exists | `.github/workflows/codex-pr-review.yml` runs Codex review when `OPENAI_API_KEY` is present and skips when absent. | High | Current | No merge-gate claim is made by this file. |
+| Epic PR gate | Active for `epic/*` PRs | `.github/workflows/epic-pr-review.yml` runs CI and deterministic phase certificate validation for epic branches targeting `main`; the required check name remains `epic_pr_codex_gate` for branch-protection continuity. | High | Current | Does not require `OPENAI_API_KEY` or OpenAI Codex PR review. |
+| General Codex PR review | Removed | Standalone paid OpenAI Codex PR review workflow was removed. | High | Current | Normal PR checks rely on CI, deterministic epic gates when applicable, branch protection, and human review. |
 | Codex nightly discovery | Active workflow, gated by secret | `.github/workflows/codex-nightly-discovery.yml` defines scheduled/manual read-only discovery when `OPENAI_API_KEY` exists. | High | Current | Ownership and activation expectations remain `TBD`. |
 | Final epic certification | Manual release gate | `.github/workflows/final-epic-certification.yml` validates final epic readiness. | High | Current | Requires `OPENAI_API_KEY`. |
 | GitHub Release workflow | Manual after final certification | `.github/workflows/create-github-release.yml` creates tag/release only from `main` after final certificate validation. | High | Current | Uses GitHub-provided `GITHUB_TOKEN` with `contents: write`. |
@@ -78,7 +78,7 @@ Detailed map: `.ai/brain/domains/operations/observability_map.md` and `.ai/brain
 
 | Capability | Status | Evidence | Confidence | Freshness | Operational impact |
 | --- | --- | --- | --- | --- | --- |
-| CI and workflow logs | Present | GitHub Actions workflows provide job output for verification, Codex review, final certification, release creation, and scheduled discovery. | High | Current | CI/release-gate failures are visible in workflow logs, but no separate alert destination is sourced. |
+| CI and workflow logs | Present | GitHub Actions workflows provide job output for verification, deterministic epic PR gates, final certification, release creation, and scheduled discovery. | High | Current | CI/release-gate failures are visible in workflow logs, but no separate alert destination is sourced. |
 | Local validation and AI Brain health signals | Present | `package.json`, `scripts/diff-gate.sh`, `scripts/verify-local.sh`, and `npm run brain:health` define local checks and generated-artifact health. | High | Current | Supports local completion evidence; does not prove runtime production observability. |
 | App runtime logging policy | Missing/TBD | No runtime logging policy, log aggregation config, log retention policy, or redaction policy found. | High | Current | Future incident diagnosis has no sourced operational path. |
 | Metrics and traces | Missing/TBD | No metrics provider, tracing provider, telemetry code, or runtime signal config found. | High | Current | Runtime behavior and reliability cannot be measured after deployment. |
@@ -97,7 +97,7 @@ Detailed risk report: `.ai/brain/domains/operations/operational_risk_report.md` 
 | Production monitoring and alerting are missing. | High | No monitoring/alert config found. | High | Current | Add monitoring, health checks, owners, and alert routing before production launch. |
 | Native production release path is missing. | High | Disabled iOS placeholder and no native release config. | High | Current | Decide Expo/EAS or native release process before mobile release. |
 | Rollback is documented for epic/release gates but not for production hosting. | Medium | Epic rollback docs exist; no hosting/deploy rollback config. | High | Current | Add provider-specific rollback runbook when deployment provider exists. |
-| Workflow secrets depend on repository secret configuration. | Medium | Codex workflows reference `OPENAI_API_KEY`. | High | Current | Keep workflows skipping/failing safely when secret is absent; never persist secret values. |
+| Workflow secrets depend on repository secret configuration for remaining OpenAI-backed workflows. | Medium | Final certification and optional discovery still reference `OPENAI_API_KEY`; PR checks do not. | High | Current | Do not require `OPENAI_API_KEY` for normal PR checks; never persist secret values. |
 | Alert owner and incident roles are TBD. | Medium | No incident/runbook owner source found. | High | Current | Assign accountable roles before production monitoring. |
 
 ## Dependencies

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai/brain/sdlc/sdlc_loop_run.schema.json",
+  "title": "Epic 6 SDLC Loop Run",
+  "description": "Schema-only scaffold for bounded Autonomous SDLC Loop runs. This schema does not activate a runner or authorize PR, deployment, release, MCP/API, secrets, remote service, or multi-repo behavior.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "task", "mode", "authority_level", "stages", "audit_packet_id", "final_status"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "run_id": { "type": "string", "minLength": 3 },
+    "task": { "type": "string", "minLength": 1 },
+    "mode": { "type": "string", "enum": ["plan-only", "dry-run", "local-proposal", "local-write", "local-validate-repair", "remote-assisted", "PR-preparation", "release-candidate-preparation"] },
+    "authority_level": { "type": "string", "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$" },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "intake",
+          "task-classification",
+          "authority-check",
+          "retrieval-context-gathering",
+          "subagent-planning",
+          "child-agent-creation-if-needed",
+          "implementation-planning",
+          "local-change-proposal",
+          "gated-local-write",
+          "validation-command-selection",
+          "local-validation",
+          "failure-diagnosis",
+          "bounded-repair-loop",
+          "docs-test-update",
+          "knowledge-update-proposal",
+          "risk-review",
+          "checker-review",
+          "review-packet-generation",
+          "pr-preparation-packet",
+          "release-readiness-packet"
+        ]
+      },
+      "minItems": 1
+    },
+    "audit_packet_id": { "type": "string", "minLength": 1 },
+    "final_status": { "type": "string", "enum": ["planned", "completed", "completed-with-warnings", "deferred", "failed", "blocked", "cancelled"] }
+  }
+}

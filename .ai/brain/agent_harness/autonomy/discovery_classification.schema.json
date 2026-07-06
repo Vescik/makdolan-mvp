@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/autonomy/epic6-discovery-classification.schema.json",
+  "title": "Epic 6 Discovery Intake Classification",
+  "description": "Schema-only scaffold for lightweight Discovery Intake Classification before every Discover to Plan transition. It does not activate subagents or authorize runtime behavior.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "classification_id",
+    "task_summary",
+    "task_types",
+    "complexity",
+    "risk_level",
+    "affected_domains",
+    "required_expertise",
+    "file_scope",
+    "repo_scope",
+    "uncertainty_level",
+    "validation_needs",
+    "security_sensitivity",
+    "release_deployment_relevance",
+    "cross_functional_impact",
+    "independent_review_need",
+    "recommended_autonomy_level",
+    "candidate_subagent_types",
+    "subagent_decision",
+    "child_subagents_considered",
+    "authority_escalation_needed",
+    "authority_blockers",
+    "subagent_assessment_triggered",
+    "rationale",
+    "stop_conditions_checked",
+    "audit_reference"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "classification_id": { "type": "string", "minLength": 3 },
+    "task_summary": { "type": "string", "minLength": 1 },
+    "task_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["question", "planning", "architecture", "implementation", "refactor", "test", "documentation", "debugging", "release", "deployment", "security", "multi-repo", "AI-brain-update", "workflow-process"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "complexity": { "type": "string", "enum": ["trivial", "simple", "moderate", "complex", "high-risk-complex"] },
+    "risk_level": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+    "affected_domains": { "type": "array", "items": { "type": "string" } },
+    "required_expertise": { "type": "array", "items": { "type": "string" } },
+    "file_scope": { "type": "string", "enum": ["none", "single-file", "few-files", "multi-file", "cross-module", "unknown"] },
+    "repo_scope": { "type": "string", "enum": ["single-repo", "multi-repo", "unknown"] },
+    "uncertainty_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "validation_needs": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["none", "docs-only", "brain-health", "targeted", "full-confidence", "release-sensitive", "security-sensitive"] },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "security_sensitivity": { "type": "string", "enum": ["none", "low", "medium", "high", "critical"] },
+    "release_deployment_relevance": { "type": "string", "enum": ["none", "release-notes", "readiness", "deployment", "production-native-release"] },
+    "cross_functional_impact": { "type": "string", "enum": ["none", "low", "medium", "high"] },
+    "independent_review_need": { "type": "string", "enum": ["none", "recommended", "required"] },
+    "recommended_autonomy_level": { "type": "string", "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$" },
+    "candidate_subagent_types": { "type": "array", "items": { "type": "string" } },
+    "subagent_decision": {
+      "type": "string",
+      "enum": ["no-subagents-needed", "subagents-recommended", "subagents-required", "task-specific-subagent-creation-recommended", "child-subagents-allowed", "delegation-blocked-by-authority"]
+    },
+    "child_subagents_considered": { "type": "boolean" },
+    "authority_escalation_needed": { "type": "boolean" },
+    "authority_blockers": { "type": "array", "items": { "type": "string" } },
+    "subagent_assessment_triggered": { "type": "boolean", "const": true },
+    "rationale": { "type": "string", "minLength": 1 },
+    "stop_conditions_checked": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "audit_reference": { "type": "string", "minLength": 1 }
+  }
+}

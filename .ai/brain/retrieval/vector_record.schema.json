@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makdolan.local/ai-brain/retrieval/epic6-vector-record.schema.json",
+  "title": "Epic 6 Vector Record",
+  "description": "Schema-only scaffold for future local vector records. This schema does not create embeddings, a vector DB, remote retrieval, MCP, external API use, secrets access, deployment, release, PR behavior, or GitHub Release creation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "chunk_id",
+    "source_path",
+    "source_type",
+    "source_locator",
+    "epic_id",
+    "authority_level",
+    "sensitivity_class",
+    "review_status",
+    "stale_status",
+    "deletion_key",
+    "embedding",
+    "metadata"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "record_id": { "type": "string", "minLength": 3 },
+    "chunk_id": { "type": "string", "minLength": 3 },
+    "source_path": { "type": "string", "minLength": 1 },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "ai-brain-doc",
+        "planning-doc",
+        "architecture-doc",
+        "handoff-doc",
+        "validation-report",
+        "source-doc",
+        "memory",
+        "generated-artifact"
+      ]
+    },
+    "source_locator": { "type": "string", "minLength": 1 },
+    "epic_id": { "type": "string", "minLength": 1 },
+    "authority_level": { "type": "string", "pattern": "^L(0|[1-9]|1[0-2])-[a-zA-Z0-9-]+$" },
+    "sensitivity_class": {
+      "type": "string",
+      "enum": [
+        "public-project-knowledge",
+        "internal-project-knowledge",
+        "sensitive-project-knowledge",
+        "secret",
+        "private-production-data",
+        "temporary-task-context",
+        "stale-obsolete-knowledge"
+      ],
+      "not": { "enum": ["secret"] }
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["approved", "approved-with-warnings", "review-required", "rejected", "blocked"]
+    },
+    "stale_status": {
+      "type": "string",
+      "enum": ["current", "review-due", "superseded", "conflicting", "deleted-source", "sensitive-reclassified"]
+    },
+    "deletion_key": { "type": "string", "minLength": 8 },
+    "embedding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "model", "dimensions", "vector"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "dimensions": { "type": "integer", "minimum": 1 },
+        "vector": {
+          "type": "array",
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_created_at", "source_updated_at", "source_hash", "created_at", "created_by", "audit_id"],
+      "properties": {
+        "source_created_at": { "type": ["string", "null"] },
+        "source_updated_at": { "type": ["string", "null"] },
+        "source_hash": { "type": ["string", "null"] },
+        "created_at": { "type": "string", "minLength": 10 },
+        "created_by": { "type": "string", "minLength": 1 },
+        "audit_id": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

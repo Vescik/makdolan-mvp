@@ -1,0 +1,46 @@
+{
+  "certificate_type": "local_phase_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-6",
+  "phase": "phase-02",
+  "branch": "epic/epic-6-autonomous-ai-brain",
+  "head_sha": "926c7428fcad09c529022841328cbdba908c0dfd",
+  "base_branch": "main",
+  "base_sha": "c796c902f26bfc17ba4beee4f200646e1266bb4a",
+  "created_at": "2026-07-06T14:05:03Z",
+  "summary": "phase-02 remains certified after aligning Epic 6 RAL-4/RAL-6 blocker checks to the Epic 6 workspace.",
+  "tests_run": [
+    "node --check scripts/check-ral4-merge-eligibility.mjs: PASS",
+    "node --check scripts/check-ral6-deployment-readiness.mjs: PASS",
+    "npm run release:preflight -- --epic epic-6 --json: PASS with expected warnings before certificate refresh",
+    "npm run release:merge-eligibility -- --epic epic-6 --pr 23 --json: PASS command, dry-run merge_eligible true, zero blockers",
+    "npm run release:deployment-readiness -- --epic epic-6 --json: PASS command, deployment_ready false with true deployment blockers retained",
+    "npm run brain:index: PASS, indexed 924 files across 132 directories",
+    "npm run brain:health: PASS with 0 errors and 0 warnings",
+    "npm run brain:capabilities:check: PASS",
+    "git diff --check: PASS",
+    "bash scripts/diff-gate.sh: PASS including typecheck, lint, 28 tests, web export, web export smoke, and static accessibility smoke checks",
+    "all 13 Epic 6 phase certificate checks: PASS after certificate refresh"
+  ],
+  "files_reviewed": [
+    "scripts/check-ral4-merge-eligibility.mjs",
+    "scripts/check-ral6-deployment-readiness.mjs",
+    ".ai/brain/release_orchestrator/activation/epic6_ral4_merge_autonomy_profile.md",
+    ".ai/brain/release_orchestrator/activation/epic6_ral6_deployment_autonomy_profile.md",
+    ".ai/brain/release_orchestrator/activation/epic6_ral6_environment_inventory.md",
+    "docs/epics/epic-6/EPIC.md",
+    "docs/epics/epic-6/PHASES.md",
+    ".ai/brain/memory/implementation-history.md",
+    ".ai/brain/index/file-catalog.md",
+    ".ai/brain/index/module-map.md",
+    ".ai/brain/index/repo-map.json"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Epic 6 RAL-4 dry-run blockers are aligned and no longer point at Epic 4.",
+    "Epic 6 RAL-6 dry-run blockers are aligned and retain true deployment blockers.",
+    "No OpenAI Codex PR review job is present or authorized for normal PR review.",
+    "No deployment, merge, final certification workflow dispatch, GitHub Release, tag, provider mutation, or secret access occurred."
+  ],
+  "push_allowed": true
+}

@@ -79,9 +79,21 @@ prefix_rule(
 )
 
 prefix_rule(
+  pattern = ["git", "push", "--dry-run", "-u", "origin", "epic/epic-6-autonomous-ai-brain"],
+  decision = "allow",
+  justification = "Non-mutating proof for the pre-authorized Epic 6 RAL-3 branch publication command."
+)
+
+prefix_rule(
   pattern = ["git", "push", "--dry-run", "origin", "epic/epic-4-agent-harness"],
   decision = "allow",
   justification = "Non-mutating proof for the pre-authorized Epic 4 RAL-3 branch update command."
+)
+
+prefix_rule(
+  pattern = ["git", "push", "--dry-run", "origin", "epic/epic-6-autonomous-ai-brain"],
+  decision = "allow",
+  justification = "Non-mutating proof for the pre-authorized Epic 6 RAL-3 branch update command."
 )
 
 prefix_rule(
@@ -91,15 +103,33 @@ prefix_rule(
 )
 
 prefix_rule(
+  pattern = ["git", "push", "-u", "origin", "epic/epic-6-autonomous-ai-brain"],
+  decision = "allow",
+  justification = "Pre-authorized Epic 6 RAL-3 branch publication after local gates and remote action logging pass."
+)
+
+prefix_rule(
   pattern = ["git", "push", "origin", "epic/epic-4-agent-harness"],
   decision = "allow",
   justification = "Pre-authorized Epic 4 RAL-3 scoped branch update after local gates and remote action logging pass."
 )
 
 prefix_rule(
+  pattern = ["git", "push", "origin", "epic/epic-6-autonomous-ai-brain"],
+  decision = "allow",
+  justification = "Pre-authorized Epic 6 RAL-3 scoped branch update after local gates and remote action logging pass."
+)
+
+prefix_rule(
   pattern = ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "epic/epic-4-agent-harness"],
   decision = "allow",
   justification = "Pre-authorized Epic 4 RAL-3 PR creation for the approved source and target branches."
+)
+
+prefix_rule(
+  pattern = ["gh", "pr", "create", "--repo", "Vescik/makdolan-mvp", "--base", "main", "--head", "epic/epic-6-autonomous-ai-brain"],
+  decision = "allow",
+  justification = "Pre-authorized Epic 6 RAL-3 PR creation for the approved source and target branches."
 )
 
 prefix_rule(

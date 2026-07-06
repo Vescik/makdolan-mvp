@@ -25,6 +25,8 @@ Important local context:
 - Use `.ai/brain/governance/security-preflight.md` before large, ambiguous, security-sensitive, automation-related, AI Brain governance, or multi-file work.
 - Use `.ai/brain/governance/developer-onboarding.md` for the first-hour path, command cheat sheet, and task-size workflow modes.
 - Use `.ai/brain/governance/build-loop-subagent-policy.md` when deciding whether local subagents may be invoked autonomously during build-loop, checker-gate, validation-gate, full-gate, phase implementation, phase checker, or local certification tasks.
+- Use `.ai/brain/agent_harness/autonomy/epic6_project_wide_autonomy_activation_profile.md` as the default project-wide autonomy posture for AI Brain, product, release, and SDLC work.
+- Use `.ai/brain/agent_harness/autonomy/epic6_capability_lane_approval_profile.md` before MCP, external API, database, retrieval, embeddings/vector DB, secrets broker, multi-repo, PR/update, deployment, or release capability use.
 - Use `project-context/`, `docs/`, and `knowledge-base/` as source material for product and architecture facts.
 
 ## Development commands
@@ -92,6 +94,7 @@ For every non-trivial task Codex must follow this loop:
 
 2. **Plan**
    - Produce a concise plan before editing code.
+   - Include the Epic 6 Discover to Plan delegation decision for every non-trivial task: classification, subagent need status, selected/rejected subagents, capability lanes, authority level, audit path, stop conditions, and reviewer requirement.
    - Include affected files, implementation steps, tests to run, platform-specific risks, migration/rollback notes, and definition of done.
    - Prefer the smallest change that satisfies the acceptance criteria.
 
@@ -201,6 +204,8 @@ Use AI Brain before large implementation:
 - Check `.ai/brain/governance/source-of-truth-map.md` before relying on generated, advisory, memory, archive, template, or adapter files.
 - Use `.ai/brain/governance/developer-onboarding.md` to choose tiny, small, medium, major, or security/release-sensitive workflow modes.
 - Use `.ai/brain/governance/build-loop-subagent-policy.md` to choose `manual`, `phase-autonomous`, `full-gate`, or `restricted` subagent mode for build-loop and gate work.
+- Use `.ai/brain/agent_harness/autonomy/epic6_project_wide_autonomy_activation_profile.md` for project-wide autonomous subagent defaults.
+- Use `.ai/brain/agent_harness/autonomy/epic6_capability_lane_approval_profile.md` and `.ai/brain/agent_harness/autonomy/epic6_capability_stop_condition_matrix.md` before MCP, API, database, retrieval, embeddings/vector DB, secrets, multi-repo, PR, deployment, or release capabilities are used.
 - Use `.ai/brain/governance/validation-profiles.md` to choose docs-only, AI Brain governance, domain logic, UI/screens, navigation/routes, scripts/tooling, security/privacy, release-sensitive, or full confidence validation.
 - Read the relevant files in `.ai/brain/knowledge/` before changing architecture, data flow, validation policy, or cross-platform behavior.
 - Create or update a context pack under `.ai/brain/context-packs/` before broad implementation work when startup context would otherwise be scattered. Use `npm run brain:context -- "Task name" --phase=DISCOVER` as the deterministic helper.
@@ -257,6 +262,26 @@ Done means validated:
 - For goal-contract work, validation evidence must use command, result, key output or skipped reason, and follow-up.
 - If a check is skipped, explain exactly why it was not relevant or could not run.
 - If validation fails, fix and rerun when feasible; otherwise report the failing command, important output, and next action.
+
+## Project-wide autonomous subagent workflow
+
+Epic 6 makes autonomous subagent reasoning the default for Makdolan work. For every non-trivial Discover -> Plan transition, Codex must create or include a Delegation Decision Record and a Plan-stage delegation section, even when the result is `no subagents needed`.
+
+The Plan-stage delegation section must state:
+
+- task classification and risk
+- subagent need status
+- candidate, selected, and rejected subagents
+- required capability lanes
+- whether capability use is approved, blocked, or deferred
+- current and required authority level
+- invocation mode
+- child subagent allowance and depth
+- audit path
+- stop conditions
+- reviewer requirement
+
+MCP, external APIs, databases, retrieval, embeddings/vector DB, secrets, multi-repo writes, PR updates, deployment, and release actions may be used when needed only through matching capability-lane approval. Connector availability is not permission. Read access does not imply write access. Direct secret access remains forbidden; secrets must go through an approved broker. PR, deployment, GitHub Release, native release, merge, and publication behavior still require the repository's epic and release gates.
 
 ## Cross-platform engineering rules
 

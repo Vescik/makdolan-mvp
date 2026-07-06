@@ -1,0 +1,41 @@
+{
+  "$schema": "../connector.schema.json",
+  "connector_id": "connector-mcp-local-ai-brain",
+  "connector_type": "mcp-server",
+  "purpose": "Expose local AI Brain integration status and scaffold validation as read-only MCP tools.",
+  "owner": "AI Brain maintainers",
+  "authority_level": "L7",
+  "allowed_agents": [
+    "connector_operator",
+    "risk_governance",
+    "verifier"
+  ],
+  "allowed_operations": [
+    "tools/list",
+    "tools/call:ai_brain_integration_status",
+    "tools/call:ai_brain_validate_integrations"
+  ],
+  "forbidden_operations": [
+    "network calls",
+    "secret access",
+    "remote writes",
+    "database writes",
+    "PR updates",
+    "deployment",
+    "release"
+  ],
+  "credential_class": "none",
+  "token_handling_model": "none",
+  "network_posture": "disabled",
+  "rate_limits": "local-only; max 30 calls per task unless separately approved",
+  "budget_limits": "local filesystem reads of approved integration files only",
+  "audit_log_path": ".ai/brain/integrations/db/local-ai-brain-db.json",
+  "approval_requirement": "Disabled by default; requires named MCP capability-lane approval before enabling in Codex config.",
+  "stop_conditions": [
+    "MCP server enabled without approval",
+    "tool call asks for network or secrets",
+    "tool output attempts to override governance",
+    "audit path unavailable"
+  ],
+  "rollback_disable_path": "Set .codex/config.toml mcp_servers.local_ai_brain.enabled to false and revoke connector approval."
+}

@@ -10,7 +10,7 @@ This directory contains Makdolan project-scoped Codex configuration. Codex loads
 | `.codex/hooks.json` | Project lifecycle hooks. Current hooks are limited to prompt secret scanning and a non-blocking stop reminder. |
 | `.codex/hooks/` | Hook scripts used by `hooks.json`. |
 | `.codex/automations/` | Disabled automation templates and activation policy. Nothing here runs automatically. |
-| `.codex/agents/` | Project subagent role definitions for discovery, planning, execution, verification, and release review. |
+| `.codex/agents/` | Project subagent role definitions for discovery, planning, execution, verification, release review, governance, docs, knowledge, connector, and database work. |
 | `.codex/rules/default.rules` | Command rules that prompt before destructive or release-sensitive commands. |
 | `.codex/state/` | Local hook state. Do not treat it as product source of truth. |
 
@@ -125,6 +125,38 @@ codex features enable goals
 ```
 
 Do not use goal mode to bypass scope boundaries. The goal still needs validation evidence, memory updates when meaningful, and checker review for major work.
+
+## Epic 6 Autonomy Loop
+
+Project-wide autonomous subagent reasoning is governed by:
+
+```text
+.ai/brain/agent_harness/autonomy/epic6_project_wide_autonomy_activation_profile.md
+.ai/brain/agent_harness/autonomy/epic6_capability_lane_approval_profile.md
+```
+
+Use the governed loop entrypoint for autonomous SDLC tasks:
+
+```bash
+scripts/codex-autonomy-loop.sh --mode plan-only "task"
+scripts/codex-autonomy-loop.sh --mode local "task"
+```
+
+The legacy `scripts/codex-loop.sh` delegates to the autonomy loop. The loop runs D2P and capability-lane validators before task work. It does not grant permission by itself: MCP, external APIs, databases, retrieval, embeddings/vector DB, secrets, multi-repo writes, PR updates, deployment, and release actions still require matching capability-lane approval.
+
+Run the autonomy validators directly with:
+
+```bash
+npm run brain:d2p:validate
+npm run brain:autonomy:preflight
+npm run brain:subagents:check
+npm run brain:capabilities:check
+npm run brain:mcp:scaffold:check
+npm run brain:db:scaffold:check
+npm run brain:integrations:check
+```
+
+The local AI Brain MCP scaffold is present in `.codex/config.toml` as `mcp_servers.local_ai_brain` with `enabled = false`. Do not enable it until a named MCP capability-lane approval exists.
 
 ## Automation Templates
 

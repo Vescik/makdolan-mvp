@@ -80,7 +80,7 @@
       "path": ".github/workflows/epic-pr-review.yml",
       "source_class": "config",
       "source_type": "GitHub Actions workflow",
-      "usage": "Epic PR CI and remote Codex review gate for epic branches targeting main.",
+      "usage": "Epic PR CI and deterministic phase certificate gate for epic branches targeting main; required check name remains epic_pr_codex_gate.",
       "authority": "Remote epic PR gate definition.",
       "related_domains": [
         "operations",
@@ -90,7 +90,7 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-07-01",
-      "limitations": "Requires repository secret OPENAI_API_KEY for Codex review execution."
+      "limitations": "Does not require OPENAI_API_KEY or OpenAI Codex PR review."
     },
     {
       "id": "OPS-SRC-006",
@@ -127,11 +127,11 @@
     },
     {
       "id": "OPS-SRC-008",
-      "path": ".github/workflows/codex-pr-review.yml",
-      "source_class": "config",
+      "path": "standalone paid PR review workflow",
+      "source_class": "removed",
       "source_type": "GitHub Actions workflow",
-      "usage": "General PR Codex review when OPENAI_API_KEY is configured.",
-      "authority": "Remote PR review workflow definition.",
+      "usage": "Paid OpenAI Codex PR review workflow removed from normal PR execution.",
+      "authority": "Historical PR review workflow path; no active workflow file remains.",
       "related_domains": [
         "operations",
         "testing"
@@ -139,7 +139,7 @@
       "confidence": "High",
       "freshness": "Current",
       "last_verified": "2026-07-01",
-      "limitations": "Skips when OPENAI_API_KEY is not configured."
+      "limitations": "Normal PR checks rely on CI, deterministic epic gates when applicable, branch protection, and human review."
     },
     {
       "id": "OPS-SRC-009",
@@ -324,7 +324,7 @@
       "path": "docs/GITHUB_SETUP.md",
       "source_class": "canonical",
       "source_type": "remote repository setup guidance",
-      "usage": "GitHub repository setup, branch protection recommendation, and OPENAI_API_KEY secret setup guidance.",
+      "usage": "GitHub repository setup, branch protection recommendation, and optional OPENAI_API_KEY secret setup guidance for remaining OpenAI-backed workflows.",
       "authority": "Remote setup guidance; local files do not prove remote settings are enabled.",
       "related_domains": [
         "operations",
