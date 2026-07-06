@@ -41,7 +41,7 @@ jobs:
           fetch-depth: 0
 
       - name: Download final certification artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.certification_run_id }}
