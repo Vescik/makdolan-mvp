@@ -4,11 +4,11 @@
   "epic_id": "epic-6",
   "phase": "phase-08",
   "branch": "epic/epic-6-autonomous-ai-brain",
-  "head_sha": "9dd2348bf37369b0c53161744bcb359decf8e63b",
+  "head_sha": "1da36134ac4e932268675c6a8c9584f30d976537",
   "base_branch": "main",
   "base_sha": "c796c902f26bfc17ba4beee4f200646e1266bb4a",
-  "created_at": "2026-07-06T13:24:05Z",
-  "summary": "phase-08 remains certified after changing the deterministic PR certificate gate to validate certificates from the PR head commit history.",
+  "created_at": "2026-07-06T13:29:55Z",
+  "summary": "phase-08 remains certified after deepening the deterministic PR certificate gate fetch for certificate-only branch heads.",
   "tests_run": [
     "ruby workflow YAML parse: PASS",
     "npm run lint:workflows: PASS through pinned node-actionlint fallback",
@@ -21,7 +21,7 @@
   ],
   "blocking_findings": [],
   "non_blocking_notes": [
-    "Workflow fix is limited to checking out the PR head commit for deterministic local phase certificate validation.",
+    "Workflow fix explicitly fetches main, the PR head branch, and the PR head SHA with bounded depth before certificate validation.",
     "No OpenAI Codex PR review job is present or authorized.",
     "No product runtime behavior changed."
   ],
