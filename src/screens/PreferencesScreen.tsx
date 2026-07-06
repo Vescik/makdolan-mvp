@@ -1,13 +1,16 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { defaultSearchInput } from "../domain/recommendations/scoring";
 import { formatPreferenceTag } from "../domain/recommendations/tagLabels";
 import { PreferenceTag } from "../domain/recommendations/types";
 import { AppShell } from "../ui/AppShell";
 import { Button } from "../ui/Button";
+import { Chip } from "../ui/Chip";
+import { Panel } from "../ui/Panel";
 import { BodyText, Subtitle, Title } from "../ui/ScreenText";
+import { colors, spacing } from "../ui/tokens";
 
 const PREFERENCE_OPTIONS: PreferenceTag[] = [
   "chicken",
@@ -35,28 +38,34 @@ export function PreferencesScreen() {
 
   return (
     <AppShell>
-      <Title>Na co masz ochotę?</Title>
-      <Subtitle>Wybierz kilka prostych preferencji albo pomiń ten krok, żeby zobaczyć wszystkie propozycje w budżecie.</Subtitle>
-      <BodyText>Rynek testowy: Rzeszów.</BodyText>
-
-      <View style={styles.grid}>
-        {PREFERENCE_OPTIONS.map((tag) => {
-          const selected = selectedTags.includes(tag);
-          const label = formatPreferenceTag(tag);
-          return (
-            <Pressable
-              accessibilityLabel={`Preferencja: ${label}`}
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: selected }}
-              key={tag}
-              onPress={() => toggleTag(tag)}
-              style={[styles.chip, selected && styles.selectedChip]}
-            >
-              <Text style={[styles.chipText, selected && styles.selectedChipText]}>{label}</Text>
-            </Pressable>
-          );
-        })}
+      <View style={styles.header}>
+        <BodyText style={styles.budgetLine}>Budżet: {budget} zł · Rzeszów</BodyText>
+        <Title>Na co masz ochotę?</Title>
+        <Subtitle>
+          Wybierz kilka prostych preferencji albo zostaw pusto, żeby zobaczyć wszystkie propozycje w budżecie.
+        </Subtitle>
       </View>
+
+      <Panel>
+        <BodyText style={styles.panelTitle}>Typ jedzenia albo sytuacja</BodyText>
+        <View style={styles.grid}>
+          {PREFERENCE_OPTIONS.map((tag) => {
+            const selected = selectedTags.includes(tag);
+            const label = formatPreferenceTag(tag);
+            return (
+              <Chip
+                accessibilityLabel={`Preferencja: ${label}`}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: selected }}
+                key={tag}
+                label={label}
+                onPress={() => toggleTag(tag)}
+                selected={selected}
+              />
+            );
+          })}
+        </View>
+      </Panel>
 
       <Button
         label="Pokaż propozycje"
@@ -76,29 +85,19 @@ export function PreferencesScreen() {
 }
 
 const styles = StyleSheet.create({
+  header: {
+    gap: spacing.xs
+  },
+  budgetLine: {
+    color: colors.accentPress,
+    fontWeight: "800"
+  },
+  panelTitle: {
+    fontWeight: "800"
+  },
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 10
-  },
-  chip: {
-    backgroundColor: "#ffffff",
-    borderColor: "#c8d7d0",
-    borderRadius: 8,
-    borderWidth: 1,
-    paddingHorizontal: 14,
-    paddingVertical: 10
-  },
-  selectedChip: {
-    backgroundColor: "#1f6f4a",
-    borderColor: "#1f6f4a"
-  },
-  chipText: {
-    color: "#17352b",
-    fontSize: 15,
-    fontWeight: "700"
-  },
-  selectedChipText: {
-    color: "#ffffff"
+    gap: spacing.xs
   }
 });

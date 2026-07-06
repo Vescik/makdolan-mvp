@@ -1,14 +1,19 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { AppShell } from "../ui/AppShell";
+import { BudgetInput } from "../ui/BudgetInput";
 import { Button } from "../ui/Button";
+import { Panel } from "../ui/Panel";
 import { BodyText, Label, Subtitle, Title } from "../ui/ScreenText";
+import { colors, spacing } from "../ui/tokens";
 import { validateBudgetInput } from "./budgetValidation";
 
+const QUICK_BUDGETS = ["20", "30", "35", "50"];
+
 export function HomeBudgetScreen() {
-  const [budget, setBudget] = useState("25");
+  const [budget, setBudget] = useState("35");
   const [budgetError, setBudgetError] = useState<string | null>(null);
 
   function updateBudget(value: string) {
@@ -36,76 +41,44 @@ export function HomeBudgetScreen() {
   return (
     <AppShell>
       <View style={styles.hero}>
-        <Title>Co zjeść w tym budżecie?</Title>
-        <Subtitle>Podaj kwotę, a Makdolan pokaże proste propozycje z rynku testowego w Rzeszowie.</Subtitle>
+        <BodyText style={styles.eyebrow}>Makdolan · Rzeszów MVP</BodyText>
+        <Title>Ile dziś wydajesz?</Title>
+        <Subtitle>Wpisz budżet, a pokażemy krótką listę prostych propozycji z kontrolowanych danych testowych.</Subtitle>
       </View>
 
-      <View style={styles.form}>
-        <View>
-          <Label>Budżet</Label>
-          <TextInput
-            accessibilityLabel="Kwota budżetu"
-            inputMode="decimal"
-            onChangeText={updateBudget}
-            placeholder="25"
-            style={[styles.input, budgetError && styles.invalidInput]}
-            value={budget}
-          />
-          {budgetError ? (
-            <BodyText accessibilityLiveRegion="polite" style={styles.errorText}>
-              {budgetError}
-            </BodyText>
-          ) : null}
-        </View>
+      <Panel accent>
+        <BudgetInput error={budgetError} onChangeText={updateBudget} quickValues={QUICK_BUDGETS} value={budget} />
+      </Panel>
 
-        <View style={styles.marketPanel}>
-          <Label>Rynek testowy</Label>
-          <BodyText>Rzeszów</BodyText>
-          <BodyText>Na razie pokazujemy tylko lokalne dane testowe z Rzeszowa.</BodyText>
-        </View>
-      </View>
+      <Panel>
+        <Label>Rynek testowy</Label>
+        <BodyText style={styles.marketName}>Rzeszów</BodyText>
+        <BodyText>Na razie pokazujemy tylko lokalne dane testowe. Bez dostawy, zamawiania i ukrytych opłat.</BodyText>
+      </Panel>
 
       <Button
         accessibilityLabel="Dalej do wyboru preferencji"
-        label="Dalej: wybierz preferencje"
+        label="Dalej: wybierz ochotę"
         onPress={continueToPreferences}
       />
 
-      <BodyText>Ceny są szacunkowe i mogą różnić się zależnie od lokalu.</BodyText>
+      <BodyText style={styles.note}>Ceny są szacunkowe i mogą różnić się zależnie od lokalu.</BodyText>
     </AppShell>
   );
 }
 
 const styles = StyleSheet.create({
   hero: {
-    gap: 8
+    gap: spacing.xs
   },
-  form: {
-    gap: 14
+  eyebrow: {
+    color: colors.accentPress,
+    fontWeight: "800"
   },
-  input: {
-    backgroundColor: "#ffffff",
-    borderColor: "#c8d7d0",
-    borderRadius: 8,
-    borderWidth: 1,
-    color: "#17352b",
-    fontSize: 18,
-    minHeight: 48,
-    paddingHorizontal: 14
+  marketName: {
+    fontWeight: "800"
   },
-  invalidInput: {
-    borderColor: "#b42318"
-  },
-  errorText: {
-    color: "#b42318",
-    marginTop: 6
-  },
-  marketPanel: {
-    backgroundColor: "#ffffff",
-    borderColor: "#d7e2dc",
-    borderRadius: 8,
-    borderWidth: 1,
-    gap: 4,
-    padding: 14
+  note: {
+    color: colors.inkSoft
   }
 });

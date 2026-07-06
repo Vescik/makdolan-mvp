@@ -1,15 +1,17 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
+import { colors } from "../src/ui/tokens";
+
 export default function RootLayout() {
   return (
     <>
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: "#f7faf8" },
-          headerTintColor: "#17352b",
+          headerStyle: { backgroundColor: colors.surface },
+          headerTintColor: colors.ink,
           headerTitleStyle: { fontWeight: "700" },
-          contentStyle: { backgroundColor: "#f7faf8" }
+          contentStyle: { backgroundColor: colors.surface }
         }}
       >
         <Stack.Screen name="index" options={{ title: "Makdolan" }} />

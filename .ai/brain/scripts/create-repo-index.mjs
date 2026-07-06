@@ -27,6 +27,7 @@ const EXCLUDED_DIR_NAMES = new Set([
 ]);
 
 const EXCLUDED_FILE_NAMES = new Set([
+  ".git",
   ".DS_Store",
   "package-lock.json",
   "pnpm-lock.yaml",

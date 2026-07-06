@@ -1,25 +1,42 @@
 import { Pressable, StyleSheet, Text } from "react-native";
 
+import { colors, radii, spacing, typography } from "./tokens";
+
 type ButtonProps = {
   label: string;
   onPress: () => void;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "ghost";
+  disabled?: boolean;
   accessibilityLabel?: string;
 };
 
-export function Button({ label, onPress, variant = "primary", accessibilityLabel }: ButtonProps) {
+export function Button({ label, onPress, variant = "primary", disabled = false, accessibilityLabel }: ButtonProps) {
   return (
     <Pressable
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        variant === "secondary" ? styles.secondary : styles.primary,
-        pressed && styles.pressed
+        variant === "secondary" && styles.secondary,
+        variant === "ghost" && styles.ghost,
+        variant === "primary" && styles.primary,
+        pressed && !disabled && styles.pressed,
+        disabled && styles.disabled
       ]}
     >
-      <Text style={[styles.label, variant === "secondary" && styles.secondaryLabel]}>{label}</Text>
+      <Text
+        style={[
+          styles.label,
+          variant === "secondary" && styles.secondaryLabel,
+          variant === "ghost" && styles.ghostLabel,
+          disabled && styles.disabledLabel
+        ]}
+      >
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -27,30 +44,42 @@ export function Button({ label, onPress, variant = "primary", accessibilityLabel
 const styles = StyleSheet.create({
   button: {
     alignItems: "center",
-    borderRadius: 8,
+    borderRadius: radii.md,
     minHeight: 48,
     justifyContent: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm
   },
   primary: {
-    backgroundColor: "#1f6f4a"
+    backgroundColor: colors.accentPress
   },
   secondary: {
-    backgroundColor: "#e6eee9",
-    borderColor: "#bfd1c7",
+    backgroundColor: colors.surfaceRaised,
+    borderColor: colors.hairline,
     borderWidth: 1
   },
+  ghost: {
+    backgroundColor: "transparent"
+  },
   label: {
-    color: "#ffffff",
-    fontSize: 16,
+    color: colors.white,
+    fontSize: typography.heading.fontSize,
     fontWeight: "700"
   },
   secondaryLabel: {
-    color: "#17352b"
+    color: colors.ink
+  },
+  ghostLabel: {
+    color: colors.accentPress
   },
   pressed: {
-    opacity: 0.78
+    opacity: 0.76
+  },
+  disabled: {
+    backgroundColor: colors.hairline,
+    borderColor: colors.hairline
+  },
+  disabledLabel: {
+    color: colors.inkSoft
   }
 });
-

@@ -1,6 +1,8 @@
 import { ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
+import { colors, layout, spacing } from "./tokens";
+
 type AppShellProps = {
   children: ReactNode;
 };
@@ -15,15 +17,15 @@ export function AppShell({ children }: AppShellProps) {
 
 const styles = StyleSheet.create({
   scrollContent: {
+    backgroundColor: colors.surface,
     flexGrow: 1,
-    paddingHorizontal: 20,
-    paddingVertical: 24
+    paddingHorizontal: layout.mobileMargin,
+    paddingVertical: spacing.lg
   },
   content: {
     alignSelf: "center",
-    gap: 16,
-    maxWidth: 720,
+    gap: spacing.lg,
+    maxWidth: layout.contentMaxWidth,
     width: "100%"
   }
 });
-
