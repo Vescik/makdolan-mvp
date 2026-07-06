@@ -1,0 +1,30 @@
+{
+  "certificate_type": "local_phase_certificate",
+  "verdict": "PASS",
+  "epic_id": "epic-6",
+  "phase": "phase-07",
+  "branch": "epic/epic-6-autonomous-ai-brain",
+  "head_sha": "983b6cda0e279932a04dce9d82ddc61b521b1ed0",
+  "base_branch": "main",
+  "base_sha": "d6cbda05e9fe911226cd3180b31b7745d3f329c8",
+  "created_at": "2026-07-06T08:38:47Z",
+  "summary": "MCP gateway, external API gateway, remote-service policy, connector registry, local MCP/DB scaffolds, and integration validators.",
+  "tests_run": [
+    "npm run brain:index: PASS, indexed 889 files across 130 directories",
+    "git diff --check: PASS",
+    "npm run brain:health: PASS with 0 errors and 0 warnings",
+    "bash scripts/diff-gate.sh: PASS including typecheck, lint, tests, web export, web export smoke, and static accessibility smoke checks"
+  ],
+  "files_reviewed": [
+    ".ai/brain/integrations/epic6_mcp_gateway.md",
+    ".ai/brain/integrations/epic6_external_api_gateway.md",
+    ".ai/brain/integrations/epic6_connector_registry.md",
+    ".ai/brain/integrations/epic6_local_mcp_db_scaffold.md"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Local certificate allows branch publication only; it does not authorize merge, deployment, workflow dispatch, final certification acceptance, tag creation, GitHub Release creation, secret access, MCP/API use, database writes, retrieval, embeddings/vector DB, or multi-repo writes.",
+    "Remote GitHub checks, remote Codex review, branch protection, human review, merge to main, final certification, final certificate storage, and GitHub Release workflow remain required."
+  ],
+  "push_allowed": true
+}
